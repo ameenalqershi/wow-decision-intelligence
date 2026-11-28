@@ -1,3 +1,11 @@
 portfolio: score=66.95% killed=393 timeout=4 survived=171 noCoverage=25 (Stryker.NET 5.1.0)
 sparse: score=73.91% killed=538 timeout=3 survived=179 noCoverage=12 (Stryker.NET 5.1.0)
 certificates: score=60.27% killed=131 timeout=4 survived=88 noCoverage=1 (Stryker.NET 5.1.0)
+
+After phase-4 mutation-gap tests (Stryker.NET 5.1.0, concurrency 1, same configuration):
+portfolio: score=71.33% killed=419 timeout=4 survived=145 noCoverage=25   (Allocation 85.7%, CoreLedger 83.3%, PortfolioRunner 65.4%)
+sparse: score=75.70% killed=564 timeout=3 survived=168 noCoverage=14      (SparseVerifier 86.1%, SparseModel 76.8%, SparseCodec 72.3%, Q 68.2%)
+certificates: score=69.20% killed=151 timeout=4 survived=69 noCoverage=0  (SafeBound 69.2%)
+Target 90% NOT reached. Many remaining survivors were classified as equivalent (Int128 fast path vs exact path giving
+the same answer, tie-breaking where the violation is 0, candidate multipliers that only change bound tightness);
+these are not counted as killed and still need either removal of redundant code or explicit documentation.
