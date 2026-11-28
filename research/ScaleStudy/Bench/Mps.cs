@@ -8,7 +8,10 @@ namespace ScaleBench;
 /// UP/LO/FX/FR/MI/PL/BV/LI/UI and OBJSENSE MAX. Semi-continuous and SOS sections are rejected explicitly.</summary>
 public static class Mps
 {
-    public static SparseModel Read(string path)
+    public static SparseModel Read(string path)=>Read(path,out _);
+
+    /// <summary>As <see cref="Read(string)"/>, also returning column names in model order (for certificate cross-checks).</summary>
+    public static SparseModel Read(string path,out string[] columnNames)
     {
         using Stream raw=File.OpenRead(path);
         using Stream s=path.EndsWith(".gz",StringComparison.Ordinal)?new GZipStream(raw,CompressionMode.Decompress):raw;
@@ -77,6 +80,7 @@ public static class Mps
                 case "ENDATA":break;
             }
         }
+        columnNames=new string[colIndex.Count];foreach(var (name,idx) in colIndex)columnNames[idx]=name;
         var b=new SparseBuilder(Path.GetFileName(path),maximize);
         for(int c=0;c<colIndex.Count;c++)
             b.AddColumn(lo.TryGetValue(c,out var l)?l:Q.Zero,hi.TryGetValue(c,out var h)?h:null,colInt[c],cost.GetValueOrDefault(c,Q.Zero));

@@ -29,6 +29,10 @@ var res=mode switch
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
+    "xcheck"=>Bench.XCheck(args[1],args[2]),
+    "hardkill"=>Bench.HardKill(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),double.Parse(args[3],CultureInfo.InvariantCulture),args.Length>4?double.Parse(args[4],CultureInfo.InvariantCulture):-1),
+    "childsolve"=>Bench.ChildSolve(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),args[3],double.Parse(args[4],CultureInfo.InvariantCulture)),
+    "vipr"=>Bench.ViprRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "lagrange"=>Bench.Lagrange(long.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):20),
     _=>throw new ArgumentException("mode")
 };
@@ -237,6 +241,115 @@ static class Bench
         d["exactObjective"]=obj?.ToString();d["exactObjectiveDecimal"]=obj?.ToDouble();d["certifiedBound"]=bound?.ToDouble();
         if(obj is {} o&&double.TryParse(reference,NumberStyles.Float,CultureInfo.InvariantCulture,out var rv))
             d["relativeDifferenceToReference"]=Math.Abs(o.ToDouble()-rv)/Math.Max(1,Math.Abs(rv));
+        return Mem(d);
+    }
+
+    // ------------------------------------------------------------------ SCIP exact + VIPR certificate, independently checked
+    static string Tools=>Environment.GetEnvironmentVariable("WOWDI_TOOLS")??"/root/wow-di-tools";
+    static (int Code,string Out,double Secs,long RssKb) Exec(string exe,string arguments,string cwd,double limitSeconds)
+    {
+        var psi=new ProcessStartInfo("/usr/bin/time",$"-f __RSS__%M {exe} {arguments}"){WorkingDirectory=cwd,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
+        psi.Environment["LD_LIBRARY_PATH"]=Path.Combine(Tools,"install/lib");
+        var sw=Stopwatch.StartNew();using var pr=Process.Start(psi)!;
+        var o=pr.StandardOutput.ReadToEndAsync();var e=pr.StandardError.ReadToEndAsync();
+        if(!pr.WaitForExit(TimeSpan.FromSeconds(limitSeconds))){pr.Kill(entireProcessTree:true);pr.WaitForExit();}
+        var all=o.Result+e.Result;long rss=0;
+        var ix=all.LastIndexOf("__RSS__",StringComparison.Ordinal);if(ix>=0)long.TryParse(all[(ix+7)..].Trim().Split('\n')[0],out rss);
+        return (pr.ExitCode,all,sw.Elapsed.TotalSeconds,rss);
+    }
+
+    // ------------------------------------------------------------------ hard process boundary + progressively journaled incumbents
+    /// <summary>Child: solve lot sizing with HiGHS; every improving incumbent is written atomically (tmp + rename) to the journal.
+    /// interruptAt &lt; 0 disables the native interrupt (to exercise the kill path deliberately).</summary>
+    static SparseModel LotModel(long nnz){var (P,T)=LotSizing.ForNonzeros(nnz);return WowDi.Research.Decomposition.LotSizingData.Generate(P,T,2,42).BuildModel();}
+
+    public static Dictionary<string,object?> ChildSolve(long nnz,double limit,string journal,double interruptAt)
+    {
+        var m=LotModel(nnz);var tmp=journal+".tmp";int written=0;
+        void Save(double obj,double[] x)
+        {
+            using(var w=new StreamWriter(tmp,false)){w.Write(obj.ToString("R",CultureInfo.InvariantCulture));foreach(var v in x){w.Write(' ');w.Write(v.ToString("R",CultureInfo.InvariantCulture));}w.WriteLine();w.Flush();}
+            File.Move(tmp,journal,overwrite:true);written++;
+        }
+        var r=HighsBridge.Solve(m,false,limit,2,interruptAt>=0?interruptAt:1e7,Save);
+        if(r.X is {} fx)Save(r.Objective??double.NaN,fx);
+        return new(){["status"]=r.Status,["seconds"]=r.Seconds,["journaled"]=written};
+    }
+
+    public static Dictionary<string,object?> HardKill(long nnz,double limit,double grace,double interruptAt)
+    {
+        var journal=Path.Combine(Work,$"journal-{Environment.ProcessId}.txt");Directory.CreateDirectory(Work);File.Delete(journal);
+        var self=Environment.GetCommandLineArgs()[0];
+        var psi=new ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
+        foreach(var a in new[]{self,"childsolve",nnz.ToString(CultureInfo.InvariantCulture),limit.ToString(CultureInfo.InvariantCulture),journal,interruptAt.ToString(CultureInfo.InvariantCulture)})psi.ArgumentList.Add(a);
+        var sw=Stopwatch.StartNew();using var pr=Process.Start(psi)!;var so=pr.StandardOutput.ReadToEndAsync();var se=pr.StandardError.ReadToEndAsync();
+        bool exited=pr.WaitForExit(TimeSpan.FromSeconds(limit+grace));
+        if(!exited){pr.Kill(entireProcessTree:true);pr.WaitForExit();}
+        var wall=sw.Elapsed.TotalSeconds;
+        var d=new Dictionary<string,object?>{["mode"]="hardkill",["nonzeros"]=nnz,["limit"]=limit,["grace"]=grace,["nativeInterrupt"]=interruptAt>=0,
+            ["childExitedByItself"]=exited,["killed"]=!exited,["parentWallSeconds"]=Math.Round(wall,2),["withinHardLimit"]=wall<=limit+grace+2};
+        var childLine=exited?so.Result.Split('\n').FirstOrDefault(l=>l.StartsWith("RESULT ",StringComparison.Ordinal)):null;d["child"]=childLine?[7..];
+        // orphan check: no process may still hold the journal path in its command line
+        d["orphans"]=Directory.GetDirectories("/proc").Count(p=>{try{return File.ReadAllText(Path.Combine(p,"cmdline")).Contains(journal,StringComparison.Ordinal);}catch{return false;}});
+        if(!File.Exists(journal)){d["recovered"]=false;return Mem(d);}
+        var parts=File.ReadAllText(journal).Trim().Split(' ');var x=parts.Skip(1).Select(v=>double.Parse(v,CultureInfo.InvariantCulture)).ToArray();
+        var m=LotModel(nnz);
+        d["recovered"]=true;d["recoveredReportedObjective"]=double.Parse(parts[0],CultureInfo.InvariantCulture);d["recoveredLength"]=x.Length;
+        if(x.Length!=m.Columns){d["recoveredExactFeasible"]=false;d["recoveredDetail"]="length mismatch";return Mem(d);}
+        var c=SparseVerifier.Check(m,x.Select((v,j)=>m.Integer[j]?Math.Round(v):v).ToArray(),2);
+        d["recoveredExactFeasible"]=c.ExactFeasible;d["recoveredExactObjective"]=c.Objective.ToString();
+        File.Delete(journal);return Mem(d);
+    }
+
+    public static Dictionary<string,object?> XCheck(string mps,string vipr)
+    {
+        var m=Mps.Read(mps,out var names);var x=ViprCrossCheck.Check(m,names,vipr);
+        return new(){["matches"]=x.Matches,["detail"]=x.Detail,["solutionsFeasible"]=x.SolutionsExactFeasible,["best"]=x.BestSolutionValue?.ToString(),
+            ["lower"]=x.ProvenLower?.ToString(),["upper"]=x.ProvenUpper?.ToString()};
+    }
+
+    public static Dictionary<string,object?> ViprRun(string file,string reference,double limit)
+    {
+        var m=Mps.Read(file);var name=Path.GetFileName(file).Replace(".mps.gz","").Replace(".mps","");
+        var dir=Path.Combine(Work,"vipr-"+name);Directory.CreateDirectory(dir);
+        // SCIP never reads the original decimal file: it reads OUR exact model written with rational tokens (see WriteMps).
+        var names=Enumerable.Range(0,m.Columns).Select(j=>"C"+j.ToString(CultureInfo.InvariantCulture)).ToArray();
+        var d=new Dictionary<string,object?>{["mode"]="vipr",["instance"]=name,["reference"]=reference,["columns"]=m.Columns,["rows"]=m.Rows,
+            ["nonzeros"]=m.Nonzeros,["integers"]=m.Integer.Count(b=>b)};
+        var cert=Path.Combine(dir,name+".vipr");foreach(var f in Directory.GetFiles(dir))File.Delete(f);
+        var input=Path.Combine(dir,name+".rational.mps");File.WriteAllText(input,ExactLp.WriteMps(m,rational:true)!);
+        var scip=Exec(Path.Combine(Tools,"install/bin/scip"),
+            $"-c \"set exact enable TRUE set certificate filename {cert} set certificate maxfilesize 3000 set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input} optimize quit\"",dir,limit+120);
+        string? Grab(string key){var l=scip.Out.Split('\n').FirstOrDefault(x=>x.TrimStart().StartsWith(key,StringComparison.Ordinal));return l?[(l.IndexOf(':')+1)..].Trim();}
+        d["scipStatus"]=Grab("SCIP Status");d["scipPrimal"]=Grab("Primal Bound");d["scipDual"]=Grab("Dual Bound");d["scipGap"]=Grab("Gap");
+        d["scipSeconds"]=Math.Round(scip.Secs,2);d["scipRssMB"]=scip.RssKb/1024;
+        if(!File.Exists(cert)){d["verdict"]="no certificate";d["scipTail"]=scip.Out[^Math.Min(400,scip.Out.Length)..];return Mem(d);}
+        d["certificateMB"]=Math.Round(new FileInfo(cert).Length/1048576.0,2);
+        bool optimal=d["scipStatus"] is string st&&st.Contains("optimal solution found");
+        if(!optimal){d["verdict"]="not solved to optimality within limit (certificate not checkable as optimality proof)";return Mem(d);}
+        var comp=Exec(Path.Combine(Tools,"vipr/build/viprcomp"),cert,dir,limit*4+120);
+        var done=Path.Combine(dir,name+"_complete.vipr");
+        d["completeSeconds"]=Math.Round(comp.Secs,2);d["completeRssMB"]=comp.RssKb/1024;
+        if(!File.Exists(done)){d["verdict"]="viprcomp failed";d["completeTail"]=comp.Out[^Math.Min(300,comp.Out.Length)..];return Mem(d);}
+        d["completeCertificateMB"]=Math.Round(new FileInfo(done).Length/1048576.0,2);
+        var chk=Exec(Path.Combine(Tools,"vipr/build/viprchk"),done,dir,limit*4+120);
+        d["checkSeconds"]=Math.Round(chk.Secs,2);d["checkRssMB"]=chk.RssKb/1024;
+        var okLine=chk.Out.Split('\n').FirstOrDefault(l=>l.StartsWith("Successfully verified",StringComparison.Ordinal));
+        d["viprchk"]=okLine??"FAILED: "+chk.Out[^Math.Min(200,chk.Out.Length)..].Replace('\n',' ');
+        var x=ViprCrossCheck.Check(m,names,done);
+        d["certificateMatchesModel"]=x.Matches;d["crossCheckDetail"]=x.Detail;d["certificateSolutions"]=x.Solutions;
+        d["solutionsExactFeasibleOnOriginal"]=x.SolutionsExactFeasible;d["bestVerifiedSolution"]=x.BestSolutionValue?.ToString();
+        d["provenLower"]=x.ProvenLower?.ToString();d["provenUpper"]=x.ProvenUpper?.ToString();
+        // proven optimal iff: viprchk verified, certificate problem == our model, a certificate solution is exactly feasible on OUR
+        // model, and its exact objective equals the verified range (lower == upper == objective, accounting for the objective offset).
+        // VIPR certifies the dual side of c.x (no constant): the lower end for minimisation, the upper end for maximisation.
+        // Our objective is c.x + offset; optimality requires an exactly feasible solution of OUR model attaining that bound.
+        var offset=m.ObjectiveOffset>=0?m.Pool[m.ObjectiveOffset]:Q.Zero;
+        Q? dualSide=m.Maximize?x.ProvenUpper:x.ProvenLower;
+        d["certifiedBound"]=dualSide is {} ds?(ds+offset).ToString():null;
+        bool proven=okLine is not null&&x.Matches&&x.SolutionsExactFeasible&&x.BestSolutionValue is {} bv&&dualSide is {} db&&bv-offset==db;
+        d["provenOptimal"]=proven;d["provenObjective"]=proven?x.BestSolutionValue!.Value.ToString():null;
+        d["verdict"]=proven?"PROVEN OPTIMAL (VIPR checked + certificate==model + exact primal)":"not proven";
         return Mem(d);
     }
 

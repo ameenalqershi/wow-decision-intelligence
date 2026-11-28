@@ -32,9 +32,12 @@ public static class ExactLp
     }
 
     /// <summary>Write the LP (integrality dropped; optional fixed columns) as MPS. Returns null if a value is not decimal.</summary>
-    public static string? WriteMps(SparseModel m,IReadOnlyDictionary<int,Q>? fixedColumns=null)
+    /// <param name="rational">Write every number as an exact rational token ("n/d") and keep integrality markers. Required for
+    /// SCIP exact: its MPS reader converts decimal tokens such as 0.000833 through binary floating point (observed on bell5),
+    /// so the certified problem would differ from the file. Free rows are omitted (they constrain nothing).</param>
+    public static string? WriteMps(SparseModel m,IReadOnlyDictionary<int,Q>? fixedColumns=null,bool rational=false)
     {
-        string? D(Q q)=>Decimal(q);
+        string? D(Q q)=>rational?q.ToString():Decimal(q);
         var sb=new StringBuilder();
         sb.Append("NAME exact\n");
         if(m.Maximize)sb.Append("OBJSENSE\n    MAX\n");
@@ -43,24 +46,28 @@ public static class ExactLp
         {
             var lo=m.RowLower[i];var hi=m.RowUpper[i];
             char t=lo>=0&&hi>=0?(lo==hi?'E':'G'):lo>=0?'G':hi>=0?'L':'N';
+            if(t=='N'&&rational)continue;
             if(t=='N'){sb.Append(" G  R").Append(i).Append('\n');continue;}   // free row: kept with -inf..inf via RANGES impossible; treat as G -1e30 below
             sb.Append(' ').Append(t).Append("  R").Append(i).Append('\n');
         }
         var cols=m.Transpose();
         sb.Append("COLUMNS\n");
+        bool inInt=false;
         for(int j=0;j<m.Columns;j++)
         {
+            if(rational&&m.Integer[j]!=inInt){sb.Append(inInt?"    M"+j+" 'MARKER' 'INTEND'\n":"    M"+j+" 'MARKER' 'INTORG'\n");inInt=m.Integer[j];}
             if(m.Objective[j]>=0){var c=D(m.Pool[m.Objective[j]]);if(c is null)return null;sb.Append("    C").Append(j).Append(" OBJ ").Append(c).Append('\n');}
             for(int k=cols.ColStart[j];k<cols.ColStart[j+1];k++)
             {var v=D(m.Pool[cols.ValueIndex[k]]);if(v is null)return null;sb.Append("    C").Append(j).Append(" R").Append(cols.RowIndex[k]).Append(' ').Append(v).Append('\n');}
         }
+        if(inInt)sb.Append("    MEND 'MARKER' 'INTEND'\n");
         sb.Append("RHS\n");
         if(m.ObjectiveOffset>=0){var o=D(-m.Pool[m.ObjectiveOffset]);if(o is null)return null;sb.Append("    RHS OBJ ").Append(o).Append('\n');}
         var ranges=new StringBuilder();
         for(int i=0;i<m.Rows;i++)
         {
             var lo=m.RowLower[i];var hi=m.RowUpper[i];
-            if(lo<0&&hi<0){sb.Append("    RHS R").Append(i).Append(" -1e30\n");continue;}
+            if(lo<0&&hi<0){if(!rational)sb.Append("    RHS R").Append(i).Append(" -1e30\n");continue;}
             var rhs=lo>=0?m.Pool[lo]:m.Pool[hi];var r=D(rhs);if(r is null)return null;
             sb.Append("    RHS R").Append(i).Append(' ').Append(r).Append('\n');
             if(lo>=0&&hi>=0&&lo!=hi){var w=D(m.Pool[hi]-m.Pool[lo]);if(w is null)return null;ranges.Append("    RNG R").Append(i).Append(' ').Append(w).Append('\n');}
@@ -75,6 +82,11 @@ public static class ExactLp
             if(lo<0)sb.Append(" MI BND C").Append(j).Append('\n');
             else if(m.Pool[lo].Sign!=0){var l=D(m.Pool[lo]);if(l is null)return null;sb.Append(" LO BND C").Append(j).Append(' ').Append(l).Append('\n');}
             if(hi>=0){var u=D(m.Pool[hi]);if(u is null)return null;sb.Append(" UP BND C").Append(j).Append(' ').Append(u).Append('\n');}
+            // rational mode: restate the lower bound after UP (readers may reset a zero lower bound to -inf for a negative UP)
+            // and an explicit PL for integer columns without an upper bound (some readers default those to binary)
+            // (only when needed: a redundant restated LO 0 makes SCIP 10.1 exact emit '+infinity' split coefficients that VIPR rejects)
+            if(rational&&lo>=0&&m.Pool[lo].Sign==0&&hi>=0&&m.Pool[hi].Sign<0)sb.Append(" LO BND C").Append(j).Append(" 0\n");
+            if(rational&&hi<0&&m.Integer[j])sb.Append(" PL BND C").Append(j).Append('\n');
         }
         sb.Append("ENDATA\n");
         return sb.ToString();

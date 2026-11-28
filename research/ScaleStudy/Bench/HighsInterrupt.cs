@@ -22,20 +22,44 @@ public sealed class HighsInterrupt:IDisposable
     private readonly Callback _keep;   // keep the delegate alive while native code may call it
     private readonly IntPtr _h;
     private readonly long _deadline;
-    public int Calls,Interrupts;
+    [StructLayout(LayoutKind.Sequential)]
+    private struct DataOutPrefix   // HighsCallbackStruct.h v1.16.0, fields up to mip_solution_size (HighsInt = int32)
+    {
+        public IntPtr cbdata;public int log_type;public double running_time;
+        public int simplex_iteration_count,ipm_iteration_count,pdlp_iteration_count,qpasm_iteration_count;
+        public double objective_function_value;public long mip_node_count,mip_total_lp_iterations;
+        public double mip_primal_bound,mip_dual_bound,mip_gap;public IntPtr mip_solution;public int mip_solution_size;
+    }
+    public int Calls,Interrupts,Incumbents;
+    public readonly int[] ByType=new int[16];
+    public double LastCallSeconds,FirstInterruptSeconds=-1;
+    private readonly long _start=Stopwatch.GetTimestamp();
     public bool Active {get;}
 
-    public HighsInterrupt(HighsLpSolver solver,TimeSpan after)
+    /// <param name="onIncumbent">Called for every improving MIP solution (type 4) with (objective, x). Lets the host persist
+    /// incumbents progressively so that a forced kill of the process (when HiGHS ignores time_limit and the interrupt, e.g.
+    /// inside root cut separation) loses nothing.</param>
+    public HighsInterrupt(HighsLpSolver solver,TimeSpan after,Action<double,double[]>? onIncumbent=null)
     {
         _h=(IntPtr)Handle.GetValue(solver)!;
         _deadline=Stopwatch.GetTimestamp()+(long)(after.TotalSeconds*Stopwatch.Frequency);
-        _keep=(type,_,_,dataIn,_)=>
+        _keep=(type,_,dataOut,dataIn,_)=>
         {
-            Interlocked.Increment(ref Calls);
-            if(dataIn!=IntPtr.Zero&&Stopwatch.GetTimestamp()>=_deadline){Marshal.WriteInt32(dataIn,0,1);Interlocked.Increment(ref Interrupts);}
+            Interlocked.Increment(ref Calls);if(type is >=0 and <16)Interlocked.Increment(ref ByType[type]);
+            var now=Stopwatch.GetTimestamp();LastCallSeconds=(now-_start)/(double)Stopwatch.Frequency;
+            if(type==4&&onIncumbent is not null&&dataOut!=IntPtr.Zero)
+            {
+                var o=Marshal.PtrToStructure<DataOutPrefix>(dataOut);
+                if(o.mip_solution!=IntPtr.Zero&&o.mip_solution_size>0)
+                {var x=new double[o.mip_solution_size];Marshal.Copy(o.mip_solution,x,0,x.Length);Incumbents++;onIncumbent(o.objective_function_value,x);}
+                return;
+            }
+            if(dataIn!=IntPtr.Zero&&Stopwatch.GetTimestamp()>=_deadline){Marshal.WriteInt32(dataIn,0,1);if(Interlocked.Increment(ref Interrupts)==1)FirstInterruptSeconds=LastCallSeconds;}
         };
         Active=Highs_setCallback(_h,_keep,IntPtr.Zero)==0;
-        if(Active)foreach(var t in new[]{1,2,6})Active&=Highs_startCallback(_h,t)==0;
+        _types=onIncumbent is null?[1,2,6]:[1,2,4,6];
+        if(Active)foreach(var t in _types)Active&=Highs_startCallback(_h,t)==0;
     }
-    public void Dispose(){foreach(var t in new[]{1,2,6})Highs_stopCallback(_h,t);GC.KeepAlive(_keep);}
+    private readonly int[] _types;
+    public void Dispose(){foreach(var t in _types)Highs_stopCallback(_h,t);GC.KeepAlive(_keep);}
 }
