@@ -63,7 +63,15 @@ public readonly struct Q:IEquatable<Q>,IComparable<Q>
     public static Q Max(Q a,Q b)=>a>=b?a:b;
     public BigInteger Floor()=>BigInteger.Divide(N-(N.Sign<0?D-1:0),D);
     public BigInteger Ceiling()=>-(-this).Floor();
-    public double ToDouble()=>(double)N/(double)D;
+    /// <summary>Nearest-ish double for display/reporting only (never used for decisions). Large numerators and
+    /// denominators are scaled down together first so huge exact rationals do not turn into ∞/∞ = NaN.</summary>
+    public double ToDouble()
+    {
+        long nb=N.IsZero?0:(long)BigInteger.Abs(N).GetBitLength(),db=(long)D.GetBitLength();
+        if(nb<=1000&&db<=1000)return (double)N/(double)D;
+        int shift=(int)Math.Max(0,Math.Max(nb,db)-900);
+        return (double)(N>>shift)/(double)(D>>shift is var d&&d.IsZero?BigInteger.One:D>>shift);
+    }
 
     /// <summary>Canonical text "n" or "n/d" (same canonical form as UDIR rationals).</summary>
     public override string ToString()=>D.IsOne?N.ToString(CultureInfo.InvariantCulture):N.ToString(CultureInfo.InvariantCulture)+"/"+D.ToString(CultureInfo.InvariantCulture);

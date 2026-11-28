@@ -8,9 +8,9 @@ namespace ScaleBench;
 /// nearest); exactness is restored afterwards by the independent sparse verifier and the exact safe bound.</summary>
 public static class HighsBridge
 {
-    public sealed record Run(string Status,double? Objective,double? DualBound,double[]? X,double[]? RowDual,double Seconds,bool Mip);
+    public sealed record Run(string Status,double? Objective,double? DualBound,double[]? X,double[]? RowDual,double Seconds,bool Mip,int InterruptCalls=0,int Interrupts=0,bool InterruptActive=false);
 
-    public static Run Solve(SparseModel m,bool relax,double timeLimit,int threads)
+    public static Run Solve(SparseModel m,bool relax,double timeLimit,int threads,double? interruptAt=null)
     {
         const double inf=1e30;
         double D(int i,double dflt)=>i<0?dflt:m.Pool[i].ToDouble();
@@ -27,15 +27,19 @@ public static class HighsBridge
         h.setIntOptionValue("random_seed",1);
         if(!relax)h.setDoubleOptionValue("mip_rel_gap",0.0);
         var mip=!relax&&m.Integer.Any(b=>b);
-        var st=Stopwatch.StartNew();
+        var st=Stopwatch.StartNew();int calls=0,irqs=0;bool active=false;
         var pass=mip?h.passMip(model):h.passLp(model);
         if(pass==HighsStatus.kError)return new("passError",null,null,null,null,0,mip);
-        h.run();
+        using(var irq=interruptAt is {} ia?new HighsInterrupt(h,TimeSpan.FromSeconds(ia)):null)
+        {
+            h.run();
+            calls=irq?.Calls??0;irqs=irq?.Interrupts??0;active=irq?.Active??false;
+        }
         var secs=st.Elapsed.TotalSeconds;
         var ms=h.GetModelStatus();var info=h.getInfo();var sol=h.getSolution();
         var x=sol.colvalue is {Length:>0} cv&&cv.Length==m.Columns&&cv.All(double.IsFinite)&&ms is not HighsModelStatus.kInfeasible?cv:null;
         var duals=!mip&&sol.rowdual is {Length:>0} rd&&rd.Length==m.Rows?rd:null;
         double? obj=x is null?null:info.ObjectiveValue;double? db=mip&&double.IsFinite(info.DualBound)?info.DualBound:null;
-        return new(ms.ToString(),obj,db,x,duals,secs,mip);
+        return new(ms.ToString(),obj,db,x,duals,secs,mip,calls,irqs,active);
     }
 }

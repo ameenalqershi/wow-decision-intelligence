@@ -48,6 +48,12 @@
           "WowDi.Research.Sparse": "[1.0.0, )"
         }
       },
+      "wowdi.research.decomposition": {
+        "type": "Project",
+        "dependencies": {
+          "WowDi.Research.Sparse": "[1.0.0, )"
+        }
+      },
       "wowdi.research.sparse": {
         "type": "Project",
         "dependencies": {

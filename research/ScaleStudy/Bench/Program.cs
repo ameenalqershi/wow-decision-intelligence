@@ -25,6 +25,10 @@ var res=mode switch
     "scale"=>Bench.Scale(LotSizing.ForNonzeros(long.Parse(args[1],CultureInfo.InvariantCulture)),args[2]=="1",double.Parse(args[3],CultureInfo.InvariantCulture),"nnz="+args[1]),
     "vars"=>Bench.Scale(((int)(long.Parse(args[1],CultureInfo.InvariantCulture)/3/20),20),args[2]=="1",double.Parse(args[3],CultureInfo.InvariantCulture),"vars="+args[1]),
     "mps"=>Bench.MpsRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "irq"=>Bench.Interrupt(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
+    "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "lagrange"=>Bench.Lagrange(long.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):20),
     _=>throw new ArgumentException("mode")
 };
 Console.WriteLine("RESULT "+JsonSerializer.Serialize(res,new JsonSerializerOptions{NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals}));
@@ -175,6 +179,81 @@ static class Bench
                 d["certifiedRelativeGap"]=a.AbsoluteGap is {} g?Math.Round(g.ToDouble()/Math.Max(1,Math.Abs(ch.Objective.ToDouble())),6):null;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ Lagrangian decomposition (solve at scale, certified bound)
+    public static Dictionary<string,object?> Lagrange(long nnz,int iterations,int periods)
+    {
+        var (P,_)=LotSizing.ForNonzeros(nnz);P=(int)Math.Max(1,nnz/9/periods);
+        var d=new Dictionary<string,object?>{["mode"]="lagrange",["targetNnz"]=nnz,["products"]=P,["periods"]=periods,["resources"]=2};
+        WowDi.Research.Decomposition.LotSizingData data=null!;SparseModel m=null!;
+        d["generateMs"]=T(()=>data=WowDi.Research.Decomposition.LotSizingData.Generate(P,periods,2,42));
+        d["buildMs"]=T(()=>m=data.BuildModel());
+        d["columns"]=m.Columns;d["rows"]=m.Rows;d["nonzeros"]=m.Nonzeros;
+        WowDi.Research.Decomposition.LagrangianLotSizing.Result r=null!;
+        d["lagrangeMs"]=T(()=>r=WowDi.Research.Decomposition.LagrangianLotSizing.Run(data,iterations,2));
+        d["iterations"]=r.Iterations;d["searchSeconds"]=Math.Round(r.Seconds,2);d["certifySeconds"]=Math.Round(r.CertifySeconds,2);
+        d["certificatesValid"]=r.CertificateValid;d["certifiedLowerBound"]=r.CertifiedBound;d["upperBound"]=r.UpperBound;
+        d["lotForLotCost"]=r.LotForLotCost;d["gap"]=Math.Round(r.Gap,6);
+        d["savingVsLotForLot"]=Math.Round(1-(double)r.UpperBound/r.LotForLotCost,6);
+        // the plan is accepted only after the independent exact verifier passes it on the ORIGINAL sparse model
+        long[] x=null!;SparseCheck? ch=null;
+        d["assignmentMs"]=T(()=>x=data.Assignment(r.BestPlan));
+        d["verifyMs"]=T(()=>ch=SparseVerifier.Check(m,x,2));
+        d["planExactFeasible"]=ch!.ExactFeasible;d["verifiedObjective"]=ch.Objective.ToString();
+        d["verifiedEqualsReported"]=ch.Objective==Q.Of(r.UpperBound);
+        d["boundBelowVerified"]=Q.Parse(r.CertifiedBound)<=ch.Objective;
+        d["trace"]=r.Trace.Where((_,i)=>i%10==0||i==r.Trace.Count-1).Select(t=>new[]{t.Iter,Math.Round(t.Bound,1),t.Ub}).ToArray();
+        return Mem(d);
+    }
+
+    // ------------------------------------------------------------------ HiGHS time-limit overrun: time_limit alone vs native interrupt
+    public static Dictionary<string,object?> Interrupt(long nnz,double limit)
+    {
+        var (P,T)=LotSizing.ForNonzeros(nnz);
+        var m=WowDi.Research.Decomposition.LotSizingData.Generate(P,T,2,42).BuildModel();
+        var d=new Dictionary<string,object?>{["mode"]="irq",["nonzeros"]=m.Nonzeros,["limitSeconds"]=limit};
+        var plain=HighsBridge.Solve(m,false,limit,2);
+        d["plainSeconds"]=Math.Round(plain.Seconds,2);d["plainStatus"]=plain.Status;d["plainHasIncumbent"]=plain.X is not null;d["plainObjective"]=plain.Objective;
+        var irq=HighsBridge.Solve(m,false,limit,2,interruptAt:limit);
+        d["irqSeconds"]=Math.Round(irq.Seconds,2);d["irqStatus"]=irq.Status;d["irqHasIncumbent"]=irq.X is not null;d["irqObjective"]=irq.Objective;
+        d["irqActive"]=irq.InterruptActive;d["irqCallbacks"]=irq.InterruptCalls;d["irqInterrupts"]=irq.Interrupts;
+        if(irq.X is {} x){var c=SparseVerifier.Check(m,x.Select((v,j)=>m.Integer[j]?Math.Round(v):v).ToArray(),2);d["irqIncumbentExactFeasible"]=c.ExactFeasible;}
+        return Mem(d);
+    }
+
+    // ------------------------------------------------------------------ exact LP proofs and exact repair of mixed incumbents (SoPlex oracle)
+    static string Soplex=>Environment.GetEnvironmentVariable("WOWDI_SOPLEX")??"/root/wow-di-tools/install/bin/soplex";
+    static string Work=>Environment.GetEnvironmentVariable("WOWDI_WORK")??Path.Combine(Path.GetTempPath(),"wowdi-exact");
+
+    public static Dictionary<string,object?> ExactLpRun(string file,string reference,double limit)
+    {
+        var m=Mps.Read(file);
+        var d=new Dictionary<string,object?>{["mode"]="exactlp",["instance"]=Path.GetFileName(file),["reference"]=reference,
+            ["columns"]=m.Columns,["rows"]=m.Rows,["nonzeros"]=m.Nonzeros};
+        var (status,obj,bound,secs)=ExactLp.ProveLp(Soplex,m,Work,limit);
+        d["status"]=status;d["seconds"]=Math.Round(secs,2);
+        d["exactObjective"]=obj?.ToString();d["exactObjectiveDecimal"]=obj?.ToDouble();d["certifiedBound"]=bound?.ToDouble();
+        if(obj is {} o&&double.TryParse(reference,NumberStyles.Float,CultureInfo.InvariantCulture,out var rv))
+            d["relativeDifferenceToReference"]=Math.Abs(o.ToDouble()-rv)/Math.Max(1,Math.Abs(rv));
+        return Mem(d);
+    }
+
+    public static Dictionary<string,object?> RepairRun(string file,string reference,double limit)
+    {
+        var m=Mps.Read(file);
+        var d=new Dictionary<string,object?>{["mode"]="repair",["instance"]=Path.GetFileName(file),["reference"]=reference,
+            ["columns"]=m.Columns,["rows"]=m.Rows,["nonzeros"]=m.Nonzeros,["integers"]=m.Integer.Count(b=>b)};
+        var mip=HighsBridge.Solve(m,false,limit,2,interruptAt:limit);
+        d["mipStatus"]=mip.Status;d["mipSeconds"]=Math.Round(mip.Seconds,2);d["mipObjective"]=mip.Objective;
+        if(mip.X is not {} x)return Mem(d);
+        var raw=SparseVerifier.Check(m,x.Select((v,j)=>m.Integer[j]?Math.Round(v):v).ToArray(),2);
+        d["roundedExactFeasible"]=raw.ExactFeasible;d["roundedMaxViolation"]=raw.MaxRowViolation.ToDouble();
+        var (ok,obj,detail,secs)=ExactLp.RepairMixed(Soplex,m,x,Work,limit);
+        d["repairExactFeasible"]=ok;d["repairObjective"]=obj?.ToString();d["repairObjectiveDecimal"]=obj?.ToDouble();
+        d["repairDetail"]=detail;d["repairSeconds"]=Math.Round(secs,2);
+        if(obj is {} o&&mip.Objective is {} fo)d["repairMinusFloat"]=o.ToDouble()-fo;
+        return Mem(d);
     }
 
     // ------------------------------------------------------------------ public benchmark instances

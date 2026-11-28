@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Sparse/WowDi.Research.Sparse.csproj" />
+    <ProjectReference Include="../../Decomposition/WowDi.Research.Decomposition.csproj" />
     <ProjectReference Include="../../Certificates/Certificates/WowDi.Research.Certificates.csproj" />
     <ProjectReference Include="../../../src/Verification.Independent/WowDi.Verification.Independent.csproj" />
     <ProjectReference Include="../../../src/Dml.Binding/WowDi.Dml.Binding.csproj" />
