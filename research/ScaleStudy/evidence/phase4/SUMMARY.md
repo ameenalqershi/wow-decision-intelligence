@@ -38,7 +38,7 @@ interrupt (stopped at 60.04–60.17 s). Both plans exactly verified on the same 
 Simulation on generated data, not a factory trial. The baseline is a simplified sequential plan.
 
 ## 3. Exact LP proofs (`exactlp.jsonl`) and exact repair of mixed incumbents (`repair.jsonl`)
-- 9/9 Netlib LPs proven optimal exactly (SoPlex exact primal + independent box-Lagrangian bound equality), 0.04–5.3 s, <= 85 MB.
+- 9/9 Netlib LPs proven optimal exactly (SoPlex exact primal + independent box-Lagrangian bound equality), 0.04–7.3 s, <= 85 MB.
   80bau3b exact optimum 987224.1924090902 and greenbea −72555248.12984599 differ from the published references (known errata).
 - 17/19 MIPLIB incumbents exactly feasible after fixing integers and re-solving the continuous part exactly;
   ran14x18-disj-8 rejected (exact LP infeasible with HiGHS's integers); p2m2 infeasible as expected.
