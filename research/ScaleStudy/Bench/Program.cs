@@ -28,6 +28,7 @@ var res=mode switch
     "irq"=>Bench.Interrupt(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
     "lagrange"=>Bench.Lagrange(long.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):20),
     _=>throw new ArgumentException("mode")
 };
@@ -253,6 +254,33 @@ static class Bench
         d["repairExactFeasible"]=ok;d["repairObjective"]=obj?.ToString();d["repairObjectiveDecimal"]=obj?.ToDouble();
         d["repairDetail"]=detail;d["repairSeconds"]=Math.Round(secs,2);
         if(obj is {} o&&mip.Objective is {} fo)d["repairMinusFloat"]=o.ToDouble()-fo;
+        return Mem(d);
+    }
+
+    // ------------------------------------------------------------------ industrial simulation: integrated vs siloed departments
+    public static Dictionary<string,object?> Plant(string scenario,double limit,int products,int seed)
+    {
+        var g=WowDi.Research.Decomposition.IntegratedPlant.Generate(products,12,4,3,5,seed,scenario);
+        var m=g.BuildModel();
+        var d=new Dictionary<string,object?>{["mode"]="plant",["scenario"]=scenario,["seed"]=seed,["products"]=products,["columns"]=m.Columns,["rows"]=m.Rows,["nonzeros"]=m.Nonzeros};
+        var silo=g.Siloed();var sc=SparseVerifier.Check(m,silo,2);
+        d["siloedExactFeasible"]=sc.ExactFeasible;d["siloedCost"]=sc.Objective.ToDouble();d["siloedBreakdown"]=g.Breakdown(silo);
+        var mip=HighsBridge.Solve(m,false,limit,2,interruptAt:limit);
+        d["mipStatus"]=mip.Status;d["mipSeconds"]=Math.Round(mip.Seconds,2);
+        if(mip.X is {} x)
+        {
+            var xi=x.Select(v=>(long)Math.Round(v)).ToArray();var ic=SparseVerifier.Check(m,xi,2);
+            d["integratedExactFeasible"]=ic.ExactFeasible;d["integratedCost"]=ic.Objective.ToDouble();d["integratedBreakdown"]=g.Breakdown(xi);
+            if(ic.ExactFeasible&&sc.ExactFeasible)d["savingVsSiloed"]=Math.Round(1-ic.Objective.ToDouble()/sc.Objective.ToDouble(),4);
+            var lp=HighsBridge.Solve(m,true,limit,2);
+            if(lp.RowDual is {} y&&ic.ExactFeasible)
+            {
+                var cert=WowDi.Research.Certificates.SafeBound.Cleaned(m,y);
+                d["certifiedBound"]=cert.Bound?.ToDouble();
+                if(cert.Bound is {} bd)d["certifiedGap"]=Math.Round((ic.Objective-bd).ToDouble()/Math.Max(1,ic.Objective.ToDouble()),5);
+            }
+            d["solverDualBound"]=mip.DualBound;
+        }
         return Mem(d);
     }
 
