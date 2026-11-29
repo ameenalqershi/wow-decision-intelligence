@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 393216,
+  "fullRecords": 384,
+  "partial": 132,
+  "closures": 26,
+  "hits": 78,
+  "rejected": 1152,
+  "valid": true
+}

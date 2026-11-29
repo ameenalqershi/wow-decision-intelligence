@@ -1,0 +1,76 @@
+{
+  "delayed-baseline": {
+    "byFamily": {
+      "3x20": 15,
+      "4x20-tight": 13
+    },
+    "checkpoints": 74,
+    "done": 32,
+    "earlyProofs": 0,
+    "feasible": 32,
+    "formal": 28,
+    "overrun": 0,
+    "runs": 32,
+    "timedOut": 0,
+    "uniqueFormalBothReps": 13
+  },
+  "delayed-challenger": {
+    "byFamily": {
+      "3x20": 16,
+      "4x20-tight": 13
+    },
+    "checkpoints": 63,
+    "done": 32,
+    "earlyProofs": 22,
+    "feasible": 32,
+    "formal": 29,
+    "overrun": 0,
+    "runs": 32,
+    "timedOut": 0,
+    "uniqueFormalBothReps": 14
+  },
+  "delayed-paired": {
+    "distinctModelsGained": 2,
+    "distinctModelsLost": 1,
+    "lostProofRuns": 1,
+    "newProofRuns": 2,
+    "sameFirstBounds": 32
+  },
+  "normal-baseline": {
+    "byFamily": {
+      "3x20": 16,
+      "4x20-tight": 16
+    },
+    "checkpoints": 74,
+    "done": 32,
+    "earlyProofs": 0,
+    "feasible": 32,
+    "formal": 32,
+    "overrun": 0,
+    "runs": 32,
+    "timedOut": 0,
+    "uniqueFormalBothReps": 16
+  },
+  "normal-challenger": {
+    "byFamily": {
+      "3x20": 16,
+      "4x20-tight": 16
+    },
+    "checkpoints": 74,
+    "done": 32,
+    "earlyProofs": 0,
+    "feasible": 32,
+    "formal": 32,
+    "overrun": 0,
+    "runs": 32,
+    "timedOut": 0,
+    "uniqueFormalBothReps": 16
+  },
+  "normal-paired": {
+    "distinctModelsGained": 0,
+    "distinctModelsLost": 0,
+    "lostProofRuns": 0,
+    "newProofRuns": 0,
+    "sameFirstBounds": 32
+  }
+}

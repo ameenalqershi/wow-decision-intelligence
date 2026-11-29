@@ -1,0 +1,15 @@
+{
+  "checks": 13,
+  "records": 72,
+  "repeats": 3,
+  "sameReceipt": true,
+  "fullMs": {
+    "single": 1894.438976,
+    "batch": 324.572826
+  },
+  "pairedMedianSpeedup": 5.367730960323832,
+  "medianBytes": {
+    "single": 146182816,
+    "batch": 14621112
+  }
+}

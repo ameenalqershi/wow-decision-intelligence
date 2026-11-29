@@ -1,0 +1,27 @@
+{
+  "models": 192,
+  "accepted": 176,
+  "abstained": 16,
+  "full": {
+    "sumBytes": 8206813,
+    "medianBytes": 25813.5,
+    "medianMs": 4.06065,
+    "medianVerify": 3.4455,
+    "medianEncode": 0.5186
+  },
+  "compact": {
+    "sumBytes": 7805189,
+    "medianBytes": 24082,
+    "medianMs": 4.03965,
+    "medianVerify": 3.5162,
+    "medianEncode": 0.49015
+  },
+  "savings": 0.04893787637174141,
+  "pairedMedian": 1.0348599866456347,
+  "ci": [
+    1.0131753167143442,
+    1.0443642939059585
+  ],
+  "wins": 111,
+  "smaller": 176
+}

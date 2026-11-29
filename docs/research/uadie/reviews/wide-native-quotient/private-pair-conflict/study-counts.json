@@ -1,0 +1,12 @@
+{
+  "kind": "summary",
+  "cases": 192,
+  "feasible": 0,
+  "inf": 0,
+  "extended": 96,
+  "pair": 120,
+  "combined": 120,
+  "reject": 0,
+  "vectors": 0,
+  "valid": true
+}

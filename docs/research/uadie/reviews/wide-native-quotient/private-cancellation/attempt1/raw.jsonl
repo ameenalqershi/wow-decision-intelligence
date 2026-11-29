@@ -1,0 +1,7 @@
+{"seed":3540101,"cancel":false,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2063.484463,"valid":true}
+{"seed":3540101,"cancel":true,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2029.48974,"valid":false}
+{"seed":3540102,"cancel":false,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2039.336183,"valid":true}
+{"seed":3540102,"cancel":true,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2037.901506,"valid":false}
+{"seed":3540103,"cancel":false,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2004.219543,"valid":true}
+{"seed":3540103,"cancel":true,"status":"Unknown","value":null,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2000.432521,"valid":false}
+{"kind":"summary","attempts":3,"passed":0,"valid":false}

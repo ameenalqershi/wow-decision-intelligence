@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 128,
+  "masks": 32768,
+  "tighter": 85,
+  "oldClosed": 12,
+  "closed": 64,
+  "impossible": 369,
+  "rejected": 128,
+  "valid": true
+}

@@ -1,0 +1,222 @@
+{
+  "baseline": {
+    "runs": 16,
+    "checkpointReplayed": 48,
+    "feasible": 16,
+    "formal": 0,
+    "completed": 16,
+    "overrun": 0,
+    "max_exit_ms": 838.87,
+    "by_model": {
+      "22": {
+        "n": 8,
+        "proof": 0,
+        "optima": [],
+        "intervals": [
+          [
+            649,
+            664
+          ],
+          [
+            645,
+            664
+          ],
+          [
+            649,
+            664
+          ],
+          [
+            649,
+            664
+          ],
+          [
+            649,
+            664
+          ],
+          [
+            649,
+            664
+          ],
+          [
+            649,
+            664
+          ],
+          [
+            649,
+            664
+          ]
+        ],
+        "maxgap": 19,
+        "proof_ms_range": null,
+        "earlyDecisionCount": 0,
+        "ms_medians": {
+          "produce": null,
+          "verify": null,
+          "save": null
+        }
+      },
+      "23": {
+        "n": 8,
+        "proof": 0,
+        "optima": [],
+        "intervals": [
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ],
+          [
+            550,
+            615
+          ]
+        ],
+        "maxgap": 65,
+        "proof_ms_range": null,
+        "earlyDecisionCount": 0,
+        "ms_medians": {
+          "produce": null,
+          "verify": null,
+          "save": null
+        }
+      }
+    }
+  },
+  "challenger": {
+    "runs": 16,
+    "checkpointReplayed": 32,
+    "feasible": 16,
+    "formal": 16,
+    "completed": 16,
+    "overrun": 0,
+    "max_exit_ms": 695.41,
+    "by_model": {
+      "22": {
+        "n": 8,
+        "proof": 8,
+        "optima": [
+          655
+        ],
+        "intervals": [
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ],
+          [
+            655,
+            655
+          ]
+        ],
+        "maxgap": 0,
+        "proof_ms_range": [
+          588.06,
+          629.57
+        ],
+        "earlyDecisionCount": 8,
+        "ms_medians": {
+          "produce": 29.07,
+          "verify": 36.48,
+          "save": 11.55
+        }
+      },
+      "23": {
+        "n": 8,
+        "proof": 8,
+        "optima": [
+          581
+        ],
+        "intervals": [
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ],
+          [
+            581,
+            581
+          ]
+        ],
+        "maxgap": 0,
+        "proof_ms_range": [
+          602.5,
+          653.13
+        ],
+        "earlyDecisionCount": 8,
+        "ms_medians": {
+          "produce": 34.44,
+          "verify": 43.16,
+          "save": 11.42
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "summary",
+  "cases": 1024,
+  "accepted": 845,
+  "optimal": 594,
+  "infeasible": 251,
+  "abstain": 179,
+  "rejected": 4964,
+  "legacyAccepted": 845,
+  "vectors": 272527,
+  "equivalence": 209876,
+  "feasible": 2327,
+  "ties": 794,
+  "valid": true
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 1536,
+  "conflicts": 384,
+  "feasible": 1152,
+  "infeasible": 384,
+  "missed": 0,
+  "rejected": 1536,
+  "vectors": 752553,
+  "valid": true
+}

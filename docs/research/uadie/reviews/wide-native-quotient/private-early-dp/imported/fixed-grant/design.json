@@ -1,0 +1,18 @@
+{
+  "revision": "0441021bf31a0cf5a995f0be1fa83d4701b0b050",
+  "histories": [
+    9,
+    21
+  ],
+  "j": 1,
+  "worker_grant_ms": [
+    440,
+    450
+  ],
+  "outside_ms": 1000,
+  "synthetic_launch_delay_ms": 250,
+  "send_at_or_after_ms": 530,
+  "repeats_each": 5,
+  "order": "balanced baseline/challenger, alternating exact grant",
+  "workers": "all fresh; exact grants and late outputs checked after run"
+}

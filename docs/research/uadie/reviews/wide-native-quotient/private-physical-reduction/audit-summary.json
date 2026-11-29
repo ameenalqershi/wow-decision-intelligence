@@ -1,0 +1,12 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 393216,
+  "feasible": 6352,
+  "optima": 169,
+  "zero": 1,
+  "capacityRemoved": 404,
+  "combinedRemoved": 643,
+  "rejected": 383,
+  "valid": true
+}

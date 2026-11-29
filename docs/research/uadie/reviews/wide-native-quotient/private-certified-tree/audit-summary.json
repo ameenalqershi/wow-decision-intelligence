@@ -1,0 +1,14 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 393216,
+  "closed": 66,
+  "partial": 30,
+  "tighter": 50,
+  "improved": 10,
+  "excluded": 635,
+  "rejected": 480,
+  "optimalVectors": 164,
+  "cancelled": 96,
+  "valid": true
+}

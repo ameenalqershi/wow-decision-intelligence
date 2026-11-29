@@ -1,0 +1,10 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 393216,
+  "partialClosed": 75,
+  "rejected": 344,
+  "direct": 287,
+  "shared": 116,
+  "valid": true
+}

@@ -1,0 +1,20 @@
+{
+  "base": "e74d79570260c34c879b460c00f77a1de85f54a2",
+  "histories": [
+    22,
+    23
+  ],
+  "revision": 1,
+  "seedBase": 4790101,
+  "grants": [
+    440,
+    450
+  ],
+  "outerMs": 1000,
+  "repetitions": 4,
+  "coordinator": "same fresh-equal, send at approx 430ms",
+  "cpu": 5,
+  "baseline": "agent experimental 50000 per ms rule enabled",
+  "probe": "only measured sample: start early root DP if strictly supported with positive search time, keep original production and verification stop checks, 180ms/60ms reserves and parent cutoff",
+  "assertion": "diagnose false budget rejections on these two models; not a proposed blanket policy"
+}

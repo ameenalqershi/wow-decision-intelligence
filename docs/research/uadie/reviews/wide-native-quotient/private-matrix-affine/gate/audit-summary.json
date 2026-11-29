@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 64,
+  "assignments": 14508,
+  "optimal": 31,
+  "infeasible": 33,
+  "rejected": 223,
+  "workAbstain": 1,
+  "noEqualityAbstain": 1,
+  "valid": true
+}

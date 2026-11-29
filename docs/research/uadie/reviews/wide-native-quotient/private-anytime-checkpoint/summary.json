@@ -1,0 +1,8 @@
+{
+  "kind": "summary",
+  "checks": 15,
+  "recovered": 12,
+  "absent": 3,
+  "rejected": 3,
+  "valid": true
+}

@@ -1,0 +1,138 @@
+{
+  "study": {
+    "rows": 192,
+    "models": 96,
+    "distinctDigests": 96,
+    "histories": 48,
+    "summaries": [
+      {
+        "arm": "flow",
+        "rows": 96,
+        "statuses": {
+          "Optimal": 72,
+          "Infeasible": 24
+        },
+        "formal": 96,
+        "medianUs": 2764.9700000000003,
+        "p95Us": 5699.09075,
+        "p99Us": 36716.7310499994,
+        "medianBytes": 197144,
+        "medianEvidenceBytes": 8149.5,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      },
+      {
+        "arm": "direct",
+        "rows": 96,
+        "statuses": {
+          "Optimal": 72,
+          "Infeasible": 24
+        },
+        "formal": 96,
+        "medianUs": 3172.3945,
+        "p95Us": 11320.02,
+        "p99Us": 20493.922450000002,
+        "medianBytes": 209556,
+        "medianEvidenceBytes": 8149.5,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      }
+    ],
+    "comparisons": [
+      {
+        "candidate": "direct",
+        "base": "flow",
+        "histories": 48,
+        "totalHistories": 48,
+        "clusters": 12,
+        "medianSpeedup": 0.9015930191214148,
+        "ci95": [
+          0.794825008085814,
+          0.9412307805408584
+        ],
+        "wins": 8,
+        "min": 0.24578374373922987
+      }
+    ],
+    "byFamily": [
+      {
+        "family": "nested",
+        "comparisons": [
+          {
+            "candidate": "direct",
+            "base": "flow",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9043177555135706,
+            "ci95": [
+              0.7461981335295009,
+              0.9829980544285547
+            ],
+            "wins": 2,
+            "min": 0.24578374373922987
+          }
+        ]
+      },
+      {
+        "family": "deep",
+        "comparisons": [
+          {
+            "candidate": "direct",
+            "base": "flow",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9195875647439169,
+            "ci95": [
+              0.8421756672310655,
+              0.9813243743190809
+            ],
+            "wins": 2,
+            "min": 0.39570678944553783
+          }
+        ]
+      },
+      {
+        "family": "forest",
+        "comparisons": [
+          {
+            "candidate": "direct",
+            "base": "flow",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9676651199724914,
+            "ci95": [
+              0.9405557291733764,
+              1.0040596335441125
+            ],
+            "wins": 3,
+            "min": 0.26447027047845123
+          }
+        ]
+      },
+      {
+        "family": "infeasible",
+        "comparisons": [
+          {
+            "candidate": "direct",
+            "base": "flow",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.7377695350745928,
+            "ci95": [
+              0.7177751910913641,
+              0.779871578231436
+            ],
+            "wins": 1,
+            "min": 0.6313194575683686
+          }
+        ]
+      }
+    ]
+  }
+}

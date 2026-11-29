@@ -1,0 +1,545 @@
+{
+  "cases": 48,
+  "records": 144,
+  "nativeOptimal": 48,
+  "arms": [
+    {
+      "arm": "hybrid",
+      "cases": 48,
+      "formal": 32,
+      "nodes": 20311,
+      "components": 0,
+      "dynamic": 0,
+      "work": 0,
+      "hits": 8492,
+      "medianMs": 4.024799,
+      "medianBytes": 1003,
+      "pairedMedian": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "wins": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "lowerBetter": 0,
+      "lowerWorse": 0
+    },
+    {
+      "arm": "decompose",
+      "cases": 48,
+      "formal": 36,
+      "nodes": 16688,
+      "components": 425,
+      "dynamic": 416,
+      "work": 812220,
+      "hits": 0,
+      "medianMs": 6.995569,
+      "medianBytes": 899,
+      "pairedMedian": 0.7096126996955854,
+      "ci": [
+        0.4930103761900509,
+        0.8911308977386795
+      ],
+      "wins": 14,
+      "onlyClosure": 4,
+      "lostClosure": 0,
+      "upperBetter": 5,
+      "upperWorse": 0,
+      "lowerBetter": 4,
+      "lowerWorse": 0
+    },
+    {
+      "arm": "combined",
+      "cases": 48,
+      "formal": 36,
+      "nodes": 16688,
+      "components": 425,
+      "dynamic": 416,
+      "work": 812220,
+      "hits": 6663,
+      "medianMs": 5.7599805,
+      "medianBytes": 899.5,
+      "pairedMedian": 0.6629098184228119,
+      "ci": [
+        0.484645868741282,
+        0.8996496234759742
+      ],
+      "wins": 10,
+      "onlyClosure": 4,
+      "lostClosure": 0,
+      "upperBetter": 5,
+      "upperWorse": 0,
+      "lowerBetter": 4,
+      "lowerWorse": 0
+    }
+  ],
+  "families": [
+    {
+      "family": 0,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 12,
+          "formal": 8,
+          "nodes": 4779,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 1535,
+          "medianMs": 4.380398,
+          "medianBytes": 914,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 12,
+          "formal": 9,
+          "nodes": 4609,
+          "components": 37,
+          "dynamic": 36,
+          "work": 40503,
+          "hits": 0,
+          "medianMs": 7.8958829999999995,
+          "medianBytes": 931,
+          "pairedMedian": 0.7772109242336125,
+          "ci": [
+            0.5661329842754086,
+            1.0065551425129975
+          ],
+          "wins": 3,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 12,
+          "formal": 9,
+          "nodes": 4609,
+          "components": 37,
+          "dynamic": 36,
+          "work": 40503,
+          "hits": 1455,
+          "medianMs": 6.733004,
+          "medianBytes": 931.5,
+          "pairedMedian": 0.7955533418457963,
+          "ci": [
+            0.5734117319591687,
+            0.9676942987299343
+          ],
+          "wins": 2,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        }
+      ]
+    },
+    {
+      "family": 1,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 12,
+          "formal": 10,
+          "nodes": 2706,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 883,
+          "medianMs": 1.415152,
+          "medianBytes": 872,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 12,
+          "formal": 11,
+          "nodes": 1971,
+          "components": 75,
+          "dynamic": 69,
+          "work": 183142,
+          "hits": 0,
+          "medianMs": 1.4774825,
+          "medianBytes": 836.5,
+          "pairedMedian": 0.8701633105669755,
+          "ci": [
+            0.369715490861771,
+            1.0993547713346938
+          ],
+          "wins": 5,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 12,
+          "formal": 11,
+          "nodes": 1971,
+          "components": 75,
+          "dynamic": 69,
+          "work": 183142,
+          "hits": 794,
+          "medianMs": 1.3968180000000001,
+          "medianBytes": 836.5,
+          "pairedMedian": 0.9074299636004372,
+          "ci": [
+            0.3680545327037884,
+            1.2290448577191588
+          ],
+          "wins": 5,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        }
+      ]
+    },
+    {
+      "family": 2,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 12,
+          "formal": 7,
+          "nodes": 6395,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 1504,
+          "medianMs": 5.204936999999999,
+          "medianBytes": 1125.5,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 12,
+          "formal": 8,
+          "nodes": 4865,
+          "components": 156,
+          "dynamic": 156,
+          "work": 315151,
+          "hits": 0,
+          "medianMs": 12.6421405,
+          "medianBytes": 880,
+          "pairedMedian": 0.5192975693972729,
+          "ci": [
+            0.2651267260808244,
+            0.8002529420099442
+          ],
+          "wins": 2,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 2,
+          "upperWorse": 0,
+          "lowerBetter": 2,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 12,
+          "formal": 8,
+          "nodes": 4865,
+          "components": 156,
+          "dynamic": 156,
+          "work": 315151,
+          "hits": 928,
+          "medianMs": 8.6901265,
+          "medianBytes": 880,
+          "pairedMedian": 0.5643227597098097,
+          "ci": [
+            0.270513401290724,
+            0.8324186932314426
+          ],
+          "wins": 1,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 2,
+          "upperWorse": 0,
+          "lowerBetter": 2,
+          "lowerWorse": 0
+        }
+      ]
+    },
+    {
+      "family": 3,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 12,
+          "formal": 7,
+          "nodes": 6431,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 4570,
+          "medianMs": 7.3974779999999996,
+          "medianBytes": 1545,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 12,
+          "formal": 8,
+          "nodes": 5243,
+          "components": 157,
+          "dynamic": 155,
+          "work": 273424,
+          "hits": 0,
+          "medianMs": 14.442627,
+          "medianBytes": 901.5,
+          "pairedMedian": 0.6093765433258603,
+          "ci": [
+            0.22618516168676459,
+            1.0983918045976728
+          ],
+          "wins": 4,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 2,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 12,
+          "formal": 8,
+          "nodes": 5243,
+          "components": 157,
+          "dynamic": 155,
+          "work": 273424,
+          "hits": 3486,
+          "medianMs": 15.3633505,
+          "medianBytes": 901.5,
+          "pairedMedian": 0.39512147090720695,
+          "ci": [
+            0.23490855882682712,
+            0.9028465870229053
+          ],
+          "wins": 2,
+          "onlyClosure": 1,
+          "lostClosure": 0,
+          "upperBetter": 1,
+          "upperWorse": 0,
+          "lowerBetter": 2,
+          "lowerWorse": 0
+        }
+      ]
+    }
+  ],
+  "tiny": [
+    {
+      "budget": 5,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 96,
+          "formal": 74,
+          "nodes": 242,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 37,
+          "medianMs": 0.22861900000000002,
+          "medianBytes": 456,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 96,
+          "formal": 93,
+          "nodes": 121,
+          "components": 42,
+          "dynamic": 1,
+          "work": 479,
+          "hits": 0,
+          "medianMs": 0.2309695,
+          "medianBytes": 500,
+          "pairedMedian": 1.0169995140757937,
+          "ci": [
+            0.9172516599977418,
+            1.0595970352707413
+          ],
+          "wins": 49,
+          "onlyClosure": 19,
+          "lostClosure": 0,
+          "upperBetter": 19,
+          "upperWorse": 0,
+          "lowerBetter": 3,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 96,
+          "formal": 93,
+          "nodes": 121,
+          "components": 42,
+          "dynamic": 1,
+          "work": 479,
+          "hits": 2,
+          "medianMs": 0.228609,
+          "medianBytes": 500,
+          "pairedMedian": 0.9665192116641252,
+          "ci": [
+            0.9047631589375339,
+            1.0007790437443933
+          ],
+          "wins": 38,
+          "onlyClosure": 19,
+          "lostClosure": 0,
+          "upperBetter": 19,
+          "upperWorse": 0,
+          "lowerBetter": 3,
+          "lowerWorse": 0
+        }
+      ]
+    },
+    {
+      "budget": 8192,
+      "arms": [
+        {
+          "arm": "hybrid",
+          "cases": 96,
+          "formal": 96,
+          "nodes": 328,
+          "components": 0,
+          "dynamic": 0,
+          "work": 0,
+          "hits": 71,
+          "medianMs": 0.2136955,
+          "medianBytes": 457,
+          "pairedMedian": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "decompose",
+          "cases": 96,
+          "formal": 96,
+          "nodes": 134,
+          "components": 42,
+          "dynamic": 1,
+          "work": 479,
+          "hits": 0,
+          "medianMs": 0.6235235,
+          "medianBytes": 500,
+          "pairedMedian": 0.3505660241201257,
+          "ci": [
+            0.3395443814543452,
+            0.3658744507409826
+          ],
+          "wins": 1,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        },
+        {
+          "arm": "combined",
+          "cases": 96,
+          "formal": 96,
+          "nodes": 134,
+          "components": 42,
+          "dynamic": 1,
+          "work": 479,
+          "hits": 6,
+          "medianMs": 0.617629,
+          "medianBytes": 500,
+          "pairedMedian": 0.3440777482307039,
+          "ci": [
+            0.33843403357716,
+            0.35586117861482386
+          ],
+          "wins": 1,
+          "onlyClosure": 0,
+          "lostClosure": 0,
+          "upperBetter": 0,
+          "upperWorse": 0,
+          "lowerBetter": 0,
+          "lowerWorse": 0
+        }
+      ]
+    }
+  ]
+}

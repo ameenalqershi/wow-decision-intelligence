@@ -1,0 +1,161 @@
+{
+  "all": {
+    "cases": 192,
+    "old": 24,
+    "new": 96,
+    "oldMedianMs": 0.18445,
+    "newMedianMs": 0.677,
+    "paired": 0.29066976588042825,
+    "ci": [
+      0.2617957395978499,
+      0.3165195460277428
+    ],
+    "wins": 9
+  },
+  "families": [
+    {
+      "family": 0,
+      "cases": 24,
+      "old": 0,
+      "new": 24,
+      "oldMedianMs": 0.176,
+      "newMedianMs": 0.19255,
+      "paired": 0.841076083359679,
+      "ci": [
+        0.7514710002801905,
+        0.8950354609929078
+      ],
+      "wins": 5,
+      "tiny": 128,
+      "tinyInfeasible": 128,
+      "tinyOld": 0,
+      "tinyNew": 128
+    },
+    {
+      "family": 1,
+      "cases": 24,
+      "old": 0,
+      "new": 24,
+      "oldMedianMs": 0.1683,
+      "newMedianMs": 0.6301,
+      "paired": 0.2330494807675873,
+      "ci": [
+        0.18915484007625502,
+        0.3359758399395998
+      ],
+      "wins": 0,
+      "tiny": 128,
+      "tinyInfeasible": 128,
+      "tinyOld": 0,
+      "tinyNew": 128
+    },
+    {
+      "family": 2,
+      "cases": 24,
+      "old": 0,
+      "new": 24,
+      "oldMedianMs": 0.1831,
+      "newMedianMs": 0.48485,
+      "paired": 0.27834727546183524,
+      "ci": [
+        0.21268781302170284,
+        0.3414483821263482
+      ],
+      "wins": 1,
+      "tiny": 128,
+      "tinyInfeasible": 128,
+      "tinyOld": 0,
+      "tinyNew": 128
+    },
+    {
+      "family": 3,
+      "cases": 24,
+      "old": 0,
+      "new": 0,
+      "oldMedianMs": 0.15965000000000001,
+      "newMedianMs": 0.9518500000000001,
+      "paired": 0.20968736733387827,
+      "ci": [
+        0.2022694149489902,
+        0.30344634351358923
+      ],
+      "wins": 0,
+      "tiny": 128,
+      "tinyInfeasible": 0,
+      "tinyOld": 0,
+      "tinyNew": 0
+    },
+    {
+      "family": 4,
+      "cases": 24,
+      "old": 0,
+      "new": 0,
+      "oldMedianMs": 0.16045,
+      "newMedianMs": 0.9049,
+      "paired": 0.2184754248148364,
+      "ci": [
+        0.18207282913165268,
+        0.2790495508548247
+      ],
+      "wins": 0,
+      "tiny": 128,
+      "tinyInfeasible": 128,
+      "tinyOld": 0,
+      "tinyNew": 0
+    },
+    {
+      "family": 5,
+      "cases": 24,
+      "old": 24,
+      "new": 24,
+      "oldMedianMs": 0.2515,
+      "newMedianMs": 0.3079,
+      "paired": 0.8092036789526609,
+      "ci": [
+        0.731694560669456,
+        0.8768652114934024
+      ],
+      "wins": 3,
+      "tiny": 128,
+      "tinyInfeasible": 128,
+      "tinyOld": 128,
+      "tinyNew": 128
+    },
+    {
+      "family": 6,
+      "cases": 24,
+      "old": 0,
+      "new": 0,
+      "oldMedianMs": 0.5858,
+      "newMedianMs": 2.26865,
+      "paired": 0.2721207234715042,
+      "ci": [
+        0.26181966710915966,
+        0.30926301555104796
+      ],
+      "wins": 0,
+      "tiny": 128,
+      "tinyInfeasible": 120,
+      "tinyOld": 44,
+      "tinyNew": 47
+    },
+    {
+      "family": 7,
+      "cases": 24,
+      "old": 0,
+      "new": 0,
+      "oldMedianMs": 1.21685,
+      "newMedianMs": 5.80105,
+      "paired": 0.22188555292301057,
+      "ci": [
+        0.20873956508296404,
+        0.2329270426313641
+      ],
+      "wins": 0,
+      "tiny": 128,
+      "tinyInfeasible": 0,
+      "tinyOld": 0,
+      "tinyNew": 0
+    }
+  ]
+}
