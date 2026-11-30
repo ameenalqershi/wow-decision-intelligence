@@ -35,6 +35,17 @@ public static partial class StudySolver
             try{return LinkedCapacitySolver.SolveCore(study,discovered,null,null,0,null,linked.Token).Run;}
             catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
         }
+        if(minimize&&enableBranchProof)
+        {
+            var componentTimer=Stopwatch.StartNew();
+            if(TryComponents(study,goal,seconds,token) is {} composed)
+            {
+                if(composed.Status!="Unknown")return composed;
+                int remaining=(int)Math.Floor(seconds-componentTimer.Elapsed.TotalSeconds);
+                if(remaining<1)return composed;
+                seconds=remaining;
+            }
+        }
         var reduction=FixedColumnReduction.Apply(m,token);
         m=reduction.Model;
         SingletonElimination? singleton=null;

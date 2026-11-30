@@ -3,7 +3,7 @@ using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
 public sealed record StudyEvidence(string Schema, string SourceSha256, string TenantId, string ModelId,
-    string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers, IndustrialBranchNode[]? Branches=null);
+    string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers, IndustrialBranchNode[]? Branches=null,StudyComponentProof[]? Components=null);
 public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
     Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
     Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null,Q? Revenue=null,Q? Profit=null,Dictionary<string,Q>? MetricTotals=null,string? ObjectiveUnit=null);
@@ -34,9 +34,15 @@ public static class StudyVerifier
         Admission.Require(metricId is null||metrics.Any(m=>m.Id==metricId),"Unknown impact metric.");
         bool minimize = evidence.Goal == "min-cost" || netCost || metricId is not null;
         Admission.Require(!netCost||data.Orders.All(o=>o.RevenuePerUnit is not null),"Missing order revenue.");
-        Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility" or "branch-plan" or "branch-infeasibility" or "finite-plan" or "finite-infeasibility","Specialized proof profile unsupported for this objective or metrics.");
+        Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility" or "branch-plan" or "branch-infeasibility" or "finite-plan" or "finite-infeasibility" or "component-plan" or "component-infeasibility","Specialized proof profile unsupported for this objective or metrics.");
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
+        if(evidence.Witness is "component-plan" or "component-infeasibility")
+        {
+            Admission.Require(minimize&&!boundOnly,"Component proof requires an optimization goal.");
+            return StudyComponents.Replay(study,evidence,token);
+        }
+        Admission.Require(evidence.Components is null,"Unexpected component payload.");
         if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);
         Admission.Require(evidence.Branches is null,"Unexpected branch payload.");
         if(evidence.Witness is "linked-capacity-plan" or "linked-capacity-infeasibility")return LinkedCapacityProfile.Replay(study,evidence,token);
