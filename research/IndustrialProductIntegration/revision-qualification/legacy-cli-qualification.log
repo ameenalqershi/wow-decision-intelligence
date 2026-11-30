@@ -1,0 +1,21 @@
+/tmp/uadie-final-qualification.eznkae/solve.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/verify.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/infeasible.json Infeasible Completed null
+/tmp/uadie-final-qualification.eznkae/changed.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/dry.json Planned Completed null
+/tmp/uadie-final-qualification.eznkae/wrong-changed.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/wrong-unit.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/wrong-direction.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/wrong-revision.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/wrong-run.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/missing-proof.json Rejected Completed factory.evidenceScope
+/tmp/uadie-final-qualification.eznkae/precision.json Rejected Completed lower.overflow
+/tmp/uadie-final-qualification.eznkae/disabled.json Unsupported Completed plan.optIn
+/tmp/uadie-final-qualification.eznkae/timeout.json Unknown Timeout worker.timeout
+{"stage":"solve","observed":true,"pidGone":true,"scopesGone":true,"termination":2,"status":"Unknown","cleanupConfirmed":true,"saved":false,"workersStarted":1,"elapsedMs":778,"exists":false}
+{"stage":"verify","observed":true,"pidGone":true,"scopesGone":true,"termination":2,"status":"Unknown","cleanupConfirmed":true,"saved":false,"workersStarted":2,"elapsedMs":2055,"exists":false}
+/tmp/uadie-final-qualification.eznkae/explain.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/inspect.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/export.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/export-replay.json Optimal Completed null
+/tmp/uadie-final-qualification.eznkae/timeout.json Unknown Timeout worker.timeout

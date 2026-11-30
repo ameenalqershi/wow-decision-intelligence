@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 namespace WowDi.Uadie.Factory.Verification;
-public sealed record FactoryWorkerReply(string Status,string? Diagnostic,byte[]? Proof,FactoryVerificationResult? Verification);
+public sealed record FactoryWorkerReply(string Status,string? Diagnostic,byte[]? Proof,FactoryVerificationResult? Verification,string? RevisionMode=null,int? ReusedProducts=null,int? ReoptimizedProducts=null);
 public static class FactoryWire
 {
     public static JsonSerializerOptions Options {get;}=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase,

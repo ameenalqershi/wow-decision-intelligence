@@ -54,11 +54,14 @@ internal static class FactoryCommands
             var time=new Option<int>("--time-limit"){Description="Total deadline, in seconds.",DefaultValueFactory=_=>30};
             var memory=new Option<int>("--memory-limit"){Description="Worker memory cap, in MiB.",DefaultValueFactory=_=>256};
             var dry=new Option<bool>("--dry-run"){Description="Check admission and planning without starting a worker."};
-            var incremental=new Option<bool>("--incremental"){Description="Request reuse of prior verified state."};
+            var incremental=new Option<bool>("--incremental"){Description="Try bounded repair of a verified prior plan, with full fallback."};
+            var previousModel=new Option<string?>("--previous-model"){Description="Original UDIR of the prior revision."};
+            var previousEvidence=new Option<string?>("--previous-evidence"){Description="Saved evidence of the prior run."};
+            var previousRun=new Option<string?>("--previous-run-id"){Description="Explicit trusted prior run identity."};
             var explain=new Option<bool>("--explain"){Description="Show verified objective, bound and evidence summary."};
             c.Arguments.Add(model);
             foreach(var o in new Option[]{evidence,run,time,memory})c.Options.Add(o);
-            if(!verifyOnly)foreach(var o in new Option[]{backend,dry,incremental,explain})c.Options.Add(o);
+            if(!verifyOnly)foreach(var o in new Option[]{backend,dry,incremental,explain,previousModel,previousEvidence,previousRun})c.Options.Add(o);
             if(exportEvidence)c.Options.Add(exportPath);
             c.SetAction(async(parsed,token)=>{
                 var opts=options.Read(parsed);
@@ -67,8 +70,19 @@ internal static class FactoryCommands
                 var writer=new CliOutput(output,error,opts);
                 if(verifyOnly&&string.IsNullOrEmpty(runId)||parsed.GetValue(time) is <1 or >120||parsed.GetValue(memory) is <64 or >768)
                 {writer.WriteResult(command,new Dictionary<string,string?>{{"status","Rejected"},{"diagnostic","factory.arguments"}},"Invalid run identity or budget.");return (int)CliExitCode.Usage;}
-                if(!verifyOnly&&parsed.GetValue(incremental))
-                {writer.WriteResult(command,new Dictionary<string,string?>{{"status","Unsupported"},{"diagnostic","factory.incrementalNotQualified"}},"Incremental factory preview is not qualified.");return (int)CliExitCode.Unsupported;}
+                FactoryRevisionRequest? revision=null;
+                if(!verifyOnly)
+                {
+                    var priorModel=parsed.GetValue(previousModel);var priorEvidence=parsed.GetValue(previousEvidence);var priorRun=parsed.GetValue(previousRun);
+                    if(parsed.GetValue(incremental))
+                    {
+                        if(string.IsNullOrWhiteSpace(priorModel)||string.IsNullOrWhiteSpace(priorEvidence)||string.IsNullOrWhiteSpace(priorRun)||parsed.GetValue(dry))
+                        {writer.WriteResult(command,new Dictionary<string,string?>{{"status","Rejected"},{"diagnostic","factory.incrementalArguments"}},"Incremental solve requires prior model, evidence and run identity; dry-run is not supported for this path.");return (int)CliExitCode.Usage;}
+                        revision=new(priorModel,priorEvidence,priorRun);
+                    }
+                    else if(priorModel is not null||priorEvidence is not null||priorRun is not null)
+                    {writer.WriteResult(command,new Dictionary<string,string?>{{"status","Rejected"},{"diagnostic","factory.incrementalArguments"}},"Prior options require --incremental.");return (int)CliExitCode.Usage;}
+                }
                 runId??=Guid.NewGuid().ToString("N");
                 var deployment=Deployment();
                 var runtime=new FactoryRuntime(deployment);
@@ -77,7 +91,7 @@ internal static class FactoryCommands
                 if(progress.Interactive)new TerminalPresenter(error,progress).WriteStage(new StageEvent("factory",verifyOnly?"Verifying original model and evidence":"Admitting model and planning execution",StageState.Started));
                 FactoryOutcome r=exportEvidence?await runtime.ExportAsync(parsed.GetValue(model)!,parsed.GetValue(evidence)!,parsed.GetValue(exportPath)!,runId,budget,token)
                     :verifyOnly?await runtime.VerifyAsync(parsed.GetValue(model)!,parsed.GetValue(evidence)!,runId,budget,token)
-                    :await runtime.SolveAsync(parsed.GetValue(model)!,parsed.GetValue(evidence)!,runId,budget,parsed.GetValue(dry),token);
+                    :await runtime.SolveAsync(parsed.GetValue(model)!,parsed.GetValue(evidence)!,runId,budget,parsed.GetValue(dry),token,revision);
                 var fields=new Dictionary<string,string?>{{"solver",FactoryProfile.Identity.SolverId},{"runId",runId},{"status",r.Status},
                     {"termination",r.Termination.ToString()},{"diagnostic",r.Diagnostic},{"objective",r.Verification?.Objective},
                     {"bound",r.Verification?.Bound},{"constraintsChecked",r.Verification?.CheckedConstraints.ToString(CultureInfo.InvariantCulture)},{"absoluteGap",r.Verification?.Status==MathematicalStatus.Optimal?"0":null},
@@ -86,6 +100,7 @@ internal static class FactoryCommands
                     {"saved",r.Saved?"true":"false"},{"elapsedMs",r.ElapsedMs.ToString(CultureInfo.InvariantCulture)},
                     {"workerPeakBytes",r.WorkerPeakBytes?.ToString(CultureInfo.InvariantCulture)},{"hostPeakBytes",r.HostPeakBytes.ToString(CultureInfo.InvariantCulture)},
                     {"cleanupConfirmed",r.CleanupConfirmed?"true":"false"},{"workersStarted",r.WorkersStarted.ToString(CultureInfo.InvariantCulture)}};
+                if(r.RevisionMode is {} mode){fields["revisionMode"]=mode;fields["reusedProducts"]=r.ReusedProducts?.ToString(CultureInfo.InvariantCulture);fields["reoptimizedProducts"]=r.ReoptimizedProducts?.ToString(CultureInfo.InvariantCulture);}
                 if(r.Verification is {} v){fields["evidenceStrength"]="IndependentExactProof";fields["verifierVersion"]=v.VerifierVersion;fields["verifierArtifactSha256"]=v.VerifierArtifactSha256;
                     if(command=="decision explain"||(!verifyOnly&&parsed.GetValue(explain)))fields["explanation"]=v.Status==MathematicalStatus.Optimal?"Every original constraint and domain was checked; the independently proven bound equals the original objective. No baseline savings asserted.":"Independent verification proves no plan satisfies the admitted original constraints.";
                 }
