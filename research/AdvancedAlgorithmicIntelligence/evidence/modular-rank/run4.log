@@ -1,0 +1,5 @@
+oracle_checks=10000; exact_receipts=8577; models=2500; targeted_checks=19; PASS
+rows=1000; columns=1000; nnz=1999; rank=1000; discovery_ms=5.86; verification_ms=1.94
+rows=10000; columns=10000; nnz=19999; rank=10000; discovery_ms=68.22; verification_ms=57.66
+rows=100000; columns=100000; nnz=199999; rank=100000; discovery_ms=271.66; verification_ms=120.85
+rows=50000; columns=50000; nnz=50000; rank=37500; discovery_ms=68.65; verification_ms=28.15; profile=deficient

@@ -31,3 +31,9 @@ dotnet research/AdvancedAlgorithmicIntelligence/dominance/bin/Release/net10.0/Do
 dotnet research/AdvancedAlgorithmicIntelligence/dominance-verifier/bin/Release/net10.0/DominanceVerifier.dll /tmp/aai-dominance-fixture/model.json /tmp/aai-dominance-fixture/proof.json "$(cat /tmp/aai-dominance-fixture/source.sha256)"
 
 Fresh 10M completed (not running): 9,944,345 nnz, 3,333,300 vars, 2,222,240 rows, objective 74748350 and lower 74718845, both exact replay and separate verifier PASS. Evidence evidence/clst/fresh-10m. Budget CPUQuota=100%, MemoryMax=1500M, timeout 240s; command from previous handover using 55555 instead of 5555 with systemd-run scope. Previous historical 74723551/74718826 remains unmatched. Next: Netlib/MIPLIB and source studies, sparse rank, border decomposition, UDIR authority. Latest dominance commit c8cc647f2c09139db9674be9889e46ec2b0de54e; latest overall via git rev-parse HEAD. No merge.
+
+## AAI-R02-003
+استئناف من f4d38e058bc07b69f596efee86f5ae5f8b1f0b24؛ main remote تقدم إلى 4e4f395bbf701f1d9e9051bcc7089a8c1d2dd277، أبقينا الأساس frozen ولم ندمج أعمال الوكلاء. مراجعة FLINT rank.c/rref.c/nmod_mat/lu.c وrank tests؛ تنفيذ C# مستقل modular-rank. 3×10000 oracle PASS، 8577 exact/1423 interval per run، 19 targeted؛ 100k square 199999 nnz rank exact، و50k deficient profile rank 37500. evidence/modular-rank. Disk 12GB free at start (97% usage)، لا حذف. latest via git rev-parse HEAD.
+dotnet build research/AdvancedAlgorithmicIntelligence/modular-rank/ModularRank.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/modular-rank/bin/Release/net10.0/ModularRank.dll
+Next: exact upper certificate via sparse row combinations (including RHS verification if used for reductions)، Bareiss sparse bounded، structure decomposition؛ Netlib/MIPLIB; no production promotion.

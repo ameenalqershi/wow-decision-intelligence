@@ -13,3 +13,7 @@ Netlib/MIPLIB: Not Started (fresh external replay). لا Production Ready أو B
 | AAI-R02-002 | Implemented (research prototype), theorem proved | 3×54k sampled checks, 17 targeted per run, separate process accepts valid/rejects 6 tampered cases | UDIR integration, real corpus, external reviewer, Windows, runtime governance, solver A/B |
 
 CLST synthetic scoped baseline: fresh 100k/1M/10M + separate verification PASS. Existing proof profile only; not broad Benchmark Qualified or new algorithm superiority. Netlib/MIPLIB, mixed external parser and industrial generality remain open.
+
+| القدرة | الحالة | الدليل | المانع |
+|---|---|---|---|
+| AAI-R02-003 | Implemented research prototype; theorem scoped | 3×10000 oracle checks؛ 8577 exact per run؛ 19 targeted؛ sparse 100k square | exact upper for algebraic dependencies، source identity، independent process، sparse fill stress، external A/B، UDIR integration، Windows |

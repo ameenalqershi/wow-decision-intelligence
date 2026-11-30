@@ -11,3 +11,5 @@
 AAI-R02-002: [DOMINANCE](benchmarks/DOMINANCE.md)، حذف 99,998 من 100,000 صف في نموذج اصطناعي متناسب؛ لا مقارنة solver.
 
 Fresh CLST 10M rerun: 181.7094464s search+checks, 625180672 peak bytes, certified gap 29505; external verifier confirms. No A/B superiority claim.
+
+AAI-R02-003 [MODULAR-RANK](benchmarks/MODULAR-RANK.md): full rank 100000×100000 sparse bidiagonal, 199999 nnz; median discovery 271.66ms, verify 120.85ms. No competitor timing.

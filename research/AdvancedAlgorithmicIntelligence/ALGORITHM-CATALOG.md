@@ -2,3 +2,5 @@
 AAI-R02-001: proportional duplicate row removal (Prototype). المعادلات والشروط في mathematical-proofs/proportional-rows.md. O(nnz) عمليات تطبيع في المتوسط مع قاموس، لا يشمل bit complexity أو string hashing؛ أسوأ حالة القاموس غير مضمونة. سقوف: 100k صف/عمود، 1M nnz، 4096 عنصر/صف، 65536 حرف/مفتاح، 16M حرف إجمالي مفاتيح؛ تجاوز السقف يرجع خطة فارغة أو يتجاهل الصف، دون حذف غير مثبت. Verification O(nnz المحذوف + m) تحت حدود bit length. ذاكرة O(حجم المفاتيح والشهادات). إلغاء تعاوني؛ ليس hard memory/time governor.
 
 AAI-R02-002: [proportional dominance](algorithms/AAI-R02-002.md), أقوى طرفين من الصفوف الأصلية، side witnesses وdual lift. [برهان](mathematical-proofs/proportional-dominance.md).
+
+AAI-R02-003: [Sparse Modular Rank Certificates](algorithms/AAI-R02-003.md) — modular nonzero minor + support-cover bound. [البرهان](mathematical-proofs/modular-rank.md).
