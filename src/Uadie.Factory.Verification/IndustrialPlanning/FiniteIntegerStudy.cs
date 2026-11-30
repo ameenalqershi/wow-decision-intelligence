@@ -10,7 +10,7 @@ internal static class FiniteIntegerStudy
     internal static bool Admit(StudyData data)
     {
         var a=data.Planning?.Activities;
-        if(a is not {Length:>0 and <=12}||data.Orders.Length>128||data.Orders.Any(o=>o.ShortfallPenalty is not null)||
+        if(a is not {Length:>0 and <=12}||data.Orders.Length>128||data.Orders.Any(o=>o.ShortfallPenalty is not null||o.EligibleLots is not null)||
             (data.Planning!.Capacities?.Length??0)>128||(data.Planning.Budgets?.Length??0)>32||
             a.Any(v=>!v.Integer||v.Minimum<0||v.Maximum>1000000||v.Flows.Length>32||(v.Uses?.Length??0)>32||(v.Costs?.Count??0)>32))return false;
         long size=1;

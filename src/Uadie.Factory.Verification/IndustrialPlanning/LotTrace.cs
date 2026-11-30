@@ -28,7 +28,8 @@ internal static class LotTrace
                     Admission.Require(origins.TryAdd(f.Lot!,a),"A lot must have one unique origin flow.");
         }
         Admission.Require(lots.All(l=>origins.ContainsKey(l.Id)),"Every declared trace lot needs an origin.");
-        Admission.Require(d.Orders.All(o=>o.Lot is not null),"Strict trace requires a lot for each order.");
+        Admission.Require(d.Orders.All(o=>o.Lot is not null||o.EligibleLots is not null),"Strict trace requires a lot for each order.");
+        if(d.Orders.Sum(o=>(long)(o.EligibleLots?.Length??0))>65536)throw new NotSupportedException("Lot allocation arc budget.");
         // Kahn topological check: all potential transformations must be acyclic.
         var incoming=lots.ToDictionary(l=>l.Id,_=>0,StringComparer.Ordinal);
         var outgoing=lots.ToDictionary(l=>l.Id,_=>new List<string>(),StringComparer.Ordinal);
@@ -64,11 +65,13 @@ internal static class LotTrace
         foreach(var o in d.Orders)
         {
             ct.ThrowIfCancellationRequested();
-            Q delivered=verdict.Delivered![o.Id];
+            var allocations=o.EligibleLots is {} eligible?eligible.Select(lot=>(Lot:lot,Quantity:proof.Decisions.GetValueOrDefault(Keys.Allocation(o.Id,lot)))).Where(x=>x.Quantity>0):new[]{(Lot:o.Lot!,Quantity:verdict.Delivered![o.Id])};
+            foreach(var (lot,delivered) in allocations)
+            {
             var ancestors=new HashSet<string>(StringComparer.Ordinal);
             if(delivered>0)
             {
-                var pending=new Stack<string>();pending.Push(o.Lot!);
+                var pending=new Stack<string>();pending.Push(lot);
                 while(pending.TryPop(out var id))
                 {
                     ct.ThrowIfCancellationRequested();
@@ -76,9 +79,10 @@ internal static class LotTrace
                     if(!origins.TryGetValue(id,out var origin))throw new StudyException("Delivered lot lacks executed origin.");
                     foreach(var input in origin.Inputs)pending.Push(input.Lot);
                 }
-                ancestors.Remove(o.Lot!);
+                ancestors.Remove(lot);
             }
-            deliveries.Add(new(o.Id,o.Lot!,delivered,ancestors.Order(StringComparer.Ordinal).ToArray()));
+            deliveries.Add(new(o.Id,lot,delivered,ancestors.Order(StringComparer.Ordinal).ToArray()));
+            }
         }
         return new(origins.Values.OrderBy(x=>x.Lot,StringComparer.Ordinal).ToArray(),deliveries.ToArray());
     }

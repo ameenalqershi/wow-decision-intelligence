@@ -49,7 +49,9 @@ internal static class StudyCompiler
         foreach (var order in data.Orders)
         {
             token.ThrowIfCancellationRequested();
-            int i = Row(Keys.Material(order),true); rhs[i] += order.Quantity;
+            int i = Row(order.EligibleLots is null?Keys.Material(order):Keys.OrderRow(order.Id),true); rhs[i] += order.Quantity;
+            if(order.EligibleLots is {} eligible)foreach(var lot in eligible)
+                Column(Keys.Allocation(order.Id,lot),0,order.Quantity,false,Q.Zero,new(){[i]=1,[Row(Keys.LotRow(order,lot),true)]=-1});
             if(netCost)offset-=order.Quantity*order.RevenuePerUnit!.Value;
             if (order.ShortfallPenalty is not Q penalty) continue;
             var coefficients = new Dictionary<int,Q> { [i] = 1 };

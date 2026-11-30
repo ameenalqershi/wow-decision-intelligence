@@ -65,6 +65,11 @@ internal static class Admission
             if (o is null) throw new StudyException("Null order.");
             Id(o.Id,"order"); Require(ids.Add(o.Id), "Duplicate order " + o.Id + ".");
             Item(o.Site,o.Item,o.Unit,o.Day);
+            if(o.EligibleLots is {} eligible)
+            {
+                Require(data.TraceLots==true&&o.Lot is null&&eligible.Length is >0 and <=2048&&eligible.Distinct(StringComparer.Ordinal).Count()==eligible.Length,"Invalid or duplicate eligible lots.");
+                foreach(var id in eligible)Require(id is not null&&lots.TryGetValue(id,out var lot)&&lot.Item==o.Item&&lot.Unit==o.Unit&&o.Day>=lot.AvailableFrom&&o.Day<=lot.ExpiresOn,"Invalid eligible order lot or expiry.");
+            }
             if(o.Lot is {} orderLot)Require(data.TraceLots==true&&lots.TryGetValue(orderLot,out var l)&&l.Item==o.Item&&l.Unit==o.Unit&&o.Day>=l.AvailableFrom&&o.Day<=l.ExpiresOn,"Invalid order lot or expiry.");
             Require(o.RevenuePerUnit is null || o.RevenuePerUnit >= 0,"Negative order revenue.");
             Require(o.Quantity >= 0 && (o.MinimumDelivery ?? o.Quantity) >= 0 &&

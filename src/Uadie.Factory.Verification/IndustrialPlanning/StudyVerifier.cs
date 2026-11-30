@@ -86,11 +86,18 @@ public static class StudyVerifier
         foreach (var o in data.Orders)
         {
             token.ThrowIfCancellationRequested();
-            string row = Keys.Material(o);
+            string row = o.EligibleLots is null?Keys.Material(o):Keys.OrderRow(o.Id);
             Q y = Price(row);
             lower += y * o.Quantity;
             Add(need,row,o.Quantity);
             if(netCost&&!exclusion)lower-=o.Quantity*o.RevenuePerUnit!.Value;
+            if(o.EligibleLots is {} eligible)foreach(var lot in eligible)
+            {
+                string lotRow=Keys.LotRow(o,lot);
+                Q x=Choice(Keys.Allocation(o.Id,lot),0,o.Quantity,false);
+                Add(net,row,x);Add(net,lotRow,-x);
+                Box(Price(lotRow)-y,0,o.Quantity);
+            }
             Q shortage = 0;
             if (o.ShortfallPenalty is Q penalty)
             {

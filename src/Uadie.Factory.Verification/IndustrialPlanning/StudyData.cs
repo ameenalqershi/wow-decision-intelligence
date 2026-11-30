@@ -10,7 +10,7 @@ using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
 public sealed record Order(string Id, string Item, string Unit, DateOnly Day, Q Quantity,
-    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null, Q? RevenuePerUnit = null,string? Lot=null);
+    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null, Q? RevenuePerUnit = null,string? Lot=null,string[]? EligibleLots=null);
 public sealed record MaterialLot(string Id,string Item,string Unit,DateOnly AvailableFrom,DateOnly ExpiresOn);
 public sealed record Flow(string Item, string Unit, DateOnly Day, Q Amount, string Site = "default",string? Lot=null);
 public sealed record Capacity(string Resource, string Unit, DateOnly Day, Q Limit);
@@ -109,6 +109,9 @@ internal static class Keys
     internal static string Material(string site, string item, string unit, DateOnly day) =>
         $"material|{site}|{item}|{unit}|{day:yyyy-MM-dd}";
     internal static string Material(Flow f) => f.Lot is null?Material(f.Site, f.Item, f.Unit, f.Day):$"lot|{f.Site}|{f.Item}|{f.Unit}|{f.Lot}|{f.Day:yyyy-MM-dd}";
+    internal static string Allocation(string order,string lot)=>"allocation|"+order+"|"+lot;
+    internal static string OrderRow(string id)=>"delivery|"+id;
+    internal static string LotRow(Order o,string lot)=>Material(o with{Lot=lot});
     internal static string Material(Order o) => o.Lot is null?Material(o.Site, o.Item, o.Unit, o.Day):$"lot|{o.Site}|{o.Item}|{o.Unit}|{o.Lot}|{o.Day:yyyy-MM-dd}";
     internal static string Resource(string id, DateOnly day) => $"resource|{id}|{day:yyyy-MM-dd}";
     internal static string Metric(string id) => "metric|" + id;
