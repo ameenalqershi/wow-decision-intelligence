@@ -1,0 +1,98 @@
+[
+  {
+    "profile": "blocks100",
+    "rows": 300,
+    "vars": 300,
+    "nnz": 700,
+    "removed": 100,
+    "bareissMedianMs": 1.2149999999999999,
+    "rationalMedianMs": 1.4449999999999998,
+    "ratio": 1.1893004115226338,
+    "peakStoredBits": 2,
+    "peakIntermediateBits": 2
+  },
+  {
+    "profile": "blocks1000",
+    "rows": 3000,
+    "vars": 3000,
+    "nnz": 7000,
+    "removed": 1000,
+    "bareissMedianMs": 80.38,
+    "rationalMedianMs": 88.295,
+    "ratio": 1.098469768599154,
+    "peakStoredBits": 2,
+    "peakIntermediateBits": 2
+  },
+  {
+    "profile": "blocks10000",
+    "rows": 30000,
+    "vars": 30000,
+    "nnz": 70000,
+    "removed": 10000,
+    "bareissMedianMs": 165.445,
+    "rationalMedianMs": 253.835,
+    "ratio": 1.5342560971924206,
+    "peakStoredBits": 2,
+    "peakIntermediateBits": 2
+  },
+  {
+    "profile": "blocks30000",
+    "rows": 90000,
+    "vars": 90000,
+    "nnz": 210000,
+    "removed": 30000,
+    "bareissMedianMs": 351.16999999999996,
+    "rationalMedianMs": 446.47,
+    "ratio": 1.2713785346128659,
+    "peakStoredBits": 2,
+    "peakIntermediateBits": 2
+  },
+  {
+    "profile": "dense12",
+    "rows": 13,
+    "vars": 12,
+    "nnz": 149,
+    "removed": 1,
+    "bareissMedianMs": 0.475,
+    "rationalMedianMs": 2.545,
+    "ratio": 5.3578947368421055,
+    "peakStoredBits": 122,
+    "peakIntermediateBits": 218
+  },
+  {
+    "profile": "dense24",
+    "rows": 25,
+    "vars": 24,
+    "nnz": 579,
+    "removed": 1,
+    "bareissMedianMs": 4.4399999999999995,
+    "rationalMedianMs": 27.424999999999997,
+    "ratio": 6.176801801801802,
+    "peakStoredBits": 241,
+    "peakIntermediateBits": 463
+  },
+  {
+    "profile": "dense48",
+    "rows": 49,
+    "vars": 48,
+    "nnz": 2220,
+    "removed": 1,
+    "bareissMedianMs": 60.995,
+    "rationalMedianMs": 407.51,
+    "ratio": 6.681039429461431,
+    "peakStoredBits": 480,
+    "peakIntermediateBits": 940
+  },
+  {
+    "profile": "dense80",
+    "rows": 81,
+    "vars": 80,
+    "nnz": 6125,
+    "removed": 1,
+    "bareissMedianMs": 351.855,
+    "rationalMedianMs": 2980.715,
+    "ratio": 8.471429992468488,
+    "peakStoredBits": 799,
+    "peakIntermediateBits": 1577
+  }
+]

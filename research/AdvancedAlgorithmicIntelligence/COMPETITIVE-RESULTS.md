@@ -15,3 +15,5 @@ Fresh CLST 10M rerun: 181.7094464s search+checks, 625180672 peak bytes, certifie
 AAI-R02-003 [MODULAR-RANK](benchmarks/MODULAR-RANK.md): full rank 100000×100000 sparse bidiagonal, 199999 nnz; median discovery 271.66ms, verify 120.85ms. No competitor timing.
 
 AAI-R02-004 [EQUALITY-SPAN](benchmarks/EQUALITY-SPAN.md): 90k rows/vars، 210k nnz، حذف 30k معادلة غير متناسبة ضمن blocks اصطناعية، median discovery 462.36ms verify 59.50ms. لا مقارنة FLINT/PaPILO.
+
+AAI-R02-005 [BAREISS](benchmarks/BAREISS.md) internal paired A/B dense80 8.47x median reduction-discovery speed ratio; sparse 90k 1.27x. Not MILP solve speedup, no FLINT comparison.

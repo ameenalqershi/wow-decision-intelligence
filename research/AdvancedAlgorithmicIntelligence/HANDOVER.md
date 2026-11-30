@@ -45,3 +45,10 @@ dotnet research/AdvancedAlgorithmicIntelligence/equality-span/bin/Release/net10.
 dotnet build research/AdvancedAlgorithmicIntelligence/equality-span-verifier/EqualitySpanVerifier.csproj -c Release
 # use evidence/equality-span/wire model.json proof.json source.sha256 with verifier; fixture hash only for replay
 Next: Bareiss bounded fraction-free، actual Netlib/MIPLIB replay، GCG border decomposition، real corpus A/B. Disk ~12GB free/97% used؛ no deletion.
+
+## AAI-R02-005
+استئناف من 26c5970355dbac400c8c668c6468535d3cd78251؛ main remote 6fb67ed472b3ecb9302a4e1b5e6ea050f4dba6e9، frozen baseline unchanged. Sparse bounded Bareiss + LCM/provenance + DSU on equalities، exact division، same SpanProof independent verifier. 4×2200 rank oracle، 4×837 Farkas، 15 targeted/run؛ standalone valid + tamper rejected. Synthetic paired A/B 8.47x dense80, 1.27x 90k sparse; no solve speedup. Logs evidence/bareiss and medians.json. Reproduce:
+dotnet build research/AdvancedAlgorithmicIntelligence/bareiss/Bareiss.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/bareiss/bin/Release/net10.0/Bareiss.dll
+dotnet research/AdvancedAlgorithmicIntelligence/bareiss/bin/Release/net10.0/Bareiss.dll --reverse
+Next: GCG border/linked decomposition, real Netlib/MIPLIB corpus acquisition and exact admission/replay; inspect existing public logs (no .mps files in research/IndustrialGeneralMath/public), fallback dispatcher, independent review. No merge or promotion.

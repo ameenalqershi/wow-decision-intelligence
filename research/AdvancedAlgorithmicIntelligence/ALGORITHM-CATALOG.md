@@ -6,3 +6,5 @@ AAI-R02-002: [proportional dominance](algorithms/AAI-R02-002.md), أقوى طر�
 AAI-R02-003: [Sparse Modular Rank Certificates](algorithms/AAI-R02-003.md) — modular nonzero minor + support-cover bound. [البرهان](mathematical-proofs/modular-rank.md).
 
 AAI-R02-004: [Sparse Equality Span](algorithms/AAI-R02-004.md) — nonproportional linear dependencies, RHS proof, infeasibility and composite rank. [برهان](mathematical-proofs/equality-span.md).
+
+AAI-R02-005: [Sparse bounded Bareiss](algorithms/AAI-R02-005.md) — fraction-free exact elimination, LCM, provenance, DSU, fail-closed budgets. [البرهان](mathematical-proofs/bareiss.md).

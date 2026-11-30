@@ -4,3 +4,4 @@
 - AAI-R02-002: [احتواء المجالات ورفع dual](mathematical-proofs/proportional-dominance.md) — يحفظ المجال والهدف بالكامل ضمن النطاق المحدد.
 - AAI-R02-003: [حدود الرتبة المعيارية والتغطية](mathematical-proofs/modular-rank.md). exact فقط عند تطابق الحدود.
 - AAI-R02-004: [اعتماد المعادلات وحفظ RHS](mathematical-proofs/equality-span.md) — المجال والهدف، تناقض، upper rank.
+- AAI-R02-005: [Bareiss مع التتبع والقسمة الصحيحة](mathematical-proofs/bareiss.md)، قبول الشهادة عبر R02-004.

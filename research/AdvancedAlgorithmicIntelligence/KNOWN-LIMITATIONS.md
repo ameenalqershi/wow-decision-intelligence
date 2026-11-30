@@ -14,3 +14,5 @@ Fresh 10M CLST now reproduced for the saved candidate profile, not for original 
 AAI-R02-003 rank interval not exact for all matrices؛ modular prime may lose rank، cover is heuristic; no rank-nullity reconstruction، no proof wire/tenant binding، no exact row dependency elimination or RHS consistency proof. Synthetic performance only.
 
 AAI-R02-004 handles equality rows only، producer rational Gaussian not fraction-free Bareiss، bounded fill can leave unproven dependencies. Composite rank only equality-only consistent-RHS proof profile؛ independent process shares Q and wire, caller hash trust remains. No real solver speedup proven.
+
+AAI-R02-005 fraction-free producer limited to connected equality support blocks ≤128 rows/cols; not general sparse decomposition, no large connected fill-in qualification, no automatic fallback integration. Bit measures for Bareiss only; whole RSS includes rational. Paired synthetic timings not external competition.
