@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"study verify","fields":{"status":"ProvenInfeasible","details":"{\u0022status\u0022:\u0022ProvenInfeasible\u0022,\u0022contradictionMargin\u0022:\u00221/2\u0022}"}}}

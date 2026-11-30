@@ -63,6 +63,16 @@
       "items": {
         "$ref": "#/$defs/lot"
       }
+    },
+    "traceLots": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "$defs": {
@@ -139,6 +149,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
             },
             {
               "type": "null"

@@ -65,6 +65,7 @@ internal static class Admission
             if (o is null) throw new StudyException("Null order.");
             Id(o.Id,"order"); Require(ids.Add(o.Id), "Duplicate order " + o.Id + ".");
             Item(o.Site,o.Item,o.Unit,o.Day);
+            if(o.Lot is {} orderLot)Require(data.TraceLots==true&&lots.TryGetValue(orderLot,out var l)&&l.Item==o.Item&&l.Unit==o.Unit&&o.Day>=l.AvailableFrom&&o.Day<=l.ExpiresOn,"Invalid order lot or expiry.");
             Require(o.RevenuePerUnit is null || o.RevenuePerUnit >= 0,"Negative order revenue.");
             Require(o.Quantity >= 0 && (o.MinimumDelivery ?? o.Quantity) >= 0 &&
                 (o.MinimumDelivery ?? o.Quantity) <= o.Quantity && (o.ShortfallPenalty ?? 0) >= 0, "Invalid delivery terms for " + o.Id + ".");
@@ -154,6 +155,7 @@ internal static class Admission
                     metric.Rates.All(x=>ids.Contains(x.Key)&&x.Value>=0),"Impact metric requires documented nonnegative rates for every activity, including explicit zeros.");
             }
         }
+        LotTrace.Validate(data);
         var totals = demand.OrderBy(p => p.Key.Site,StringComparer.Ordinal).ThenBy(p => p.Key.Item,StringComparer.Ordinal)
             .Select(p => new DemandTotal(p.Key.Site,p.Key.Item,p.Key.Unit,p.Value)).ToArray();
         return new(planNeeds.Count == 0, planNeeds.Count == 0 && costNeeds.Count == 0,
