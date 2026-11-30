@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WOW DI industrial planning study v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tenantId",
+    "modelId",
+    "revisionId",
+    "orders"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wowdi.industrial-planning/1"
+    },
+    "tenantId": {
+      "$ref": "#/$defs/id"
+    },
+    "modelId": {
+      "$ref": "#/$defs/id"
+    },
+    "revisionId": {
+      "$ref": "#/$defs/id"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/order"
+      },
+      "minItems": 1
+    },
+    "planning": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/plan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^|\\u0000-\\u001f\\u007f]+$"
+    },
+    "number": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 2500,
+          "pattern": "^[+-]?(?:[0-9]+/[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+        }
+      ]
+    },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "item",
+        "unit",
+        "day",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "quantity": {
+          "$ref": "#/$defs/number"
+        },
+        "site": {
+          "$ref": "#/$defs/id",
+          "default": "default"
+        },
+        "minimumDelivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shortfallPenalty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "unit",
+        "day",
+        "amount"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "amount": {
+          "$ref": "#/$defs/number"
+        },
+        "site": {
+          "$ref": "#/$defs/id",
+          "default": "default"
+        }
+      }
+    },
+    "use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "unit",
+        "day",
+        "amount"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "amount": {
+          "$ref": "#/$defs/number"
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "unit",
+        "day",
+        "limit"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "limit": {
+          "$ref": "#/$defs/number"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "categories",
+        "limit"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "limit": {
+          "$ref": "#/$defs/number"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "through": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "day",
+        "maximum",
+        "flows"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "purchase",
+            "opening",
+            "closing",
+            "disposal",
+            "production",
+            "maintenance",
+            "carry",
+            "transfer"
+          ]
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "minimum": {
+          "$ref": "#/$defs/number",
+          "default": 0
+        },
+        "maximum": {
+          "$ref": "#/$defs/number"
+        },
+        "integer": {
+          "type": "boolean",
+          "default": false
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flow"
+          }
+        },
+        "uses": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/use"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costs": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/id"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activities"
+      ],
+      "properties": {
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
+        },
+        "capacities": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/capacity"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budgets": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/budget"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

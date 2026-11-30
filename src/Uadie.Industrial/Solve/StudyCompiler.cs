@@ -1,0 +1,77 @@
+using IndustrialGeneralMath;
+using WowDi.Research.Sparse;
+
+namespace WowDi.IndustrialPlanning;
+
+internal static class StudyCompiler
+{
+    internal static LinearModel Compile(StudyData data, bool minimize, CancellationToken token)
+    {
+        var index = new Dictionary<string,int>(StringComparer.Ordinal);
+        var names = new List<string>();
+        var rhs = new List<Q>();
+        var equal = new List<bool>();
+        var terms = new List<List<(int,Q)>>();
+        var variables = new List<Variable>();
+        int Row(string key, bool equality)
+        {
+            if (index.TryGetValue(key,out var found)) return found;
+            int i = names.Count;
+            index.Add(key,i); names.Add(key); rhs.Add(0); equal.Add(equality); terms.Add([]);
+            return i;
+        }
+        void Column(string id, Q lo, Q hi, bool integer, Q cost, Dictionary<int,Q> coefficients)
+        {
+            int j = variables.Count;
+            variables.Add(new(id,lo,hi,integer,minimize ? cost : Q.Zero));
+            foreach (var (i,coefficient) in coefficients)
+                if (coefficient != 0) terms[i].Add((j,coefficient));
+        }
+        var budgetRates = (data.Planning!.Budgets ?? []).SelectMany(b => b.Categories.Select(k => (Category:k,Budget:b)))
+            .ToLookup(entry => entry.Category,entry => entry.Budget,StringComparer.Ordinal);
+        void AddBudgets(Dictionary<int,Q> coefficients, DateOnly day, string category, Q rate)
+        {
+            foreach (var b in budgetRates[category])
+            {
+                if (!b.Covers(day)) continue;
+                int i = Row(Keys.Budget(b.Id),false);
+                coefficients[i] = coefficients.GetValueOrDefault(i) + rate;
+            }
+        }
+
+        foreach (var cap in data.Planning.Capacities ?? [])
+            rhs[Row(Keys.Resource(cap.Resource,cap.Day),false)] = cap.Limit;
+        foreach (var b in data.Planning.Budgets ?? [])
+            rhs[Row(Keys.Budget(b.Id),false)] = b.Limit;
+        foreach (var order in data.Orders)
+        {
+            token.ThrowIfCancellationRequested();
+            int i = Row(Keys.Material(order),true); rhs[i] += order.Quantity;
+            if (order.ShortfallPenalty is not Q penalty) continue;
+            var coefficients = new Dictionary<int,Q> { [i] = 1 };
+            AddBudgets(coefficients,order.Day,"shortfall",penalty);
+            Column(Keys.Short(order.Id),0,order.Quantity - (order.MinimumDelivery ?? 0),false,penalty,coefficients);
+        }
+        foreach (var a in data.Planning.Activities)
+        {
+            token.ThrowIfCancellationRequested();
+            var coefficients = new Dictionary<int,Q>();
+            foreach (var f in a.Flows)
+            {
+                int i = Row(Keys.Material(f),true);
+                coefficients[i] = coefficients.GetValueOrDefault(i) + f.Amount;
+            }
+            foreach (var use in a.Uses ?? [])
+            {
+                int i = Row(Keys.Resource(use.Resource,use.Day),false);
+                coefficients[i] = coefficients.GetValueOrDefault(i) + use.Amount;
+            }
+            Q cost = 0;
+            if (a.Costs is not null)
+                foreach (var (category,rate) in a.Costs) { cost += rate; AddBudgets(coefficients,a.Day,category,rate); }
+            Column(Keys.Activity(a.Id),a.Minimum,a.Maximum,a.Integer,cost,coefficients);
+        }
+        var rows = names.Select((id,i) => new LinearRow(id,equal[i] ? rhs[i] : null,rhs[i],terms[i].ToArray())).ToArray();
+        return new(false,0,variables.ToArray(),rows);
+    }
+}

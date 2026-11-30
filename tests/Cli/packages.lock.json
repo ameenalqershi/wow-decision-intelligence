@@ -29,6 +29,27 @@
         "resolved": "3.1.5",
         "contentHash": "tKi7dSTwP4m5m9eXPM2Ime4Kn7xNf4x4zT9sdLO/G4hZVnQCRiMTWoSZqI/pYTVeI27oPPqHBKYI/DjJ9GsYgA=="
       },
+      "DocumentFormat.OpenXml": {
+        "type": "Transitive",
+        "resolved": "3.3.0",
+        "contentHash": "JogRPJNiE6kKvbuCqVRX691pPWeGMqdQgjrUwRYkdpfkMmtElfqAgcRR73geYj7OtBeEpstldZXXzJw27LUI9w==",
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.3.0"
+        }
+      },
+      "DocumentFormat.OpenXml.Framework": {
+        "type": "Transitive",
+        "resolved": "3.3.0",
+        "contentHash": "R5CLzEoeyr7XDB7g3NTxRobcU19agaxVAhGZm+fZUShJGiU4bw8oUgnA2BNFepigJckfFMayOBMAbV3kDXNInA==",
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        }
+      },
+      "Highs.Native": {
+        "type": "Transitive",
+        "resolved": "1.16.0",
+        "contentHash": "rnomEdJ0cQ2C3NofiBFffa8io53Zauh8wHfH77se6JJWOhe5iC3NTNlhxHGGeXF8SYCp2GoUwtLN59ulMiqf3Q=="
+      },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
         "resolved": "17.14.1",
@@ -347,6 +368,11 @@
         "resolved": "10.0.0",
         "contentHash": "uaFRda9NjtbJRkdx311eXlAA3n2em7223c1A8d1VWyl+4FL9vkG7y2lpPfBU9HYdj/9KgdRNdn1vFK8ZYCYT/A=="
       },
+      "System.IO.Packaging": {
+        "type": "Transitive",
+        "resolved": "8.0.1",
+        "contentHash": "KYkIOAvPexQOLDxPO2g0BVoWInnQhPpkFzRqvNrNrMhVT6kqhVr0zEb6KCHlptLFukxnZrjuMVAnxK7pOGUYrw=="
+      },
       "xunit.abstractions": {
         "type": "Transitive",
         "resolved": "2.0.3",
@@ -393,7 +419,8 @@
           "Microsoft.Extensions.Hosting": "[10.0.0, )",
           "Spectre.Console": "[0.54.0, )",
           "System.CommandLine": "[2.0.0, )",
-          "WowDi.Uadie.Factory.Runtime": "[1.0.0, )"
+          "WowDi.Uadie.Factory.Runtime": "[1.0.0, )",
+          "WowDi.Uadie.Industrial": "[1.0.0, )"
         }
       },
       "wowdi.contracts": {
@@ -467,6 +494,14 @@
         "type": "Project",
         "dependencies": {
           "WowDi.Verification.Independent": "[1.0.0, )"
+        }
+      },
+      "wowdi.uadie.industrial": {
+        "type": "Project",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "[3.3.0, )",
+          "Highs.Native": "[1.16.0, )",
+          "WowDi.Uadie.Factory.Verification": "[1.0.0, )"
         }
       },
       "wowdi.udir": {

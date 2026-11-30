@@ -1,0 +1,177 @@
+using WowDi.Research.Sparse;
+
+namespace WowDi.IndustrialPlanning;
+
+public sealed record StudyEvidence(string Schema, string SourceSha256, string TenantId, string ModelId,
+    string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers);
+public sealed record StudyVerdict(string Status, Q? Objective, Q? LowerBound, Q? AbsoluteGap,
+    Dictionary<string,Q>? SpendByCategory, Dictionary<string,Q>? ResourceUse, Dictionary<string,Q>? Delivered);
+
+public static class StudyVerifier
+{
+    public const string EvidenceVersion = "wowdi.industrial-evidence/1";
+    internal static StudyEvidence Evidence(IndustrialStudy study, string goal, string witness,
+        Dictionary<string,Q> decisions, Dictionary<string,Q> dual) =>
+        new(EvidenceVersion, study.SourceSha256, study.Data.TenantId, study.Data.ModelId, study.Data.RevisionId,
+            goal, witness, decisions, dual);
+
+    public static StudyVerdict Verify(IndustrialStudy study, StudyEvidence evidence, CancellationToken token = default)
+    {
+        var data = study.Data;
+        Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
+            evidence.TenantId == data.TenantId && evidence.ModelId == data.ModelId && evidence.RevisionId == data.RevisionId,
+            "Evidence does not belong to this source and revision.");
+        bool minimize = evidence.Goal == "min-cost";
+        Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
+            "Goal unavailable for this source.");
+        bool exclusion = evidence.Witness == "infeasibility";
+        Admission.Require(evidence.Witness == "plan" || exclusion && evidence.Decisions.Count == 0, "Invalid witness type or payload.");
+        var multipliers = evidence.Multipliers;
+        var seenRows = new HashSet<string>(StringComparer.Ordinal);
+        var seenDecisions = new HashSet<string>(StringComparer.Ordinal);
+        Q Price(string row)
+        {
+            seenRows.Add(row);
+            return multipliers.GetValueOrDefault(row);
+        }
+        Q Choice(string name, Q lo, Q hi, bool integer)
+        {
+            seenDecisions.Add(name);
+            Q x = evidence.Decisions.GetValueOrDefault(name);
+            if (!exclusion)
+                Admission.Require(x >= lo && x <= hi && (!integer || x.IsInteger), "Decision violates bounds or integrality: " + name);
+            return x;
+        }
+        var budgets = data.Planning!.Budgets ?? [];
+        var net = new Dictionary<string,Q>();
+        var need = new Dictionary<string,Q>();
+        var resourceUse = new Dictionary<string,Q>();
+        var budgetUse = new Dictionary<string,Q>();
+        var spend = new Dictionary<string,Q>();
+        var delivered = new Dictionary<string,Q>();
+        Q lower = 0, total = 0;
+        static void Add(Dictionary<string,Q> target, string id, Q amount) => target[id] = target.GetValueOrDefault(id) + amount;
+        void Box(Q reduced, Q lo, Q hi) => lower += reduced * (reduced.Sign >= 0 ? lo : hi);
+        Q Account(string category, Q price, DateOnly day, Q quantity)
+        {
+            Add(spend,category,price * quantity);
+            Q budgetDual = 0;
+            foreach (var budget in budgets)
+            {
+                if (!budget.Covers(day) || !budget.Categories.Contains(category,StringComparer.Ordinal)) continue;
+                string row = Keys.Budget(budget.Id);
+                Add(budgetUse,row,price * quantity);
+                budgetDual += Price(row) * price;
+            }
+            return budgetDual;
+        }
+
+        foreach (var o in data.Orders)
+        {
+            token.ThrowIfCancellationRequested();
+            string row = Keys.Material(o);
+            Q y = Price(row);
+            lower += y * o.Quantity;
+            Add(need,row,o.Quantity);
+            Q shortage = 0;
+            if (o.ShortfallPenalty is Q penalty)
+            {
+                Q allowed = o.Quantity - (o.MinimumDelivery ?? 0);
+                shortage = Choice(Keys.Short(o.Id),0,allowed,false);
+                Q budgetDual = Account("shortfall",penalty,o.Day,shortage);
+                Box((minimize && !exclusion ? penalty : Q.Zero) - y - budgetDual,0,allowed);
+                total += penalty * shortage;
+                Add(net,row,shortage);
+            }
+            delivered.Add(o.Id,o.Quantity - shortage);
+        }
+        foreach (var a in data.Planning.Activities)
+        {
+            token.ThrowIfCancellationRequested();
+            Q x = Choice(Keys.Activity(a.Id),a.Minimum,a.Maximum,a.Integer);
+            Q weighted = 0, cost = 0;
+            foreach (var f in a.Flows)
+            {
+                string row = Keys.Material(f);
+                Add(net,row,x * f.Amount);
+                weighted += Price(row) * f.Amount;
+            }
+            foreach (var u in a.Uses ?? [])
+            {
+                string row = Keys.Resource(u.Resource,u.Day);
+                Add(resourceUse,row,x * u.Amount);
+                weighted += Price(row) * u.Amount;
+            }
+            if (a.Costs is not null)
+                foreach (var (category,rate) in a.Costs)
+                {
+                    cost += rate;
+                    weighted += Account(category,rate,a.Day,x);
+                }
+            total += x * cost;
+            Box((minimize && !exclusion ? cost : Q.Zero) - weighted,a.Minimum,a.Maximum);
+        }
+        void Limit(string row, Q limit, Q usage)
+        {
+            Q y = Price(row);
+            Admission.Require(y <= 0, "A capacity or budget multiplier has the wrong sign: " + row);
+            lower += y * limit;
+            if (!exclusion) Admission.Require(usage <= limit, "Capacity or budget exceeded: " + row);
+        }
+        foreach (var cap in data.Planning.Capacities ?? [])
+        {
+            string row = Keys.Resource(cap.Resource,cap.Day);
+            Limit(row,cap.Limit,resourceUse.GetValueOrDefault(row));
+        }
+        foreach (var b in budgets)
+        {
+            string row = Keys.Budget(b.Id);
+            Limit(row,b.Limit,budgetUse.GetValueOrDefault(row));
+        }
+        Admission.Require(evidence.Decisions.Keys.All(seenDecisions.Contains) && multipliers.Keys.All(seenRows.Contains),
+            "Unknown decision or multiplier.");
+        if (exclusion)
+        {
+            Admission.Require(lower > 0, "Infeasibility witness does not establish a contradiction.");
+            return new("ProvenInfeasible",null,null,null,null,null,null);
+        }
+        foreach (var (row,value) in need)
+            Admission.Require(net.GetValueOrDefault(row) == value, "Unbalanced order material: " + row);
+        foreach (var (row,value) in net)
+            Admission.Require(value == need.GetValueOrDefault(row), "Unbalanced material: " + row);
+        if (!minimize)
+            return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered);
+        Admission.Require(lower <= total, "Bound exceeds verified expenditure.");
+        return new(lower == total ? "ProvenOptimal" : "CertifiedGap", total, lower, total - lower, spend,resourceUse,delivered);
+    }
+}
+
+public sealed record StudyComparison(StudyVerdict Baseline, StudyVerdict Revised, Q? ObjectiveDelta,
+    Dictionary<string,Q>? SpendDelta, Dictionary<string,Q>? ResourceUseDelta, Dictionary<string,Q>? DeliveryDelta)
+{
+    public static StudyComparison Compare(IndustrialStudy first, StudyEvidence firstEvidence, IndustrialStudy second,
+        StudyEvidence secondEvidence, CancellationToken token = default)
+    {
+        var a = first.Data; var b = second.Data;
+        Admission.Require(a.TenantId == b.TenantId && a.ModelId == b.ModelId && a.Currency == b.Currency &&
+            a.RevisionId != b.RevisionId && firstEvidence.Goal == secondEvidence.Goal, "Incompatible scenario identity, goal or currency.");
+        var left = StudyVerifier.Verify(first,firstEvidence,token);
+        var right = StudyVerifier.Verify(second,secondEvidence,token);
+        // A reused ID must still refer to a comparable physical quantity.
+        var orders = a.Orders.ToDictionary(o => o.Id);
+        foreach (var o in b.Orders)
+            if (orders.TryGetValue(o.Id,out var old))
+                Admission.Require((old.Item,old.Unit,old.Site) == (o.Item,o.Unit,o.Site), "Changed identity of order " + o.Id);
+        var units = (a.Planning?.Capacities ?? []).DistinctBy(c => c.Resource).ToDictionary(c => c.Resource,c => c.Unit);
+        foreach (var c in b.Planning?.Capacities ?? [])
+            Admission.Require(!units.TryGetValue(c.Resource,out var unit) || c.Unit == unit, "Changed unit for " + c.Resource);
+        return new(left,right,right.Objective - left.Objective, Delta(left.SpendByCategory,right.SpendByCategory),
+            Delta(left.ResourceUse,right.ResourceUse),Delta(left.Delivered,right.Delivered));
+    }
+    private static Dictionary<string,Q>? Delta(Dictionary<string,Q>? left, Dictionary<string,Q>? right)
+    {
+        if (left is null || right is null) return null;
+        return left.Keys.Union(right.Keys,StringComparer.Ordinal).ToDictionary(key => key,
+            key => right.GetValueOrDefault(key) - left.GetValueOrDefault(key),StringComparer.Ordinal);
+    }
+}
