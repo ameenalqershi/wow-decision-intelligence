@@ -1,0 +1,3 @@
+{"case":"factory","status":"ProvenOptimal","objective":"15","bound":"15","selectedMask":1,"proofBytes":3014,"solve":"wallSeconds=0.73 peakRssKiB=63320","verify":"wallSeconds=0.80 peakRssKiB=57912"}
+{"case":"extended","status":"ProvenOptimal","objective":"9","bound":"9","selectedMask":3,"proofBytes":3274,"solve":"wallSeconds=0.84 peakRssKiB=63524","verify":"wallSeconds=0.51 peakRssKiB=57952"}
+{"case":"no-outsourcing","status":"ProvenInfeasible","proofBytes":1774,"solve":"wallSeconds=0.55 peakRssKiB=63068","verify":"wallSeconds=0.47 peakRssKiB=57548"}
