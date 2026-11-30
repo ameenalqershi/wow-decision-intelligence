@@ -15,3 +15,21 @@ dotnet "$cli" study schedule-solve samples/IndustrialScheduling/preventive.json 
 dotnet "$cli" study schedule-verify samples/IndustrialScheduling/preventive.json --evidence /tmp/new-schedule-proof.json
 ```
 الدليل مرتبط بالبايتات الأصلية وهوية المستأجر والنموذج والمراجعة. يتحقق المدقق من الجدول الأصلي ويعيد تعداد جميع التعيينات المقبولة، مستقلاً عن ترتيب بحث المنتج وتقليم التعارضات. لا يعمم هذا البرهان على الزمن المستمر أو أي حجم مصنع. ملف الصيانة غير الممكن يختبر غياب العامل المؤهل. المسار الحالي محلي منفصل ولا يشمل تكامل كمية الإنتاج اليومية مع جدول الثواني أو S10/Service/Studio أو WorkerGovernor؛ الاختبار الخارجي محدود الموارد.
+
+## الصيانة المبنية على حالة الآلة
+الحقل الاختياري `conditionPolicies` يضيف سياسة شرطية مبنية على قراءات تاريخية، دون افتراض نموذج تنبؤ إحصائي أو احتمال عطل. حقوله:
+- id, machine, family, skill: تعريف الالتزام والآلة والمهارة اللازمة.
+- metric, unit, threshold: نوع القياس ووحدته وحد التدخل المعتمد.
+- readings: ثلاثة قياسات على الأقل، كل منها offsetSeconds (ثوانٍ نسبة إلى origin، غير موجب) وvalue (قيمة نسبية دقيقة).
+- maximumAgeSeconds, maximumGapSeconds, forecastSeconds: أقصى عمر لآخر قراءة، والفاصل بين القراءات، وأفق الاستقراء المعتمد منذ آخر قراءة.
+- durationSeconds, leadSeconds, cost: مدة الصيانة ونافذة التنفيذ والتكلفة.
+- readingSource, policySource: مصدر القراءات ومصدر السياسة المعتمدة.
+
+يستخدم أكبر معدل زيادة مرصود غير سالب، ويستقرئ منه موعد تجاوز الحد ضمن الأفق المعلن، ثم يولّد التزام صيانة يجب إنهاؤه قبل ذلك الموعد (التقريب إلى شبكة الزمن يكون للأسفل). إذا كان الالتزام متأخراً يعيد المدقق تعذر الجدول، وإذا كانت القراءات قديمة أو الأفق غير مدعوم فلا ينشر برهاناً. التقرير ConditionForecasts يعرض المعدل والموعد والحالة. عدم تجاوز الحد في نموذج الاستقراء ليس ضماناً لسلامة الآلة. الحدود والقراءات في العينات اصطناعية وليست توصيات تشغيلية.
+
+```bash
+dotnet "$cli" study schedule-solve samples/IndustrialScheduling/condition.json --evidence /tmp/new-condition-proof.json
+dotnet "$cli" study schedule-verify samples/IndustrialScheduling/condition.json --evidence /tmp/new-condition-proof.json
+```
+
+أمثلة condition-overdue وcondition-quiet وcondition-stale تختبر الاستحقاق المتأخر، وعدم تجاوز الحد ضمن الأفق، ورفض القراءات القديمة. يمكن أرشفة الدليل وإعادة تشغيله عبر archive-advanced وreplay-advanced بملف schedule. المسار المشترك للكميات والجدولة يرفض هذا الحقل حالياً صراحةً. التأهيل التنبؤي الميداني يحتاج بيانات أعطال وقراءات معتمدة.

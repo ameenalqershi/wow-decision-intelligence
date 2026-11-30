@@ -11,11 +11,11 @@ public sealed record Job(string Id,string Family,string Skill,int Release,int Du
     string[] Predecessors,int Weight=1,string Kind="production");
 public sealed record MaintenancePolicy(string Id,string Machine,string Family,string Skill,int FirstDue,int IntervalSeconds,int DurationSeconds,int LeadSeconds,string Source,long Cost=0);
 public sealed record ScheduleSource(string Schema,string TenantId,string ModelId,string RevisionId,DateTimeOffset Origin,
-    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null);
+    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null,ConditionPolicy[]? ConditionPolicies=null);
 public sealed record Placement(string Job,string Machine,string Worker,int Start);
 public sealed record ScheduleProof(string Schema,string SourceSha256,string TenantId,string ModelId,string RevisionId,
     string Status,Placement[] Placements,long[]? Objective=null);
-public sealed record ScheduleVerdict(string Status,string[] Objectives,long[]? Objective,long[]? Bound,long CheckedAssignments);
+public sealed record ScheduleVerdict(string Status,string[] Objectives,long[]? Objective,long[]? Bound,long CheckedAssignments,ConditionForecast[]? ConditionForecasts=null);
 public sealed record ScheduleRun(string Status,ScheduleProof? Evidence,ScheduleVerdict? Verdict,long CandidateLeaves,string? Reason=null);
 
 public sealed class AdmittedSchedule
@@ -29,8 +29,9 @@ public sealed class AdmittedSchedule
     private AdmittedSchedule(byte[] raw){sourceBytes=raw;Hash=StudyWire.Hash(raw);}
     private static ScheduleSource Expand(ScheduleSource m)
     {
-        if(m.MaintenancePolicies is not {Length:>0} policies)return m;
-        if(m.TickSeconds<=0||m.HorizonSeconds is <1 or >86400||m.Jobs is null||policies.Length>12)throw new StudyException("Invalid maintenance scope.");
+        if(m.MaintenancePolicies is not {Length:>0}&&m.ConditionPolicies is not {Length:>0})return m;
+        var policies=m.MaintenancePolicies??[];
+        if(m.TickSeconds<=0||m.HorizonSeconds is <1 or >86400||m.Jobs is null||policies.Length+(m.ConditionPolicies?.Length??0)>12)throw new StudyException("Invalid maintenance scope.");
         var jobs=m.Jobs.ToList();var ids=new HashSet<string>(StringComparer.Ordinal);
         foreach(var p in policies)
         {
@@ -46,6 +47,7 @@ public sealed class AdmittedSchedule
                 jobs.Add(new(id,p.Family,p.Skill,Math.Max(0,t-p.LeadSeconds),t,t,[new(p.Machine,p.DurationSeconds,p.Cost)],[],0,"maintenance"));
             }
         }
+        ConditionMaintenance.Expand(m,jobs);
         return m with{Jobs=jobs.ToArray()};
     }
     public static AdmittedSchedule Read(byte[] raw)

@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"study schedule-solve","fields":{"status":"Unknown","details":"{\u0022reason\u0022:\u0022Condition readings stale or forecast horizon unsupported; provide fresh readings or approved forecast horizon.\u0022}"}}}

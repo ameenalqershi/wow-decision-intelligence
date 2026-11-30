@@ -30,7 +30,7 @@ public sealed class JointModel
         Need(p.Readiness.CanOptimizeCost&&plan is not null&&d.Currency==schedule.Currency&&d.TenantId==schedule.TenantId&&
             d.ModelId==schedule.ModelId&&d.RevisionId==schedule.RevisionId,"Joint identity/cost data mismatch.");
         Need(d.ErpOrigin is null&&d.ScenarioOrigin is null&&d.Lots is null&&(plan!.Budgets?.Length??0)==0&&
-            schedule.MaintenancePolicies is null,"Joint profile does not admit derived lineage, lots, budgets or automatic maintenance.");
+            schedule.MaintenancePolicies is null&&schedule.ConditionPolicies is null,"Joint profile does not admit derived lineage, lots, budgets or automatic maintenance.");
         var day=DateOnly.FromDateTime(schedule.Origin.UtcDateTime);
         Need(schedule.Origin.TimeOfDay==TimeSpan.Zero&&d.Orders.All(o=>o.Day==day)&&plan!.Activities.Length<=64&&d.Orders.Length<=64&&
             (plan.Capacities??[]).All(c=>c.Day==day),"Joint profile requires one UTC day.");

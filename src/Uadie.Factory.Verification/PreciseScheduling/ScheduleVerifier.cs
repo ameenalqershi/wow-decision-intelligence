@@ -9,7 +9,7 @@ public static class ScheduleVerifier
     public static ScheduleVerdict Replay(AdmittedSchedule admitted,ScheduleProof proof,CancellationToken ct=default)
     {
         var m=admitted.Source;
-        CheckMaintenance(admitted.Original,m);
+        var forecasts=CheckMaintenance(admitted.Original,m);
         if(proof.Schema!="wowdi.precise-schedule-proof/1"||proof.SourceSha256!=admitted.Hash||proof.TenantId!=m.TenantId||
             proof.ModelId!=m.ModelId||proof.RevisionId!=m.RevisionId||proof.Placements is null||
             proof.Status is not ("ProvenOptimal" or "ProvenInfeasible"))
@@ -43,11 +43,11 @@ public static class ScheduleVerifier
         }
         Walk(0);
         if(best is null?incumbent is not null:incumbent is null||!best.SequenceEqual(incumbent))throw new StudyException("Schedule optimum or infeasibility not independently established.");
-        return new(proof.Status,m.Objectives,best,best,checkedCount);
+        return new(proof.Status,m.Objectives,best,best,checkedCount,forecasts.Length==0?null:forecasts);
     }
     // Independent ordinal reconstruction of the calendar obligations. Check
     // every generated job against the original policy, not a producer claim.
-    private static void CheckMaintenance(ScheduleSource original,ScheduleSource expanded)
+    private static ConditionForecast[] CheckMaintenance(ScheduleSource original,ScheduleSource expanded)
     {
         var derived=expanded.Jobs.Skip(original.Jobs.Length).ToDictionary(j=>j.Id,StringComparer.Ordinal);
         foreach(var p in original.MaintenancePolicies??[])
@@ -62,7 +62,9 @@ public static class ScheduleVerifier
                     j.Alternatives[0]!=new Alternative(p.Machine,p.DurationSeconds,p.Cost))throw new StudyException("Maintenance obligation mismatch.");
             }
         }
+        var forecasts=ConditionMaintenance.Verify(original,derived);
         if(derived.Count!=0)throw new StudyException("Unexpected maintenance obligation.");
+        return forecasts;
     }
     private static int Compare(long[] a,long[] b){for(int i=0;i<a.Length;i++){int c=a[i].CompareTo(b[i]);if(c!=0)return c;}return 0;}
     // Direct source semantics, including setup interval (nonanticipatory and
