@@ -10,6 +10,13 @@ public sealed record StudyRun(string Status, string Method, StudyVerdict? Result
 public static partial class StudySolver
 {
     public static StudyRun Solve(IndustrialStudy study, string goal = "min-cost", int seconds = 30, CancellationToken token = default, bool enableBranchProof = true)
+        =>SolveCore(study,goal,seconds,token,enableBranchProof,true);
+
+    // Explicit ablation overload; keep the existing public signature intact.
+    public static StudyRun Solve(IndustrialStudy study,bool enableAffineReduction,string goal="min-cost",int seconds=30,CancellationToken token=default,bool enableBranchProof=true)
+        =>SolveCore(study,goal,seconds,token,enableBranchProof,enableAffineReduction);
+
+    private static StudyRun SolveCore(IndustrialStudy study,string goal,int seconds,CancellationToken token,bool enableBranchProof,bool enableAffineReduction)
     {
         token.ThrowIfCancellationRequested();
         string? metricId=goal.StartsWith("min-metric:",StringComparison.Ordinal)?goal["min-metric:".Length..]:null;
@@ -38,7 +45,7 @@ public static partial class StudySolver
         if(minimize&&enableBranchProof)
         {
             var componentTimer=Stopwatch.StartNew();
-            if(TryComponents(study,goal,seconds,token) is {} composed)
+            if(TryComponents(study,goal,seconds,token,enableAffineReduction) is {} composed)
             {
                 if(composed.Status!="Unknown")return composed;
                 int remaining=(int)Math.Floor(seconds-componentTimer.Elapsed.TotalSeconds);
@@ -50,6 +57,7 @@ public static partial class StudySolver
         m=reduction.Model;
         SingletonElimination? singleton=null;
         EqualityRankReduction? rank=null;
+        AffineColumnReduction? affine=null;
         var direct = m.Variables.Length==0?null:IndependentOffers(m,token);
         if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
         singleton=SingletonElimination.Apply(reduction,token);
@@ -77,6 +85,13 @@ public static partial class StudySolver
             m=rank.Model;
             reduction=reduction with{Model=m,Statistics=old with{ReducedNonzeros=m.Rows.Sum(r=>(long)r.Terms.Length),EqualityRank=rank.Rank,RedundantEqualityRows=rank.Redundant.Length}};
         }
+        if(enableAffineReduction&&AffineColumnReduction.Apply(m,token) is {} transformed)
+        {
+            affine=transformed;
+            var old=reduction.Statistics??new StudyReduction(m.Variables.Length,m.Variables.Length,m.Rows.Sum(r=>(long)r.Terms.Length),m.Rows.Sum(r=>(long)r.Terms.Length));
+            m=affine.Model;
+            reduction=reduction with{Model=m,Statistics=old with{ReducedVariables=m.Variables.Length,ReducedNonzeros=m.Rows.Sum(r=>(long)r.Terms.Length),AffinePivots=affine.Count,AffineOriginalBits=affine.OriginalBits,AffineReducedBits=affine.ReducedBits}};
+        }
         var timer = Stopwatch.StartNew();
         double Remaining() => Math.Max(0,seconds - timer.Elapsed.TotalSeconds);
         StudyRun Unknown() => new("Unknown","sparse-lp-mip",null,null,[],reduction.Statistics);
@@ -87,7 +102,9 @@ public static partial class StudySolver
             if (x is not null)
             {
                 foreach(var (id,value) in reduction.Fixed)decisions.Add(id,value);
-                for (int j = 0; j < x.Length; j++) if (x[j] != 0) decisions.Add(m.Variables[j].Name,x[j]);
+                var variables=affine?.OriginalVariables??m.Variables;
+                if(affine is not null)x=affine.Recover(x);
+                for (int j = 0; j < x.Length; j++) if (x[j] != 0) decisions.Add(variables[j].Name,x[j]);
             }
             y=Lift(y,x is null);
             for (int i = 0; i < y.Length; i++) if (y[i] != 0) prices.Add(m.Rows[i].Name,y[i]);
@@ -97,13 +114,14 @@ public static partial class StudySolver
         }
         Q[] Lift(Q[] y,bool exclusion)
         {
+            if(affine is not null)y=affine.Lift(y,exclusion);
             if(rank is not null)y=rank.Lift(y);
             if(singleton is not null)y=singleton.Lift(y,exclusion);
             return y;
         }
         StudyRun? Branch(StudyRun? run)
         {
-            var proved=TryBranchProof(study,m,run,goal,Remaining(),token,singleton is null&&rank is null?null:Lift);
+            var proved=TryBranchProof(study,m,run,goal,Remaining(),token,singleton is null&&rank is null&&affine is null?null:Lift);
             return proved is null?null:proved with{Reduction=reduction.Statistics};
         }
         StudyRun Upgrade(StudyRun run) => enableBranchProof&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05

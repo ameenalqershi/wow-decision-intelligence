@@ -1,0 +1,196 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "affine",
+  "revisionId": "negative",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o",
+      "item": "out",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "make",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "-3/2"
+          },
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "1"
+        }
+      },
+      {
+        "id": "alternative0",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "5"
+        }
+      },
+      {
+        "id": "alternative1",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "6"
+        }
+      },
+      {
+        "id": "alternative2",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "7"
+        }
+      },
+      {
+        "id": "alternative3",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "8"
+        }
+      },
+      {
+        "id": "alternative4",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "9"
+        }
+      },
+      {
+        "id": "alternative5",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "10"
+        }
+      },
+      {
+        "id": "alternative6",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "11"
+        }
+      },
+      {
+        "id": "alternative7",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "out",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "process": "12"
+        }
+      }
+    ]
+  }
+}

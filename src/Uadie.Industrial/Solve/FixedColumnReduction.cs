@@ -2,7 +2,7 @@ using IndustrialGeneralMath;
 using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
-public sealed record StudyReduction(int OriginalVariables,int ReducedVariables,long OriginalNonzeros,long ReducedNonzeros,int? EqualityRank=null,int? RedundantEqualityRows=null);
+public sealed record StudyReduction(int OriginalVariables,int ReducedVariables,long OriginalNonzeros,long ReducedNonzeros,int? EqualityRank=null,int? RedundantEqualityRows=null,int? AffinePivots=null,long? AffineOriginalBits=null,long? AffineReducedBits=null);
 internal sealed record FixedColumnReduction(LinearModel Model,Dictionary<string,Q> Fixed,StudyReduction? Statistics)
 {
     internal static FixedColumnReduction Apply(LinearModel m,CancellationToken ct)
