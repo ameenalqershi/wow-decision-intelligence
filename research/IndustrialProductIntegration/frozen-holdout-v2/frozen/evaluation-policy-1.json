@@ -1,0 +1,430 @@
+{
+  "schema": "wowdi.joint-policy/1",
+  "objective": "expected-cost",
+  "scenarios": [
+    {
+      "id": "common",
+      "probability": "9/10",
+      "model": {
+        "schema": "wowdi.joint-production/1",
+        "scheduleCashScale": "1",
+        "links": [
+          {
+            "activity": "batch-a",
+            "job": "job-a"
+          },
+          {
+            "activity": "batch-b",
+            "job": "job-b"
+          }
+        ],
+        "planning": {
+          "schema": "wowdi.industrial-planning/1",
+          "tenantId": "demo",
+          "modelId": "joint-cell",
+          "revisionId": "evaluation-policy-1-common",
+          "currency": "USD",
+          "orders": [
+            {
+              "id": "O",
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "quantity": "2"
+            }
+          ],
+          "planning": {
+            "activities": [
+              {
+                "id": "raw",
+                "kind": "purchase",
+                "day": "2026-12-01",
+                "maximum": "2",
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "raw": "1"
+                }
+              },
+              {
+                "id": "batch-a",
+                "kind": "production",
+                "day": "2026-12-01",
+                "maximum": "1",
+                "integer": true,
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "-1"
+                  },
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "production": "1"
+                }
+              },
+              {
+                "id": "batch-b",
+                "kind": "production",
+                "day": "2026-12-01",
+                "maximum": "1",
+                "integer": true,
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "-1"
+                  },
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "production": "1"
+                }
+              },
+              {
+                "id": "outside",
+                "kind": "purchase",
+                "day": "2026-12-01",
+                "maximum": "2",
+                "flows": [
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "procurement": "14"
+                }
+              }
+            ]
+          }
+        },
+        "scheduling": {
+          "schema": "wowdi.precise-scheduling/1",
+          "tenantId": "demo",
+          "modelId": "joint-cell",
+          "revisionId": "evaluation-policy-1-common",
+          "currency": "USD",
+          "origin": "2026-12-01T00:00:00Z",
+          "horizonSeconds": 5,
+          "tickSeconds": 1,
+          "machines": [
+            {
+              "id": "machine",
+              "initialFamily": "A",
+              "available": [
+                {
+                  "start": 0,
+                  "end": 5
+                }
+              ]
+            }
+          ],
+          "workers": [
+            {
+              "id": "operator",
+              "skills": [
+                "run",
+                "service"
+              ],
+              "available": [
+                {
+                  "start": 0,
+                  "end": 5
+                }
+              ]
+            }
+          ],
+          "setups": [],
+          "jobs": [
+            {
+              "id": "job-a",
+              "family": "A",
+              "skill": "run",
+              "release": 0,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 2,
+                  "cost": 8
+                }
+              ],
+              "predecessors": []
+            },
+            {
+              "id": "job-b",
+              "family": "A",
+              "skill": "run",
+              "release": 0,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 2,
+                  "cost": 21
+                }
+              ],
+              "predecessors": []
+            },
+            {
+              "id": "service",
+              "kind": "maintenance",
+              "family": "A",
+              "skill": "service",
+              "release": 4,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 1,
+                  "cost": 6
+                }
+              ],
+              "predecessors": []
+            }
+          ],
+          "objectives": [
+            "cash"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rare",
+      "probability": "1/10",
+      "model": {
+        "schema": "wowdi.joint-production/1",
+        "scheduleCashScale": "1",
+        "links": [
+          {
+            "activity": "batch-a",
+            "job": "job-a"
+          },
+          {
+            "activity": "batch-b",
+            "job": "job-b"
+          }
+        ],
+        "planning": {
+          "schema": "wowdi.industrial-planning/1",
+          "tenantId": "demo",
+          "modelId": "joint-cell",
+          "revisionId": "evaluation-policy-1-rare",
+          "currency": "USD",
+          "orders": [
+            {
+              "id": "O",
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "quantity": "2"
+            }
+          ],
+          "planning": {
+            "activities": [
+              {
+                "id": "raw",
+                "kind": "purchase",
+                "day": "2026-12-01",
+                "maximum": "2",
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "raw": "1"
+                }
+              },
+              {
+                "id": "batch-a",
+                "kind": "production",
+                "day": "2026-12-01",
+                "maximum": "1",
+                "integer": true,
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "-1"
+                  },
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "production": "1"
+                }
+              },
+              {
+                "id": "batch-b",
+                "kind": "production",
+                "day": "2026-12-01",
+                "maximum": "1",
+                "integer": true,
+                "flows": [
+                  {
+                    "item": "raw",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "-1"
+                  },
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "production": "1"
+                }
+              },
+              {
+                "id": "outside",
+                "kind": "purchase",
+                "day": "2026-12-01",
+                "maximum": "2",
+                "flows": [
+                  {
+                    "item": "part",
+                    "unit": "ea",
+                    "day": "2026-12-01",
+                    "amount": "1"
+                  }
+                ],
+                "costs": {
+                  "procurement": "8"
+                }
+              }
+            ]
+          }
+        },
+        "scheduling": {
+          "schema": "wowdi.precise-scheduling/1",
+          "tenantId": "demo",
+          "modelId": "joint-cell",
+          "revisionId": "evaluation-policy-1-rare",
+          "currency": "USD",
+          "origin": "2026-12-01T00:00:00Z",
+          "horizonSeconds": 5,
+          "tickSeconds": 1,
+          "machines": [
+            {
+              "id": "machine",
+              "initialFamily": "A",
+              "available": [
+                {
+                  "start": 0,
+                  "end": 5
+                }
+              ]
+            }
+          ],
+          "workers": [
+            {
+              "id": "operator",
+              "skills": [
+                "run",
+                "service"
+              ],
+              "available": [
+                {
+                  "start": 0,
+                  "end": 5
+                }
+              ]
+            }
+          ],
+          "setups": [],
+          "jobs": [
+            {
+              "id": "job-a",
+              "family": "A",
+              "skill": "run",
+              "release": 0,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 2,
+                  "cost": 24
+                }
+              ],
+              "predecessors": []
+            },
+            {
+              "id": "job-b",
+              "family": "A",
+              "skill": "run",
+              "release": 0,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 2,
+                  "cost": 14
+                }
+              ],
+              "predecessors": []
+            },
+            {
+              "id": "service",
+              "kind": "maintenance",
+              "family": "A",
+              "skill": "service",
+              "release": 4,
+              "due": 5,
+              "deadline": 5,
+              "alternatives": [
+                {
+                  "machine": "machine",
+                  "seconds": 1,
+                  "cost": 18
+                }
+              ],
+              "predecessors": []
+            }
+          ],
+          "objectives": [
+            "cash"
+          ]
+        }
+      }
+    }
+  ]
+}

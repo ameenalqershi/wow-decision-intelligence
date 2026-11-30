@@ -1,0 +1,190 @@
+{
+  "schema": "wowdi.precise-scheduling/1",
+  "tenantId": "demo",
+  "modelId": "cells",
+  "revisionId": "calibration-schedule-0",
+  "origin": "2026-12-01T00:00:00Z",
+  "horizonSeconds": 3,
+  "tickSeconds": 1,
+  "currency": "USD",
+  "machines": [
+    {
+      "id": "M0",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "W0",
+      "skills": [
+        "S0"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "skills": [
+        "S1"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "skills": [
+        "S2"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "setups": [],
+  "jobs": [
+    {
+      "id": "a0",
+      "family": "A",
+      "skill": "S0",
+      "release": 1,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M0",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b0",
+      "family": "A",
+      "skill": "S0",
+      "release": 0,
+      "due": 1,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M0",
+          "seconds": 1,
+          "cost": 19
+        }
+      ],
+      "predecessors": [
+        "a0"
+      ]
+    },
+    {
+      "id": "a1",
+      "family": "A",
+      "skill": "S1",
+      "release": 0,
+      "due": 1,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M1",
+          "seconds": 1,
+          "cost": 10
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b1",
+      "family": "A",
+      "skill": "S1",
+      "release": 1,
+      "due": 1,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M1",
+          "seconds": 1,
+          "cost": 15
+        }
+      ],
+      "predecessors": [
+        "a1"
+      ]
+    },
+    {
+      "id": "a2",
+      "family": "A",
+      "skill": "S2",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M2",
+          "seconds": 1,
+          "cost": 8
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b2",
+      "family": "A",
+      "skill": "S2",
+      "release": 1,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M2",
+          "seconds": 1,
+          "cost": 19
+        }
+      ],
+      "predecessors": [
+        "a2"
+      ]
+    }
+  ],
+  "objectives": [
+    "tardiness",
+    "cash"
+  ],
+  "decompose": true
+}

@@ -1,0 +1,634 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "evaluation-memory-0",
+  "revisionId": "r2",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o0",
+      "item": "p0",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o1",
+      "item": "p1",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o2",
+      "item": "p2",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o3",
+      "item": "p3",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o4",
+      "item": "p4",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o5",
+      "item": "p5",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o6",
+      "item": "p6",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o7",
+      "item": "p7",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o8",
+      "item": "p8",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o9",
+      "item": "p9",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o10",
+      "item": "p10",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o11",
+      "item": "p11",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "fast0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "slow0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "21"
+        }
+      },
+      {
+        "id": "fast1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "slow1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "fast2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "slow2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "fast3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "slow3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "fast4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "slow4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "fast5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "slow5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "19"
+        }
+      },
+      {
+        "id": "fast6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "slow6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "fast7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "slow7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "fast8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "slow8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "fast9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "slow9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "fast10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "slow10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "19"
+        }
+      },
+      {
+        "id": "fast11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "slow11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "18"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "shared",
+        "unit": "slot",
+        "day": "2026-12-01",
+        "limit": "9"
+      }
+    ],
+    "linkedCapacityProof": true
+  }
+}
