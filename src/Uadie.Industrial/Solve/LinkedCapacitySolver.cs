@@ -4,17 +4,31 @@ namespace WowDi.IndustrialPlanning;
 internal static class LinkedCapacitySolver
 {
     internal static StudyRun Solve(IndustrialStudy study,CancellationToken ct)
+        =>SolveCore(study,LinkedCapacityProfile.Read(study.Data),null,null,0,null,ct).Run;
+
+    internal static LinkedSolverReplay SolveCore(IndustrialStudy study,LinkedCapacityProfile p,
+        Q?[]? cachedTail,byte[][]? cachedChoices,int reusedGroups,
+        Action<int,Q?[],byte[][]>? observe,CancellationToken ct)
     {
-        var p=LinkedCapacityProfile.Read(study.Data);int capacity=p.StateCount-1;
+        ct.ThrowIfCancellationRequested();
+        int capacity=p.StateCount-1;
+        int start=p.Groups.Length-reusedGroups;
+        long reused=0,executed=0;
         // Backward remaining-capacity DP, storing one chosen offer per state.
         // The independent verifier instead builds a forward exact-use frontier.
-        Q?[] tail=new Q?[capacity+1];Array.Fill(tail,Q.Zero);
+        Q?[] tail=cachedTail??new Q?[capacity+1];
+        if(cachedTail is null)Array.Fill(tail,Q.Zero);
         var choices=new byte[p.Groups.Length][];
-        for(int i=p.Groups.Length-1;i>=0;i--)
+        if(cachedChoices is not null)
+        {
+            Array.Copy(cachedChoices,0,choices,start,reusedGroups);
+            for(int i=start;i<p.Groups.Length;i++)reused+=(long)p.StateCount*p.Groups[i].Length;
+        }
+        for(int i=start-1;i>=0;i--)
         {
             ct.ThrowIfCancellationRequested();
             var next=new Q?[capacity+1];var chosen=new byte[capacity+1];
-            var group=p.Groups[i];
+            var group=p.Groups[i];executed+=(long)p.StateCount*group.Length;
             for(int c=0;c<=capacity;c++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -34,6 +48,7 @@ internal static class LinkedCapacitySolver
                 }
             }
             choices[i]=chosen;tail=next;
+            observe?.Invoke(i,tail,choices);
         }
         var decisions=new Dictionary<string,Q>(StringComparer.Ordinal);
         bool feasible=tail[capacity] is not null;
@@ -48,6 +63,6 @@ internal static class LinkedCapacitySolver
         }
         var proof=StudyVerifier.Evidence(study,"min-cost",feasible?"linked-capacity-plan":"linked-capacity-infeasibility",decisions,[]);
         var verdict=StudyVerifier.Verify(study,proof,ct);
-        return new(verdict.Status,"exact-linked-capacity-dp",verdict,proof,[]);
+        return new(new(verdict.Status,"exact-linked-capacity-dp",verdict,proof,[]),reusedGroups,reused,executed);
     }
 }
