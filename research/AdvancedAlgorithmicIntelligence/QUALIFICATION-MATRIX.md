@@ -7,3 +7,7 @@
 | 15 مرجعاً أخرى | Not Started | UPSTREAM-REFERENCES | المرحلة التالية |
 | CLST | Independently rechecked (existing scoped checker; not new qualification) | fresh 100k/1M; saved 10M | fresh 10M solve, external model parser |
 Netlib/MIPLIB: Not Started (fresh external replay). لا Production Ready أو Benchmark Qualified جديد. لا دمج أو إغلاق القضايا.
+
+| القدرة الإضافية | الحالة | الدليل | المانع |
+|---|---|---|---|
+| AAI-R02-002 | Implemented (research prototype), theorem proved | 3×54k sampled checks, 17 targeted per run, separate process accepts valid/rejects 6 tampered cases | UDIR integration, real corpus, external reviewer, Windows, runtime governance, solver A/B |

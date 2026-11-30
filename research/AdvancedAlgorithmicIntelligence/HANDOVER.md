@@ -19,3 +19,13 @@ dotnet build "$P/verify/Verify.csproj" -c Release --configfile "$P/NuGet.Config"
 dotnet "$P/replay/bin/Release/net10.0/Replay.dll" 5555 /tmp/new-clst-certificate.json
 dotnet "$P/verify/bin/Release/net10.0/Verify.dll" /tmp/new-clst-certificate.json "$(dotnet "$P/verify/bin/Release/net10.0/Verify.dll" --source 5555)"
 dotnet "$P/verify/bin/Release/net10.0/Verify.dll" "$P/replay/10m.certificate.json" "$(dotnet "$P/verify/bin/Release/net10.0/Verify.dll" --source 55555)"
+
+## دفعة الاستئناف
+من 436eb290345ac9ccdbb336b55027ebc87a0f93ca: AAI-R02-002 منفصل عن النموذج الأول (لم نغيره). dominance + dominance-verifier، 3 runs PASS، 54k mixed-grid checks و17 targeted per run، 6 wire negative tests. مصدر SHA trusted external input؛ dual lifting zero-price. دليل: evidence/dominance، benchmarks/DOMINANCE.md وmathematical-proofs/proportional-dominance.md.
+إعادة الإنتاج:
+dotnet build research/AdvancedAlgorithmicIntelligence/dominance/Dominance.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/dominance/bin/Release/net10.0/Dominance.dll
+dotnet build research/AdvancedAlgorithmicIntelligence/dominance-verifier/DominanceVerifier.csproj -c Release
+# مثال فقط: استخرج fixture لمجلد جديد ثم تحقق بالـhash الموثوق:
+dotnet research/AdvancedAlgorithmicIntelligence/dominance/bin/Release/net10.0/Dominance.dll --export /tmp/aai-dominance-fixture
+dotnet research/AdvancedAlgorithmicIntelligence/dominance-verifier/bin/Release/net10.0/DominanceVerifier.dll /tmp/aai-dominance-fixture/model.json /tmp/aai-dominance-fixture/proof.json "$(cat /tmp/aai-dominance-fixture/source.sha256)"

@@ -7,3 +7,5 @@
 ثلاث تشغيلات PASS؛ Peak RSS الكامل 81,248–84,044 KiB؛ لا قياس مقارنة مع منافس أو مكسب solve. هذه حالة مواتية اصطناعية، وليست benchmark qualification. raw evidence/parallel-*.log و*.resources. GeneralMath: 1.07s و65,172 KiB في تشغيل واحد.
 
 إعادة إنتاج CLST المرجعية في [CLST-REPLAY](benchmarks/CLST-REPLAY.md): fresh 100k و1M وsaved 10M proof verification، دون نسبة أداء جديدة أو ادعاء تفوق.
+
+AAI-R02-002: [DOMINANCE](benchmarks/DOMINANCE.md)، حذف 99,998 من 100,000 صف في نموذج اصطناعي متناسب؛ لا مقارنة solver.

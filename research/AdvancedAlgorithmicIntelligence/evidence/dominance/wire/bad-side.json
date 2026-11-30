@@ -1,0 +1,1 @@
+{"Schema":"aai-dominance/1","ModelSha256":"6bb983b6d44606821fa32b46ed7a779adf48df1799ffe56ad5b875f7ce18d56d","Witnesses":[{"Removed":2,"Lower":{"Retained":0,"Scale":"1"},"Upper":null},{"Removed":3,"Lower":{"Retained":1,"Scale":"3/2"},"Upper":{"Retained":0,"Scale":"-3"}}]}

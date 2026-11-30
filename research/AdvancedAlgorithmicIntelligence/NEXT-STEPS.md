@@ -3,3 +3,5 @@
 2. دراسة بقية call chains وtests في خمسة مراجع؛ ثم بقية 15.
 3. توسيع النموذج الحالي إلى mixed exact oracle، source-bound immutable proof، dual lifting؛ فصل verifier إلى process مستقل.
 4. مقارنة قياس discovery/reduction/solve/proof/verify مع PaPILO rational ضمن budget موحد قبل أي ترقية.
+
+AAI-R02-002 أنجز prototype لاحتواء الصفوف، standalone checker، dual lift وwire identity. المتبقي UDIR authority، actual model corpus، PaPILO A/B، sparse fraction-free rank، border detection، باقي المراجع. لا ترقية للإنتاج أو تعديل قضايا الوكلاء.

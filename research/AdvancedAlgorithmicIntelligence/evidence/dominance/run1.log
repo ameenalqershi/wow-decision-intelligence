@@ -1,0 +1,4 @@
+mixed_grid_checks=54000; models=1200; targeted_checks=15; PASS
+rows=1000; vars=2; nnz=2000; removed=998; discover_ms=3.45; verify_ms=16.49
+rows=10000; vars=2; nnz=20000; removed=9998; discover_ms=116.09; verify_ms=29.08
+rows=100000; vars=2; nnz=200000; removed=99998; discover_ms=258.74; verify_ms=45.92
