@@ -1,0 +1,97 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "singleton",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o",
+      "item": "finished",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "h",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "make",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "-3"
+          },
+          {
+            "item": "finished",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "process": "1"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "h",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "line",
+        "unit": "h",
+        "day": "2026-12-01",
+        "limit": "8"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "impact",
+        "unit": "kg",
+        "source": "synthetic",
+        "rates": {
+          "buy": "2",
+          "make": "1"
+        },
+        "limit": "20"
+      }
+    ]
+  }
+}

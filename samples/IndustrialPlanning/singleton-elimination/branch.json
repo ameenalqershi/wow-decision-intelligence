@@ -1,0 +1,128 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "singleton",
+  "revisionId": "branch",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o",
+      "item": "finished",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6",
+      "revenuePerUnit": "10"
+    },
+    {
+      "id": "other",
+      "item": "other",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "h",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "make",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "-3"
+          },
+          {
+            "item": "finished",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "process": "1"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "h",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "pack",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "other",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "flows": [
+          {
+            "item": "other",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "line",
+        "unit": "h",
+        "day": "2026-12-01",
+        "limit": "8"
+      }
+    ]
+  }
+}

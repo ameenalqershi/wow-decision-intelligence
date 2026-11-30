@@ -37,6 +37,11 @@ public static partial class StudySolver
         }
         var reduction=FixedColumnReduction.Apply(m,token);
         m=reduction.Model;
+        SingletonElimination? singleton=null;
+        var direct = m.Variables.Length==0?null:IndependentOffers(m,token);
+        if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
+        singleton=SingletonElimination.Apply(reduction,token);
+        if(singleton is not null){reduction=singleton.Reduction;m=reduction.Model;}
         if(m.Variables.Length==0)
         {
             var ray=new Q[m.Rows.Length];
@@ -44,13 +49,13 @@ public static partial class StudySolver
             {
                 token.ThrowIfCancellationRequested();
                 var row=m.Rows[i];
-                if(row.Lower is {} lo&&lo>0){ray[i]=1;return Checked(null,ray,"fixed-columns");}
-                if(row.Upper is {} hi&&hi<0){ray[i]=-1;return Checked(null,ray,"fixed-columns");}
+                if(row.Lower is {} lo&&lo>0){ray[i]=1;return Checked(null,ray,singleton is null?"fixed-columns":"singleton-equality");}
+                if(row.Upper is {} hi&&hi<0){ray[i]=-1;return Checked(null,ray,singleton is null?"fixed-columns":"singleton-equality");}
             }
-            return Checked([],ray,"fixed-columns");
+            return Checked([],ray,singleton is null?"fixed-columns":"singleton-equality");
         }
-        var direct = IndependentOffers(m,token);
-        if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
+        direct = singleton is null?null:IndependentOffers(m,token);
+        if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"singleton-equality");
         var timer = Stopwatch.StartNew();
         double Remaining() => Math.Max(0,seconds - timer.Elapsed.TotalSeconds);
         StudyRun Unknown() => new("Unknown","sparse-lp-mip",null,null,[],reduction.Statistics);
@@ -63,6 +68,7 @@ public static partial class StudySolver
                 foreach(var (id,value) in reduction.Fixed)decisions.Add(id,value);
                 for (int j = 0; j < x.Length; j++) if (x[j] != 0) decisions.Add(m.Variables[j].Name,x[j]);
             }
+            if(singleton is not null)y=singleton.Lift(y,x is null);
             for (int i = 0; i < y.Length; i++) if (y[i] != 0) prices.Add(m.Rows[i].Name,y[i]);
             var evidence = StudyVerifier.Evidence(study,goal,x is null ? "infeasibility" : "plan",decisions,prices);
             var result = StudyVerifier.Verify(study,evidence,token);
@@ -70,7 +76,7 @@ public static partial class StudySolver
         }
         StudyRun? Branch(StudyRun? run)
         {
-            var proved=TryBranchProof(study,m,run,goal,Remaining(),token);
+            var proved=TryBranchProof(study,m,run,goal,Remaining(),token,singleton is null?null:singleton.Lift);
             return proved is null?null:proved with{Reduction=reduction.Statistics};
         }
         StudyRun Upgrade(StudyRun run) => enableBranchProof&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05

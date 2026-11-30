@@ -6,13 +6,17 @@ namespace WowDi.IndustrialPlanning;
 
 public static partial class StudySolver
 {
-    private static StudyRun? TryBranchProof(IndustrialStudy study,LinearModel source,StudyRun? incumbent,string goal,double seconds,CancellationToken ct)
+    private static StudyRun? TryBranchProof(IndustrialStudy study,LinearModel source,StudyRun? incumbent,string goal,double seconds,CancellationToken ct,Func<Q[],bool,Q[]>? lift=null)
     {
         if(seconds<=0||source.Variables.Length>512||source.Rows.Length>1024)return null;
         var sw=Stopwatch.StartNew();var nodes=new List<IndustrialBranchNode>();
         Q? objective=incumbent?.Result?.Objective;
         double Remaining()=>seconds-sw.Elapsed.TotalSeconds;
-        Dictionary<string,Q> Prices(Q[] y)=>source.Rows.Select((r,i)=>(r.Name,Y:y[i])).Where(p=>p.Y!=0).ToDictionary(p=>p.Name,p=>p.Y,StringComparer.Ordinal);
+        Dictionary<string,Q> Prices(Q[] y,bool exclusion=false)
+        {
+            var lifted=lift is null?y:lift(y,exclusion);
+            return source.Rows.Select((r,i)=>(r.Name,Y:lifted[i])).Where(p=>p.Y!=0).ToDictionary(p=>p.Name,p=>p.Y,StringComparer.Ordinal);
+        }
         void Visit(LinearModel m,int depth)
         {
             ct.ThrowIfCancellationRequested();
@@ -26,7 +30,7 @@ public static partial class StudySolver
                 using var phase=Open(elastic,false,Math.Min(2,Remaining()),ct);
                 foreach(var p in Proposals(elastic,phase,ct))
                     if(ExactLinear.Infeasible(relaxed,p.Y).Status==Verdict.ProvenInfeasible)
-                    {nodes.Add(new("infeasible",Multipliers:Prices(p.Y)));return;}
+                    {nodes.Add(new("infeasible",Multipliers:Prices(p.Y,true)));return;}
                 throw new NotSupportedException("Unproven infeasible leaf.");
             }
             (Q[] X,Q[] Y)? optimum=null;
