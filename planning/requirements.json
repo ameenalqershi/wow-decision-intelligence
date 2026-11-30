@@ -14850,7 +14850,7 @@
     "priority": "P1",
     "release": "Research",
     "component": "Research engineering",
-    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "implementation": "Bounded affine column substitution, primal/dual recovery, conservative integral projection; wider general qualification open",
     "verification": "Reproduce acceptance, independent review and merge before closure",
     "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
     "apiScope": "Research and CLI scope only unless separately approved",
@@ -14863,7 +14863,9 @@
     ],
     "fields": [],
     "apis": [],
-    "evidence": [],
+    "evidence": [
+      "research/IndustrialProductIntegration/affine-column-reduction/PROTOCOL.md"
+    ],
     "tests": [
       {
         "id": "TC-UADIER01-A",
@@ -14882,7 +14884,7 @@
           "TC-UADIER01-A"
         ],
         "coverage": "Partially Covered",
-        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+        "reason": "Qualified bounded exact affine profile; wider sparse and lattice scope remains open."
       }
     ]
   },
@@ -15648,7 +15650,7 @@
     "priority": "P1",
     "release": "Research",
     "component": "Research engineering",
-    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "implementation": "Merged in #276; qualified finite integer Pareto scope only",
     "verification": "Reproduce acceptance, independent review and merge before closure",
     "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
     "apiScope": "Research and CLI scope only unless separately approved",
@@ -15681,8 +15683,8 @@
         "tests": [
           "TC-UADIER20-A"
         ],
-        "coverage": "Partially Covered",
-        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+        "coverage": "Fully Covered",
+        "reason": "Bounded issue scope implemented and merged; broader continuous/mixed, hard worker and product integration separately tracked."
       }
     ]
   },

@@ -4,7 +4,7 @@ namespace WowDi.IndustrialPlanning;
 
 public static partial class StudySolver
 {
-    private static StudyRun? TryComponents(IndustrialStudy study,string goal,int seconds,CancellationToken ct)
+    private static StudyRun? TryComponents(IndustrialStudy study,string goal,int seconds,CancellationToken ct,bool enableAffineReduction)
     {
         var parts=StudyComponents.Discover(study.Data,ct);
         if(parts is null)return null;
@@ -17,7 +17,7 @@ public static partial class StudySolver
             ct.ThrowIfCancellationRequested();
             double remaining=seconds-timer.Elapsed.TotalSeconds;
             if(remaining<1)return Unknown();
-            var r=Solve(parts[i],goal,(int)Math.Floor(remaining),ct);
+            var r=Solve(parts[i],enableAffineReduction,goal,(int)Math.Floor(remaining),ct);
             if(r.Evidence is null)return Unknown();
             if(r.Status=="ProvenInfeasible")
             {

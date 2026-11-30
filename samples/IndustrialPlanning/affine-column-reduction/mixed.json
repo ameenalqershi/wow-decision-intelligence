@@ -1,0 +1,279 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "affine",
+  "revisionId": "mixed",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o0",
+      "item": "part0",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    },
+    {
+      "id": "o1",
+      "item": "part1",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    },
+    {
+      "id": "o2",
+      "item": "part2",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    },
+    {
+      "id": "o3",
+      "item": "part3",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": false,
+        "flows": [
+          {
+            "item": "part0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": false,
+        "flows": [
+          {
+            "item": "part1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": false,
+        "flows": [
+          {
+            "item": "part2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": false,
+        "flows": [
+          {
+            "item": "part3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "line",
+        "unit": "hour",
+        "day": "2026-12-01",
+        "limit": "8"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "impact",
+        "unit": "kg",
+        "source": "synthetic",
+        "limit": "30",
+        "rates": {
+          "pack0": "1",
+          "each0": "3",
+          "pack1": "1",
+          "each1": "3",
+          "pack2": "1",
+          "each2": "3",
+          "pack3": "1",
+          "each3": "3"
+        }
+      }
+    ]
+  }
+}
