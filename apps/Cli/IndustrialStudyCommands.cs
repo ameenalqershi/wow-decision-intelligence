@@ -184,7 +184,7 @@ internal static class IndustrialStudyCommands
                     }
                     var run = StudySolver.Solve(input,args.GetValue(goal)!,args.GetValue(seconds),token);
                     if (run.Evidence is not null) StudyWire.SaveNew(args.GetValue(evidence)!,StudyWire.Encode(run.Evidence),token);
-                    return Report(run.Status,new { run.Method, run.Result, run.Missing, input.SourceSha256 },
+                    return Report(run.Status,new { run.Method, run.Result, run.Missing, input.SourceSha256,run.Reduction },
                         run.Evidence is null ? (int)CliExitCode.Unsupported : 0);
                 }
                 catch (ContractException ex) { return Report("Rejected",new { reason=ex.Code },(int)CliExitCode.VerificationFailed); }

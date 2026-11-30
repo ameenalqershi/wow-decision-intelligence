@@ -5,7 +5,7 @@ using WowDi.Research.Sparse;
 
 namespace WowDi.IndustrialPlanning;
 
-public sealed record StudyRun(string Status, string Method, StudyVerdict? Result, StudyEvidence? Evidence, string[] Missing);
+public sealed record StudyRun(string Status, string Method, StudyVerdict? Result, StudyEvidence? Evidence, string[] Missing,StudyReduction? Reduction=null);
 
 public static partial class StudySolver
 {
@@ -35,24 +35,46 @@ public static partial class StudySolver
             try{return LinkedCapacitySolver.SolveCore(study,discovered,null,null,0,null,linked.Token).Run;}
             catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
         }
+        var reduction=FixedColumnReduction.Apply(m,token);
+        m=reduction.Model;
+        if(m.Variables.Length==0)
+        {
+            var ray=new Q[m.Rows.Length];
+            for(int i=0;i<m.Rows.Length;i++)
+            {
+                token.ThrowIfCancellationRequested();
+                var row=m.Rows[i];
+                if(row.Lower is {} lo&&lo>0){ray[i]=1;return Checked(null,ray,"fixed-columns");}
+                if(row.Upper is {} hi&&hi<0){ray[i]=-1;return Checked(null,ray,"fixed-columns");}
+            }
+            return Checked([],ray,"fixed-columns");
+        }
         var direct = IndependentOffers(m,token);
         if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
         var timer = Stopwatch.StartNew();
         double Remaining() => Math.Max(0,seconds - timer.Elapsed.TotalSeconds);
-        StudyRun Unknown() => new("Unknown","sparse-lp-mip",null,null,[]);
+        StudyRun Unknown() => new("Unknown","sparse-lp-mip",null,null,[],reduction.Statistics);
         StudyRun Checked(Q[]? x, Q[] y, string method)
         {
             var decisions = new Dictionary<string,Q>(StringComparer.Ordinal);
             var prices = new Dictionary<string,Q>(StringComparer.Ordinal);
             if (x is not null)
+            {
+                foreach(var (id,value) in reduction.Fixed)decisions.Add(id,value);
                 for (int j = 0; j < x.Length; j++) if (x[j] != 0) decisions.Add(m.Variables[j].Name,x[j]);
+            }
             for (int i = 0; i < y.Length; i++) if (y[i] != 0) prices.Add(m.Rows[i].Name,y[i]);
             var evidence = StudyVerifier.Evidence(study,goal,x is null ? "infeasibility" : "plan",decisions,prices);
             var result = StudyVerifier.Verify(study,evidence,token);
-            return new(result.Status,method,result,evidence,[]);
+            return new(result.Status,method,result,evidence,[],reduction.Statistics);
+        }
+        StudyRun? Branch(StudyRun? run)
+        {
+            var proved=TryBranchProof(study,m,run,goal,Remaining(),token);
+            return proved is null?null:proved with{Reduction=reduction.Statistics};
         }
         StudyRun Upgrade(StudyRun run) => enableBranchProof&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05
-            ?TryBranchProof(study,m,run,goal,Remaining(),token)??run:run;
+            ?Branch(run)??run:run;
         using var lp = Open(m,false,Remaining(),token);
         if (lp.GetModelStatus() == HighsModelStatus.kInfeasible)
         {
@@ -81,8 +103,8 @@ public static partial class StudySolver
         if (!m.Variables.Any(v => v.Integer) || Remaining() <= 0) return incumbent ?? Unknown();
         using var mip = Open(m,true,Remaining(),token);
         var proposal = mip.getSolution().colvalue;
-        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? (enableBranchProof&&minimize&&mip.GetModelStatus()==HighsModelStatus.kInfeasible&&IndustrialBranchVerifier.Admit(study.Data)?TryBranchProof(study,m,null,goal,Remaining(),token):null) ?? Unknown();
-        if(mip.GetModelStatus()==HighsModelStatus.kInfeasible&&incumbent is null&&enableBranchProof&&minimize&&IndustrialBranchVerifier.Admit(study.Data))return TryBranchProof(study,m,null,goal,Remaining(),token)??Unknown();
+        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? (enableBranchProof&&minimize&&mip.GetModelStatus()==HighsModelStatus.kInfeasible&&IndustrialBranchVerifier.Admit(study.Data)?Branch(null):null) ?? Unknown();
+        if(mip.GetModelStatus()==HighsModelStatus.kInfeasible&&incumbent is null&&enableBranchProof&&minimize&&IndustrialBranchVerifier.Admit(study.Data))return Branch(null)??Unknown();
         var candidate = proposal.Select(Approximate).ToArray();
         for (int j = 0; j < candidate.Length; j++)
             if (m.Variables[j].Integer) candidate[j] = Q.FromDouble(Math.Round(proposal[j]));
