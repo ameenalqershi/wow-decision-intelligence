@@ -11,11 +11,11 @@ public sealed record Job(string Id,string Family,string Skill,int Release,int Du
     string[] Predecessors,int Weight=1,string Kind="production");
 public sealed record MaintenancePolicy(string Id,string Machine,string Family,string Skill,int FirstDue,int IntervalSeconds,int DurationSeconds,int LeadSeconds,string Source,long Cost=0);
 public sealed record ScheduleSource(string Schema,string TenantId,string ModelId,string RevisionId,DateTimeOffset Origin,
-    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null,ConditionPolicy[]? ConditionPolicies=null);
+    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null,ConditionPolicy[]? ConditionPolicies=null,bool? Decompose=null);
 public sealed record Placement(string Job,string Machine,string Worker,int Start);
 public sealed record ScheduleProof(string Schema,string SourceSha256,string TenantId,string ModelId,string RevisionId,
     string Status,Placement[] Placements,long[]? Objective=null);
-public sealed record ScheduleVerdict(string Status,string[] Objectives,long[]? Objective,long[]? Bound,long CheckedAssignments,ConditionForecast[]? ConditionForecasts=null);
+public sealed record ScheduleVerdict(string Status,string[] Objectives,long[]? Objective,long[]? Bound,long CheckedAssignments,ConditionForecast[]? ConditionForecasts=null,int? ComponentCount=null);
 public sealed record ScheduleRun(string Status,ScheduleProof? Evidence,ScheduleVerdict? Verdict,long CandidateLeaves,string? Reason=null);
 
 public sealed class AdmittedSchedule
@@ -68,7 +68,8 @@ public sealed class AdmittedSchedule
             foreach(var w in windows!.OrderBy(w=>w?.Start))
             {Need(w is not null&&Tick(w.Start)&&Tick(w.End)&&w.Start<w.End&&w.Start>=end,"calendar interval");end=w!.End;}
         }
-        Need(m.Machines is {Length:>0 and <=16}&&m.Workers is {Length:>0 and <=32}&&m.Jobs is {Length:>0 and <=12}
+        int jobLimit=m.Decompose==true?128:12,machineLimit=m.Decompose==true?128:16,workerLimit=m.Decompose==true?128:32;
+        Need(m.Machines is {Length:>0}&&m.Machines.Length<=machineLimit&&m.Workers is {Length:>0}&&m.Workers.Length<=workerLimit&&m.Jobs is {Length:>0}&&m.Jobs.Length<=jobLimit
             &&m.Setups is {Length:<=4096}&&m.Objectives is {Length:>0 and <=5},"dimensions");
         var machines=new HashSet<string>(StringComparer.Ordinal);var workers=new HashSet<string>(StringComparer.Ordinal);
         var jobs=new HashSet<string>(StringComparer.Ordinal);var families=new HashSet<string>(StringComparer.Ordinal);
@@ -92,15 +93,22 @@ public sealed class AdmittedSchedule
         Need(m.Objectives.All(o=>o is "tardiness" or "setupSeconds" or "cash" or "emissions" or "qualityLoss")
             &&m.Objectives.Distinct().Count()==m.Objectives.Length,"objectives");
         // Bound the independent verifier before any search; count all raw grid assignments.
-        long product=1,total=0;bool empty=false;
-        foreach(var j in m.Jobs)
+        long total=0,replayTotal=0;
+        foreach(var part in ScheduleComponents.Partition(m))
         {
-            long choices=0;long eligible=m.Workers.Count(w=>w.Skills.Contains(j.Skill));
+        if(part.Jobs.Length>12)throw new NotSupportedException("Coupled component exceeds 12 jobs.");
+        long product=1;bool empty=false;
+        foreach(var j in part.Jobs)
+        {
+            long choices=0;long eligible=part.Workers.Count(w=>w.Skills.Contains(j.Skill));
             foreach(var a in j.Alternatives)if(j.Deadline-j.Release>=a.Seconds)choices+=eligible*((j.Deadline-j.Release-a.Seconds)/m.TickSeconds+1);
             total+=choices;
             if(total>MaxAssignments)throw new NotSupportedException("Schedule choice budget exceeds 250000.");
             if(choices==0){empty=true;continue;}
             if(!empty){if(product>MaxAssignments/choices)throw new NotSupportedException("Schedule Cartesian proof budget exceeds 250000 assignments.");product*=choices;}
+        }
+        replayTotal+=empty?0:product;
+        if(replayTotal>MaxAssignments)throw new NotSupportedException("Combined component replay budget exceeds 250000 assignments.");
         }
         return new(raw);
     }

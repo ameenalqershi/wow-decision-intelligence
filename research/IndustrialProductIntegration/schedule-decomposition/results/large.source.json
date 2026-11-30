@@ -1,0 +1,3606 @@
+{
+  "schema": "wowdi.precise-scheduling/1",
+  "tenantId": "demo",
+  "modelId": "cells",
+  "revisionId": "decomposed-64",
+  "origin": "2026-12-01T00:00:00Z",
+  "horizonSeconds": 3,
+  "tickSeconds": 1,
+  "currency": "USD",
+  "machines": [
+    {
+      "id": "M0",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M35",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M36",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M37",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M38",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M39",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M40",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M41",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M42",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M43",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M44",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M45",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M46",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M47",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M48",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M49",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M50",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M51",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M52",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M53",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M54",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M55",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M56",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M57",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M58",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M59",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M60",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M61",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M62",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "M63",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "W0",
+      "skills": [
+        "S0"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "skills": [
+        "S1"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "skills": [
+        "S2"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "skills": [
+        "S3"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "skills": [
+        "S4"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "skills": [
+        "S5"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "skills": [
+        "S6"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "skills": [
+        "S7"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W8",
+      "skills": [
+        "S8"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W9",
+      "skills": [
+        "S9"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "skills": [
+        "S10"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "skills": [
+        "S11"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "skills": [
+        "S12"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "skills": [
+        "S13"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "skills": [
+        "S14"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "skills": [
+        "S15"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "skills": [
+        "S16"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "skills": [
+        "S17"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "skills": [
+        "S18"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W19",
+      "skills": [
+        "S19"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W20",
+      "skills": [
+        "S20"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W21",
+      "skills": [
+        "S21"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W22",
+      "skills": [
+        "S22"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W23",
+      "skills": [
+        "S23"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W24",
+      "skills": [
+        "S24"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W25",
+      "skills": [
+        "S25"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W26",
+      "skills": [
+        "S26"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W27",
+      "skills": [
+        "S27"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W28",
+      "skills": [
+        "S28"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W29",
+      "skills": [
+        "S29"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W30",
+      "skills": [
+        "S30"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W31",
+      "skills": [
+        "S31"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W32",
+      "skills": [
+        "S32"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W33",
+      "skills": [
+        "S33"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W34",
+      "skills": [
+        "S34"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W35",
+      "skills": [
+        "S35"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W36",
+      "skills": [
+        "S36"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W37",
+      "skills": [
+        "S37"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W38",
+      "skills": [
+        "S38"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W39",
+      "skills": [
+        "S39"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W40",
+      "skills": [
+        "S40"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W41",
+      "skills": [
+        "S41"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W42",
+      "skills": [
+        "S42"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W43",
+      "skills": [
+        "S43"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W44",
+      "skills": [
+        "S44"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W45",
+      "skills": [
+        "S45"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W46",
+      "skills": [
+        "S46"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W47",
+      "skills": [
+        "S47"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W48",
+      "skills": [
+        "S48"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W49",
+      "skills": [
+        "S49"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W50",
+      "skills": [
+        "S50"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W51",
+      "skills": [
+        "S51"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W52",
+      "skills": [
+        "S52"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W53",
+      "skills": [
+        "S53"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W54",
+      "skills": [
+        "S54"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W55",
+      "skills": [
+        "S55"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W56",
+      "skills": [
+        "S56"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W57",
+      "skills": [
+        "S57"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W58",
+      "skills": [
+        "S58"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W59",
+      "skills": [
+        "S59"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W60",
+      "skills": [
+        "S60"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W61",
+      "skills": [
+        "S61"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W62",
+      "skills": [
+        "S62"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "W63",
+      "skills": [
+        "S63"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "setups": [],
+  "jobs": [
+    {
+      "id": "a0",
+      "family": "A",
+      "skill": "S0",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M0",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b0",
+      "family": "A",
+      "skill": "S0",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M0",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a0"
+      ]
+    },
+    {
+      "id": "a1",
+      "family": "A",
+      "skill": "S1",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M1",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b1",
+      "family": "A",
+      "skill": "S1",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M1",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a1"
+      ]
+    },
+    {
+      "id": "a2",
+      "family": "A",
+      "skill": "S2",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M2",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b2",
+      "family": "A",
+      "skill": "S2",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M2",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a3",
+      "family": "A",
+      "skill": "S3",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M3",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b3",
+      "family": "A",
+      "skill": "S3",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M3",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a4",
+      "family": "A",
+      "skill": "S4",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M4",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b4",
+      "family": "A",
+      "skill": "S4",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M4",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a4"
+      ]
+    },
+    {
+      "id": "a5",
+      "family": "A",
+      "skill": "S5",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M5",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b5",
+      "family": "A",
+      "skill": "S5",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M5",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a5"
+      ]
+    },
+    {
+      "id": "a6",
+      "family": "A",
+      "skill": "S6",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M6",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b6",
+      "family": "A",
+      "skill": "S6",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M6",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a6"
+      ]
+    },
+    {
+      "id": "a7",
+      "family": "A",
+      "skill": "S7",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M7",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b7",
+      "family": "A",
+      "skill": "S7",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M7",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a7"
+      ]
+    },
+    {
+      "id": "a8",
+      "family": "A",
+      "skill": "S8",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M8",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b8",
+      "family": "A",
+      "skill": "S8",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M8",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a8"
+      ]
+    },
+    {
+      "id": "a9",
+      "family": "A",
+      "skill": "S9",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M9",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b9",
+      "family": "A",
+      "skill": "S9",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M9",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a9"
+      ]
+    },
+    {
+      "id": "a10",
+      "family": "A",
+      "skill": "S10",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M10",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b10",
+      "family": "A",
+      "skill": "S10",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M10",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a10"
+      ]
+    },
+    {
+      "id": "a11",
+      "family": "A",
+      "skill": "S11",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M11",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b11",
+      "family": "A",
+      "skill": "S11",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M11",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a11"
+      ]
+    },
+    {
+      "id": "a12",
+      "family": "A",
+      "skill": "S12",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M12",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b12",
+      "family": "A",
+      "skill": "S12",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M12",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a12"
+      ]
+    },
+    {
+      "id": "a13",
+      "family": "A",
+      "skill": "S13",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M13",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b13",
+      "family": "A",
+      "skill": "S13",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M13",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a13"
+      ]
+    },
+    {
+      "id": "a14",
+      "family": "A",
+      "skill": "S14",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M14",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b14",
+      "family": "A",
+      "skill": "S14",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M14",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a14"
+      ]
+    },
+    {
+      "id": "a15",
+      "family": "A",
+      "skill": "S15",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M15",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b15",
+      "family": "A",
+      "skill": "S15",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M15",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a15"
+      ]
+    },
+    {
+      "id": "a16",
+      "family": "A",
+      "skill": "S16",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M16",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b16",
+      "family": "A",
+      "skill": "S16",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M16",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a16"
+      ]
+    },
+    {
+      "id": "a17",
+      "family": "A",
+      "skill": "S17",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M17",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b17",
+      "family": "A",
+      "skill": "S17",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M17",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a17"
+      ]
+    },
+    {
+      "id": "a18",
+      "family": "A",
+      "skill": "S18",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M18",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b18",
+      "family": "A",
+      "skill": "S18",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M18",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a18"
+      ]
+    },
+    {
+      "id": "a19",
+      "family": "A",
+      "skill": "S19",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M19",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b19",
+      "family": "A",
+      "skill": "S19",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M19",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a19"
+      ]
+    },
+    {
+      "id": "a20",
+      "family": "A",
+      "skill": "S20",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M20",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b20",
+      "family": "A",
+      "skill": "S20",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M20",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a20"
+      ]
+    },
+    {
+      "id": "a21",
+      "family": "A",
+      "skill": "S21",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M21",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b21",
+      "family": "A",
+      "skill": "S21",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M21",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a21"
+      ]
+    },
+    {
+      "id": "a22",
+      "family": "A",
+      "skill": "S22",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M22",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b22",
+      "family": "A",
+      "skill": "S22",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M22",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a22"
+      ]
+    },
+    {
+      "id": "a23",
+      "family": "A",
+      "skill": "S23",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M23",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b23",
+      "family": "A",
+      "skill": "S23",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M23",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a23"
+      ]
+    },
+    {
+      "id": "a24",
+      "family": "A",
+      "skill": "S24",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M24",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b24",
+      "family": "A",
+      "skill": "S24",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M24",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a24"
+      ]
+    },
+    {
+      "id": "a25",
+      "family": "A",
+      "skill": "S25",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M25",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b25",
+      "family": "A",
+      "skill": "S25",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M25",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a25"
+      ]
+    },
+    {
+      "id": "a26",
+      "family": "A",
+      "skill": "S26",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M26",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b26",
+      "family": "A",
+      "skill": "S26",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M26",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a26"
+      ]
+    },
+    {
+      "id": "a27",
+      "family": "A",
+      "skill": "S27",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M27",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b27",
+      "family": "A",
+      "skill": "S27",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M27",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a27"
+      ]
+    },
+    {
+      "id": "a28",
+      "family": "A",
+      "skill": "S28",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M28",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b28",
+      "family": "A",
+      "skill": "S28",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M28",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a28"
+      ]
+    },
+    {
+      "id": "a29",
+      "family": "A",
+      "skill": "S29",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M29",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b29",
+      "family": "A",
+      "skill": "S29",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M29",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a29"
+      ]
+    },
+    {
+      "id": "a30",
+      "family": "A",
+      "skill": "S30",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M30",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b30",
+      "family": "A",
+      "skill": "S30",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M30",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a30"
+      ]
+    },
+    {
+      "id": "a31",
+      "family": "A",
+      "skill": "S31",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M31",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b31",
+      "family": "A",
+      "skill": "S31",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M31",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a31"
+      ]
+    },
+    {
+      "id": "a32",
+      "family": "A",
+      "skill": "S32",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M32",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b32",
+      "family": "A",
+      "skill": "S32",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M32",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a32"
+      ]
+    },
+    {
+      "id": "a33",
+      "family": "A",
+      "skill": "S33",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M33",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b33",
+      "family": "A",
+      "skill": "S33",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M33",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a33"
+      ]
+    },
+    {
+      "id": "a34",
+      "family": "A",
+      "skill": "S34",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M34",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b34",
+      "family": "A",
+      "skill": "S34",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M34",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a34"
+      ]
+    },
+    {
+      "id": "a35",
+      "family": "A",
+      "skill": "S35",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M35",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b35",
+      "family": "A",
+      "skill": "S35",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M35",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a35"
+      ]
+    },
+    {
+      "id": "a36",
+      "family": "A",
+      "skill": "S36",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M36",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b36",
+      "family": "A",
+      "skill": "S36",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M36",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a36"
+      ]
+    },
+    {
+      "id": "a37",
+      "family": "A",
+      "skill": "S37",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M37",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b37",
+      "family": "A",
+      "skill": "S37",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M37",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a37"
+      ]
+    },
+    {
+      "id": "a38",
+      "family": "A",
+      "skill": "S38",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M38",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b38",
+      "family": "A",
+      "skill": "S38",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M38",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a38"
+      ]
+    },
+    {
+      "id": "a39",
+      "family": "A",
+      "skill": "S39",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M39",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b39",
+      "family": "A",
+      "skill": "S39",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M39",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a39"
+      ]
+    },
+    {
+      "id": "a40",
+      "family": "A",
+      "skill": "S40",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M40",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b40",
+      "family": "A",
+      "skill": "S40",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M40",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a40"
+      ]
+    },
+    {
+      "id": "a41",
+      "family": "A",
+      "skill": "S41",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M41",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b41",
+      "family": "A",
+      "skill": "S41",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M41",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a41"
+      ]
+    },
+    {
+      "id": "a42",
+      "family": "A",
+      "skill": "S42",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M42",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b42",
+      "family": "A",
+      "skill": "S42",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M42",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a42"
+      ]
+    },
+    {
+      "id": "a43",
+      "family": "A",
+      "skill": "S43",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M43",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b43",
+      "family": "A",
+      "skill": "S43",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M43",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a43"
+      ]
+    },
+    {
+      "id": "a44",
+      "family": "A",
+      "skill": "S44",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M44",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b44",
+      "family": "A",
+      "skill": "S44",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M44",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a44"
+      ]
+    },
+    {
+      "id": "a45",
+      "family": "A",
+      "skill": "S45",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M45",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b45",
+      "family": "A",
+      "skill": "S45",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M45",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a45"
+      ]
+    },
+    {
+      "id": "a46",
+      "family": "A",
+      "skill": "S46",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M46",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b46",
+      "family": "A",
+      "skill": "S46",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M46",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a46"
+      ]
+    },
+    {
+      "id": "a47",
+      "family": "A",
+      "skill": "S47",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M47",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b47",
+      "family": "A",
+      "skill": "S47",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M47",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a47"
+      ]
+    },
+    {
+      "id": "a48",
+      "family": "A",
+      "skill": "S48",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M48",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b48",
+      "family": "A",
+      "skill": "S48",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M48",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a48"
+      ]
+    },
+    {
+      "id": "a49",
+      "family": "A",
+      "skill": "S49",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M49",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b49",
+      "family": "A",
+      "skill": "S49",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M49",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a49"
+      ]
+    },
+    {
+      "id": "a50",
+      "family": "A",
+      "skill": "S50",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M50",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b50",
+      "family": "A",
+      "skill": "S50",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M50",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a50"
+      ]
+    },
+    {
+      "id": "a51",
+      "family": "A",
+      "skill": "S51",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M51",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b51",
+      "family": "A",
+      "skill": "S51",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M51",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a51"
+      ]
+    },
+    {
+      "id": "a52",
+      "family": "A",
+      "skill": "S52",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M52",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b52",
+      "family": "A",
+      "skill": "S52",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M52",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a52"
+      ]
+    },
+    {
+      "id": "a53",
+      "family": "A",
+      "skill": "S53",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M53",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b53",
+      "family": "A",
+      "skill": "S53",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M53",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a53"
+      ]
+    },
+    {
+      "id": "a54",
+      "family": "A",
+      "skill": "S54",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M54",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b54",
+      "family": "A",
+      "skill": "S54",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M54",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a54"
+      ]
+    },
+    {
+      "id": "a55",
+      "family": "A",
+      "skill": "S55",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M55",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b55",
+      "family": "A",
+      "skill": "S55",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M55",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a55"
+      ]
+    },
+    {
+      "id": "a56",
+      "family": "A",
+      "skill": "S56",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M56",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b56",
+      "family": "A",
+      "skill": "S56",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M56",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a56"
+      ]
+    },
+    {
+      "id": "a57",
+      "family": "A",
+      "skill": "S57",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M57",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b57",
+      "family": "A",
+      "skill": "S57",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M57",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a57"
+      ]
+    },
+    {
+      "id": "a58",
+      "family": "A",
+      "skill": "S58",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M58",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b58",
+      "family": "A",
+      "skill": "S58",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M58",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a58"
+      ]
+    },
+    {
+      "id": "a59",
+      "family": "A",
+      "skill": "S59",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M59",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b59",
+      "family": "A",
+      "skill": "S59",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M59",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a59"
+      ]
+    },
+    {
+      "id": "a60",
+      "family": "A",
+      "skill": "S60",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M60",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b60",
+      "family": "A",
+      "skill": "S60",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M60",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a60"
+      ]
+    },
+    {
+      "id": "a61",
+      "family": "A",
+      "skill": "S61",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M61",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b61",
+      "family": "A",
+      "skill": "S61",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M61",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a61"
+      ]
+    },
+    {
+      "id": "a62",
+      "family": "A",
+      "skill": "S62",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M62",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b62",
+      "family": "A",
+      "skill": "S62",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M62",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a62"
+      ]
+    },
+    {
+      "id": "a63",
+      "family": "A",
+      "skill": "S63",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M63",
+          "seconds": 1,
+          "cost": 2
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "b63",
+      "family": "A",
+      "skill": "S63",
+      "release": 0,
+      "due": 2,
+      "deadline": 3,
+      "alternatives": [
+        {
+          "machine": "M63",
+          "seconds": 1,
+          "cost": 3
+        }
+      ],
+      "predecessors": [
+        "a63"
+      ]
+    }
+  ],
+  "objectives": [
+    "tardiness",
+    "cash"
+  ],
+  "decompose": true
+}

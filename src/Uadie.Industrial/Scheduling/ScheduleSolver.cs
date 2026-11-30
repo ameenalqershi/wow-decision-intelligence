@@ -6,7 +6,22 @@ public static class ScheduleSolver
 {
     public static ScheduleRun Solve(AdmittedSchedule admitted,CancellationToken ct=default)
     {
-        var m=admitted.Source;var options=m.Jobs.Select(j=>
+        var m=admitted.Source;var placements=new List<Placement>();long[]? score=new long[m.Objectives.Length];long leaves=0;
+        foreach(var part in ScheduleComponents.Partition(m))
+        {
+            var local=SolvePart(part,ct);leaves+=local.Leaves;
+            if(local.Score is null){score=null;break;}
+            for(int i=0;i<score!.Length;i++)score[i]=checked(score[i]+local.Score[i]);
+            placements.AddRange(local.Best!);
+        }
+        var proof=new ScheduleProof("wowdi.precise-schedule-proof/1",admitted.Hash,m.TenantId,m.ModelId,m.RevisionId,
+            score is null?"ProvenInfeasible":"ProvenOptimal",score is null?[]:placements.OrderBy(x=>x.Job,StringComparer.Ordinal).ToArray(),score);
+        var verdict=ScheduleVerifier.Replay(admitted,proof,ct);
+        return new(verdict.Status,proof,verdict,leaves);
+    }
+    private static (Placement[]? Best,long[]? Score,long Leaves) SolvePart(ScheduleSource m,CancellationToken ct)
+    {
+        var options=m.Jobs.Select(j=>
             (from a in j.Alternatives from w in m.Workers where w.Skills.Contains(j.Skill)
              from k in Enumerable.Range(0,Math.Max(0,(j.Deadline-j.Release-a.Seconds)/m.TickSeconds+1))
              let t=j.Release+k*m.TickSeconds
@@ -52,10 +67,7 @@ public static class ScheduleSolver
             }
         }
         Search(0);
-        var proof=new ScheduleProof("wowdi.precise-schedule-proof/1",admitted.Hash,m.TenantId,m.ModelId,m.RevisionId,
-            best is null?"ProvenInfeasible":"ProvenOptimal",best??[],score);
-        var verdict=ScheduleVerifier.Replay(admitted,proof,ct);
-        return new(verdict.Status,proof,verdict,leaves);
+        return(best,score,leaves);
     }
     private sealed record Choice(Job J,Alternative A,Worker W,int Start){public int End=>Start+A.Seconds;}
 }

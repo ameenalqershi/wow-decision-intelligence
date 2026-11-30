@@ -21,20 +21,24 @@ public static class ScheduleVerifier
             if(incumbent is null||proof.Objective is null||!incumbent.SequenceEqual(proof.Objective))throw new StudyException("Invalid schedule witness.");
         }
         else if(proof.Placements.Length!=0||proof.Objective is not null)throw new StudyException("Invalid infeasibility witness.");
-        var chosen=new Placement[m.Jobs.Length];long checkedCount=0;long[]? best=null;
+        var parts=ScheduleComponents.Partition(m);ScheduleComponents.ValidatePartition(m,parts);
+        long checkedCount=0;long[]? best=new long[m.Objectives.Length];
+        foreach(var part in parts)
+        {
+        var chosen=new Placement[part.Jobs.Length];long[]? local=null;
         void Walk(int i)
         {
             ct.ThrowIfCancellationRequested();
             if(i==chosen.Length)
             {
                 if(++checkedCount>AdmittedSchedule.MaxAssignments)throw new NotSupportedException("Schedule replay budget.");
-                var score=Evaluate(m,chosen);
-                if(score is not null&&(best is null||Compare(score,best)<0))best=score;
+                var score=Evaluate(part,chosen);
+                if(score is not null&&(local is null||Compare(score,local)<0))local=score;
                 return;
             }
-            var j=m.Jobs[i];
+            var j=part.Jobs[i];
             foreach(var a in j.Alternatives)
-            foreach(var w in m.Workers)
+            foreach(var w in part.Workers)
             {
                 if(!w.Skills.Contains(j.Skill))continue;
                 for(int t=j.Release;t<=j.Deadline-a.Seconds;t+=m.TickSeconds)
@@ -42,8 +46,11 @@ public static class ScheduleVerifier
             }
         }
         Walk(0);
+        if(local is null)best=null;
+        else if(best is not null)for(int i=0;i<best.Length;i++)best[i]=checked(best[i]+local[i]);
+        }
         if(best is null?incumbent is not null:incumbent is null||!best.SequenceEqual(incumbent))throw new StudyException("Schedule optimum or infeasibility not independently established.");
-        return new(proof.Status,m.Objectives,best,best,checkedCount,forecasts.Length==0?null:forecasts);
+        return new(proof.Status,m.Objectives,best,best,checkedCount,forecasts.Length==0?null:forecasts,m.Decompose==true?parts.Length:null);
     }
     // Independent ordinal reconstruction of the calendar obligations. Check
     // every generated job against the original policy, not a producer claim.
