@@ -1,0 +1,174 @@
+{
+  "schema": "wowdi.industrial-erp/1",
+  "tenantId": "demo",
+  "modelId": "mapped-plant",
+  "revisionId": "r1",
+  "currency": "USD",
+  "traceLots": true,
+  "unitConversions": [
+    {
+      "item": "part",
+      "fromUnit": "carton",
+      "toUnit": "ea",
+      "factor": "12",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic packaging specification"
+    }
+  ],
+  "currencyConversions": [
+    {
+      "fromCurrency": "EUR",
+      "toCurrency": "USD",
+      "factor": "3/2",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic treasury register"
+    }
+  ],
+  "tables": [
+    {
+      "kind": "orders",
+      "file": "orders.csv",
+      "columns": {
+        "id": "طلب",
+        "item": "صنف",
+        "unit": "وحدة البيع",
+        "day": "DueDate",
+        "quantity": "Cases",
+        "lot": "FixedBatch"
+      }
+    },
+    {
+      "kind": "orderLots",
+      "file": "orderLots.csv",
+      "columns": {
+        "order": "Doc",
+        "lot": "ApprovedBatch"
+      }
+    },
+    {
+      "kind": "orderPrices",
+      "file": "orderPrices.csv",
+      "columns": {
+        "order": "Doc",
+        "unit": "PriceUnit",
+        "rate": "SellingPrice",
+        "currency": "CCY",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through",
+        "source": "Tariff"
+      }
+    },
+    {
+      "kind": "lots",
+      "file": "lots.csv",
+      "columns": {
+        "id": "Batch",
+        "item": "SKU",
+        "unit": "BaseUnit",
+        "availableFrom": "Cleared",
+        "expiresOn": "Expires"
+      }
+    },
+    {
+      "kind": "activities",
+      "file": "activities.csv",
+      "columns": {
+        "id": "Operation",
+        "kind": "Type",
+        "day": "PlannedDate",
+        "maximum": "MaxUnits"
+      }
+    },
+    {
+      "kind": "flows",
+      "file": "flows.csv",
+      "columns": {
+        "activity": "Operation",
+        "item": "SKU",
+        "unit": "BaseUnit",
+        "amount": "Receipt",
+        "day": "PostingDate",
+        "lot": "Batch"
+      }
+    },
+    {
+      "kind": "costs",
+      "file": "costs.csv",
+      "columns": {
+        "activity": "Operation",
+        "category": "Account",
+        "rate": "UnitCostUSD"
+      }
+    },
+    {
+      "kind": "metrics",
+      "file": "metrics.csv",
+      "columns": {
+        "id": "Measure",
+        "unit": "UOM",
+        "source": "FactorRegister",
+        "limit": "Limit"
+      }
+    },
+    {
+      "kind": "metricRates",
+      "file": "metricRates.csv",
+      "columns": {
+        "metric": "Measure",
+        "activity": "Operation",
+        "rate": "Factor",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      }
+    }
+  ],
+  "expectedFiles": [
+    {
+      "path": "activities.csv",
+      "sha256": "4a95da2fcd3e31f91aa85baa4acc3eb77232cde56330b33163d2dadf2d9382ab",
+      "bytes": 94
+    },
+    {
+      "path": "costs.csv",
+      "sha256": "c6e37be70fc6b37c510ee4fe3c986ab078348200271414e1a949f22c9581ab95",
+      "bytes": 54
+    },
+    {
+      "path": "flows.csv",
+      "sha256": "ae34076b21fc24ad4950c1a0c3aebccb64ce1b0023bf6ed9ddddba3f43809ccd",
+      "bytes": 107
+    },
+    {
+      "path": "lots.csv",
+      "sha256": "fbd9d76bc31788bbe736991466f758ab20d9bdcfcc3542e745868fe7453e5634",
+      "bytes": 99
+    },
+    {
+      "path": "metricRates.csv",
+      "sha256": "425031e23fad8988b3d848d2d2ea4e0303801c4e840bff97506dd88a313e791a",
+      "bytes": 244
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "c5473308dc0d6cd7f9254306d642734457f25d1a50c4ded243594879cd1ceada",
+      "bytes": 135
+    },
+    {
+      "path": "orderLots.csv",
+      "sha256": "26632bcac48a4bb903ee2bec3a498163c9687f231d1da92376d7b5e1fb0021a3",
+      "bytes": 34
+    },
+    {
+      "path": "orderPrices.csv",
+      "sha256": "338cbafc5dd394d5f0cd5c1a7ca76425cc925a6f486db8ea205e703b82db79cf",
+      "bytes": 255
+    },
+    {
+      "path": "orders.csv",
+      "sha256": "cbe08339e6985cbfa7721c37f34939e8e88eca7d70aec4abc8e506144397d600",
+      "bytes": 122
+    }
+  ]
+}

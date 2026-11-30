@@ -593,7 +593,10 @@
       ],
       "properties": {
         "importer": {
-          "const": "wowdi.industrial-erp/import-2"
+          "enum": [
+            "wowdi.industrial-erp/import-2",
+            "wowdi.industrial-erp/import-3"
+          ]
         },
         "manifestSha256": {
           "type": "string",
@@ -620,8 +623,30 @@
           "items": {
             "$ref": "#/$defs/currencyConversion"
           }
+        },
+        "rateSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/erpRateSource"
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "rateSources"
+            ]
+          },
+          "then": {
+            "properties": {
+              "importer": {
+                "const": "wowdi.industrial-erp/import-3"
+              }
+            }
+          }
+        }
+      ]
     },
     "scenarioOrigin": {
       "type": "object",
@@ -709,6 +734,94 @@
           ]
         }
       }
+    },
+    "erpRateSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "owner",
+        "cell",
+        "effectiveFrom",
+        "source"
+      ],
+      "properties": {
+        "table": {
+          "enum": [
+            "orderPrices",
+            "metricRates"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "activity": {
+          "$ref": "#/$defs/id"
+        },
+        "cell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "record"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "record": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "sheet": {
+              "type": "string",
+              "minLength": 1
+            },
+            "column": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveThrough": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "table": {
+                "const": "metricRates"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "activity"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "activity"
+              ]
+            }
+          }
+        }
+      ]
     }
   },
   "not": {

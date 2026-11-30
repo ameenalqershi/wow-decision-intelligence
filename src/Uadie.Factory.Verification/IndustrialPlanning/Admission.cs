@@ -19,24 +19,8 @@ internal static class Admission
         Id(data.TenantId, "tenantId"); Id(data.ModelId, "modelId"); Id(data.RevisionId, "revisionId");
         if (data.Currency is not null)
             Require(data.Currency.Length == 3 && data.Currency.All(c => c is >= 'A' and <= 'Z'), "Expected a three-letter currency code.");
-        bool Digest(string? value) => value is { Length:64 } && value.All(char.IsAsciiHexDigitLower);
         Require(data.ErpOrigin is null || data.ScenarioOrigin is null,"Ambiguous source lineage.");
-        if (data.ErpOrigin is {} erp)
-        {
-            Require(erp.Importer == "wowdi.industrial-erp/import-2" && Digest(erp.ManifestSha256) &&
-                erp.Files is { Length: > 0 and <= 4096 },"Invalid ERP lineage.");
-            ValidateConversions(erp.UnitConversions,erp.CurrencyConversions,data.Currency);
-            var paths = new HashSet<string>(StringComparer.Ordinal);
-            long bytes=0;
-            foreach(var f in erp.Files)
-            {
-                Require(f is not null && !string.IsNullOrWhiteSpace(f.Path) && f.Path.Length <= 1024 &&
-                    !Path.IsPathRooted(f.Path) && !f.Path.Contains('\\') && !f.Path.Any(char.IsControl) &&
-                    f.Path.Split('/').All(p=>p is not ("" or "." or "..")) && paths.Add(f.Path) &&
-                    Digest(f.Sha256) && f.Bytes >= 0 && f.Bytes <= StudyWire.MaximumBytes - bytes,"Invalid ERP file identity.");
-                bytes+=f!.Bytes;
-            }
-        }
+        if (data.ErpOrigin is {} erp) ValidateErpOrigin(erp, data.Currency, "wowdi.industrial-erp/import-2", "wowdi.industrial-erp/import-3");
         if(data.ScenarioOrigin is {} scenario)
             Require(Digest(scenario.BaseSha256)&&Digest(scenario.PatchSemanticSha256),"Invalid scenario lineage.");
         Require(data.Orders is { Length: > 0 }, "At least one order is required.");
@@ -168,6 +152,37 @@ internal static class Admission
         return new(planNeeds.Count == 0, planNeeds.Count == 0 && costNeeds.Count == 0,
             planNeeds.Distinct().ToArray(), planNeeds.Concat(costNeeds).Distinct().ToArray(), totals,
             data.Orders.Length, plan?.Activities.Length ?? 0, days.Count);
+    }
+
+    private static bool Digest(string? value) => value is { Length:64 } && value.All(char.IsAsciiHexDigitLower);
+
+    internal static void ValidateErpOrigin(ErpOrigin erp, string? currency, params string[] importers)
+    {
+        Require(importers.Contains(erp.Importer, StringComparer.Ordinal) && Digest(erp.ManifestSha256) &&
+            erp.Files is { Length: > 0 and <= 4096 },"Invalid ERP lineage.");
+        ValidateConversions(erp.UnitConversions,erp.CurrencyConversions,currency);
+        var paths = new HashSet<string>(StringComparer.Ordinal);
+        long bytes=0;
+        foreach(var f in erp.Files)
+        {
+            Require(f is not null && !string.IsNullOrWhiteSpace(f.Path) && f.Path.Length <= 1024 &&
+                !Path.IsPathRooted(f.Path) && !f.Path.Contains('\\') && !f.Path.Any(char.IsControl) &&
+                f.Path.Split('/').All(p=>p is not ("" or "." or "..")) && paths.Add(f.Path) &&
+                Digest(f.Sha256) && f.Bytes >= 0 && f.Bytes <= StudyWire.MaximumBytes - bytes,"Invalid ERP file identity.");
+            bytes+=f!.Bytes;
+        }
+        if (erp.RateSources is not {} rates) return;
+        Require(erp.Importer == "wowdi.industrial-erp/import-3", "Unsupported ERP field lineage.");
+        var owners = new HashSet<(string Table,string Owner,string? Activity)>();
+        foreach (var rate in rates)
+        {
+            Require(rate is not null && rate.Cell is not null && paths.Contains(rate.Cell.File) && rate.Cell.Record >= 2 &&
+                (rate.Table == "orderPrices" && rate.Activity is null || rate.Table == "metricRates" && rate.Activity is not null) &&
+                owners.Add((rate.Table,rate.Owner,rate.Activity)) && (rate.EffectiveThrough is null || rate.EffectiveFrom <= rate.EffectiveThrough) &&
+                !string.IsNullOrWhiteSpace(rate.Source) && rate.Source.Length <= 512 && !rate.Source.Any(char.IsControl), "Invalid ERP rate lineage.");
+            Id(rate!.Owner,"rate owner");
+            if (rate.Activity is {} activity) Id(activity,"rate activity");
+        }
     }
 
     internal static void ValidateConversions(UnitConversion[]? units,CurrencyConversion[]? currencies,string? targetCurrency)

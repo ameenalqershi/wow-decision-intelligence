@@ -1,0 +1,3 @@
+Measure,UOM,FactorRegister,Limit
+emissions,kgCO2e,synthetic emissions register,72
+quality-loss,defect-eq,synthetic quality register,22

@@ -1,0 +1,6 @@
+Measure,Operation,Factor,From,Through
+emissions,buy-A,9,2026-11-01,2026-11-30
+emissions,buy-A,3,2026-12-01,2026-12-31
+emissions,buy-B,1,2026-12-01,2026-12-31
+quality-loss,buy-A,0,2026-12-01,2026-12-31
+quality-loss,buy-B,1,2026-12-01,2026-12-31

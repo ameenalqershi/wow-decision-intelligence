@@ -26,8 +26,11 @@ public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacitie
 public sealed record ErpFileIdentity(string Path, string Sha256, long Bytes);
 public sealed record UnitConversion(string Item,string FromUnit,string ToUnit,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
 public sealed record CurrencyConversion(string FromCurrency,string ToCurrency,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
+public sealed record ErpCellSource(string File, long Record, string? Sheet = null, string? Column = null);
+public sealed record ErpRateSource(string Table, string Owner, ErpCellSource Cell, DateOnly EffectiveFrom, string Source,
+    string? Activity = null, DateOnly? EffectiveThrough = null);
 public sealed record ErpOrigin(string Importer, string ManifestSha256, ErpFileIdentity[] Files,
-    UnitConversion[]? UnitConversions=null,CurrencyConversion[]? CurrencyConversions=null);
+    UnitConversion[]? UnitConversions=null,CurrencyConversion[]? CurrencyConversions=null,ErpRateSource[]? RateSources=null);
 public sealed record ScenarioOrigin(string BaseSha256, string PatchSemanticSha256);
 public sealed record StudyData(string Schema, string TenantId, string ModelId, string RevisionId,
     Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null, MaterialLot[]? Lots=null,bool? TraceLots=null);
