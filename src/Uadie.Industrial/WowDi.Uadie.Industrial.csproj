@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Uadie.Factory.Verification/WowDi.Uadie.Factory.Verification.csproj" />
+    <ProjectReference Include="../Runtime.Governance/WowDi.Runtime.Governance.csproj" />
     <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
     <PackageReference Include="Highs.Native" Version="1.16.0" />
     <Compile Include="../../research/IndustrialGeneralMath/proposal/BasisRecovery.cs" Link="Solve/BasisRecovery.cs" />

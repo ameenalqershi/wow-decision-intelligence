@@ -558,6 +558,7 @@
         "dependencies": {
           "DocumentFormat.OpenXml": "[3.3.0, )",
           "Highs.Native": "[1.16.0, )",
+          "WowDi.Runtime.Governance": "[1.0.0, )",
           "WowDi.Uadie.Factory.Verification": "[1.0.0, )"
         }
       },

@@ -2,6 +2,32 @@
   "version": 1,
   "dependencies": {
     "net10.0": {
+      "DocumentFormat.OpenXml": {
+        "type": "Transitive",
+        "resolved": "3.3.0",
+        "contentHash": "JogRPJNiE6kKvbuCqVRX691pPWeGMqdQgjrUwRYkdpfkMmtElfqAgcRR73geYj7OtBeEpstldZXXzJw27LUI9w==",
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.3.0"
+        }
+      },
+      "DocumentFormat.OpenXml.Framework": {
+        "type": "Transitive",
+        "resolved": "3.3.0",
+        "contentHash": "R5CLzEoeyr7XDB7g3NTxRobcU19agaxVAhGZm+fZUShJGiU4bw8oUgnA2BNFepigJckfFMayOBMAbV3kDXNInA==",
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        }
+      },
+      "Highs.Native": {
+        "type": "Transitive",
+        "resolved": "1.16.0",
+        "contentHash": "rnomEdJ0cQ2C3NofiBFffa8io53Zauh8wHfH77se6JJWOhe5iC3NTNlhxHGGeXF8SYCp2GoUwtLN59ulMiqf3Q=="
+      },
+      "System.IO.Packaging": {
+        "type": "Transitive",
+        "resolved": "8.0.1",
+        "contentHash": "KYkIOAvPexQOLDxPO2g0BVoWInnQhPpkFzRqvNrNrMhVT6kqhVr0zEb6KCHlptLFukxnZrjuMVAnxK7pOGUYrw=="
+      },
       "wowdi.contracts": {
         "type": "Project"
       },
@@ -66,6 +92,15 @@
         "type": "Project",
         "dependencies": {
           "WowDi.Verification.Independent": "[1.0.0, )"
+        }
+      },
+      "wowdi.uadie.industrial": {
+        "type": "Project",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "[3.3.0, )",
+          "Highs.Native": "[1.16.0, )",
+          "WowDi.Runtime.Governance": "[1.0.0, )",
+          "WowDi.Uadie.Factory.Verification": "[1.0.0, )"
         }
       },
       "wowdi.udir": {

@@ -4,6 +4,10 @@ using System.Text.Json;
 using WowDi.IndustrialPlanning;
 using WowDi.Verification.Evidence;
 using WowDi.Contracts;
+using WowDi.Runtime.Governance;
+using WowDi.Solver.Contracts;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace WowDi.Cli;
 
@@ -53,6 +57,15 @@ internal static class IndustrialStudyCommands
             }
             if (evidence.Required) command.Options.Add(evidence);
             if (name is "solve" or "solve-erp") { command.Options.Add(goal); command.Options.Add(seconds); }
+            var governed=new Option<bool>("--governed"){Description="Use isolated solve and independent verification workers."};
+            var memory=new Option<int>("--memory-limit"){DefaultValueFactory=_=>256,Description="Governed worker memory in MiB (64–768)."};
+            var trustedTenant=new Option<string?>("--trusted-tenant"){Description="Trusted local tenant for governed execution."};
+            var governedRun=new Option<string?>("--execution-id"){Description="Explicit local execution identity."};
+            if(name is "solve" or "solve-erp" or "verify" or "verify-erp")
+            {
+                command.Options.Add(governed);command.Options.Add(memory);command.Options.Add(trustedTenant);command.Options.Add(governedRun);
+                if(name is "verify" or "verify-erp")command.Options.Add(seconds);
+            }
             if (name == "compare") { command.Options.Add(revised); command.Options.Add(revisedEvidence); }
             if (name is "import-csv" or "import-erp" or "scenario") command.Options.Add(destination);
             if (name == "scenario") command.Options.Add(changes);
@@ -81,6 +94,26 @@ internal static class IndustrialStudyCommands
                     }
                     bool isErp=name is "solve-erp" or "verify-erp" || (name is "archive" or "replay" && args.GetValue(erp));
                     byte[] original=isErp?ErpImport.Import(path,token):StudyWire.ReadFile(path);
+                    if((name is "solve" or "solve-erp" or "verify" or "verify-erp") && args.GetValue(governed))
+                    {
+                        var t=args.GetValue(trustedTenant);var id=args.GetValue(governedRun);
+                        if(string.IsNullOrWhiteSpace(t)||string.IsNullOrWhiteSpace(id))throw new StudyException("Governed execution requires --trusted-tenant and --execution-id.");
+                        using var host=CliApplication.CreateHost();var config=host.Services.GetRequiredService<IConfiguration>();
+                        string Get(string key)=>config[key]??"";
+                        var deployment=new IndustrialDeployment(string.Equals(Get("UADIE_ENABLED"),"true",StringComparison.OrdinalIgnoreCase),
+                            Get("UADIE_DOTNET"),Get("UADIE_BOOTSTRAP"),Get("UADIE_WORKER"),Get("UADIE_CGROUP"));
+                        var budget=new WorkerBudget(1,(long)args.GetValue(memory)*1024*1024,TimeSpan.FromSeconds(args.GetValue(seconds)));
+                        return RunGoverned();
+                        async Task<int> RunGoverned()
+                        {
+                            var result=await new GovernedStudy(deployment).ExecuteAsync(original,args.GetValue(evidence)!,t,id,
+                                name is "verify" or "verify-erp"?"min-cost":args.GetValue(goal)!,budget,name is "verify" or "verify-erp",token);
+                            return await Report(result.Status,result,result.Termination==Termination.Cancelled?(int)CliExitCode.Cancelled:
+                                result.Termination!=Termination.Completed?(int)CliExitCode.InfrastructureFailure:
+                                result.Status=="Rejected"?(int)(name is "verify" or "verify-erp"?CliExitCode.VerificationFailed:CliExitCode.Usage):
+                                result.Status is "ProvenOptimal" or "ProvenInfeasible" or "CertifiedGap" or "VerifiedFeasible"?0:(int)CliExitCode.Unsupported);
+                        }
+                    }
                     var input=IndustrialStudy.Read(original);
                     if(name is "archive" or "replay")
                     {

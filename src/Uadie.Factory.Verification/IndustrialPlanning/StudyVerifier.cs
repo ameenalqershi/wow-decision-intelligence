@@ -4,8 +4,8 @@ namespace WowDi.IndustrialPlanning;
 
 public sealed record StudyEvidence(string Schema, string SourceSha256, string TenantId, string ModelId,
     string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers);
-public sealed record StudyVerdict(string Status, Q? Objective, Q? LowerBound, Q? AbsoluteGap,
-    Dictionary<string,Q>? SpendByCategory, Dictionary<string,Q>? ResourceUse, Dictionary<string,Q>? Delivered,
+public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
+    Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
     Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null);
 
 public static class StudyVerifier

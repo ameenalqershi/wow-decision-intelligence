@@ -4,6 +4,7 @@ using WowDi.Runtime.Governance;
 using WowDi.Uadie.Factory.Adapter;
 using WowDi.Uadie.Factory.Verification;
 using WowDi.Verification.Bounds;
+if(args.Length>0&&args[0].StartsWith("industrial-",StringComparison.Ordinal))return IndustrialWorker.Run(args);
 FactoryWorkerReply reply;
 try
 {

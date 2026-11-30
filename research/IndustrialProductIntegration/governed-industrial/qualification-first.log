@@ -1,0 +1,15 @@
+[eval]:1
+let f=require("fs"),x=JSON.parse(JSON.parse(f.readFileSync(process.argv[1])).payload.fields.details);for(let i=2;i<process.argv.length;i+=2)if(String(x[process.argv[i]])!==process.argv[i+1])throw Error(process.argv[i]+": "+x[process.argv[i]]);console.log(JSON.stringify({case:process.argv[1],status:x.status,termination:x.termination,elapsedMs:x.elapsedMs,peak:x.workerPeakBytes,proofBytes:x.proofBytes,workers:x.workersStarted,result:x.result?.objective,margin:x.result?.contradictionMargin}))
+                                                                                                                                                                                              ^
+
+Error: status: undefined
+    at [eval]:1:197
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.23.4

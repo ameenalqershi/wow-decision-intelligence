@@ -1,0 +1,22 @@
+  Determining projects to restore...
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Solver.Contracts/WowDi.Solver.Contracts.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Runtime.Governance/WowDi.Runtime.Governance.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/WowDi.Uadie.Factory.Verification.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Solver.Planning/WowDi.Solver.Planning.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Adapter/WowDi.Uadie.Factory.Adapter.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Runtime/WowDi.Uadie.Factory.Runtime.csproj (in 343 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Contracts/WowDi.Contracts.csproj (in 9 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/WowDi.DecisionGraph.csproj (in 12 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Verification.Independent/WowDi.Verification.Independent.csproj (in 10 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Dml.Syntax/WowDi.Dml.Syntax.csproj (in 5 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Manufacturing.Data/WowDi.Manufacturing.Data.csproj (in 5 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Udir/WowDi.Udir.csproj (in 4 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Verification.Bounds/WowDi.Verification.Bounds.csproj (in 7 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Dml.Semantics/WowDi.Dml.Semantics.csproj (in 5 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Dml.Lowering/WowDi.Dml.Lowering.csproj (in 7 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Dml.Binding/WowDi.Dml.Binding.csproj (in 4 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/WowDi.ModelRegistry.csproj (in 107 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/WowDi.Uadie.Industrial.csproj (in 78 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/WowDi.Verification.Evidence.csproj (in 124 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/apps/Cli/WowDi.Cli.csproj (in 151 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/tests/Cli/WowDi.Cli.Tests.csproj (in 164 ms).

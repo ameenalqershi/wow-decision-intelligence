@@ -39,6 +39,12 @@
           "WowDi.Udir": "[1.0.0, )"
         }
       },
+      "wowdi.runtime.governance": {
+        "type": "Project",
+        "dependencies": {
+          "WowDi.Solver.Contracts": "[1.0.0, )"
+        }
+      },
       "wowdi.solver.contracts": {
         "type": "Project",
         "dependencies": {

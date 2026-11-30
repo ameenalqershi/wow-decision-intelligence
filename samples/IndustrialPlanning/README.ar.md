@@ -92,3 +92,15 @@ dotnet "$cli" study replay mapping.json --erp --database industrial.sqlite --ten
 يحفظ مخزن الأدلة المحلي ملف الدراسة الموحّد والشهادة والنتيجة المعاد حسابها في ملف SQLite خاص بملف S10 الصناعي. عند إعادة الفتح يجب تزويد البرنامج بالمصدر نفسه؛ وللدراسة المشتقة يجب تزويده أيضاً بملفي `--baseline` و`--patch`، و`--baseline-erp` إذا كان خط الأساس مستورداً. لا يدعم الإصدار الحالي سلسلة سيناريوهات متداخلة. معرّف التشغيل هنا معرّف الأرشفة المعطى من المضيف، وليس توقيعاً رقمياً لعملية المحلل. لا تخزّن ملفات ERP الحقيقية في Git.
 
 يعرض `study report SOURCE --evidence PROOF` الكميات المؤكدة للأنشطة والتدفقات والموارد والأوامر والميزانيات، ويعرض المصروف النقدي والغرامة والفجوة كلّاً على حدة. تقرير التعذّر يعرض المضاعفات وهامش التناقض ولا يختلق خطة. المسار الصناعي المحلي منفصل عن UDIR العام وخدمة Jobs؛ لا يدّعي هذا التحديث تأهيل الخادم أو ربطه بجدولة الدقائق.
+
+## التنفيذ المعزول الاختياري (Linux)
+يمكن تشغيل الحل وإعادة التحقق في عاملين منفصلين تحت WorkerGovernor باستعمال
+`--governed --trusted-tenant demo --execution-id run1 --memory-limit 256 --seconds 30`.
+يتطلب ذلك إعداد مسارات العامل والـbootstrap ونطاق cgroup المفوض من المضيف، وتفعيل UADIE. لا تُقبل شهادة الحل إلا بعد إعادة التحقق وتنظيف نطاق العمليات، ويُرفض المسار إذا كان غير مفعّل أو غير متاح دون رجوع صامت. مثال:
+
+```bash
+dotnet "$cli" study solve "$sample/factory.json" --evidence governed.proof.json --governed --trusted-tenant demo --execution-id run1 --memory-limit 256 --seconds 30
+dotnet "$cli" study verify "$sample/factory.json" --evidence governed.proof.json --governed --trusted-tenant demo --execution-id replay1 --memory-limit 256 --seconds 30
+```
+
+يحدّد الخيار ميزانية الحل والتحقق، وليس استيراد ملفات ERP أو أرشفة SQLite بالكامل. هوية التنفيذ محلية وليست تفويض شبكة. عند الإلغاء أو نفاد الميزانية قبل التحقق الكامل تكون النتيجة Unknown دون حفظ دليل غير متحقق. نتائج التأهيل وأمر إعداد بيئة الاختبار في `research/IndustrialProductIntegration/governed-industrial/PROTOCOL.md`.
