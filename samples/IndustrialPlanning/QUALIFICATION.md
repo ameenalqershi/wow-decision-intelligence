@@ -38,3 +38,14 @@ dotnet test tests/Cli/WowDi.Cli.Tests.csproj --no-restore -c Release --logger 'c
 ```
 
 For individual revisions, apply a patch in [scenarios](scenarios), solve, then replay the saved evidence using the commands in the [guide](README.ar.md). The tests also cover an integer plan with objective 4 and certified relaxation bound 1.5, tampered evidence, stale scenario binding, wrong material units, order-only input, exact workbook decimals and the 1900/1904 Excel calendars. Operational validation against historical customer ERP and actual dispatches remains open.
+
+## Source binding and three-level ERP continuation
+Baseline 902f2e4 independently restored with locked dependencies and 59/59 CLI tests. Final 68/68 CLI plus 13/13 existing evidence tests. Both four-sheet XLSX calendars verified. Exact dated conversion fixture: 2 cartons * 12 ea/carton = 24 ea; EUR1 * USD1.5/EUR per activity, objective USD36, proven. Missing rates cause NeedsData, duplicate/missing keys and stale ERP evidence are refused. All 11 published changes plus the baseline and the added shared crew interaction were independently replayed: 12 optimal, 1 infeasible. New-line+short-shift objective1114, cash526, penalty588, crew30, standard delivery4. Combined outage contradiction margin13; no feasible plan published. No real customer data.
+
+| Simulation | Orders | Activities | Import wall/RSS KiB | Solve+save wall/RSS KiB | Independent replay wall/RSS KiB | Evidence bytes | Exact objective |
+|---|---:|---:|---|---|---|---:|---:|
+| Independent annual CSV, 8 SKUs/2 sites | 5840 | 17520 | 1.92s / 140864 | 1.21s / 114504 | 0.99s / 100972 | 574894 | 759200 |
+| Shared daily factory capacity, 2 SKUs/2 sites | 1460 | 2920 | 0.84s / 88420 | 0.66s / 84624 | 0.57s / 74648 | 208150 | 1022000 |
+| Small integer gap fixture | 1 | 2 | JSON | 0.44s / 62532 | 0.35s / 56616 | 331 | 4 (bound 1.5) |
+
+Measurements are separate processes, offline Linux, one CPU quota, 1400MiB outer scope, include CLI startup and admission. Both annual objectives equal independent exact lower bounds and closed-form oracles. The integer fixture is CertifiedGap (absolute 2.5), not a proof of optimality. Local industrial S10 archive/reopen with the original coupled annual ERP source: 1.29s / 111680KiB and 1.15s / 106416KiB, same evidence identity. No UDIR/Service/Jobs or production governance claim. See research/IndustrialProductIntegration/industrial-source-qualification for reproducible scripts and full synthetic scenario reports.

@@ -74,7 +74,7 @@ public static class StudyScenarios
             }
         }
         var plan = data.Planning is null ? null : new ProductionPlan(activities.Values.ToArray(),capacities.Values.ToArray(),budgets.Values.ToArray());
-        var next = data with { RevisionId=patch.RevisionId, Orders=orders.Values.ToArray(), Planning=plan };
+        var next = data with { RevisionId=patch.RevisionId, Orders=orders.Values.ToArray(), Planning=plan, ErpOrigin=null, ScenarioOrigin=new(baseline.SourceSha256,StudyWire.Hash(StudyWire.Encode(patch))) };
         Admission.Check(next);
         var bytes = StudyWire.Encode(next);
         Admission.Require(bytes.Length <= StudyWire.MaximumBytes,"Revised source exceeds 128 MiB.");

@@ -5,7 +5,8 @@ namespace WowDi.IndustrialPlanning;
 public sealed record StudyEvidence(string Schema, string SourceSha256, string TenantId, string ModelId,
     string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers);
 public sealed record StudyVerdict(string Status, Q? Objective, Q? LowerBound, Q? AbsoluteGap,
-    Dictionary<string,Q>? SpendByCategory, Dictionary<string,Q>? ResourceUse, Dictionary<string,Q>? Delivered);
+    Dictionary<string,Q>? SpendByCategory, Dictionary<string,Q>? ResourceUse, Dictionary<string,Q>? Delivered,
+    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null);
 
 public static class StudyVerifier
 {
@@ -133,16 +134,19 @@ public static class StudyVerifier
         if (exclusion)
         {
             Admission.Require(lower > 0, "Infeasibility witness does not establish a contradiction.");
-            return new("ProvenInfeasible",null,null,null,null,null,null);
+            return new("ProvenInfeasible",null,null,null,null,null,null,ContradictionMargin:lower);
         }
         foreach (var (row,value) in need)
             Admission.Require(net.GetValueOrDefault(row) == value, "Unbalanced order material: " + row);
         foreach (var (row,value) in net)
             Admission.Require(value == need.GetValueOrDefault(row), "Unbalanced material: " + row);
+        Q penalties=spend.GetValueOrDefault("shortfall");
+        // Reserve shortfall for order penalties; real activity expenses cannot use that category.
         if (!minimize)
-            return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered);
+            return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered,
+                study.Readiness.CanOptimizeCost ? total-penalties : null,penalties);
         Admission.Require(lower <= total, "Bound exceeds verified expenditure.");
-        return new(lower == total ? "ProvenOptimal" : "CertifiedGap", total, lower, total - lower, spend,resourceUse,delivered);
+        return new(lower == total ? "ProvenOptimal" : "CertifiedGap", total, lower, total - lower, spend,resourceUse,delivered,total-penalties,penalties);
     }
 }
 

@@ -21,8 +21,14 @@ public sealed record Budget(string Id, string[] Categories, Q Limit, DateOnly? F
     internal bool Covers(DateOnly day) => (From is null || day >= From) && (Through is null || day <= Through);
 }
 public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacities = null, Budget[]? Budgets = null);
+public sealed record ErpFileIdentity(string Path, string Sha256, long Bytes);
+public sealed record UnitConversion(string Item,string FromUnit,string ToUnit,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
+public sealed record CurrencyConversion(string FromCurrency,string ToCurrency,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
+public sealed record ErpOrigin(string Importer, string ManifestSha256, ErpFileIdentity[] Files,
+    UnitConversion[]? UnitConversions=null,CurrencyConversion[]? CurrencyConversions=null);
+public sealed record ScenarioOrigin(string BaseSha256, string PatchSemanticSha256);
 public sealed record StudyData(string Schema, string TenantId, string ModelId, string RevisionId,
-    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null);
+    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null);
 
 public sealed class StudyException(string message) : Exception(message);
 

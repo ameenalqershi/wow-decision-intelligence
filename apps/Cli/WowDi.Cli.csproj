@@ -15,5 +15,5 @@
     <PackageReference Include="System.CommandLine" Version="2.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
     <ProjectReference Include="../../src/Uadie.Industrial/WowDi.Uadie.Industrial.csproj" />
-  <ProjectReference Include="../../src/Uadie.Factory.Runtime/WowDi.Uadie.Factory.Runtime.csproj"/></ItemGroup>
+  <ProjectReference Include="../../src/Uadie.Factory.Runtime/WowDi.Uadie.Factory.Runtime.csproj"/><ProjectReference Include="../../src/Verification.Evidence/WowDi.Verification.Evidence.csproj"/></ItemGroup>
 </Project>

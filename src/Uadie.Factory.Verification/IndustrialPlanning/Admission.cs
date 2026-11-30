@@ -19,6 +19,26 @@ internal static class Admission
         Id(data.TenantId, "tenantId"); Id(data.ModelId, "modelId"); Id(data.RevisionId, "revisionId");
         if (data.Currency is not null)
             Require(data.Currency.Length == 3 && data.Currency.All(c => c is >= 'A' and <= 'Z'), "Expected a three-letter currency code.");
+        bool Digest(string? value) => value is { Length:64 } && value.All(char.IsAsciiHexDigitLower);
+        Require(data.ErpOrigin is null || data.ScenarioOrigin is null,"Ambiguous source lineage.");
+        if (data.ErpOrigin is {} erp)
+        {
+            Require(erp.Importer == "wowdi.industrial-erp/import-2" && Digest(erp.ManifestSha256) &&
+                erp.Files is { Length: > 0 and <= 4096 },"Invalid ERP lineage.");
+            ValidateConversions(erp.UnitConversions,erp.CurrencyConversions,data.Currency);
+            var paths = new HashSet<string>(StringComparer.Ordinal);
+            long bytes=0;
+            foreach(var f in erp.Files)
+            {
+                Require(f is not null && !string.IsNullOrWhiteSpace(f.Path) && f.Path.Length <= 1024 &&
+                    !Path.IsPathRooted(f.Path) && !f.Path.Contains('\\') && !f.Path.Any(char.IsControl) &&
+                    f.Path.Split('/').All(p=>p is not ("" or "." or "..")) && paths.Add(f.Path) &&
+                    Digest(f.Sha256) && f.Bytes >= 0 && f.Bytes <= StudyWire.MaximumBytes - bytes,"Invalid ERP file identity.");
+                bytes+=f!.Bytes;
+            }
+        }
+        if(data.ScenarioOrigin is {} scenario)
+            Require(Digest(scenario.BaseSha256)&&Digest(scenario.PatchSemanticSha256),"Invalid scenario lineage.");
         Require(data.Orders is { Length: > 0 }, "At least one order is required.");
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var units = new Dictionary<string,string>(StringComparer.Ordinal);
@@ -98,7 +118,7 @@ internal static class Admission
                     if ((plan.Budgets ?? []).Any(b => b.Covers(a.Day))) planNeeds.Add(field);
                 }
                 foreach (var (category, amount) in a.Costs ?? [])
-                { Id(category,"cost category"); Require(amount >= 0, "Negative cost on " + a.Id + "."); }
+                { Id(category,"cost category"); Require(category!="shortfall","The shortfall category is reserved for order penalties."); Require(amount >= 0, "Negative cost on " + a.Id + "."); }
                 CheckKind(a);
             }
         }
@@ -107,6 +127,39 @@ internal static class Admission
         return new(planNeeds.Count == 0, planNeeds.Count == 0 && costNeeds.Count == 0,
             planNeeds.Distinct().ToArray(), planNeeds.Concat(costNeeds).Distinct().ToArray(), totals,
             data.Orders.Length, plan?.Activities.Length ?? 0, days.Count);
+    }
+
+    internal static void ValidateConversions(UnitConversion[]? units,CurrencyConversion[]? currencies,string? targetCurrency)
+    {
+        bool Currency(string? c)=>c is {Length:3}&&c.All(x=>x is >= 'A' and <= 'Z');
+        bool Source(string? s)=>!string.IsNullOrWhiteSpace(s)&&s.Length<=512&&!s.Any(char.IsControl);
+        var unitTargets=new Dictionary<string,string>(StringComparer.Ordinal);
+        Require((units?.Length??0)<=4096&&(currencies?.Length??0)<=4096,"Too many conversion rules.");
+        foreach(var u in units??[])
+        {
+            if(u is null)throw new StudyException("Null unit conversion.");
+            Id(u.Item,"conversion item");Id(u.FromUnit,"source unit");Id(u.ToUnit,"target unit");
+            Require(u.FromUnit!=u.ToUnit&&u.Factor>0&&Source(u.Source)&&(u.EffectiveThrough is null||u.EffectiveThrough>=u.EffectiveFrom),
+                "Invalid documented unit conversion.");
+            Require(unitTargets.TryAdd(u.Item,u.ToUnit)||unitTargets[u.Item]==u.ToUnit,"One canonical unit per item is required.");
+        }
+        foreach(var c in currencies??[])
+        {
+            if(c is null)throw new StudyException("Null currency conversion.");
+            Require(Currency(c.FromCurrency)&&Currency(c.ToCurrency)&&c.FromCurrency!=c.ToCurrency&&c.ToCurrency==targetCurrency&&
+                c.Factor>0&&Source(c.Source)&&(c.EffectiveThrough is null||c.EffectiveThrough>=c.EffectiveFrom),"Invalid documented currency conversion.");
+        }
+        static bool Disjoint(IEnumerable<(DateOnly Start,DateOnly? End)> ranges)
+        {
+            DateOnly? end=null;bool first=true;
+            foreach(var (start,next) in ranges.OrderBy(r=>r.Start))
+            {if(!first&&(end is null||start<=end))return false;end=next;first=false;}
+            return true;
+        }
+        Require((units??[]).GroupBy(u=>(u.Item,u.FromUnit)).All(g=>Disjoint(g.Select(u=>(u.EffectiveFrom,u.EffectiveThrough)))),
+            "Overlapping unit conversion dates.");
+        Require((currencies??[]).GroupBy(c=>c.FromCurrency).All(g=>Disjoint(g.Select(c=>(c.EffectiveFrom,c.EffectiveThrough)))),
+            "Overlapping currency conversion dates.");
     }
 
     private static void CheckKind(Activity a)
