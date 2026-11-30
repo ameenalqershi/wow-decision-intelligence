@@ -1,0 +1,36 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "289",
+    "checkedAssignments": 9,
+    "delivered": {
+      "o0": "3",
+      "o1": "3",
+      "o10": "3",
+      "o11": "3",
+      "o12": "3",
+      "o13": "3",
+      "o2": "3",
+      "o3": "3",
+      "o4": "3",
+      "o5": "3",
+      "o6": "3",
+      "o7": "3",
+      "o8": "3",
+      "o9": "3"
+    },
+    "lowerBound": "289",
+    "objective": "289",
+    "proofKind": "exact-integer-branch-tree",
+    "resourceUse": {
+      "resource|A|2026-12-01": "29",
+      "resource|B|2026-12-01": "25"
+    },
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "289"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}

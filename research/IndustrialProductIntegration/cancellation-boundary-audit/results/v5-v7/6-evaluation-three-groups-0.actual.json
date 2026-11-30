@@ -1,0 +1,24 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "50",
+    "checkedAssignments": 15,
+    "delivered": {
+      "o0": "3",
+      "o1": "3",
+      "o2": "5"
+    },
+    "lowerBound": "50",
+    "objective": "50",
+    "proofKind": "exact-integer-branch-tree",
+    "resourceUse": {
+      "resource|shared|2026-12-01": "3"
+    },
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "50"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}

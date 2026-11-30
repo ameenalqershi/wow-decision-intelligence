@@ -1,0 +1,33 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "102",
+    "checkedAssignments": 182,
+    "delivered": {
+      "o0": "1",
+      "o1": "1",
+      "o10": "1",
+      "o11": "1",
+      "o2": "1",
+      "o3": "1",
+      "o4": "1",
+      "o5": "1",
+      "o6": "1",
+      "o7": "1",
+      "o8": "1",
+      "o9": "1"
+    },
+    "lowerBound": "102",
+    "objective": "102",
+    "proofKind": "exact-linked-capacity-dp",
+    "resourceUse": {
+      "resource|shared|2026-12-01": "9"
+    },
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "102"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}
