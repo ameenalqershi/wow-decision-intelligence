@@ -1,0 +1,21 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "55",
+    "delivered": {
+      "O0": "3",
+      "O1": "4",
+      "O2": "4"
+    },
+    "lowerBound": "115",
+    "objective": "115",
+    "objectiveUnit": "priority-unit-days",
+    "resourceUse": {},
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "55"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}

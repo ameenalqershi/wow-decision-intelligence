@@ -1,0 +1,140 @@
+{
+  "details": {
+    "bound": "257/10",
+    "checkedMasks": 4,
+    "expectedCost": "257/10",
+    "informationValue": "3/10",
+    "objective": "257/10",
+    "perfectInformationCost": "127/5",
+    "recourse": [
+      {
+        "cost": "25",
+        "decision": {
+          "bound": "25",
+          "checkedSubsets": 4,
+          "objective": "25",
+          "plan": {
+            "decisions": {
+              "activity|batch-a": "1",
+              "activity|batch-b": "1",
+              "activity|raw": "2"
+            },
+            "goal": "min-cost",
+            "modelId": "joint-cell",
+            "multipliers": {
+              "material|default|raw|ea|2026-12-01": "1"
+            },
+            "revisionId": "calibration-policy-0-common",
+            "schema": "wowdi.industrial-evidence/1",
+            "sourceSha256": "d3a5d8a20075009b262327e3338835638c89716b8f092c9b17d5274237c4177e",
+            "tenantId": "demo",
+            "witness": "plan"
+          },
+          "planningCost": "4",
+          "schedule": {
+            "modelId": "joint-cell",
+            "objective": [
+              21
+            ],
+            "placements": [
+              {
+                "job": "job-a",
+                "machine": "machine",
+                "start": 0,
+                "worker": "operator"
+              },
+              {
+                "job": "job-b",
+                "machine": "machine",
+                "start": 2,
+                "worker": "operator"
+              },
+              {
+                "job": "service",
+                "machine": "machine",
+                "start": 4,
+                "worker": "operator"
+              }
+            ],
+            "revisionId": "calibration-policy-0-common",
+            "schema": "wowdi.precise-schedule-proof/1",
+            "sourceSha256": "a8ef3109125357ae793703830774969d2c469b67b0bd9d2bd11c4854b82d7b95",
+            "status": "ProvenOptimal",
+            "tenantId": "demo"
+          },
+          "schedulingCost": "21",
+          "selectedMask": 3,
+          "status": "ProvenOptimal"
+        },
+        "probability": "9/10",
+        "scenario": "common"
+      },
+      {
+        "cost": "32",
+        "decision": {
+          "bound": "32",
+          "checkedSubsets": 4,
+          "objective": "32",
+          "plan": {
+            "decisions": {
+              "activity|batch-a": "1",
+              "activity|batch-b": "1",
+              "activity|raw": "2"
+            },
+            "goal": "min-cost",
+            "modelId": "joint-cell",
+            "multipliers": {
+              "material|default|raw|ea|2026-12-01": "1"
+            },
+            "revisionId": "calibration-policy-0-rare",
+            "schema": "wowdi.industrial-evidence/1",
+            "sourceSha256": "060770d7af8363e35772c65267868b37839d404678c821a515d4240e4baacb8f",
+            "tenantId": "demo",
+            "witness": "plan"
+          },
+          "planningCost": "4",
+          "schedule": {
+            "modelId": "joint-cell",
+            "objective": [
+              28
+            ],
+            "placements": [
+              {
+                "job": "job-a",
+                "machine": "machine",
+                "start": 0,
+                "worker": "operator"
+              },
+              {
+                "job": "job-b",
+                "machine": "machine",
+                "start": 2,
+                "worker": "operator"
+              },
+              {
+                "job": "service",
+                "machine": "machine",
+                "start": 4,
+                "worker": "operator"
+              }
+            ],
+            "revisionId": "calibration-policy-0-rare",
+            "schema": "wowdi.precise-schedule-proof/1",
+            "sourceSha256": "830214211adebcc59483a5ba72b414d4db42dc697cf0a93b33b1c3fc117061c2",
+            "status": "ProvenOptimal",
+            "tenantId": "demo"
+          },
+          "schedulingCost": "28",
+          "selectedMask": 3,
+          "status": "ProvenOptimal"
+        },
+        "probability": "1/10",
+        "scenario": "rare"
+      }
+    ],
+    "sharedMask": 3,
+    "status": "ProvenOptimal",
+    "worstCost": "32"
+  },
+  "status": "ProvenOptimal"
+}

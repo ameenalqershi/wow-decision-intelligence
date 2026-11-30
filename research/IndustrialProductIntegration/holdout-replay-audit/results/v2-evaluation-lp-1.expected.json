@@ -1,0 +1,20 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "85/2",
+    "delivered": {
+      "o0": "5",
+      "o1": "7",
+      "o2": "3"
+    },
+    "lowerBound": "85/2",
+    "objective": "85/2",
+    "resourceUse": {},
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "85/2"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}
