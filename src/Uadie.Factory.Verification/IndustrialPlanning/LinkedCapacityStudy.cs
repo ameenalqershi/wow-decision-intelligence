@@ -9,13 +9,13 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int[
     internal static LinkedCapacityProfile Read(StudyData d)
     {
         var p=d.Planning;
-        Admission.Require(p is not null&&p.LinkedCapacityProof==true&&p.Capacities is {Length:>=1 and <=4}&&
+        Admission.Require(p is not null&&p.LinkedCapacityProof!=false&&p.Capacities is {Length:>=1 and <=4}&&
             (p.Budgets?.Length??0)==0&&(p.Metrics?.Length??0)==0&&
             (d.Lots?.Length??0)==0&&d.TraceLots!=true&&d.Orders.Length is >0 and <=2048&&
             p.Activities.Length<=16384,"Unsupported linked capacity profile.");
         var caps=p!.Capacities!;
         var capacities=new int[caps.Length];var strides=new int[caps.Length];var divisors=new int[caps.Length];int states=1;
-        bool reduce=p.ReduceLinkedCapacity==true;
+        bool reduce=p.ReduceLinkedCapacity==true||p.LinkedCapacityProof is null;
         var resources=new Dictionary<string,int>(StringComparer.Ordinal);
         for(int i=0;i<caps.Length;i++)
         {
@@ -80,6 +80,15 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int[
         Admission.Require(
             (long)p.Activities.Length*states<=5000000,"Linked capacity state/transition budget.");
         return new(capacities,strides,divisors,states,result);
+    }
+
+    // Probe only admitted original data, without changing the source bytes.
+    // A failed structural or work-budget check leaves the generic path intact.
+    internal static LinkedCapacityProfile? Discover(StudyData d)
+    {
+        if(d.Planning is not {LinkedCapacityProof:null,Capacities:{Length:>=1 and <=4}}||
+            d.Orders.Length>2048||d.Planning.Activities.Length>16384)return null;
+        try{return Read(d);}catch(StudyException){return null;}
     }
 
     private static int Gcd(int a,int b)

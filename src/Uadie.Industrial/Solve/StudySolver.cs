@@ -29,6 +29,13 @@ public static partial class StudySolver
         }
         var m = StudyCompiler.Compile(study.Data,minimize,token,netCost,metricId);
         if(!metrics&&!netCost&&minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
+        if(goal=="min-cost"&&LinkedCapacityProfile.Discover(study.Data) is {} discovered)
+        {
+            using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+            using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);
+            try{return LinkedCapacitySolver.SolveCore(study,discovered,null,null,0,null,linked.Token).Run;}
+            catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
+        }
         var direct = IndependentOffers(m,token);
         if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
         var timer = Stopwatch.StartNew();
