@@ -1,0 +1,123 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "evaluation-integer-0",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o0",
+      "item": "p0",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o1",
+      "item": "p1",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "each0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "shared",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "each1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "shared",
+        "unit": "slot",
+        "day": "2026-12-01",
+        "limit": "2.5"
+      }
+    ]
+  }
+}

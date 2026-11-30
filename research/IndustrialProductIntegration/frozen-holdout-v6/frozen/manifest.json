@@ -1,0 +1,98 @@
+[
+  {
+    "id": "calibration-mixed-0",
+    "split": "calibration",
+    "family": "mixed",
+    "seed": 61100,
+    "file": "calibration-mixed-0.json",
+    "sha256": "8849d1cef3d50bc30dcd73c34cda467d731e6bcc5623f3f5f9bfff382f391e5f"
+  },
+  {
+    "id": "calibration-integer-0",
+    "split": "calibration",
+    "family": "integer",
+    "seed": 61200,
+    "file": "calibration-integer-0.json",
+    "sha256": "bcfeb0b7e0fbc8e78e2a5f3e85c54b549c27b8f238572605caa33f8881c07f05"
+  },
+  {
+    "id": "calibration-three-groups-0",
+    "split": "calibration",
+    "family": "three-groups",
+    "seed": 61300,
+    "file": "calibration-three-groups-0.json",
+    "sha256": "647515da77ba4066dc18206634ffd92115fc317fe1416a63f1425e9847141321"
+  },
+  {
+    "id": "calibration-parity-infeasible-0",
+    "split": "calibration",
+    "family": "parity-infeasible",
+    "seed": 61400,
+    "file": "calibration-parity-infeasible-0.json",
+    "sha256": "661453f549b5a7ece254b0adc653aa37aac72157fc4666094dde5b2ed1a7b238"
+  },
+  {
+    "id": "evaluation-mixed-0",
+    "split": "evaluation",
+    "family": "mixed",
+    "seed": 96100,
+    "file": "evaluation-mixed-0.json",
+    "sha256": "3d232a5d3628db7ccacfef589ea1027d9f54a48e6d31e37f411221b4c56dc92e"
+  },
+  {
+    "id": "evaluation-mixed-1",
+    "split": "evaluation",
+    "family": "mixed",
+    "seed": 96101,
+    "file": "evaluation-mixed-1.json",
+    "sha256": "8d1e19567d8b9c1f31f330bd451fb03e976521c24e9d3e3377158c41eac0ff74"
+  },
+  {
+    "id": "evaluation-integer-0",
+    "split": "evaluation",
+    "family": "integer",
+    "seed": 96200,
+    "file": "evaluation-integer-0.json",
+    "sha256": "b7cc411c95bd1f0b18997689d8e3c2f71c9b6ae42a2c69c4eef540efb54e005b"
+  },
+  {
+    "id": "evaluation-integer-1",
+    "split": "evaluation",
+    "family": "integer",
+    "seed": 96201,
+    "file": "evaluation-integer-1.json",
+    "sha256": "80c378b87743d8d31481b79383e64c5df72d906bfbc90ee5dc96424c2199b76a"
+  },
+  {
+    "id": "evaluation-three-groups-0",
+    "split": "evaluation",
+    "family": "three-groups",
+    "seed": 96300,
+    "file": "evaluation-three-groups-0.json",
+    "sha256": "66b81cb15e98944a9eb9bcee2ecbc8765ae190e80a8964d03f43e671e78924c9"
+  },
+  {
+    "id": "evaluation-three-groups-1",
+    "split": "evaluation",
+    "family": "three-groups",
+    "seed": 96301,
+    "file": "evaluation-three-groups-1.json",
+    "sha256": "f0de74f59de64eda3beb169d6ca627cad9f1f8223ddee229d055b3635f5de4c1"
+  },
+  {
+    "id": "evaluation-parity-infeasible-0",
+    "split": "evaluation",
+    "family": "parity-infeasible",
+    "seed": 96400,
+    "file": "evaluation-parity-infeasible-0.json",
+    "sha256": "de32f4d556035ab654e5a1397ced5414232386de899e37101514a90373096ecf"
+  },
+  {
+    "id": "evaluation-parity-infeasible-1",
+    "split": "evaluation",
+    "family": "parity-infeasible",
+    "seed": 96401,
+    "file": "evaluation-parity-infeasible-1.json",
+    "sha256": "4d7b834c6f61530999d9f600f36aa25bb8a098d9739fa76e11348f01b9debcd5"
+  }
+]
