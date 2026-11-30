@@ -9,3 +9,11 @@ dotnet "$cli" study joint-verify samples/IndustrialJoint/factory.json --evidence
 ```
 
 الدليل يتضمن كل اختيار ثنائي، وشهادة تكلفة التخطيط أو تعذره، وشهادة الجدول عند صلاحية التخطيط. المدقق يعيد بناء المسائل من المصدر الأصلي ويعيد التحقق منها دون استدعاء المنتج. الاشتقاق المحدد مشترك، وليس مترجمًا مستقلاً ثانيًا. لا يدّعي الملف التكامل مع S10 أو WorkerGovernor أو Service/Studio.
+
+## قرار إنتاج مسبق تحت عدم اليقين
+السكيما wowdi.joint-policy/1: objective (expected-cost أو worst-cost)، scenarios (id,probability,model). الاحتمالات موجبة ومجموعها واحد بالضبط. يجب أن تمثل الدفعات المشتركة نفس النشاط الفيزيائي والكمية والتكلفة في كل سيناريو وبالترتيب نفسه. يثبت المحرك اختيارًا ثنائيًا واحدًا قبل معرفة السيناريو، ثم يسمح بتعديل الشراء والجدولة بعد انكشافه. كل سيناريو موجب الاحتمال يجب أن يكون قابلًا للتنفيذ بالاختيار المشترك. تعرض النتيجة التكلفة المتوقعة والأسوأ ومتوسط التكلفة في حالة معرفة المستقبل (perfectInformationCost) والفرق المتوقع (informationValue؛ حتى عند استخدام هدف الأسوأ). هذا ليس نموذجًا عامًا متعدد مراحل المعلومات.
+```bash
+dotnet "$cli" study policy-solve samples/IndustrialJoint/policy.json --evidence /tmp/new-policy-proof.json
+dotnet "$cli" study policy-verify samples/IndustrialJoint/policy.json --evidence /tmp/new-policy-proof.json
+```
+الحد 2–8 سيناريوهات، 128 زوجًا من السيناريو واختيار الدفعات، والحدود الأصلية لكل مصنع. الاحتمالات مدخلات موثوقة مفترضة وليست تنبؤات من بيانات تشغيل فعلية.

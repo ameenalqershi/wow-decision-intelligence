@@ -19,6 +19,7 @@ internal static class IndustrialStudyCommands
         root.Subcommands.Add(study);
         PreciseScheduleCommands.Register(study,shared,output,error);
         JointCommands.Register(study,shared,output,error);
+        JointPolicyCommands.Register(study,shared,output,error);
         foreach (string name in new[] { "assess","solve","verify","compare","scenario","import-csv","import-erp","solve-erp","verify-erp","report","archive","replay","risk" })
         {
             var command = new Command(name,name switch

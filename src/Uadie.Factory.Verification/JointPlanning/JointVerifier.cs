@@ -80,9 +80,16 @@ public static class JointVerifier
 {
     public static JointVerdict Replay(JointModel model,JointProof proof,CancellationToken ct=default)
     {
+        var choices=ReplayAll(model,proof,ct);
+        JointVerdict? best=null;
+        foreach(var choice in choices)if(choice is not null&&(best is null||choice.Objective<best.Objective))best=choice;
+        return best??new("ProvenInfeasible",null,null,null,model.Count);
+    }
+    internal static JointVerdict?[] ReplayAll(JointModel model,JointProof proof,CancellationToken ct)
+    {
         if(proof.Schema!="wowdi.joint-production-proof/1"||proof.SourceSha256!=model.Hash||proof.Leaves is null||proof.Leaves.Length!=model.Count)
             throw new StudyException("Joint proof scope or coverage.");
-        JointVerdict? best=null;var source=model.Source;
+        var choices=new JointVerdict?[model.Count];var source=model.Source;
         for(int mask=0;mask<model.Count;mask++)
         {
             ct.ThrowIfCancellationRequested();
@@ -98,9 +105,8 @@ public static class JointVerifier
             if(s.Status!="ProvenOptimal"||s.Objective is not {Length:1})throw new StudyException("Unproved schedule.");
             Q scheduling=source.ScheduleCashScale*s.Objective[0];
             Q z=cost+scheduling;
-            if(best is null||z<best.Objective)
-                best=new("ProvenOptimal",z,z,mask,model.Count,leaf.Planning,leaf.Schedule,cost,scheduling);
+            choices[mask]=new("ProvenOptimal",z,z,mask,model.Count,leaf.Planning,leaf.Schedule,cost,scheduling);
         }
-        return best??new("ProvenInfeasible",null,null,null,model.Count);
+        return choices;
     }
 }
