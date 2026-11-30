@@ -1,0 +1,17 @@
+Generate.cs: OK
+run.sh: OK
+PROTOCOL.md: OK
+build.sha256: OK
+frozen/calibration-mixed-tight-0.mps: OK
+frozen/calibration-signed-max-0.mps: OK
+frozen/calibration-signed-min-0.mps: OK
+frozen/evaluation-mixed-tight-0.mps: OK
+frozen/evaluation-mixed-tight-1.mps: OK
+frozen/evaluation-mixed-tight-2.mps: OK
+frozen/evaluation-signed-max-0.mps: OK
+frozen/evaluation-signed-max-1.mps: OK
+frozen/evaluation-signed-max-2.mps: OK
+frozen/evaluation-signed-min-0.mps: OK
+frozen/evaluation-signed-min-1.mps: OK
+frozen/evaluation-signed-min-2.mps: OK
+frozen/manifest.json: OK

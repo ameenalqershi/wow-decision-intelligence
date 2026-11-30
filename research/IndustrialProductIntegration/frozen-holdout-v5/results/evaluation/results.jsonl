@@ -1,0 +1,9 @@
+{"id":"evaluation-signed-min-0","family":"signed-min","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-233","bound":"-233","pass":true}
+{"id":"evaluation-signed-min-1","family":"signed-min","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"1143","bound":"1143","pass":true}
+{"id":"evaluation-signed-min-2","family":"signed-min","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-6591","bound":"-6591","pass":true}
+{"id":"evaluation-signed-max-0","family":"signed-max","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-17/2","bound":"-17/2","pass":true}
+{"id":"evaluation-signed-max-1","family":"signed-max","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-673","bound":"-673","pass":true}
+{"id":"evaluation-signed-max-2","family":"signed-max","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"2339/2","bound":"2339/2","pass":true}
+{"id":"evaluation-mixed-tight-0","family":"mixed-tight","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-67/2","bound":"-67/2","pass":true}
+{"id":"evaluation-mixed-tight-1","family":"mixed-tight","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"-961/2","bound":"-961/2","pass":true}
+{"id":"evaluation-mixed-tight-2","family":"mixed-tight","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"3991","bound":"3991","pass":true}
