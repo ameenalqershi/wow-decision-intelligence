@@ -1,0 +1,8 @@
+{
+  "checks": 30,
+  "producerUnderpredictions": 0,
+  "verifierUnderpredictions": 6,
+  "saveUnderpredictions": 0,
+  "totalUnderpredictions": 0,
+  "valid": true
+}

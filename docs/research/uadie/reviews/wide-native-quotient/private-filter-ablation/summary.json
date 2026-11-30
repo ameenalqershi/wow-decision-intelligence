@@ -1,0 +1,455 @@
+{
+  "selected": 12,
+  "outcomes": 36,
+  "accepted": 16,
+  "acceptedWithinBudget": 16,
+  "arms": [
+    {
+      "arm": "adaptive",
+      "selected": 12,
+      "accepted": 5,
+      "witness": 5,
+      "formal": 2,
+      "excluded": 0,
+      "potentialImpossible": 0,
+      "statuses": {
+        "Rejected": 4,
+        "Feasible": 4,
+        "Timeout": 3,
+        "Optimal": 1
+      },
+      "medianAllMs": 1552.2837,
+      "medianAcceptedMs": 1967.5588
+    },
+    {
+      "arm": "capacity",
+      "selected": 12,
+      "accepted": 6,
+      "witness": 6,
+      "formal": 3,
+      "excluded": 0,
+      "potentialImpossible": 4022,
+      "statuses": {
+        "Rejected": 4,
+        "Feasible": 6,
+        "Timeout": 2
+      },
+      "medianAllMs": 1569.8753499999998,
+      "medianAcceptedMs": 2077.5388
+    },
+    {
+      "arm": "combined",
+      "selected": 12,
+      "accepted": 5,
+      "witness": 5,
+      "formal": 3,
+      "excluded": 0,
+      "potentialImpossible": 4022,
+      "statuses": {
+        "Rejected": 4,
+        "Feasible": 5,
+        "Timeout": 3
+      },
+      "medianAllMs": 1510.33115,
+      "medianAcceptedMs": 2013.553
+    }
+  ],
+  "byCase": [
+    {
+      "name": "r10_t100_c25_d_GEN16",
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 428.085,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 347.0917,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 372.5922,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r10_t500_c50_s_GEN16",
+      "capacity": {
+        "status": "Feasible",
+        "value": 206235637,
+        "upper": 207476305,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2126.6362,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Feasible",
+        "value": 206235637,
+        "upper": 207476305,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2137.9155,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 206235637,
+        "upper": 207476305,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2149.3524,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN16",
+      "combined": {
+        "status": "Feasible",
+        "value": 558637740,
+        "upper": 558637740,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 1007.1093,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 558637740,
+        "upper": 558637740,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 956.0953,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Feasible",
+        "value": 558637740,
+        "upper": 558637740,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 1111.3093,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r10_t100_c75_s_GEN16",
+      "adaptive": {
+        "status": "Feasible",
+        "value": 51603837,
+        "upper": 52068026,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2036.114,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Feasible",
+        "value": 51603837,
+        "upper": 52068026,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2028.4414,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Feasible",
+        "value": 51603837,
+        "upper": 52068026,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2013.553,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r50_t100_c50_d_GEN16",
+      "capacity": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 346.8503,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 439.3481,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 351.7988,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r50_t500_c75_s_GEN16",
+      "combined": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2520.6417,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2516.7325,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Feasible",
+        "value": 259370354,
+        "upper": 262218057,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2493.0523,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN16",
+      "adaptive": {
+        "status": "Feasible",
+        "value": 536556525,
+        "upper": 536556525,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 1967.5588,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Feasible",
+        "value": 536556525,
+        "upper": 536556525,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 2276.8859,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Feasible",
+        "value": 536556525,
+        "upper": 536556525,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 2115.7277,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r50_t100_c25_s_GEN16",
+      "capacity": {
+        "status": "Feasible",
+        "value": 11805013,
+        "upper": 11805013,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 730.941,
+        "excluded": 0,
+        "possible": 4022
+      },
+      "combined": {
+        "status": "Feasible",
+        "value": 11805013,
+        "upper": 11805013,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 793.3124,
+        "excluded": 0,
+        "possible": 4022
+      },
+      "adaptive": {
+        "status": "Optimal",
+        "value": 11805013,
+        "upper": 30111574,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1137.0086,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r100_t100_c75_d_GEN16",
+      "combined": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 335.4961,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 313.4971,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 382.039,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r100_t500_c25_s_GEN16",
+      "adaptive": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2524.1482,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2526.7729,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2523.7782,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r100_t1000_c50_d_GEN16",
+      "capacity": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2522.9187,
+        "excluded": 0,
+        "possible": 0
+      },
+      "combined": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2519.4003,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Timeout",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2519.0245,
+        "excluded": 0,
+        "possible": 0
+      }
+    },
+    {
+      "name": "r100_t1000_c75_s_GEN16",
+      "combined": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 557.889,
+        "excluded": 0,
+        "possible": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 373.6027,
+        "excluded": 0,
+        "possible": 0
+      },
+      "capacity": {
+        "status": "Rejected",
+        "value": null,
+        "upper": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 476.8152,
+        "excluded": 0,
+        "possible": 0
+      }
+    }
+  ]
+}

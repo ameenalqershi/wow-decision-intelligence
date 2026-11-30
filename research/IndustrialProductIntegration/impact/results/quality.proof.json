@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"2762e53cdb2dde311298a77187bfca3fe1917ce77082ee280d0313a49fdb0b7a","tenantId":"demo","modelId":"impact","revisionId":"r1","goal":"min-metric:quality-loss","witness":"plan","decisions":{"activity|clean":"10"},"multipliers":{}}

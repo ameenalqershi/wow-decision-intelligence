@@ -1,0 +1,158 @@
+{
+  "schema": "wowdi.precise-scheduling/1",
+  "tenantId": "demo",
+  "modelId": "press-cell",
+  "revisionId": "preventive-policy",
+  "origin": "2026-12-01T08:00:00Z",
+  "horizonSeconds": 12,
+  "tickSeconds": 1,
+  "currency": "USD",
+  "machines": [
+    {
+      "id": "press-a",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 7
+        },
+        {
+          "start": 8,
+          "end": 12
+        }
+      ]
+    },
+    {
+      "id": "press-b",
+      "initialFamily": "A",
+      "available": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "operator-1",
+      "skills": [
+        "press",
+        "maintenance"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ]
+    },
+    {
+      "id": "operator-2",
+      "skills": [
+        "press"
+      ],
+      "available": [
+        {
+          "start": 0,
+          "end": 12
+        }
+      ]
+    }
+  ],
+  "setups": [
+    {
+      "machine": "press-a",
+      "from": "A",
+      "to": "B",
+      "seconds": 2,
+      "cost": 3
+    },
+    {
+      "machine": "press-a",
+      "from": "B",
+      "to": "A",
+      "seconds": 1
+    },
+    {
+      "machine": "press-b",
+      "from": "A",
+      "to": "B",
+      "seconds": 1,
+      "cost": 2
+    }
+  ],
+  "jobs": [
+    {
+      "id": "part-a",
+      "family": "A",
+      "skill": "press",
+      "release": 0,
+      "due": 3,
+      "deadline": 8,
+      "alternatives": [
+        {
+          "machine": "press-a",
+          "seconds": 3,
+          "cost": 5,
+          "emissions": 3,
+          "qualityLoss": 0
+        },
+        {
+          "machine": "press-b",
+          "seconds": 4,
+          "cost": 4,
+          "emissions": 2,
+          "qualityLoss": 1
+        }
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "part-b",
+      "family": "B",
+      "skill": "press",
+      "release": 0,
+      "due": 9,
+      "deadline": 12,
+      "alternatives": [
+        {
+          "machine": "press-a",
+          "seconds": 2,
+          "cost": 2,
+          "emissions": 2
+        },
+        {
+          "machine": "press-b",
+          "seconds": 2,
+          "cost": 3,
+          "emissions": 1
+        }
+      ],
+      "predecessors": [
+        "part-a"
+      ]
+    }
+  ],
+  "objectives": [
+    "tardiness",
+    "cash",
+    "emissions",
+    "qualityLoss",
+    "setupSeconds"
+  ],
+  "maintenancePolicies": [
+    {
+      "id": "press-service",
+      "machine": "press-a",
+      "family": "A",
+      "skill": "maintenance",
+      "firstDue": 6,
+      "intervalSeconds": 12,
+      "durationSeconds": 2,
+      "leadSeconds": 2,
+      "source": "synthetic approved service calendar",
+      "cost": 1
+    }
+  ]
+}

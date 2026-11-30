@@ -1,0 +1,40 @@
+using System.Text.Json;
+using IndustrialGeneralMath;
+using WowDi.Research.Sparse;
+internal static class MipTests
+{
+    internal static void Run(string[] args)
+    {
+        if(args is ["mip-public",var source,var dest])
+        {
+            var s=StrictMps.Read(source);if(!s.Model.Variables.Any(v=>v.Integer))throw new NotSupportedException("not MIP");
+            var r=new IndustrialUnified().Decide(s.Model);
+            if(r.Status!="Unsupported")IndustrialUnified.Replay(s.Model,r);
+            using var f=new FileStream(dest,FileMode.CreateNew);
+            JsonSerializer.Serialize(f,new {source=s.SourceSha256,semantic=s.SemanticSha256,receipt=r},CertifiedQuotient.Json);
+            Console.WriteLine(JsonSerializer.Serialize(new{status=r.Status,objective=r.Objective,bound=r.Bound,variables=s.Model.Variables.Length,integer=s.Model.Variables.Count(v=>v.Integer)}));
+            return;
+        }
+        if(args is ["mip-audit",var path])
+        {
+            using var f=new StreamWriter(new FileStream(path,FileMode.CreateNew));
+            int n=0,optimal=0,gap=0;
+            for(int k=1;k<=60;k++)
+            {
+                bool max=k%2==0;
+                // x integer, y continuous; fractional relaxation of x=1/2 gives strictly better objective.
+                var m=new LinearModel(max,Q.Of(k%5,7),[new("x",0,1,true,max?3:-3),new("y",0,2,false,max?-4:4)],
+                    [new("link",null,Q.Of(1,2),[(0,1),(1,-1)])]);
+                var r=new IndustrialUnified().Decide(m);
+                Q exact=m.Offset; // x=0,y=0 or x=1,y=1/2; latter wins by 1 in correct direction.
+                exact+=max?Q.One:-Q.One;
+                if(r.Status is not ("ProvenOptimal" or "CertifiedGap")||Q.Parse(r.Objective!)!=exact)throw new Exception("coupled witness mismatch");
+                if(r.Status=="ProvenOptimal")optimal++;else gap++;
+                IndustrialUnified.Replay(m,r);n++;
+                f.WriteLine(JsonSerializer.Serialize(new{k,max,receipt=r},CertifiedQuotient.Json));
+            }
+            Console.WriteLine(JsonSerializer.Serialize(new{n,optimal,gap,valid=true}));return;
+        }
+        throw new ArgumentException("MIP command");
+    }
+}

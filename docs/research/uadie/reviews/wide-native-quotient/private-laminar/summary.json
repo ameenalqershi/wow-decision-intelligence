@@ -1,0 +1,359 @@
+{
+  "study": {
+    "rows": 480,
+    "models": 120,
+    "distinctDigests": 120,
+    "histories": 60,
+    "summaries": [
+      {
+        "arm": "CP-SAT",
+        "rows": 120,
+        "statuses": {
+          "Optimal": 96,
+          "Infeasible": 24
+        },
+        "formal": 0,
+        "medianUs": 5885.5985,
+        "p95Us": 9148.465899999997,
+        "p99Us": 11732.09,
+        "medianBytes": 142236,
+        "medianEvidenceBytes": 3922.5,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      },
+      {
+        "arm": "HiGHS",
+        "rows": 120,
+        "statuses": {
+          "Optimal": 96,
+          "Infeasible": 24
+        },
+        "formal": 0,
+        "medianUs": 8946.556499999999,
+        "p95Us": 12459.23955,
+        "p99Us": 15366.266860000005,
+        "medianBytes": 70384,
+        "medianEvidenceBytes": 3921.5,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      },
+      {
+        "arm": "G24",
+        "rows": 120,
+        "statuses": {
+          "Optimal": 96,
+          "Infeasible": 24
+        },
+        "formal": 0,
+        "medianUs": 6873.970499999999,
+        "p95Us": 11074.037849999997,
+        "p99Us": 20940.95734000002,
+        "medianBytes": 206852,
+        "medianEvidenceBytes": 6431.5,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      },
+      {
+        "arm": "laminar",
+        "rows": 120,
+        "statuses": {
+          "Optimal": 96,
+          "Infeasible": 24
+        },
+        "formal": 48,
+        "medianUs": 6693.471,
+        "p95Us": 11412.70705,
+        "p99Us": 16507.351210000008,
+        "medianBytes": 202596,
+        "medianEvidenceBytes": 4640,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {}
+      }
+    ],
+    "comparisons": [
+      {
+        "candidate": "laminar",
+        "base": "CP-SAT",
+        "histories": 60,
+        "totalHistories": 60,
+        "clusters": 12,
+        "medianSpeedup": 0.902766483047884,
+        "ci95": [
+          0.8775950987788197,
+          0.9368630139806665
+        ],
+        "wins": 23,
+        "min": 0.24266459630704645
+      },
+      {
+        "candidate": "laminar",
+        "base": "HiGHS",
+        "histories": 60,
+        "totalHistories": 60,
+        "clusters": 12,
+        "medianSpeedup": 1.4890503501236303,
+        "ci95": [
+          1.1694374370209768,
+          1.6292929471634645
+        ],
+        "wins": 54,
+        "min": 0.6930936710517719
+      },
+      {
+        "candidate": "laminar",
+        "base": "G24",
+        "histories": 60,
+        "totalHistories": 60,
+        "clusters": 12,
+        "medianSpeedup": 1.0260091145621844,
+        "ci95": [
+          1.0158010432608489,
+          1.0428226046779636
+        ],
+        "wins": 40,
+        "min": 0.34002310826519544
+      }
+    ],
+    "byFamily": [
+      {
+        "family": "nested",
+        "comparisons": [
+          {
+            "candidate": "laminar",
+            "base": "CP-SAT",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 3.1137236617600452,
+            "ci95": [
+              2.810356945894343,
+              3.9905697298571967
+            ],
+            "wins": 12,
+            "min": 2.5422048600172222
+          },
+          {
+            "candidate": "laminar",
+            "base": "HiGHS",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 5.828261691809738,
+            "ci95": [
+              5.152606740415783,
+              6.037178127577662
+            ],
+            "wins": 11,
+            "min": 0.6930936710517719
+          },
+          {
+            "candidate": "laminar",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 3.3280200895763405,
+            "ci95": [
+              3.15916033707529,
+              4.042611462291633
+            ],
+            "wins": 12,
+            "min": 1.2737950957628716
+          }
+        ]
+      },
+      {
+        "family": "infeasible",
+        "comparisons": [
+          {
+            "candidate": "laminar",
+            "base": "CP-SAT",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.805241072749857,
+            "ci95": [
+              1.6756227452626202,
+              1.8855502430189508
+            ],
+            "wins": 11,
+            "min": 0.24266459630704645
+          },
+          {
+            "candidate": "laminar",
+            "base": "HiGHS",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 6.7668514373988025,
+            "ci95": [
+              6.576302488959001,
+              7.063788271140835
+            ],
+            "wins": 11,
+            "min": 0.9507775090492099
+          },
+          {
+            "candidate": "laminar",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 2.301483021449198,
+            "ci95": [
+              2.211130352394261,
+              2.3814504465218445
+            ],
+            "wins": 11,
+            "min": 0.34002310826519544
+          }
+        ]
+      },
+      {
+        "family": "crossing",
+        "comparisons": [
+          {
+            "candidate": "laminar",
+            "base": "CP-SAT",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9089910094050617,
+            "ci95": [
+              0.8466324780400958,
+              0.9518663679526473
+            ],
+            "wins": 0,
+            "min": 0.7476931254236555
+          },
+          {
+            "candidate": "laminar",
+            "base": "HiGHS",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.057252284191292,
+            "ci95": [
+              1.0060582621579641,
+              1.095625583616055
+            ],
+            "wins": 9,
+            "min": 0.8345356265034679
+          },
+          {
+            "candidate": "laminar",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.0010734031931212,
+            "ci95": [
+              0.9895301901345197,
+              1.0260091145621844
+            ],
+            "wins": 6,
+            "min": 0.935214721016072
+          }
+        ]
+      },
+      {
+        "family": "duplicate",
+        "comparisons": [
+          {
+            "candidate": "laminar",
+            "base": "CP-SAT",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.8297199070362157,
+            "ci95": [
+              0.8062529486758842,
+              0.8628081985219761
+            ],
+            "wins": 0,
+            "min": 0.7744281966330873
+          },
+          {
+            "candidate": "laminar",
+            "base": "HiGHS",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.5827915466988989,
+            "ci95": [
+              1.4083391599107036,
+              1.683706408774378
+            ],
+            "wins": 12,
+            "min": 1.12506862408965
+          },
+          {
+            "candidate": "laminar",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.990572901136539,
+            "ci95": [
+              0.9595256767246623,
+              1.0170838465000955
+            ],
+            "wins": 6,
+            "min": 0.8187123640917793
+          }
+        ]
+      },
+      {
+        "family": "weighted",
+        "comparisons": [
+          {
+            "candidate": "laminar",
+            "base": "CP-SAT",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.8510140025991189,
+            "ci95": [
+              0.8396879326886859,
+              0.8741701495071538
+            ],
+            "wins": 0,
+            "min": 0.8257254782600392
+          },
+          {
+            "candidate": "laminar",
+            "base": "HiGHS",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.1367349579011063,
+            "ci95": [
+              1.0534083339693812,
+              1.1610606625128994
+            ],
+            "wins": 11,
+            "min": 0.9915176829640266
+          },
+          {
+            "candidate": "laminar",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9919677291973699,
+            "ci95": [
+              0.9660818261323163,
+              1.021510040513741
+            ],
+            "wins": 5,
+            "min": 0.943731058319726
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{"kind":"case","seed":3840101,"stage":"before-first","exit":137,"committed":false,"lower":null,"upper":null,"staged":true}
+{"kind":"case","seed":3840101,"stage":"after-first","exit":137,"committed":true,"lower":544,"upper":552,"staged":false}
+{"kind":"case","seed":3840101,"stage":"during-next","exit":137,"committed":true,"lower":544,"upper":552,"staged":true}
+{"kind":"case","seed":3840101,"stage":"before-replace","exit":137,"committed":true,"lower":544,"upper":552,"staged":true}
+{"kind":"case","seed":3840101,"stage":"after-replace","exit":137,"committed":true,"lower":546,"upper":546,"staged":false}
+{"kind":"case","seed":3840102,"stage":"before-first","exit":137,"committed":false,"lower":null,"upper":null,"staged":true}
+{"kind":"case","seed":3840102,"stage":"after-first","exit":137,"committed":true,"lower":460,"upper":534,"staged":false}
+{"kind":"case","seed":3840102,"stage":"during-next","exit":137,"committed":true,"lower":460,"upper":534,"staged":true}
+{"kind":"case","seed":3840102,"stage":"before-replace","exit":137,"committed":true,"lower":460,"upper":534,"staged":true}
+{"kind":"case","seed":3840102,"stage":"after-replace","exit":137,"committed":true,"lower":484,"upper":534,"staged":false}
+{"kind":"case","seed":3840103,"stage":"before-first","exit":137,"committed":false,"lower":null,"upper":null,"staged":true}
+{"kind":"case","seed":3840103,"stage":"after-first","exit":137,"committed":true,"lower":593,"upper":656,"staged":false}
+{"kind":"case","seed":3840103,"stage":"during-next","exit":137,"committed":true,"lower":593,"upper":656,"staged":true}
+{"kind":"case","seed":3840103,"stage":"before-replace","exit":137,"committed":true,"lower":593,"upper":656,"staged":true}
+{"kind":"case","seed":3840103,"stage":"after-replace","exit":137,"committed":true,"lower":634,"upper":634,"staged":false}
+{"kind":"summary","checks":15,"recovered":12,"absent":3,"rejected":3,"valid":true}

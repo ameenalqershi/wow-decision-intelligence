@@ -1,0 +1,26 @@
+Description:
+  WOW DI · Decision Intelligence Engine
+
+Usage:
+  wowdi [command] [options]
+
+Options:
+  --format <csv|json|text>  Result format: text, json or csv. [default: text]
+  --non-interactive         Never prompt for input.
+  --no-color                Disable terminal colors.
+  --quiet                   Suppress progress and informational messages.
+  --verbose                 Include diagnostic detail on stderr.
+  -?, -h, --help            Show help and usage information
+  --version                 Show version information
+
+Commands:
+  version        Show the installed WOW DI build version.
+  doctor         Check the local CLI host and optional workspace directory.
+  health         Report local host readiness without contacting a server.
+  config         Inspect configuration sources without disclosing values.
+  logs           Inspect diagnostic logging availability without exposing log contents.
+  solve <model>  Optimize an admitted local UDIR model.
+  decision       Inspect and independently verify decision evidence.
+  evidence       Inspect or export verified local evidence.
+  solver         Discover local solver capabilities.
+

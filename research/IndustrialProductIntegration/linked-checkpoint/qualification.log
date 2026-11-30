@@ -1,0 +1,3 @@
+{"case":"restored","cacheStatus":"ReusedAndIndependentlyVerified","objective":"576","bound":"576","reusedGroups":120,"reusedTransitions":1574640,"executedTransitions":104976,"verifyTransitions":111248,"checkpointBytes":1194322,"proofBytes":3106,"solve":"wallSeconds=0.60 peakRssKiB=74364","verify":"wallSeconds=0.50 peakRssKiB=70284"}
+{"case":"tampered","cacheStatus":"CandidateRejected","objective":"576","bound":"576","reusedGroups":0,"reusedTransitions":0,"executedTransitions":1679616,"verifyTransitions":111248,"checkpointBytes":1187761,"proofBytes":3106,"solve":"wallSeconds=0.82 peakRssKiB=77116","verify":"wallSeconds=0.48 peakRssKiB=70264"}
+{"cold":"wallSeconds=0.64 peakRssKiB=75156","capture":"wallSeconds=0.75 peakRssKiB=70876"}

@@ -1,0 +1,20 @@
+diff --git a/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.cs b/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.cs
+index 54e7526..d32d9e8 100644
+--- a/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.cs
++++ b/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.cs
+@@ -106,6 +106,15 @@ if(args is ["gap-dp-deadline-replay",var dpDeadlineRoot,var dpDeadlineHistory]){
+ if(args is ["gap-dp-generate",var dpHist]){GapDpQualification.Generate(dpHist);return;}
+ if(args is ["gap-capacity-change-generate",var changeHist]){GapCapacityChangeStudy.Generate(changeHist);return;}
+ if(args is ["gap-early-generate",var earlyHist]){GapCapacityChangeStudy.Generate(earlyHist,4790101);return;}
++if(args is ["review-public-p01",var matrixPath]){
++    var m=System.Text.Json.JsonSerializer.Deserialize<IntegralMatrix>(File.ReadAllBytes(matrixPath),CertifiedQuotient.Json)!;
++    var estimate=GapCapacityDp.Estimate(m,2,10)??throw new Exception("model not admitted");
++    var proof=GapCapacityDp.Solve(m,2,10)??throw new Exception("root solve failed");
++    bool verified=GapCapacityDp.Verify(m,proof);
++    if(!verified)throw new Exception("independent verification failed");
++    Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new{m.Sense,estimate.States,estimate.Transitions,proof.Value,verified}));
++    return;
++}
+ if(args is ["gap-early-industrial",var earlyIndustrial]){GapEarlyIndustrial.Run(earlyIndustrial);return;}
+ if(args is ["gap-capacity-change-replay",var changeSrc,var changeRoot,var changeMode]){GapCapacityChangeStudy.Replay(changeSrc,changeRoot,changeMode=="regression");return;}
+ if(args is ["gap-cold-deadline-replay",var coldSrc,var coldRoot]){GapColdDeadlineReplay.Run(coldSrc,coldRoot);return;}

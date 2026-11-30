@@ -1,0 +1,55 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "mixed-proof",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ]
+  }
+}

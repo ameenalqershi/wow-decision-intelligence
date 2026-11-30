@@ -1,0 +1,350 @@
+{
+  "cases": 64,
+  "records": 192,
+  "conclusiveMismatches": 0,
+  "arms": [
+    {
+      "arm": "unified",
+      "cases": 64,
+      "formal": 0,
+      "optimal": 0,
+      "infeasible": 0,
+      "accepted": 0,
+      "medianMs": 7.440007,
+      "medianBytes": 5787,
+      "pairedSpeedVsAffine": 1.033411456901613,
+      "ci": [
+        0.9998457566122342,
+        1.0930254624153073
+      ],
+      "wins": 39,
+      "additionalFormal": 0,
+      "work": 0,
+      "statusCounts": {
+        "Optimal": 61,
+        "Infeasible": 3
+      }
+    },
+    {
+      "arm": "affine",
+      "cases": 64,
+      "formal": 16,
+      "optimal": 16,
+      "infeasible": 0,
+      "accepted": 16,
+      "medianMs": 7.1121615,
+      "medianBytes": 9239,
+      "pairedSpeedVsAffine": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "wins": 0,
+      "additionalFormal": 0,
+      "work": 576,
+      "statusCounts": {
+        "Optimal": 61,
+        "Infeasible": 3
+      }
+    },
+    {
+      "arm": "side",
+      "cases": 64,
+      "formal": 56,
+      "optimal": 53,
+      "infeasible": 3,
+      "accepted": 56,
+      "medianMs": 6.559378,
+      "medianBytes": 11523,
+      "pairedSpeedVsAffine": 1.2325076171668483,
+      "ci": [
+        0.9292431024671134,
+        1.8924900464902972
+      ],
+      "wins": 36,
+      "additionalFormal": 40,
+      "work": 2736,
+      "statusCounts": {
+        "Optimal": 61,
+        "Infeasible": 3
+      }
+    }
+  ],
+  "families": [
+    {
+      "family": 0,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 13.90961,
+          "medianBytes": 8873.5,
+          "pairedSpeedVsAffine": 1.1165409230968315,
+          "ci": [
+            0.9941884240017659,
+            1.1913005696880232
+          ],
+          "wins": 10,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 13,
+            "Infeasible": 3
+          }
+        },
+        {
+          "arm": "affine",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 16.07081,
+          "medianBytes": 8873.5,
+          "pairedSpeedVsAffine": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 13,
+            "Infeasible": 3
+          }
+        },
+        {
+          "arm": "side",
+          "cases": 16,
+          "formal": 16,
+          "optimal": 13,
+          "infeasible": 3,
+          "accepted": 16,
+          "medianMs": 6.915782,
+          "medianBytes": 18019.5,
+          "pairedSpeedVsAffine": 2.3907652137496864,
+          "ci": [
+            1.9207414988422418,
+            2.51017919981798
+          ],
+          "wins": 13,
+          "additionalFormal": 16,
+          "work": 480,
+          "statusCounts": {
+            "Optimal": 13,
+            "Infeasible": 3
+          }
+        }
+      ]
+    },
+    {
+      "family": 1,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 9.919142,
+          "medianBytes": 8737,
+          "pairedSpeedVsAffine": 1.0745229108229362,
+          "ci": [
+            1.0338377542636612,
+            1.141781724738577
+          ],
+          "wins": 15,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "affine",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 11.2720695,
+          "medianBytes": 8737,
+          "pairedSpeedVsAffine": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "side",
+          "cases": 16,
+          "formal": 16,
+          "optimal": 16,
+          "infeasible": 0,
+          "accepted": 16,
+          "medianMs": 7.674936,
+          "medianBytes": 19009,
+          "pairedSpeedVsAffine": 1.9704865659130073,
+          "ci": [
+            0.9792588567574899,
+            2.247639945041731
+          ],
+          "wins": 11,
+          "additionalFormal": 16,
+          "work": 576,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        }
+      ]
+    },
+    {
+      "family": 2,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 9.653762500000001,
+          "medianBytes": 8794,
+          "pairedSpeedVsAffine": 1.0430986466381937,
+          "ci": [
+            1.0021852970616063,
+            1.131975240500909
+          ],
+          "wins": 12,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "affine",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 10.59004,
+          "medianBytes": 8794,
+          "pairedSpeedVsAffine": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "side",
+          "cases": 16,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 14.214673999999999,
+          "medianBytes": 11523,
+          "pairedSpeedVsAffine": 1.1168236943741718,
+          "ci": [
+            0.9292431024671134,
+            1.2942098945956197
+          ],
+          "wins": 9,
+          "additionalFormal": 8,
+          "work": 1104,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        }
+      ]
+    },
+    {
+      "family": 3,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 16,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 5.961759000000001,
+          "medianBytes": 5021.5,
+          "pairedSpeedVsAffine": 0.3571536023790508,
+          "ci": [
+            0.31998821711852954,
+            0.4191240972141609
+          ],
+          "wins": 2,
+          "additionalFormal": 0,
+          "work": 0,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "affine",
+          "cases": 16,
+          "formal": 16,
+          "optimal": 16,
+          "infeasible": 0,
+          "accepted": 16,
+          "medianMs": 3.0309095,
+          "medianBytes": 9654,
+          "pairedSpeedVsAffine": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0,
+          "work": 576,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        },
+        {
+          "arm": "side",
+          "cases": 16,
+          "formal": 16,
+          "optimal": 16,
+          "infeasible": 0,
+          "accepted": 16,
+          "medianMs": 3.7690325,
+          "medianBytes": 10984.5,
+          "pairedSpeedVsAffine": 0.8342389485301546,
+          "ci": [
+            0.7931321600380411,
+            0.9233058456482937
+          ],
+          "wins": 3,
+          "additionalFormal": 0,
+          "work": 576,
+          "statusCounts": {
+            "Optimal": 16
+          }
+        }
+      ]
+    }
+  ]
+}

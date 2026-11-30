@@ -38,3 +38,6 @@ Public development repository. The owner can grant write access to named collabo
 [Engineering audit and outstanding gates](docs/audit/engineering-audit.md) · [Traceability source register](docs/audit/source-register.md) · [Official archive and design references](docs/design/references/) · [Studio module specifications](docs/design/studio/)
 
 Run `dotnet run --project tools/Traceability` to check planning integrity. Add `-- --require-full` to fail on unresolved planning coverage. The GitHub-ledger CI job also compares current issue titles, acceptance and dependency references.
+
+## UADIE research branch
+[Complete research laboratory, technical report, mathematical evidence, diagrams and reproduction guide](docs/research/uadie/README.md).

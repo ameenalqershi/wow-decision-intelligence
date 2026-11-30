@@ -1,0 +1,14 @@
+Unhandled exception. System.FormatException: bound mismatch
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialConvergenceAudit/verify/Program.cs:line 21
+timeout: the monitored command dumped core
+PASS rejection bad-bound
+Unhandled exception. System.IO.EndOfStreamException: Unable to read beyond the end of the stream.
+   at System.IO.Stream.ReadAtLeastCore(Span`1 buffer, Int32 minimumBytes, Boolean throwOnEndOfStream)
+   at System.IO.Stream.ReadExactly(Span`1 buffer)
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialConvergenceAudit/verify/Program.cs:line 27
+timeout: the monitored command dumped core
+PASS rejection bad-plan
+Unhandled exception. System.FormatException: source identity mismatch
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialConvergenceAudit/verify/Program.cs:line 51
+timeout: the monitored command dumped core
+PASS rejection wrong source identity

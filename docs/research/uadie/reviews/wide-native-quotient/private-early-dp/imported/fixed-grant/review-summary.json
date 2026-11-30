@@ -1,0 +1,262 @@
+{
+  "g440-baseline": {
+    "exact_grants": [
+      440
+    ],
+    "formal": 7,
+    "done": 10,
+    "feasible": 10,
+    "late": 0,
+    "overrun": 0,
+    "per_model": {
+      "9": {
+        "opt": 5,
+        "early": 0,
+        "intervals": [
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ]
+        ]
+      },
+      "21": {
+        "opt": 2,
+        "early": 0,
+        "intervals": [
+          [
+            562,
+            590
+          ],
+          [
+            580,
+            590
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            590
+          ]
+        ]
+      }
+    },
+    "verifier": "{\"records\":10,\"proofs\":30,\"feasible\":10,\"formal\":7,\"timeouts\":0,\"formalTimeouts\":0,\"late\":0,\"stopped\":2,\"reference\":32,\"valid\":true}"
+  },
+  "g440-challenger": {
+    "exact_grants": [
+      440
+    ],
+    "formal": 5,
+    "done": 10,
+    "feasible": 10,
+    "late": 0,
+    "overrun": 0,
+    "per_model": {
+      "9": {
+        "opt": 5,
+        "early": 5,
+        "intervals": [
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ]
+        ]
+      },
+      "21": {
+        "opt": 0,
+        "early": 0,
+        "intervals": [
+          [
+            569,
+            590
+          ],
+          [
+            570,
+            590
+          ],
+          [
+            580,
+            590
+          ],
+          [
+            580,
+            588
+          ],
+          [
+            570,
+            590
+          ]
+        ]
+      }
+    },
+    "verifier": "{\"records\":10,\"proofs\":25,\"feasible\":10,\"formal\":5,\"timeouts\":0,\"formalTimeouts\":0,\"late\":0,\"stopped\":1,\"reference\":32,\"valid\":true}"
+  },
+  "g450-baseline": {
+    "exact_grants": [
+      450
+    ],
+    "formal": 6,
+    "done": 10,
+    "feasible": 10,
+    "late": 0,
+    "overrun": 0,
+    "per_model": {
+      "9": {
+        "opt": 4,
+        "early": 0,
+        "intervals": [
+          [
+            552,
+            552
+          ],
+          [
+            529,
+            553
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ]
+        ]
+      },
+      "21": {
+        "opt": 2,
+        "early": 0,
+        "intervals": [
+          [
+            570,
+            590
+          ],
+          [
+            580,
+            590
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            590
+          ]
+        ]
+      }
+    },
+    "verifier": "{\"records\":10,\"proofs\":30,\"feasible\":10,\"formal\":6,\"timeouts\":0,\"formalTimeouts\":0,\"late\":0,\"stopped\":2,\"reference\":32,\"valid\":true}"
+  },
+  "g450-challenger": {
+    "exact_grants": [
+      450
+    ],
+    "formal": 8,
+    "done": 10,
+    "feasible": 10,
+    "late": 0,
+    "overrun": 0,
+    "per_model": {
+      "9": {
+        "opt": 5,
+        "early": 5,
+        "intervals": [
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ],
+          [
+            552,
+            552
+          ]
+        ]
+      },
+      "21": {
+        "opt": 3,
+        "early": 3,
+        "intervals": [
+          [
+            580,
+            588
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            588
+          ],
+          [
+            580,
+            580
+          ]
+        ]
+      }
+    },
+    "verifier": "{\"records\":10,\"proofs\":22,\"feasible\":10,\"formal\":8,\"timeouts\":0,\"formalTimeouts\":0,\"late\":0,\"stopped\":1,\"reference\":32,\"valid\":true}"
+  }
+}

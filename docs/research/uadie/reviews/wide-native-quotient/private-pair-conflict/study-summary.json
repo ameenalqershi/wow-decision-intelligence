@@ -1,0 +1,511 @@
+{
+  "all": {
+    "cases": 192,
+    "arms": [
+      {
+        "arm": "extended",
+        "conflicts": 96,
+        "medianMs": 0.70615,
+        "bytes": 312026,
+        "paired": 1,
+        "ci": [
+          1,
+          1
+        ],
+        "wins": 0
+      },
+      {
+        "arm": "pair",
+        "conflicts": 120,
+        "medianMs": 0.2385,
+        "bytes": 314810,
+        "paired": 3.2654062057046778,
+        "ci": [
+          2.6062941554271033,
+          3.757867456497593
+        ],
+        "wins": 172
+      },
+      {
+        "arm": "combined",
+        "conflicts": 120,
+        "medianMs": 0.33675,
+        "bytes": 314810,
+        "paired": 1.1380239026011403,
+        "ci": [
+          1.0041432648927355,
+          1.3056108237166733
+        ],
+        "wins": 111
+      }
+    ]
+  },
+  "families": [
+    {
+      "family": 0,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 24,
+          "medianMs": 0.2047,
+          "bytes": 27965,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 24,
+          "medianMs": 0.2016,
+          "bytes": 27965,
+          "paired": 1.0870884968801318,
+          "ci": [
+            0.9520581113801453,
+            1.252219321148825
+          ],
+          "wins": 15
+        },
+        {
+          "arm": "combined",
+          "conflicts": 24,
+          "medianMs": 0.19515,
+          "bytes": 27965,
+          "paired": 0.9863686865838538,
+          "ci": [
+            0.8810137457044673,
+            1.215408008109478
+          ],
+          "wins": 11
+        }
+      ],
+      "tinyInfeasible": 128,
+      "tinyCounts": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "family": 1,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 24,
+          "medianMs": 0.6347,
+          "bytes": 29216,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 24,
+          "medianMs": 0.24785,
+          "bytes": 29216,
+          "paired": 2.604498157487213,
+          "ci": [
+            2.0840449438202246,
+            3.277321541377132
+          ],
+          "wins": 22
+        },
+        {
+          "arm": "combined",
+          "conflicts": 24,
+          "medianMs": 0.24495,
+          "bytes": 29216,
+          "paired": 2.600405512155424,
+          "ci": [
+            2.1453922161726156,
+            3.692526690391459
+          ],
+          "wins": 23
+        }
+      ],
+      "tinyInfeasible": 128,
+      "tinyCounts": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "family": 2,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 24,
+          "medianMs": 0.5818,
+          "bytes": 29434,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 24,
+          "medianMs": 0.2375,
+          "bytes": 29434,
+          "paired": 2.451903789876524,
+          "ci": [
+            1.9711155378486054,
+            3.6910621761658025
+          ],
+          "wins": 24
+        },
+        {
+          "arm": "combined",
+          "conflicts": 24,
+          "medianMs": 0.2534,
+          "bytes": 29434,
+          "paired": 2.323029838031179,
+          "ci": [
+            1.9729843815956098,
+            3.321095571095571
+          ],
+          "wins": 22
+        }
+      ],
+      "tinyInfeasible": 128,
+      "tinyCounts": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "family": 3,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 0,
+          "medianMs": 0.9719,
+          "bytes": 26475,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 0,
+          "medianMs": 0.11815,
+          "bytes": 26475,
+          "paired": 7.899663039512372,
+          "ci": [
+            4.540189125295509,
+            8.88860544217687
+          ],
+          "wins": 24
+        },
+        {
+          "arm": "combined",
+          "conflicts": 0,
+          "medianMs": 1.01925,
+          "bytes": 26475,
+          "paired": 0.9193979802654,
+          "ci": [
+            0.8512213018420443,
+            1.0508228460793805
+          ],
+          "wins": 8
+        }
+      ],
+      "tinyInfeasible": 0,
+      "tinyCounts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "family": 4,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 0,
+          "medianMs": 0.9013,
+          "bytes": 26399,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 24,
+          "medianMs": 0.24505,
+          "bytes": 29183,
+          "paired": 3.135875402792696,
+          "ci": [
+            2.3931081387440494,
+            3.6982200647249193
+          ],
+          "wins": 22
+        },
+        {
+          "arm": "combined",
+          "conflicts": 24,
+          "medianMs": 0.2272,
+          "bytes": 29183,
+          "paired": 3.1956566422567434,
+          "ci": [
+            2.170700958144226,
+            3.9699135013162845
+          ],
+          "wins": 23
+        }
+      ],
+      "tinyInfeasible": 128,
+      "tinyCounts": [
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "family": 5,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 24,
+          "medianMs": 0.3085,
+          "bytes": 29151,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 24,
+          "medianMs": 0.23199999999999998,
+          "bytes": 29151,
+          "paired": 1.1841133263746348,
+          "ci": [
+            1.0778344768547394,
+            1.2908204711616573
+          ],
+          "wins": 18
+        },
+        {
+          "arm": "combined",
+          "conflicts": 24,
+          "medianMs": 0.24059999999999998,
+          "bytes": 29151,
+          "paired": 1.2165901030807302,
+          "ci": [
+            1.06563354603464,
+            1.3133817870884992
+          ],
+          "wins": 19
+        }
+      ],
+      "tinyInfeasible": 128,
+      "tinyCounts": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "family": 6,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 0,
+          "medianMs": 1.8439,
+          "bytes": 58709,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 0,
+          "medianMs": 0.4084,
+          "bytes": 58709,
+          "paired": 4.685932521988895,
+          "ci": [
+            3.980430528375734,
+            6.4360452227887395
+          ],
+          "wins": 24
+        },
+        {
+          "arm": "combined",
+          "conflicts": 0,
+          "medianMs": 3.31725,
+          "bytes": 58709,
+          "paired": 0.8422799267749626,
+          "ci": [
+            0.7738153407532942,
+            0.8968595041322314
+          ],
+          "wins": 1
+        }
+      ],
+      "tinyInfeasible": 121,
+      "tinyCounts": [
+        46,
+        22,
+        46
+      ]
+    },
+    {
+      "family": 7,
+      "cases": 24,
+      "arms": [
+        {
+          "arm": "extended",
+          "conflicts": 0,
+          "medianMs": 5.55345,
+          "bytes": 84677,
+          "paired": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0
+        },
+        {
+          "arm": "pair",
+          "conflicts": 0,
+          "medianMs": 0.5329999999999999,
+          "bytes": 84677,
+          "paired": 9.465206577160737,
+          "ci": [
+            7.6083627797408715,
+            15.844625407166124
+          ],
+          "wins": 23
+        },
+        {
+          "arm": "combined",
+          "conflicts": 0,
+          "medianMs": 5.83005,
+          "bytes": 84677,
+          "paired": 0.9407018328316806,
+          "ci": [
+            0.9163842765164353,
+            0.9650815847588455
+          ],
+          "wins": 4
+        }
+      ],
+      "tinyInfeasible": 0,
+      "tinyCounts": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "commonConflicts": {
+    "cases": 96,
+    "arms": [
+      {
+        "arm": "extended",
+        "conflicts": 96,
+        "medianMs": 0.3477,
+        "bytes": 115766,
+        "paired": 1,
+        "ci": [
+          1,
+          1
+        ],
+        "wins": 0
+      },
+      {
+        "arm": "pair",
+        "conflicts": 96,
+        "medianMs": 0.2311,
+        "bytes": 115766,
+        "paired": 1.764760818466541,
+        "ci": [
+          1.3248962014892083,
+          2.066222628722629
+        ],
+        "wins": 79
+      },
+      {
+        "arm": "combined",
+        "conflicts": 96,
+        "medianMs": 0.23915,
+        "bytes": 115766,
+        "paired": 1.5839180980310013,
+        "ci": [
+          1.2938931297709924,
+          2.0587084148727985
+        ],
+        "wins": 75
+      }
+    ]
+  },
+  "noConflicts": {
+    "cases": 72,
+    "arms": [
+      {
+        "arm": "extended",
+        "conflicts": 0,
+        "medianMs": 2.0321000000000002,
+        "bytes": 169861,
+        "paired": 1,
+        "ci": [
+          1,
+          1
+        ],
+        "wins": 0
+      },
+      {
+        "arm": "pair",
+        "conflicts": 0,
+        "medianMs": 0.2979,
+        "bytes": 169861,
+        "paired": 7.066292869626832,
+        "ci": [
+          6.196480923325737,
+          8.149665221312185
+        ],
+        "wins": 71
+      },
+      {
+        "arm": "combined",
+        "conflicts": 0,
+        "medianMs": 2.4724,
+        "bytes": 169861,
+        "paired": 0.9108069747264694,
+        "ci": [
+          0.8738331438314538,
+          0.9295296538353086
+        ],
+        "wins": 13
+      }
+    ]
+  }
+}

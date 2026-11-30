@@ -1868,5 +1868,300 @@
       "SP05"
     ],
     "accept": "Publish source, independent counterexamples, per-run costs and bilingual mathematical documentation. Scope is the new laboratory experiment and evidence, leaving production implementation and the benchmark platform to #39–46 and the business comparison to #142. Completion requires independent review and an auditable evidence archive."
+  },
+  {
+    "id": "UADIER01",
+    "area": "Research engineering",
+    "title": "[UADIE-R01] الحذف الجبري العام للمتغيرات غير الثابتة",
+    "deps": [],
+    "accept": "اختبارات مصفوفات عقلانية عشوائية مقابل تعداد/حل دقيق؛ حدود ثنائية ومتغيرات مختلطة؛ إثبات اتجاهي للتكافؤ؛ قياس fill-in وطول البت؛ شهادة مستقلة على المصدر وتراجع آمن عند تجاوز الميزانية."
+  },
+  {
+    "id": "UADIER02",
+    "area": "Research engineering",
+    "title": "[UADIE-R02] تحليل الرتبة المتفرق والاعتماديات على نطاق واسع",
+    "deps": [
+      "UADIER01"
+    ],
+    "accept": "مصفوفات معروفة الرتبة متفرقة ومفردة ومتعارضة؛ اختبار زيادة الحجم إلى مليون عنصر غير صفري على الأقل ضمن ميزانية معلنة؛ قياس الذاكرة/الوقت والتحقق من شهادات التبعية والتناقض الأصلية."
+  },
+  {
+    "id": "UADIER03",
+    "area": "Research engineering",
+    "title": "[UADIE-R03] تفكيك القيود الرابطة العامة في MILP",
+    "deps": [
+      "UADIER01"
+    ],
+    "accept": "أمثلة coupling كثيفة ومتفرقة، mixed variables، قيود موارد وميزانيات؛ مقارنة بمرجع كامل؛ تحقق مستقل من primal/dual؛ عدم ادعاء optimal إذا لم يتساو الحد؛ تقرير الحالات غير المدعومة."
+  },
+  {
+    "id": "UADIER04",
+    "area": "Research engineering",
+    "title": "[UADIE-R04] اكتشاف البنية الرياضية العامة تلقائياً",
+    "deps": [
+      "UADIER01"
+    ],
+    "accept": "مجموعة موجبة وسالبة وخصمية لكل بنية؛ صفر قبول غير صحيح في corpus المعلن؛ قياس كلفة الاكتشاف ورفض حالات الحدود؛ اختبار التغيرات البنيوية بين المراجعات."
+  },
+  {
+    "id": "UADIER05",
+    "area": "Research engineering",
+    "title": "[UADIE-R05] اختيار المسار التكيفي وفق تكلفة الحل والبرهان",
+    "deps": [
+      "UADIER04",
+      "UADIER24"
+    ],
+    "accept": "مقارنة اختيار حتمي مع single-best على holdout عائلي؛ تكلفة استخراج الميزات محسوبة؛ حدود CPU والذاكرة والوقت مشتركة؛ تسجيل Unknown/timeout؛ لا اعتماد ML دون تفوق مثبت."
+  },
+  {
+    "id": "UADIER06",
+    "area": "Research engineering",
+    "title": "[UADIE-R06] الدقة العددية التكيفية والحساب المتفرق",
+    "deps": [
+      "UADIER01"
+    ],
+    "accept": "حالات حدية للفيض، الإشارات والمقامات، مقاييس وحدات متكافئة، differential/property tests؛ نتائج متطابقة مع المرجع الدقيق؛ قياس allocations/peak RSS/time قبل وبعد."
+  },
+  {
+    "id": "UADIER07",
+    "area": "Research engineering",
+    "title": "[UADIE-R07] تعميم الذاكرة الرياضية وإعادة التحسين",
+    "deps": [
+      "UADIER04",
+      "UADIER21"
+    ],
+    "accept": "اختبارات تغير وحدة/هدف/معامل/سعة/تجزئة/بنية/إصدار؛ منع reuse بين المستأجرين؛ مقارنة الحل البارد؛ قياس كلفة بناء الذاكرة والاستعادة ومعدل الإصابة."
+  },
+  {
+    "id": "UADIER08",
+    "area": "Research engineering",
+    "title": "[UADIE-R08] ضغط البراهين وإعادة استخدام أجزائها",
+    "deps": [
+      "UADIER21"
+    ],
+    "accept": "أدلة شجرية كبيرة مع تكرار، تغيير كتلة واحدة، ملفات تالفة، decompression bomb؛ تطابق verdict والمصدر قبل وبعد؛ قياس bytes/CPU/RSS؛ لا حذف دليل لازم."
+  },
+  {
+    "id": "UADIER09",
+    "area": "Research engineering",
+    "title": "[UADIE-R09] إثبات أمثلية MILP العامة والكبيرة",
+    "deps": [
+      "UADIER03",
+      "UADIER12"
+    ],
+    "accept": "حل مسائل مختلطة مرجعية ومتعارضة وغير محدودة وفق العقد؛ تحقق مستقل من كل leaf/dual/ray؛ رفض فجوة غير مبررة؛ ميزانية ومعايرة proof size ونشر حالات الفشل."
+  },
+  {
+    "id": "UADIER10",
+    "area": "Research engineering",
+    "title": "[UADIE-R10] استكمال تأهيل مجموعة MIPLIB المرجعية",
+    "deps": [
+      "UADIER09",
+      "UADIER12",
+      "UADIER23"
+    ],
+    "accept": "جدول 19/19 بمحاولات ونتائج feasible/gap/optimal/infeasible/unknown وأدلة كل ادعاء؛ عدم احتساب Unknown نجاحاً؛ توثيق timeout والإعدادات؛ لا نشر raw غير مرخص."
+  },
+  {
+    "id": "UADIER11",
+    "area": "Research engineering",
+    "title": "[UADIE-R11] تأهيل قراءة MPS وUDIR بالكامل",
+    "deps": [
+      "UADIER12"
+    ],
+    "accept": "حزمة fixtures إيجابية وسلبية تشمل الكسور والـscientific والحدود الحرة وmin/max؛ مطابقة fingerprints والـobjective offset؛ differential reader وmalformed tests؛ حدود إدخال."
+  },
+  {
+    "id": "UADIER12",
+    "area": "Research engineering",
+    "title": "[UADIE-R12] تأهيل المحركات الخارجية والتراخيص وشهادات LP/MIP",
+    "deps": [],
+    "accept": "دليل إعادة إنتاج للبناء والتشغيل؛ SBOM ورخص وإذن توزيع؛ tamper واختبار exit code؛ مقارنة مع verifier مستقل؛ عدم إعلان صلاحية توزيع قبل المراجعة."
+  },
+  {
+    "id": "UADIER13",
+    "area": "Research engineering",
+    "title": "[UADIE-R13] توسيع الجدولة الصناعية للمكونات المترابطة",
+    "deps": [
+      "UADIER03",
+      "UADIER09"
+    ],
+    "accept": "مقارنة جدولة صغيرة بالتعداد، نماذج مترابطة أكبر، حالات تعارض وتقويم وصيانة؛ حدود/فجوة مثبتة؛ منع تداخل الموارد؛ تجارب Linux/Windows."
+  },
+  {
+    "id": "UADIER14",
+    "area": "Research engineering",
+    "title": "[UADIE-R14] تأهيل الصيانة التنبؤية ببيانات حساسات حقيقية",
+    "deps": [
+      "UADIER23",
+      "UADIER27"
+    ],
+    "accept": "بيانات مصرح بها ومجهولة الهوية عند الحاجة؛ مقارنة baseline، error/calibration/false alarms؛ منع future leakage؛ رفض stale؛ لا ضمان سلامة فيزيائية غير مثبت."
+  },
+  {
+    "id": "UADIER15",
+    "area": "Research engineering",
+    "title": "[UADIE-R15] تعميم القرارات تحت عدم اليقين متعددة المراحل",
+    "deps": [
+      "UADIER09"
+    ],
+    "accept": "oracle صغير لجميع السياسات؛ rare events، infeasible recourse، تغير الاحتمال ووقت الكشف؛ لا تسريب معلومة مستقبلية؛ verify bound وpolicy source."
+  },
+  {
+    "id": "UADIER16",
+    "area": "Research engineering",
+    "title": "[UADIE-R16] توسيع التحسين متعدد الأهداف والأقفال الدقيقة",
+    "deps": [
+      "UADIER20"
+    ],
+    "accept": "oracle متعدد الأهداف مع shortfall وmixed/lot؛ رفض مراحل ناقصة أو متبادلة؛ مطابقة مصدر وunit؛ حفظ vector كامل، اختبارات caps."
+  },
+  {
+    "id": "UADIER17",
+    "area": "Research engineering",
+    "title": "[UADIE-R17] تعيين حقول ERP الصناعية الحديثة في الاستيراد",
+    "deps": [],
+    "accept": "fixtures CSV/XLSX، missing/duplicate/ambiguous fields وstale files، hashes لكل ملف، oracle للقيم بعد conversion؛ لا اعتبار المفقود صفراً؛ replay مطابق."
+  },
+  {
+    "id": "UADIER18",
+    "area": "Research engineering",
+    "title": "[UADIE-R18] حوكمة جميع مسارات UADIE الجديدة",
+    "deps": [
+      "UADIER20"
+    ],
+    "accept": "timeout/OOM/cancel وmalformed/oversize proof، cleanup/no orphan/no partial publication، deny cross-tenant؛ اختبار worker منفصل للمنتج والمدقق، Linux/Windows بحسب الدعم."
+  },
+  {
+    "id": "UADIER19",
+    "area": "Research engineering",
+    "title": "[UADIE-R19] ربط قدرات المحرك الجديدة بالمنتج والخدمات والواجهات",
+    "deps": [
+      "UADIER18",
+      "UADIER17",
+      "UADIER20"
+    ],
+    "accept": "اختبار end-to-end عبر CLI وSDK وREST وDesktop على نفس fixture؛ نسخة مصدر وشهادة واحدة قابلة للتحقق؛ cancellation/authorization وإعادة المحاولة؛ لا bypass للعزل."
+  },
+  {
+    "id": "UADIER20",
+    "area": "Research engineering",
+    "title": "[UADIE-R20] استخراج جبهة Pareto المثبتة",
+    "deps": [],
+    "accept": "oracle مستقل للتعداد ومجموعة غير مهيمن عليها، ties وnegative net cost وmetric caps وinfeasible وtamper ومصدر متغير؛ CLI solve/verify، إلغاء وحدود مساحة/حجم؛ أرشفة واسترجاع الأدلة؛ كل هدف بوحدته."
+  },
+  {
+    "id": "UADIER21",
+    "area": "Research engineering",
+    "title": "[UADIE-R21] ذاكرة المدقق الدائمة المثبتة",
+    "deps": [],
+    "accept": "استعادة عبر عملية جديدة؛ تبديل ملف/تلاعب/rollback/تغيير إصدار أو مصدر؛ منع cross-tenant؛ مطابقة cold verdict؛ قياس كلفة capture/load/revalidate؛ فشل آمن بلا دليل ضعيف."
+  },
+  {
+    "id": "UADIER22",
+    "area": "Research engineering",
+    "title": "[UADIE-R22] تخصيص FEFO المثبت وتتبع الصلاحية",
+    "deps": [
+      "UADIER17"
+    ],
+    "accept": "oracle لدفعات مختلفة الصلاحية وتنافس الطلبات، استثناءات جودة وأهلية، تعارض سياسة، منع double-spend؛ proof/replay مع وحدات أصلية؛ لا خلط بين FEFO وFIFO."
+  },
+  {
+    "id": "UADIER23",
+    "area": "Research engineering",
+    "title": "[UADIE-R23] تأهيل holdout مستقل ومجمّد",
+    "deps": [],
+    "accept": "manifest مؤرخ وقابل للتدقيق، عينات مستقلة، تسجيل كل نتيجة سلبية أو timeout؛ مراجعة مستقلة وعدم تعديل الحدود بعد رؤية النتائج."
+  },
+  {
+    "id": "UADIER24",
+    "area": "Research engineering",
+    "title": "[UADIE-R24] دراسة Ablation لمساهمة الخوارزميات",
+    "deps": [
+      "UADIER23"
+    ],
+    "accept": "تكرارات وwarm/cold وترتيب عشوائي موثق؛ نفس المصدر والهدف؛ فواصل ثقة ومقاييس gap/time/RSS/proof size؛ عدم حذف النتائج السلبية."
+  },
+  {
+    "id": "UADIER25",
+    "area": "Research engineering",
+    "title": "[UADIE-R25] مقارنة A/B/C المرجعية المتساوية الميزانية",
+    "deps": [
+      "UADIER23",
+      "UADIER24",
+      "UADIER05"
+    ],
+    "accept": "تنفيذ corpus مستقل متوازن، نشر جميع النتائج وcensoring؛ time-to-verified solution وobjective/bound/gap وproof cost؛ مقارنة عادلة دون paid services إلزامية."
+  },
+  {
+    "id": "UADIER26",
+    "area": "Research engineering",
+    "title": "[UADIE-R26] تكامل ERP حي ومزامنة تشغيلية مباشرة",
+    "deps": [
+      "UADIER17",
+      "UADIER18"
+    ],
+    "accept": "sandbox بموافقة، snapshot/reconcile وتغيير وحذف وduplicate delivery وnetwork outage؛ audit lineage؛ لا كتابة خارجية بلا approval؛ لا نشر أسرار."
+  },
+  {
+    "id": "UADIER27",
+    "area": "Research engineering",
+    "title": "[UADIE-R27] التأهيل الميداني لبيانات مصنع حقيقي",
+    "deps": [],
+    "accept": "اتفاق استخدام وخصوصية، data dictionary وجودة/تغطية، مقارنة قرارات مع الواقع، نتائج مدققة وتوقيع قبول الشريك؛ لا ادعاء توفير فعلي من بيانات مصطنعة."
+  },
+  {
+    "id": "UADIER28",
+    "area": "Research engineering",
+    "title": "[UADIE-R28] التأهيل التجاري والأمني النهائي",
+    "deps": [
+      "UADIER18",
+      "UADIER19",
+      "UADIER25",
+      "UADIER27"
+    ],
+    "accept": "مراجعة مستقلة للثغرات والرخص، release dossier وأدلة إصلاح، اختبار استعادة/rollback، موافقة إصدار وفق gates؛ لا إعلان جاهزية تجارية قبل استيفاء جميع الشروط."
+  },
+  {
+    "id": "UADIER29",
+    "area": "Research engineering",
+    "title": "[UADIE-R29] تأهيل Windows للتوسعات الخوارزمية الجديدة",
+    "deps": [
+      "UADIER18",
+      "UADIER19"
+    ],
+    "accept": "CI فعلية Windows/Linux، نفس fixture/hash/goal/verdict، cancellation والأداء والذاكرة، سجلات build/test وأدلة واجهة عند الحاجة؛ لا إعلان دعم مسار غير معزول."
+  },
+  {
+    "id": "UADIER30",
+    "area": "Research engineering",
+    "title": "[UADIE-R30] اكتشاف نموذج CLST من المصفوفة العامة وإعادة إنتاج تجربة 10M",
+    "deps": [
+      "UADIER04",
+      "UADIER03"
+    ],
+    "accept": "اختبارات positive/negative structure وcounterexamples؛ 99k/994k/9.94M nnz؛ تحقق مستقل source-bound للقرار والحد؛ توثيق وقت وذاكرة وفرق المرجع، لا اعتبار فجوة صفراً ولا ادعاء تطابق غير مثبت."
+  },
+  {
+    "id": "UADIER31",
+    "area": "Research engineering",
+    "title": "[UADIE-R31] تأهيل LP الدقيق المستقل وشهادات عدم الإمكان وعدم المحدودية",
+    "deps": [
+      "UADIER11",
+      "UADIER12"
+    ],
+    "accept": "إعادة إنتاج Netlib التسعة عند توفر البيانات المصرح بها؛ corpus مستقل للحالات optimal/infeasible/unbounded؛ رفض شهادات مزورة، فصل parser مشترك عن verifier مستقل؛ توثيق حالات الرفض."
+  },
+  {
+    "id": "UADIER32",
+    "area": "Research engineering",
+    "title": "[UADIE-R32] ملف البحث العلمي النهائي ومراجعة الأصالة والحدود",
+    "deps": [
+      "UADIER25",
+      "UADIER30",
+      "UADIER31",
+      "UADIER10"
+    ],
+    "accept": "جدول المحطات العشرين بتعريفاتها المجمدة وروابط الأدلة؛ تحقق مستقل من كل claim؛ مقارنة prior art موثقة؛ نتائج قابلة لإعادة الإنتاج ومراجعة مستقلة؛ لا تغيير threshold بعد رؤية holdout."
   }
 ]

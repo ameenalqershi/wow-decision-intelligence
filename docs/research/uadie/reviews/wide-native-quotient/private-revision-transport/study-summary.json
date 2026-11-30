@@ -1,0 +1,30 @@
+{
+  "models": 96,
+  "priorHistories": 24,
+  "arms": [
+    {
+      "arm": "fresh128",
+      "cases": 96,
+      "formal": 57,
+      "tighter": 52,
+      "medianMs": 1.5897865,
+      "medianBytes": 689.5
+    },
+    {
+      "arm": "transport",
+      "cases": 96,
+      "formal": 73,
+      "tighter": 61,
+      "medianMs": 4.4791355,
+      "medianBytes": 2883.5
+    }
+  ],
+  "transportUpperBetter": 22,
+  "transportUpperEqual": 69,
+  "transportUpperWorse": 5,
+  "transportOnlyClosure": 17,
+  "freshOnlyClosure": 1,
+  "transportSpeedMedian": 0.4020930431169939,
+  "transportWins": 2,
+  "priorClosed": 80
+}

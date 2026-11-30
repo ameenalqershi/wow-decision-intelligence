@@ -1,0 +1,30 @@
+  WowDi.Contracts -> /root/uadie-private.rmfhn6/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-private.rmfhn6/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-private.rmfhn6/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Runtime.Governance -> /root/uadie-private.rmfhn6/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.Manufacturing.Data -> /root/uadie-private.rmfhn6/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Dml.Syntax -> /root/uadie-private.rmfhn6/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Dml.Binding -> /root/uadie-private.rmfhn6/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Verification.Independent -> /root/uadie-private.rmfhn6/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Dml.Semantics -> /root/uadie-private.rmfhn6/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Verification.Bounds -> /root/uadie-private.rmfhn6/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Dml.Lowering -> /root/uadie-private.rmfhn6/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Solver.Planning -> /root/uadie-private.rmfhn6/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+  WowDi.Uadie.Factory.Adapter -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Adapter/bin/Release/net10.0/WowDi.Uadie.Factory.Adapter.dll
+  WowDi.Uadie.Factory.Runtime -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Runtime/bin/Release/net10.0/WowDi.Uadie.Factory.Runtime.dll
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(64,26): error CS0128: A local variable or function named 'source' is already defined in this scope [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(66,31): error CS8604: Possible null reference argument for parameter 'path' in 'byte[] File.ReadAllBytes(string path)'. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(70,49): error CS8604: Possible null reference argument for parameter 'path1' in 'string Path.Combine(string path1, string path2)'. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(66,31): error CS0165: Use of unassigned local variable 'source' [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+
+Build FAILED.
+
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(64,26): error CS0128: A local variable or function named 'source' is already defined in this scope [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(66,31): error CS8604: Possible null reference argument for parameter 'path' in 'byte[] File.ReadAllBytes(string path)'. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(70,49): error CS8604: Possible null reference argument for parameter 'path1' in 'string Path.Combine(string path1, string path2)'. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs(66,31): error CS0165: Use of unassigned local variable 'source' [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/IntegrationHarness.csproj]
+    0 Warning(s)
+    4 Error(s)
+
+Time Elapsed 00:00:02.41

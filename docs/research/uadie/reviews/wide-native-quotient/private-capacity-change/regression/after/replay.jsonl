@@ -1,0 +1,17 @@
+{"kind":"reference","h":10,"j":0,"oldValid":true,"exact":451,"oracle":451,"transported":true,"upper":451}
+{"kind":"reference","h":10,"j":1,"oldValid":false,"exact":445,"oracle":445,"transported":true,"upper":451}
+{"kind":"reference","h":10,"j":2,"oldValid":true,"exact":451,"oracle":451,"transported":true,"upper":451}
+{"kind":"reference","h":10,"j":3,"oldValid":true,"exact":469,"oracle":469,"transported":true,"upper":484}
+{"kind":"reference","h":4,"j":0,"oldValid":true,"exact":340,"oracle":340,"transported":true,"upper":340}
+{"kind":"reference","h":4,"j":1,"oldValid":false,"exact":339,"oracle":339,"transported":true,"upper":340}
+{"kind":"reference","h":4,"j":2,"oldValid":true,"exact":340,"oracle":340,"transported":true,"upper":340}
+{"kind":"reference","h":4,"j":3,"oldValid":true,"exact":352,"oracle":352,"transported":true,"upper":352}
+{"kind":"reference","h":8,"j":0,"oldValid":true,"exact":596,"oracle":596,"transported":true,"upper":596}
+{"kind":"reference","h":8,"j":1,"oldValid":false,"exact":594,"oracle":594,"transported":true,"upper":596}
+{"kind":"reference","h":8,"j":2,"oldValid":true,"exact":596,"oracle":596,"transported":true,"upper":596}
+{"kind":"reference","h":8,"j":3,"oldValid":true,"exact":613,"oracle":613,"transported":true,"upper":628}
+{"kind":"reference","h":21,"j":0,"oldValid":true,"exact":573,"oracle":573,"transported":true,"upper":573}
+{"kind":"reference","h":21,"j":1,"oldValid":false,"exact":572,"oracle":572,"transported":true,"upper":573}
+{"kind":"reference","h":21,"j":2,"oldValid":true,"exact":573,"oracle":573,"transported":true,"upper":573}
+{"kind":"reference","h":21,"j":3,"oldValid":true,"exact":602,"oracle":602,"transported":true,"upper":613}
+{"kind":"summary","cases":32,"proofs":78,"formal":32,"invalid":4,"transport":4,"expansion":0,"dp":7,"failed":0,"valid":true}

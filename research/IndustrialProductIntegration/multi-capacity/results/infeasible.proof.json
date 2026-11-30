@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"0e2e0e073fc295a52d1d71228a4e7f75c6d49c8ef293b12a0f831bf53ccd15c8","tenantId":"demo","modelId":"multi-capacity","revisionId":"mandatory-4-2-1","goal":"min-cost","witness":"linked-capacity-infeasibility","decisions":{},"multipliers":{}}

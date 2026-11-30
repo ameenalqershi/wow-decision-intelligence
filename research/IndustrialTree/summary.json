@@ -1,0 +1,106 @@
+{
+  "synthetic": 40,
+  "largest": {
+    "seed": 33,
+    "n": 24,
+    "baseline": "CertifiedGap",
+    "after": "ProvenOptimal",
+    "nodes": 21,
+    "assignments": 16777216
+  },
+  "nodeCount": 540,
+  "theoreticalAssignments": 67140608,
+  "public": [
+    {
+      "name": "flugpl",
+      "before": "CertifiedGap",
+      "after": "ProvenOptimal",
+      "Objective": "1201500",
+      "Bound": "1201500",
+      "nodes": 1269,
+      "seconds": 1.8824726,
+      "extended": 6
+    },
+    {
+      "name": "gr4x6",
+      "before": "CertifiedGap",
+      "after": "ProvenOptimal",
+      "Objective": "4047/20",
+      "Bound": "4047/20",
+      "nodes": 45,
+      "seconds": 0.3558912,
+      "extended": 0
+    },
+    {
+      "name": "neos5",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "15",
+      "Bound": "13",
+      "nodes": 0,
+      "seconds": 6.4060091,
+      "extended": 53
+    },
+    {
+      "name": "pk1",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "15",
+      "Bound": "0",
+      "nodes": 0,
+      "seconds": 8.2294727,
+      "extended": 55
+    },
+    {
+      "name": "dcmulti",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "188182",
+      "Bound": "636187416259/3458000",
+      "nodes": 0,
+      "seconds": 4.4702128,
+      "extended": 75
+    },
+    {
+      "name": "markshare_4_0",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "12",
+      "Bound": "0",
+      "nodes": 0,
+      "seconds": 4.7432865,
+      "extended": 30
+    },
+    {
+      "name": "mas76",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "20002527071/500000",
+      "Bound": "1257993686678108007573463284427382354545128106623228759724665133528105009/32344238272021472910776649803918453922677153818722415100833200000000",
+      "nodes": 0,
+      "seconds": 4.3569898,
+      "extended": 150
+    },
+    {
+      "name": "qiu",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "-119654476947/1000000000",
+      "Bound": "-1804584443099539/1937000000000",
+      "nodes": 0,
+      "seconds": 4.4739388,
+      "extended": 48
+    },
+    {
+      "name": "50v-10",
+      "before": "CertifiedGap",
+      "after": "CertifiedGap",
+      "Objective": "187028999522328383/50000000000000",
+      "Bound": "6218781883603472323/2160000000000000",
+      "nodes": 0,
+      "seconds": 4.4286254,
+      "extended": 1647
+    }
+  ],
+  "publicOptima": 2
+}

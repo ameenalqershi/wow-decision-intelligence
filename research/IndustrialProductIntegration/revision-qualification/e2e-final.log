@@ -1,0 +1,4 @@
+{"case":"changed","objective":"167","mode":"BoundedRepair","reused":"3","solved":"1","incrementalMs":"2561","fullMs":"2494","peak":"33366016","verified":"true"}
+{"case":"capacity","objective":"208","mode":"FullFallback","reused":"0","solved":"4","incrementalMs":"2491","fullMs":"2497","peak":"33337344","verified":"true"}
+{"case":"offset","objective":"152","mode":"BoundedRepair","reused":"4","solved":"0","incrementalMs":"2662","fullMs":"2565","peak":"33124352","verified":"true"}
+{"case":"coupled","prior":"25","restrictedObjective":65,"global":"45","mode":"FullFallback","reused":"0","solved":"2","elapsedMs":"2506","fullMs":"2527","verified":"true"}

@@ -1,0 +1,24 @@
+Command exited with non-zero status 1
+	Command being timed: "timeout 20s dotnet bin/Release/net10.0/GeneralMath.dll --verify public/netlib/80bau3b.mps.gz 4A37A7D0E91BAC0C100798819A7CE36B79AD0ADFC240C71BB93913BBBA8B521F 9A985A4366BD05FBF63D9573D09110B1818618CB3CD5CE868C2DC0A8A165B6CF public/netlib/attempt1/80bau3b.proof.json"
+	User time (seconds): 0.49
+	System time (seconds): 0.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.61
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 89784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13540
+	Voluntary context switches: 48
+	Involuntary context switches: 13
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

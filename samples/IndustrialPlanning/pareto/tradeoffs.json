@@ -1,0 +1,124 @@
+{
+  "schema": "wowdi.industrial-pareto/1",
+  "model": {
+    "schema": "wowdi.industrial-planning/1",
+    "tenantId": "demo",
+    "modelId": "pareto",
+    "revisionId": "r1",
+    "currency": "USD",
+    "orders": [
+      {
+        "id": "order",
+        "item": "part",
+        "unit": "ea",
+        "day": "2026-12-01",
+        "quantity": "4",
+        "revenuePerUnit": "10"
+      }
+    ],
+    "planning": {
+      "activities": [
+        {
+          "id": "dirty",
+          "kind": "purchase",
+          "day": "2026-12-01",
+          "maximum": "4",
+          "integer": true,
+          "flows": [
+            {
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "amount": "1"
+            }
+          ],
+          "costs": {
+            "raw": "1"
+          }
+        },
+        {
+          "id": "clean",
+          "kind": "purchase",
+          "day": "2026-12-01",
+          "maximum": "4",
+          "integer": true,
+          "flows": [
+            {
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "amount": "1"
+            }
+          ],
+          "costs": {
+            "raw": "3"
+          }
+        },
+        {
+          "id": "dominated",
+          "kind": "purchase",
+          "day": "2026-12-01",
+          "maximum": "4",
+          "integer": true,
+          "flows": [
+            {
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "amount": "1"
+            }
+          ],
+          "costs": {
+            "raw": "4"
+          }
+        },
+        {
+          "id": "clean2",
+          "kind": "purchase",
+          "day": "2026-12-01",
+          "maximum": "4",
+          "integer": true,
+          "flows": [
+            {
+              "item": "part",
+              "unit": "ea",
+              "day": "2026-12-01",
+              "amount": "1"
+            }
+          ],
+          "costs": {
+            "raw": "3"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "id": "emissions",
+          "unit": "kg",
+          "source": "synthetic",
+          "rates": {
+            "dirty": "4",
+            "clean": "1",
+            "dominated": "4",
+            "clean2": "1"
+          }
+        },
+        {
+          "id": "quality",
+          "unit": "defect-equivalent",
+          "source": "synthetic",
+          "rates": {
+            "dirty": "3",
+            "clean": "1",
+            "dominated": "3",
+            "clean2": "1"
+          }
+        }
+      ]
+    }
+  },
+  "objectives": [
+    "min-cost",
+    "min-metric:emissions"
+  ]
+}

@@ -1,0 +1,3 @@
+{"case":"changed","objective":"167","mode":"BoundedRepair","reused":"3","solved":"1","incrementalMs":"2572","fullMs":"3780","peak":"33333248","verified":"true"}
+{"case":"capacity","objective":"208","mode":"FullFallback","reused":"0","solved":"4","incrementalMs":"2553","fullMs":"2426","peak":"33284096","verified":"true"}
+{"case":"offset","objective":"152","mode":"BoundedRepair","reused":"4","solved":"0","incrementalMs":"2543","fullMs":"2648","peak":"31641600","verified":"true"}

@@ -1,0 +1,12 @@
+{"name":"r10_t100_c25_d_GEN12","admitted":true,"old":52175485,"upper":52175485,"lpStatus":"Optimal","lpValue":52175485,"native":"Feasible","value":50289733,"formal":false,"oldMs":103.061342,"extraMs":99.26797,"bytes":35699}
+{"name":"r10_t500_c50_s_GEN12","admitted":true,"old":209784557,"upper":203965698,"lpStatus":"Optimal","lpValue":203965698.23832893,"native":"Feasible","value":201441030,"formal":false,"oldMs":32.853234,"extraMs":90.266921,"bytes":182814}
+{"name":"r10_t1000_c75_d_GEN12","admitted":true,"old":549066933,"upper":549066933,"lpStatus":"Optimal","lpValue":549066933,"native":"Feasible","value":546374290,"formal":false,"oldMs":64.022472,"extraMs":272.423871,"bytes":378432}
+{"name":"r10_t100_c75_s_GEN12","admitted":true,"old":52696001,"upper":52366101,"lpStatus":"Optimal","lpValue":52366101.90401447,"native":"Feasible","value":48833248,"formal":false,"oldMs":5.502847,"extraMs":16.890961,"bytes":35344}
+{"name":"r50_t100_c50_d_GEN12","admitted":true,"old":54038583,"upper":54038583,"lpStatus":"Optimal","lpValue":54038583,"native":"Feasible","value":40732462,"formal":false,"oldMs":40.538137,"extraMs":170.546686,"bytes":170746}
+{"name":"r50_t500_c75_s_GEN12","admitted":false,"reason":"unexpected files"}
+{"name":"r50_t1000_c25_d_GEN12","admitted":true,"old":549665577,"upper":549665577,"lpStatus":"native-13","lpValue":null,"native":"Unknown","value":null,"formal":false,"oldMs":122.670017,"extraMs":593.81555,"bytes":1731667}
+{"name":"r50_t100_c25_s_GEN12","admitted":true,"old":29511516,"upper":28950522,"lpStatus":"Optimal","lpValue":28950522.26924848,"native":"Optimal","value":16267900,"formal":false,"oldMs":9.793508,"extraMs":55.80266,"bytes":170125}
+{"name":"r100_t100_c75_d_GEN12","admitted":false,"reason":"unexpected files"}
+{"name":"r100_t500_c25_s_GEN12","admitted":true,"old":156847934,"upper":155390638,"lpStatus":"Optimal","lpValue":155390638.78284106,"native":"Unknown","value":null,"formal":false,"oldMs":83.918037,"extraMs":506.596912,"bytes":1667564}
+{"name":"r100_t1000_c50_d_GEN12","admitted":false,"reason":"unexpected files"}
+{"name":"r100_t1000_c75_s_GEN12","admitted":true,"old":529402027,"upper":529402027,"lpStatus":"native-13","lpValue":null,"native":"Unknown","value":null,"formal":false,"oldMs":102.487025,"extraMs":641.786582,"bytes":3350243}

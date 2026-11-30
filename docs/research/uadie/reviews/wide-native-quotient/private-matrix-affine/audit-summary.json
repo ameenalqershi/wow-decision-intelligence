@@ -1,0 +1,10 @@
+{
+  "kind": "summary",
+  "cases": 128,
+  "masks": 32768,
+  "formal": 80,
+  "inf": 32,
+  "abstain": 16,
+  "rejected": 560,
+  "valid": true
+}

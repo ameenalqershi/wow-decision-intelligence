@@ -1,0 +1,144 @@
+{
+  "selected": 12,
+  "admitted": 9,
+  "rejected": 3,
+  "outcomes": 36,
+  "arms": [
+    {
+      "arm": "greedy",
+      "cases": 9,
+      "witness": 9,
+      "formal": 3,
+      "medianMs": 98.898326,
+      "medianGap": 0.013121145336901775,
+      "statuses": {
+        "Feasible": 9
+      }
+    },
+    {
+      "arm": "repair",
+      "cases": 9,
+      "witness": 9,
+      "formal": 3,
+      "medianMs": 89.159446,
+      "medianGap": 0.011930218982779022,
+      "statuses": {
+        "Feasible": 9
+      }
+    },
+    {
+      "arm": "CP-SAT",
+      "cases": 9,
+      "witness": 4,
+      "formal": 0,
+      "medianMs": 650.404966,
+      "medianGap": 0.015234534693132493,
+      "statuses": {
+        "Feasible": 3,
+        "Unknown": 5,
+        "Optimal": 1
+      }
+    },
+    {
+      "arm": "HiGHS",
+      "cases": 9,
+      "witness": 6,
+      "formal": 0,
+      "medianMs": 587.72364,
+      "medianGap": 0.07762478996106285,
+      "statuses": {
+        "Feasible": 5,
+        "Unknown": 3,
+        "Optimal": 1
+      }
+    }
+  ],
+  "repairImproved": 3,
+  "repairVsCP": {
+    "higher": 2,
+    "equal": 1,
+    "lower": 1,
+    "noNativeWitness": 5
+  },
+  "repairVsHighs": {
+    "higher": 5,
+    "equal": 1,
+    "lower": 0,
+    "noNativeWitness": 3
+  },
+  "formalModels": 3,
+  "byCase": [
+    {
+      "name": "r10_t100_c25_d_GEN13",
+      "upper": 51917560,
+      "greedy": 51917560,
+      "repair": 51917560,
+      "CP-SAT": 51490644,
+      "HiGHS": 47886010
+    },
+    {
+      "name": "r10_t500_c50_s_GEN13",
+      "upper": 217046374,
+      "repair": 215705544,
+      "CP-SAT": 215945279,
+      "HiGHS": 214592373,
+      "greedy": 215373292
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN13",
+      "upper": 556387174,
+      "CP-SAT": null,
+      "HiGHS": 551797590,
+      "greedy": 556387174,
+      "repair": 556387174
+    },
+    {
+      "name": "r10_t100_c75_s_GEN13",
+      "upper": 52577867,
+      "HiGHS": 48498000,
+      "greedy": 51490521,
+      "repair": 51490521,
+      "CP-SAT": 51408214
+    },
+    {
+      "name": "r50_t500_c75_s_GEN13",
+      "upper": 258644037,
+      "repair": 255558357,
+      "CP-SAT": null,
+      "HiGHS": 1346820,
+      "greedy": 255250331
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN13",
+      "upper": 550730956,
+      "CP-SAT": null,
+      "HiGHS": null,
+      "greedy": 550730956,
+      "repair": 550730956
+    },
+    {
+      "name": "r50_t100_c25_s_GEN13",
+      "upper": 28403514,
+      "HiGHS": 12735960,
+      "greedy": 12735960,
+      "repair": 12735960,
+      "CP-SAT": 12735960
+    },
+    {
+      "name": "r100_t500_c25_s_GEN13",
+      "upper": 158143958,
+      "repair": 148560084,
+      "CP-SAT": null,
+      "HiGHS": null,
+      "greedy": 148421919
+    },
+    {
+      "name": "r100_t1000_c75_s_GEN13",
+      "upper": 521759361,
+      "HiGHS": null,
+      "greedy": 513425572,
+      "repair": 513425572,
+      "CP-SAT": null
+    }
+  ]
+}

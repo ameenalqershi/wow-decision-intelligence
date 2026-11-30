@@ -1,0 +1,66 @@
+{
+  "models": 18,
+  "outcomes": 54,
+  "arms": [
+    {
+      "arm": "original",
+      "cases": 18,
+      "variables": 36000,
+      "columns": 36000,
+      "nnz": 68486,
+      "statuses": {
+        "Optimal": 17,
+        "Feasible": 1
+      },
+      "witness": 18,
+      "medianMs": 64.8623,
+      "medianBytes": 45247.5
+    },
+    {
+      "arm": "capacity",
+      "cases": 18,
+      "variables": 36000,
+      "columns": 17489,
+      "nnz": 31464,
+      "statuses": {
+        "Optimal": 16,
+        "Feasible": 2
+      },
+      "witness": 18,
+      "medianMs": 72.2161935,
+      "medianBytes": 67314
+    },
+    {
+      "arm": "combined",
+      "cases": 18,
+      "variables": 36000,
+      "columns": 17489,
+      "nnz": 31464,
+      "statuses": {
+        "Optimal": 16,
+        "Feasible": 2
+      },
+      "witness": 18,
+      "medianMs": 97.0346335,
+      "medianBytes": 77325.5
+    }
+  ],
+  "comparisons": [
+    {
+      "arm": "capacity",
+      "bothOptimal": 16,
+      "optimalMismatch": 0,
+      "wins": 3,
+      "pairedMedianSpeedup": 0.8847612936841172,
+      "medianRemoved": 0.5035000000000001
+    },
+    {
+      "arm": "combined",
+      "bothOptimal": 16,
+      "optimalMismatch": 0,
+      "wins": 1,
+      "pairedMedianSpeedup": 0.6160090607959174,
+      "medianRemoved": 0.5035000000000001
+    }
+  ]
+}

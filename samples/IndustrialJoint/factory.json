@@ -1,0 +1,28 @@
+{
+ "schema":"wowdi.joint-production/1",
+ "scheduleCashScale":"1",
+ "links":[{"activity":"batch-a","job":"job-a"},{"activity":"batch-b","job":"job-b"}],
+ "planning":{
+  "schema":"wowdi.industrial-planning/1","tenantId":"demo","modelId":"joint-cell","revisionId":"r1","currency":"USD",
+  "orders":[{"id":"O","item":"part","unit":"ea","day":"2026-12-01","quantity":"2"}],
+  "planning":{"activities":[
+   {"id":"raw","kind":"purchase","day":"2026-12-01","maximum":"2","flows":[{"item":"raw","unit":"ea","day":"2026-12-01","amount":"1"}],"costs":{"raw":"1"}},
+   {"id":"batch-a","kind":"production","day":"2026-12-01","maximum":"1","integer":true,"flows":[{"item":"raw","unit":"ea","day":"2026-12-01","amount":"-1"},{"item":"part","unit":"ea","day":"2026-12-01","amount":"1"}],"costs":{"production":"1"}},
+   {"id":"batch-b","kind":"production","day":"2026-12-01","maximum":"1","integer":true,"flows":[{"item":"raw","unit":"ea","day":"2026-12-01","amount":"-1"},{"item":"part","unit":"ea","day":"2026-12-01","amount":"1"}],"costs":{"production":"1"}},
+   {"id":"outside","kind":"purchase","day":"2026-12-01","maximum":"2","flows":[{"item":"part","unit":"ea","day":"2026-12-01","amount":"1"}],"costs":{"procurement":"10"}}
+  ]}
+ },
+ "scheduling":{
+  "schema":"wowdi.precise-scheduling/1","tenantId":"demo","modelId":"joint-cell","revisionId":"r1","currency":"USD",
+  "origin":"2026-12-01T00:00:00Z","horizonSeconds":3,"tickSeconds":1,
+  "machines":[{"id":"machine","initialFamily":"A","available":[{"start":0,"end":3}]}],
+  "workers":[{"id":"operator","skills":["run","service"],"available":[{"start":0,"end":3}]}],
+  "setups":[],
+  "jobs":[
+   {"id":"job-a","family":"A","skill":"run","release":0,"due":3,"deadline":3,"alternatives":[{"machine":"machine","seconds":2,"cost":2}],"predecessors":[]},
+   {"id":"job-b","family":"A","skill":"run","release":0,"due":3,"deadline":3,"alternatives":[{"machine":"machine","seconds":2,"cost":2}],"predecessors":[]},
+   {"id":"service","kind":"maintenance","family":"A","skill":"service","release":2,"due":3,"deadline":3,"alternatives":[{"machine":"machine","seconds":1,"cost":1}],"predecessors":[]}
+  ],
+  "objectives":["cash"]
+ }
+}

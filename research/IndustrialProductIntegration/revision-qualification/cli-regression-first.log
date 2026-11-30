@@ -1,0 +1,6 @@
+MSBUILD : error MSB1001: Unknown switch.
+    Full command line: '/usr/lib/dotnet/sdk/10.0.115/MSBuild.dll -maxcpucount --verbosity:m -tlp:default=auto --property:Configuration=Release --property:NuGetInteractive=false --property:NuGetAudit=false --property:VSTestArtifactsProcessingMode=collect --property:VSTestSessionCorrelationId=1197761_eed1166b-8ff5-47bc-874c-90771994903d --restoreProperty:Configuration=Release --restoreProperty:NuGetInteractive=false --restoreProperty:NuGetAudit=false --restoreProperty:VSTestArtifactsProcessingMode=collect --restoreProperty:VSTestSessionCorrelationId=1197761_eed1166b-8ff5-47bc-874c-90771994903d --restoreProperty:EnableDefaultCompileItems=false --restoreProperty:EnableDefaultEmbeddedResourceItems=false --restoreProperty:EnableDefaultNoneItems=false --target:VSTest -nodereuse:false -nologo tests/Cli/WowDi.Cli.Tests.csproj --source /root/.nuget/packages -restore'
+  Switches appended by response files:
+Switch: --source
+
+For switch syntax, type "MSBuild -help"

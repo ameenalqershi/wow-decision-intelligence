@@ -1,0 +1,77 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "impact",
+  "revisionId": "impossible",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "order",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "10",
+      "revenuePerUnit": "8"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "dirty",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "clean",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "id": "emissions",
+        "unit": "kgCO2e",
+        "source": "synthetic factor table",
+        "rates": {
+          "dirty": "5",
+          "clean": "1"
+        },
+        "limit": "9"
+      },
+      {
+        "id": "quality-loss",
+        "unit": "defect-equivalent",
+        "source": "synthetic factor table",
+        "rates": {
+          "dirty": "2",
+          "clean": "0"
+        },
+        "limit": "8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "models": 192,
+  "accepted": 176,
+  "abstained": 16,
+  "arms": [
+    {
+      "arm": "full",
+      "sumBytes": 7950653,
+      "medianBytes": 24412.5,
+      "medianMs": 3.93945,
+      "medianVerify": 3.42875,
+      "medianEncode": 0.4901,
+      "pairedMedian": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "wins": 0,
+      "smaller": 0
+    },
+    {
+      "arm": "compact",
+      "sumBytes": 7548949,
+      "medianBytes": 22166,
+      "medianMs": 3.8097499999999997,
+      "medianVerify": 3.3395,
+      "medianEncode": 0.44635,
+      "pairedMedian": 1.0172332355731397,
+      "ci": [
+        0.9919065634367015,
+        1.0331014362657092
+      ],
+      "wins": 97,
+      "smaller": 176
+    },
+    {
+      "arm": "packed",
+      "sumBytes": 2103009,
+      "medianBytes": 8172.5,
+      "medianMs": 3.6483999999999996,
+      "medianVerify": 3.4648,
+      "medianEncode": 0.15910000000000002,
+      "pairedMedian": 1.054443152885295,
+      "ci": [
+        1.0370054913659175,
+        1.0723604789768812
+      ],
+      "wins": 113,
+      "smaller": 176
+    }
+  ],
+  "savings": 0.7354922922683206,
+  "packedVsCompact": 0.7214169813572724
+}

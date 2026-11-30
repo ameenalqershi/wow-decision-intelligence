@@ -1,0 +1,25 @@
+{
+  "schema": "wowdi.industrial-csv/1",
+  "tenantId": "demo",
+  "modelId": "orders-only",
+  "revisionId": "first-export",
+  "tables": [
+    {
+      "kind": "orders",
+      "file": "orders.csv",
+      "delimiter": ";",
+      "decimalMark": ",",
+      "dateFormat": "dd/MM/yyyy",
+      "columns": {
+        "id": "رقم الطلب",
+        "site": "الموقع",
+        "item": "رقم الصنف",
+        "day": "تاريخ التسليم",
+        "quantity": "مطلوب"
+      },
+      "constants": {
+        "unit": "ea"
+      }
+    }
+  ]
+}

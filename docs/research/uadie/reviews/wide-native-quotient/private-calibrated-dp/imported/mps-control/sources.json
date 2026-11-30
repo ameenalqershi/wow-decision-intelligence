@@ -1,0 +1,72 @@
+{
+  "c": {
+    "values": [
+      70,
+      127
+    ],
+    "source": "https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/p01_c.txt",
+    "mode": "downloaded-verified",
+    "sha256": "d6c953e90bd72846a1505608d59e96e6fb8406e4dd6250e6368bbfa8aef83aaa"
+  },
+  "w": {
+    "values": [
+      23,
+      31,
+      29,
+      44,
+      53,
+      38,
+      63,
+      85,
+      89,
+      82
+    ],
+    "source": "https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/p01_w.txt",
+    "mode": "downloaded-verified",
+    "sha256": "5eb586c0c659c6d746e6eda5da0795812afc4c63791259a7c2a274fef6af5e60"
+  },
+  "p": {
+    "values": [
+      92,
+      57,
+      49,
+      68,
+      60,
+      43,
+      67,
+      84,
+      87,
+      72
+    ],
+    "source": "https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/p01_p.txt",
+    "mode": "downloaded-verified",
+    "sha256": "d9f102a31d73849425c2ce4a970a82f7b4b591f497980578dc4b1da3d1f110c8"
+  },
+  "s": {
+    "values": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/p01_s.txt",
+    "mode": "downloaded-verified",
+    "sha256": "e65b1c47da5ca36f650c5a804d089d7187ed4665369fb24fb26477af885990c7"
+  }
+}

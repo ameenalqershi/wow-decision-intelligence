@@ -1,0 +1,7 @@
+Test run for /root/uadie-private.rmfhn6/tests/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 795 ms - WowDi.Verification.Independent.Tests.dll (net10.0)

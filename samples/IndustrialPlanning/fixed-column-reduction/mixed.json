@@ -1,0 +1,112 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "fixed",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "order",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "fixed",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "minimum": "2",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1/2"
+          }
+        ]
+      },
+      {
+        "id": "pack",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "line",
+        "unit": "hour",
+        "day": "2026-12-01",
+        "limit": "1"
+      }
+    ],
+    "budgets": [
+      {
+        "id": "budget",
+        "categories": [
+          "raw"
+        ],
+        "limit": "8"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "impact",
+        "unit": "kg",
+        "source": "synthetic",
+        "rates": {
+          "fixed": "2",
+          "pack": "1",
+          "each": "3"
+        },
+        "limit": "8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+contractVersion,command,solver,runId,status,termination,diagnostic,objective,bound,constraintsChecked,absoluteGap,relativeGap,unit,rawSha256,semanticSha256,evidenceSha256,verified,saved,elapsedMs,workerPeakBytes,hostPeakBytes,cleanupConfirmed,workersStarted
+1.0,solve,uadie-factory,f250fc017be6402ab64094c80a4ec832,Planned,Completed,,,,,,,,e13ca6082c287ce323c82dc1bf580e0055062f1045c094fb6ca439f1254abe2c,,,false,false,554,,67100672,true,0

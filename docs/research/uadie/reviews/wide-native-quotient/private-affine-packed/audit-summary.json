@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 512,
+  "accepted": 419,
+  "abstained": 93,
+  "rejected": 3352,
+  "vectors": 135026,
+  "boundary": 1,
+  "sizeRejected": 1,
+  "valid": true
+}

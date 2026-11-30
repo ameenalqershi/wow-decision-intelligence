@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"3eab43a3a7dee8e9407899cbc05205d0f1922ca225ab4d7b9b1ef10489a4b3f5","tenantId":"demo","modelId":"multi-lot","revisionId":"shortage","goal":"min-cost","witness":"infeasibility","decisions":{},"multipliers":{"lot|default|part|ea|A|2026-12-01":"1","delivery|O2":"1"}}

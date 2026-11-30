@@ -1,0 +1,40 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "profit",
+  "revisionId": "profitable",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "order",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "10",
+      "minimumDelivery": "0",
+      "shortfallPenalty": "1",
+      "revenuePerUnit": "5"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "10",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ]
+  }
+}

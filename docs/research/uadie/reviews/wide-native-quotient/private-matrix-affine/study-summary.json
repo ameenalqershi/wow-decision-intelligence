@@ -1,0 +1,773 @@
+{
+  "cases": 64,
+  "records": 192,
+  "conclusiveMismatches": 0,
+  "accepted": 52,
+  "abstained": 12,
+  "additionalFormal": 44,
+  "rankFull": 24,
+  "groupsGt1": 40,
+  "maxWork": 4096,
+  "maxOps": 1062,
+  "arms": [
+    {
+      "arm": "unified",
+      "cases": 64,
+      "formal": 16,
+      "provenOptimal": 8,
+      "provenInfeasible": 8,
+      "routeCounts": {
+        "weighted/original": 48,
+        "weighted/arithmetic-infeasible": 8,
+        "boolean/direct": 8
+      },
+      "statusCounts": {
+        "Optimal": 48,
+        "Infeasible": 16
+      },
+      "medianMs": 3.703163,
+      "medianBytes": 3424,
+      "affinePairedSpeed": 1.0471065410783709,
+      "ci": [
+        0.8703351785672713,
+        1.5408966273355915
+      ],
+      "affineWins": 35
+    },
+    {
+      "arm": "highs",
+      "cases": 64,
+      "formal": 0,
+      "provenOptimal": 0,
+      "provenInfeasible": 0,
+      "routeCounts": {
+        "highs": 64
+      },
+      "statusCounts": {
+        "Optimal": 48,
+        "Infeasible": 16
+      },
+      "medianMs": 1.186563,
+      "medianBytes": 117,
+      "affinePairedSpeed": 0.43079706034815046,
+      "ci": [
+        0.27516738502262833,
+        0.559537730593467
+      ],
+      "affineWins": 15
+    },
+    {
+      "arm": "affine",
+      "cases": 64,
+      "formal": 60,
+      "provenOptimal": 44,
+      "provenInfeasible": 16,
+      "routeCounts": {
+        "affine": 52,
+        "fallback/boolean/direct": 8,
+        "fallback/weighted/original": 4
+      },
+      "statusCounts": {
+        "Optimal": 48,
+        "Infeasible": 16
+      },
+      "medianMs": 3.030465,
+      "medianBytes": 10497.5,
+      "affinePairedSpeed": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "affineWins": 0
+    }
+  ],
+  "families": [
+    {
+      "family": 0,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 5.0713159999999995,
+          "medianBytes": 3938,
+          "affinePairedSpeed": 1.1106381603154603,
+          "ci": [
+            0.6153784176095735,
+            1.404844562816265
+          ],
+          "affineWins": 5
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 1.5812575,
+          "medianBytes": 140.5,
+          "affinePairedSpeed": 0.3038826957192782,
+          "ci": [
+            0.1755097471145018,
+            0.44153623763498767
+          ],
+          "affineWins": 0
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 7.866686,
+          "medianBytes": 24155.5,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "groups": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ]
+    },
+    {
+      "family": 1,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 7.291332,
+          "medianBytes": 2850,
+          "affinePairedSpeed": 2.67567193916759,
+          "ci": [
+            1.8835685201322958,
+            2.962822268341766
+          ],
+          "affineWins": 7
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 5.8149145,
+          "medianBytes": 141,
+          "affinePairedSpeed": 0.9432325855284833,
+          "ci": [
+            0.5025612011529933,
+            2.799701290043451
+          ],
+          "affineWins": 4
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 3.3782595,
+          "medianBytes": 6922,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "groups": [
+        12,
+        12,
+        12,
+        12,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "family": 2,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 8.721824999999999,
+          "medianBytes": 3638,
+          "affinePairedSpeed": 0.4142110686334801,
+          "ci": [
+            0.026659057995482627,
+            0.8743070316346451
+          ],
+          "affineWins": 1
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 2.620286,
+          "medianBytes": 141,
+          "affinePairedSpeed": 0.1428813360895571,
+          "ci": [
+            0.007155436395338139,
+            0.38496473617217286
+          ],
+          "affineWins": 0
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 4,
+          "provenOptimal": 4,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "affine": 4,
+            "fallback/weighted/original": 4
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 84.47318200000001,
+          "medianBytes": 1647.5,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 4,
+      "work": [
+        4096,
+        4096,
+        4096,
+        4096
+      ],
+      "groups": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "family": 3,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 2.8142605,
+          "medianBytes": 3903.5,
+          "affinePairedSpeed": 0.8288618163377527,
+          "ci": [
+            0.5456985661887296,
+            0.9777710891344545
+          ],
+          "affineWins": 1
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 0.8404235,
+          "medianBytes": 76,
+          "affinePairedSpeed": 0.21491887637863033,
+          "ci": [
+            0.16091122163215438,
+            0.3288266956364432
+          ],
+          "affineWins": 0
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 0,
+          "provenInfeasible": 8,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 4.402773,
+          "medianBytes": 26548,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "groups": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "family": 4,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 0,
+          "provenInfeasible": 8,
+          "routeCounts": {
+            "weighted/arithmetic-infeasible": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 1.976861,
+          "medianBytes": 6726.5,
+          "affinePairedSpeed": 0.4355625052581973,
+          "ci": [
+            0.2547165220212507,
+            0.5872793672304311
+          ],
+          "affineWins": 1
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 0.448069,
+          "medianBytes": 76,
+          "affinePairedSpeed": 0.12519177614553573,
+          "ci": [
+            0.062134268540971586,
+            0.2121886328949146
+          ],
+          "affineWins": 0
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 0,
+          "provenInfeasible": 8,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Infeasible": 8
+          },
+          "medianMs": 4.7324265,
+          "medianBytes": 25212,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "groups": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ]
+    },
+    {
+      "family": 5,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 7.696092,
+          "medianBytes": 3507.5,
+          "affinePairedSpeed": 3.2300708298202,
+          "ci": [
+            1.5408966273355915,
+            3.978068002738193
+          ],
+          "affineWins": 7
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 8.0558005,
+          "medianBytes": 142,
+          "affinePairedSpeed": 1.9790341467208703,
+          "ci": [
+            1.170030091267761,
+            3.031027727168543
+          ],
+          "affineWins": 7
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 2.8867645,
+          "medianBytes": 7034.5,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "groups": [
+        12,
+        12,
+        12,
+        12,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "family": 6,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "weighted/original": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 3.2519145,
+          "medianBytes": 2753,
+          "affinePairedSpeed": 2.5703437560091427,
+          "ci": [
+            1.7615296581040008,
+            5.495147608369579
+          ],
+          "affineWins": 8
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 1.095348,
+          "medianBytes": 139.5,
+          "affinePairedSpeed": 0.5663640324240842,
+          "ci": [
+            0.4796007020174277,
+            0.7982895928446724
+          ],
+          "affineWins": 0
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "affine": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 2.1634365,
+          "medianBytes": 7508,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 8,
+      "work": [
+        24,
+        24,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "groups": [
+        12,
+        12,
+        12,
+        12,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "family": 7,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "boolean/direct": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 0.9327785,
+          "medianBytes": 2711.5,
+          "affinePairedSpeed": 1.1169994113641568,
+          "ci": [
+            0.9083927703031286,
+            1.6999419893761805
+          ],
+          "affineWins": 5
+        },
+        {
+          "arm": "highs",
+          "cases": 8,
+          "formal": 0,
+          "provenOptimal": 0,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "highs": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 0.8130280000000001,
+          "medianBytes": 142,
+          "affinePairedSpeed": 0.9320176671885916,
+          "ci": [
+            0.77687674365034,
+            16.891130460244256
+          ],
+          "affineWins": 4
+        },
+        {
+          "arm": "affine",
+          "cases": 8,
+          "formal": 8,
+          "provenOptimal": 8,
+          "provenInfeasible": 0,
+          "routeCounts": {
+            "fallback/boolean/direct": 8
+          },
+          "statusCounts": {
+            "Optimal": 8
+          },
+          "medianMs": 0.821759,
+          "medianBytes": 186,
+          "affinePairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "affineWins": 0
+        }
+      ],
+      "accepted": 0,
+      "work": [],
+      "groups": []
+    }
+  ]
+}

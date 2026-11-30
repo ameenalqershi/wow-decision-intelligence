@@ -22,7 +22,7 @@ public sealed record EvidenceManifest(EvidenceBinding Binding,RunInvocation Invo
 
 /// <summary>Content-addressed exact evidence. Only constructed by recomputation or verified replay.
 /// Authenticity and publication authority are the host's responsibility; hashes are not signatures.</summary>
-public sealed class EvidenceRecord
+public sealed partial class EvidenceRecord
 {
     public const string ContractId="wowdi.evidence.run";
     public const string VerifierProfile="wowdi.s04/1+wowdi.s05/1";
@@ -110,7 +110,7 @@ public sealed class EvidenceRecord
         EvidenceManifest manifest;
         try{manifest=envelope.Payload.Deserialize<EvidenceManifest>(Options)??throw Error("manifest");}
         catch(JsonException){throw Error("manifest");}
-        if(manifest.VerifierProfile!=VerifierProfile||manifest.Binding.Scope.TenantId!=trustedTenant)
+        if(manifest.VerifierProfile is not (VerifierProfile or FactoryVerifierProfile)||manifest.Binding.Scope.TenantId!=trustedTenant)
             throw Error("scopeOrVersion");
         ValidateInvocation(manifest.Invocation);ValidateParent(manifest.ParentEvidenceId);
         var inputs=ValidateRevision(revision,manifest.Binding,ct);
@@ -126,8 +126,10 @@ public sealed class EvidenceRecord
         var decoded=Decode<SolverResult>(result);
         var capabilities=Decode<SolverCapabilities>(caps);
         ValidateProducer(manifest.Binding,capabilities,decoded,manifest.Invocation);
-        var recomputed=EvidenceClassifier.Assess(revision.Document,manifest.Binding,catalog,FindFacts(revision,manifest.Binding),
-            new(manifest.Binding,decoded),capabilities,manifest.Invocation.Enumerate,manifest.Invocation.MaximumAssignments,ct);
+        var recomputed=manifest.VerifierProfile==FactoryVerifierProfile
+            ?RecomputeFactory(revision,manifest.Binding,manifest.Invocation,catalog,capabilities,decoded,settings,ct)
+            :EvidenceClassifier.Assess(revision.Document,manifest.Binding,catalog,FindFacts(revision,manifest.Binding),
+                new(manifest.Binding,decoded),capabilities,manifest.Invocation.Enumerate,manifest.Invocation.MaximumAssignments,ct);
         if(!Encode(recomputed).AsSpan().SequenceEqual(assessment))throw Error("assessmentMismatch");
         return new(manifest,m,catalog,caps,result,assessment,settings,recomputed);
     }

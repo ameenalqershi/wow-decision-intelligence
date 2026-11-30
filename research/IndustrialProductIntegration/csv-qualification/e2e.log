@@ -1,0 +1,4 @@
+{"case":"factory","objective":"151","bound":"151","elapsedMs":"2510","workerPeakBytes":"27955200","replayMs":"1217"}
+{"case":"quoted","objective":"151","bound":"151","elapsedMs":"2612","workerPeakBytes":"27234304","replayMs":"1076"}
+{"case":"12","objective":"346","bound":"346","elapsedMs":"2667","workerPeakBytes":"39108608","replayMs":"1245"}
+{"case":"16","objective":"480","bound":"480","elapsedMs":"3938","workerPeakBytes":"59346944","replayMs":"2066"}

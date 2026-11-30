@@ -1,0 +1,229 @@
+{
+  "distinctNames": 17,
+  "records": 25,
+  "cases": [
+    {
+      "name": "r10_t100_c25_d_GEN1",
+      "value": 53304561,
+      "records": [
+        {
+          "study": "private-gap-closure",
+          "arm": "CP-SAT"
+        }
+      ],
+      "digest": "37711EB9716F85A8D1E282039A268E0E67E2C876AA12C438425364944CE13511"
+    },
+    {
+      "name": "r10_t100_c25_d_GEN11",
+      "value": 55725853,
+      "records": [
+        {
+          "study": "private-gap-closure",
+          "arm": "HiGHS"
+        }
+      ],
+      "digest": "2D346B3EC59A020548AA26764F63592E4FF48B359663208C2F4FE8DD04E5A1E2"
+    },
+    {
+      "name": "r10_t100_c25_d_GEN13",
+      "value": 51917560,
+      "records": [
+        {
+          "study": "private-gap-primal",
+          "arm": "greedy"
+        },
+        {
+          "study": "private-gap-primal",
+          "arm": "repair"
+        }
+      ],
+      "digest": "ED799BB713D75C398E4BA13C79F0BE1DBC8BD38E3991B3B1FDAD064E4027D3F8"
+    },
+    {
+      "name": "r10_t100_c25_d_GEN14",
+      "value": 55100627,
+      "records": [
+        {
+          "study": "private-budget",
+          "arm": "adaptive"
+        }
+      ],
+      "digest": "77197B46B76260D196FCAB7CC64C13DF91829DD693A1628A6D693D1B94991C6D"
+    },
+    {
+      "name": "r10_t100_c25_d_GEN15",
+      "value": 52618467,
+      "records": [
+        {
+          "study": "private-capacity-bound",
+          "arm": null
+        }
+      ],
+      "digest": "3EC4AE257BE995C5B05D30CD61A99BBED3461A866B71C8D7B6EE84E700B99887"
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN13",
+      "value": 556387174,
+      "records": [
+        {
+          "study": "private-gap-primal",
+          "arm": "greedy"
+        },
+        {
+          "study": "private-gap-primal",
+          "arm": "repair"
+        }
+      ],
+      "digest": "F6897B26E8C1FF60528BA6AE1E6382734908F3097096A07F80CB2AF991355D45"
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN14",
+      "value": 554435750,
+      "records": [
+        {
+          "study": "private-budget",
+          "arm": "adaptive"
+        }
+      ],
+      "digest": "666B1BD065DE03CDDB957ADF1A5A87ECE443F06C7028CF58593D99D23421052F"
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN15",
+      "value": 546467672,
+      "records": [
+        {
+          "study": "private-capacity-bound",
+          "arm": null
+        }
+      ],
+      "digest": "DA5EB796B6A6FA3FCC78327B6E656CD35BA707B012CF1BD05AA9DC0550E3D56E"
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN16",
+      "value": 558637740,
+      "records": [
+        {
+          "study": "private-filter-ablation",
+          "arm": "combined"
+        },
+        {
+          "study": "private-filter-ablation",
+          "arm": "adaptive"
+        },
+        {
+          "study": "private-filter-ablation",
+          "arm": "capacity"
+        }
+      ],
+      "digest": "CA155EDC8240131B78179B0C538C252979B522A1AAD5E8AD6BC8F0927ACFF979"
+    },
+    {
+      "name": "r100_t100_c75_d_GEN14",
+      "value": 53601321,
+      "records": [
+        {
+          "study": "private-budget",
+          "arm": "adaptive"
+        }
+      ],
+      "digest": "A838AB5895671AAB93B154818369AAB3111EBBE6841FB66A05B4E790B29FE060"
+    },
+    {
+      "name": "r50_t100_c25_s_GEN15",
+      "value": 19426787,
+      "records": [
+        {
+          "study": "private-capacity-bound",
+          "arm": null
+        }
+      ],
+      "digest": "D8E536F50F3637ED202987C3D518A20BC50B115966DBFDEDDFDC0B0E0DFB6A63"
+    },
+    {
+      "name": "r50_t100_c25_s_GEN16",
+      "value": 11805013,
+      "records": [
+        {
+          "study": "private-filter-ablation",
+          "arm": "capacity"
+        },
+        {
+          "study": "private-filter-ablation",
+          "arm": "combined"
+        }
+      ],
+      "digest": "699AD607774662E6E8A1071C93E2018F6DAB92B3E37DA854174EFF14C07F2526"
+    },
+    {
+      "name": "r50_t100_c50_d_GEN14",
+      "value": 54073640,
+      "records": [
+        {
+          "study": "private-budget",
+          "arm": "adaptive"
+        }
+      ],
+      "digest": "B96E8573A5A7CCD29B814E82FB931109FB78ADC7B75AE939DCE1AE23F7A8FE8C"
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN13",
+      "value": 550730956,
+      "records": [
+        {
+          "study": "private-gap-primal",
+          "arm": "greedy"
+        },
+        {
+          "study": "private-gap-primal",
+          "arm": "repair"
+        }
+      ],
+      "digest": "3758722C794D1ED471BDF9C90A5FA9ADEB68D27FF73FF71B84BD1B23401EA576"
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN14",
+      "value": 563736553,
+      "records": [
+        {
+          "study": "private-budget",
+          "arm": "adaptive"
+        }
+      ],
+      "digest": "96796A2C5AA0D76799E7A6E0EC784086926878B52B472C31A4C2D55E8568AF57"
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN15",
+      "value": 554071748,
+      "records": [
+        {
+          "study": "private-capacity-bound",
+          "arm": null
+        }
+      ],
+      "digest": "ED6E1636225FBA73480711CA35C940B202045A364704E916177E2D23A5C5953A"
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN16",
+      "value": 536556525,
+      "records": [
+        {
+          "study": "private-filter-ablation",
+          "arm": "adaptive"
+        },
+        {
+          "study": "private-filter-ablation",
+          "arm": "capacity"
+        },
+        {
+          "study": "private-filter-ablation",
+          "arm": "combined"
+        }
+      ],
+      "digest": "2EDE89D0015FEFF7ECE98276275EE1A51AFD50975AE28B5D1A60591D71B6E27B"
+    }
+  ],
+  "scope": "Five independent replay commands on original ZIP and archived complete evidence in this cycle; count by verified current source digest, exact source case name and objective; conditional GAP grammar only.",
+  "distinctDigests": 17,
+  "replayedRecords": 87,
+  "verifiedFormalRecords": 25
+}

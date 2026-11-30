@@ -1,0 +1,2 @@
+{"case":"revised","objective":"576","bound":"576","baselineChecked":111248,"groups":120,"reused":103424,"executed":7824,"total":111248,"cold":"wallSeconds=0.60 peakRssKiB=70112","memory":"wallSeconds=0.68 peakRssKiB=69752"}
+{"case":"fallback","objective":"576","bound":"576","baselineChecked":111248,"groups":0,"reused":0,"executed":111248,"total":111248,"cold":"wallSeconds=0.52 peakRssKiB=70124","memory":"wallSeconds=0.69 peakRssKiB=69880"}

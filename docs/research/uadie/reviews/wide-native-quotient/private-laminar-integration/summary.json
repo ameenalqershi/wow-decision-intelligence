@@ -1,0 +1,462 @@
+{
+  "study": {
+    "rows": 672,
+    "models": 336,
+    "distinctDigests": 336,
+    "histories": 168,
+    "summaries": [
+      {
+        "arm": "G24",
+        "rows": 336,
+        "statuses": {
+          "Optimal": 312,
+          "Infeasible": 24
+        },
+        "formal": 168,
+        "medianUs": 5100.1385,
+        "p95Us": 85230.077,
+        "p99Us": 159047.39639999994,
+        "medianBytes": 209280,
+        "medianEvidenceBytes": 7564,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {
+          "matrix-context": {
+            "calls": 336,
+            "medianUs": 319.58349999999996
+          },
+          "context": {
+            "calls": 288,
+            "medianUs": 185.0895
+          },
+          "network-gate": {
+            "calls": 288,
+            "medianUs": 2.5149999999999997
+          },
+          "simple-gate": {
+            "calls": 240,
+            "medianUs": 9.27
+          },
+          "partition": {
+            "calls": 192,
+            "medianUs": 153.2
+          },
+          "fallback-gate": {
+            "calls": 192,
+            "medianUs": 0.83
+          },
+          "typed-export": {
+            "calls": 288,
+            "medianUs": 2411.1795
+          },
+          "block-solve": {
+            "calls": 48,
+            "medianUs": 1020.9935
+          },
+          "identity": {
+            "calls": 48,
+            "medianUs": 2.0549999999999997
+          },
+          "structural-transform": {
+            "calls": 24,
+            "medianUs": 203.6995
+          },
+          "structural-proof": {
+            "calls": 24,
+            "medianUs": 204.63049999999998
+          },
+          "objective-transform": {
+            "calls": 48,
+            "medianUs": 14.149999999999999
+          },
+          "objective-proof": {
+            "calls": 48,
+            "medianUs": 12.870000000000001
+          },
+          "solve": {
+            "calls": 48,
+            "medianUs": 115.2555
+          },
+          "optimality-proof": {
+            "calls": 48,
+            "medianUs": 11.39
+          },
+          "network-discovery": {
+            "calls": 48,
+            "medianUs": 26.89
+          }
+        }
+      },
+      {
+        "arm": "integrated",
+        "rows": 336,
+        "statuses": {
+          "Optimal": 312,
+          "Infeasible": 24
+        },
+        "formal": 240,
+        "medianUs": 3122.7575,
+        "p95Us": 9747.603,
+        "p99Us": 17015.97914999991,
+        "medianBytes": 211220,
+        "medianEvidenceBytes": 6609,
+        "dropped": 0,
+        "gcdRows": 0,
+        "phases": {
+          "matrix-context": {
+            "calls": 336,
+            "medianUs": 330.299
+          },
+          "laminar-attempt": {
+            "calls": 192,
+            "medianUs": 271.55899999999997
+          },
+          "context": {
+            "calls": 192,
+            "medianUs": 153.2595
+          },
+          "network-gate": {
+            "calls": 192,
+            "medianUs": 2.05
+          },
+          "simple-gate": {
+            "calls": 144,
+            "medianUs": 6.4755
+          },
+          "partition": {
+            "calls": 96,
+            "medianUs": 87.19999999999999
+          },
+          "fallback-gate": {
+            "calls": 120,
+            "medianUs": 0.765
+          },
+          "typed-export": {
+            "calls": 192,
+            "medianUs": 24.42
+          },
+          "identity": {
+            "calls": 48,
+            "medianUs": 1.37
+          },
+          "structural-transform": {
+            "calls": 24,
+            "medianUs": 175.584
+          },
+          "structural-proof": {
+            "calls": 24,
+            "medianUs": 170.81900000000002
+          },
+          "objective-transform": {
+            "calls": 48,
+            "medianUs": 12.235
+          },
+          "objective-proof": {
+            "calls": 48,
+            "medianUs": 12.47
+          },
+          "solve": {
+            "calls": 48,
+            "medianUs": 68.0795
+          },
+          "optimality-proof": {
+            "calls": 48,
+            "medianUs": 9.399999999999999
+          },
+          "block-solve": {
+            "calls": 24,
+            "medianUs": 541.4135
+          },
+          "network-discovery": {
+            "calls": 48,
+            "medianUs": 20.785
+          }
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "candidate": "integrated",
+        "base": "G24",
+        "histories": 168,
+        "totalHistories": 168,
+        "clusters": 12,
+        "medianSpeedup": 1.0248966730469509,
+        "ci95": [
+          1.0126147284045537,
+          1.0428263160676101
+        ],
+        "wins": 104,
+        "min": 0.5577577863726492
+      }
+    ],
+    "byFamily": [
+      {
+        "family": "nested",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.4975326241921507,
+            "ci95": [
+              1.2544344714492173,
+              1.6309937379904604
+            ],
+            "wins": 11,
+            "min": 0.6154320154570025
+          }
+        ]
+      },
+      {
+        "family": "deep",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 11.131972007728479,
+            "ci95": [
+              9.771693074081544,
+              12.589478071489728
+            ],
+            "wins": 12,
+            "min": 5.742066717380892
+          }
+        ]
+      },
+      {
+        "family": "forest",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 2.8119619154940434,
+            "ci95": [
+              2.5656861191001057,
+              3.6622093632372894
+            ],
+            "wins": 12,
+            "min": 1.2047849949947327
+          }
+        ]
+      },
+      {
+        "family": "infeasible",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.3453761711818475,
+            "ci95": [
+              1.319983040049464,
+              1.4564601583047216
+            ],
+            "wins": 11,
+            "min": 0.5577577863726492
+          }
+        ]
+      },
+      {
+        "family": "crossing",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9998926221521243,
+            "ci95": [
+              0.9586024163436895,
+              1.0162882416065102
+            ],
+            "wins": 6,
+            "min": 0.9114148865352626
+          }
+        ]
+      },
+      {
+        "family": "duplicate",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9847081355809457,
+            "ci95": [
+              0.9570011065282331,
+              1.0158145666011085
+            ],
+            "wins": 4,
+            "min": 0.9259222826228519
+          }
+        ]
+      },
+      {
+        "family": "blocks",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9975203409958903,
+            "ci95": [
+              0.9562922861512462,
+              1.0352340730285121
+            ],
+            "wins": 6,
+            "min": 0.9252621499313232
+          }
+        ]
+      },
+      {
+        "family": "quotas",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.0080453128608262,
+            "ci95": [
+              0.920745330274795,
+              1.1171451310173013
+            ],
+            "wins": 6,
+            "min": 0.8834680540527654
+          }
+        ]
+      },
+      {
+        "family": "assignment",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.037314386882666,
+            "ci95": [
+              0.9570308851010227,
+              1.1494137449714201
+            ],
+            "wins": 7,
+            "min": 0.8886154566062267
+          }
+        ]
+      },
+      {
+        "family": "sparse",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.0781502788796882,
+            "ci95": [
+              0.9899372482023499,
+              1.1287285101694287
+            ],
+            "wins": 8,
+            "min": 0.932454238298777
+          }
+        ]
+      },
+      {
+        "family": "mixed",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9873319028700214,
+            "ci95": [
+              0.9435214977130086,
+              1.018722181209632
+            ],
+            "wins": 5,
+            "min": 0.8799188105970994
+          }
+        ]
+      },
+      {
+        "family": "overlap",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9821917846475584,
+            "ci95": [
+              0.935296691570044,
+              1.010894351668507
+            ],
+            "wins": 4,
+            "min": 0.8687011581327355
+          }
+        ]
+      },
+      {
+        "family": "weighted",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 1.0048858275732644,
+            "ci95": [
+              0.9534376997276928,
+              1.0602153957625933
+            ],
+            "wins": 7,
+            "min": 0.9175659292341721
+          }
+        ]
+      },
+      {
+        "family": "flow",
+        "comparisons": [
+          {
+            "candidate": "integrated",
+            "base": "G24",
+            "histories": 12,
+            "totalHistories": 12,
+            "clusters": 12,
+            "medianSpeedup": 0.9796089643345554,
+            "ci95": [
+              0.8966368363967356,
+              1.0734892934892017
+            ],
+            "wins": 5,
+            "min": 0.8026297687223037
+          }
+        ]
+      }
+    ]
+  }
+}

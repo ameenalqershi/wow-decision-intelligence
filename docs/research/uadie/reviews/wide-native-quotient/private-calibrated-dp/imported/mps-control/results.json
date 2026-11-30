@@ -1,0 +1,45 @@
+{
+  "revision": "e74d79570260c34c879b460c00f77a1de85f54a2",
+  "source": "https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/knapsack_multiple.html",
+  "published_assignment_value": 333,
+  "independent_enumeration": {
+    "examined": 59049,
+    "min": 0,
+    "max": 333
+  },
+  "native": {
+    "Sense": "max",
+    "States": 9088,
+    "Transitions": 272640,
+    "Value": 333,
+    "verified": true
+  },
+  "actual_industrial_entry": [
+    {
+      "name": "negative-default-min.mps.gz",
+      "sha": "EB77BE9D841B175717CFA2ABEFB994EC1D0B7A76C6567A6B48CFE5694F385881",
+      "parsed": true,
+      "n": 20,
+      "rows": 12,
+      "sense": "min",
+      "reason": "strict optional max-GAP/size admission",
+      "baselineEligible": false,
+      "challengerEligible": false,
+      "eligible": [],
+      "admissionMs": 46.0044
+    },
+    {
+      "name": "positive-explicit-max.mps.gz",
+      "sha": "DE7B63E95B751F53FA1DFDA669EEE74EE79BC091061CA3CABDEB75ADF4B08611",
+      "parsed": false,
+      "n": null,
+      "rows": null,
+      "sense": null,
+      "reason": "unsupported section OBJSENSE",
+      "baselineEligible": false,
+      "challengerEligible": false,
+      "eligible": [],
+      "admissionMs": 0.234
+    }
+  ]
+}

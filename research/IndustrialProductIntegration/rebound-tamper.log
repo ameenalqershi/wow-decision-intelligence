@@ -1,0 +1,5 @@
+changed rejected: Original row relation or right-hand side mismatch.
+direction rejected: Factory preview supports cost minimization only.
+unit rejected: Measurement validation failed (expression) e8 at synthetic[0,1]
+precision rejected: Original objective coefficient or constant mismatch.
+{"rejected":4}

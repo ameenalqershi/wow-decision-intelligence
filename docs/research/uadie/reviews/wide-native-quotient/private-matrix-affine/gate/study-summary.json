@@ -1,0 +1,510 @@
+{
+  "cases": 64,
+  "records": 192,
+  "mismatches": 0,
+  "arms": [
+    {
+      "arm": "unified",
+      "cases": 64,
+      "formal": 16,
+      "optimal": 8,
+      "infeasible": 8,
+      "accepted": 0,
+      "medianMs": 3.335859,
+      "medianBytes": 5761.5,
+      "pairedSpeed": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "wins": 0,
+      "additionalFormal": 0
+    },
+    {
+      "arm": "unrestricted",
+      "cases": 64,
+      "formal": 60,
+      "optimal": 44,
+      "infeasible": 16,
+      "accepted": 52,
+      "medianMs": 3.0397045,
+      "medianBytes": 12849.5,
+      "pairedSpeed": 1.038284481306187,
+      "ci": [
+        0.8576479337128249,
+        1.3481619255220825
+      ],
+      "wins": 35,
+      "additionalFormal": 44
+    },
+    {
+      "arm": "gated",
+      "cases": 64,
+      "formal": 56,
+      "optimal": 40,
+      "infeasible": 16,
+      "accepted": 48,
+      "medianMs": 3.0559595,
+      "medianBytes": 12849.5,
+      "pairedSpeed": 1.0626131786368354,
+      "ci": [
+        0.9045604868129746,
+        1.4280716565331888
+      ],
+      "wins": 34,
+      "additionalFormal": 40
+    }
+  ],
+  "gateVsUnrestrictedMedian": 1.0149791659794958,
+  "gateVsUnrestrictedWins": 37,
+  "families": [
+    {
+      "family": 0,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 5.2786159999999995,
+          "medianBytes": 7642.5,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 8.43244,
+          "medianBytes": 33570.5,
+          "pairedSpeed": 0.7836935040722766,
+          "ci": [
+            0.6098226711293393,
+            1.3481619255220825
+          ],
+          "wins": 2,
+          "additionalFormal": 8
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 9.346004,
+          "medianBytes": 33570.5,
+          "pairedSpeed": 0.8365094776855001,
+          "ci": [
+            0.48310160924014156,
+            1.3965837920317936
+          ],
+          "wins": 2,
+          "additionalFormal": 8
+        }
+      ]
+    },
+    {
+      "family": 1,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 5.409546,
+          "medianBytes": 5125,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 2.169781,
+          "medianBytes": 9356,
+          "pairedSpeed": 2.319461425759729,
+          "ci": [
+            1.8048027337699586,
+            4.641478951838142
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 2.360335,
+          "medianBytes": 9356,
+          "pairedSpeed": 2.3040844477535978,
+          "ci": [
+            1.7920576502856624,
+            5.2739964023323385
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        }
+      ]
+    },
+    {
+      "family": 2,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 7.881531,
+          "medianBytes": 6879,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 4,
+          "optimal": 4,
+          "infeasible": 0,
+          "accepted": 4,
+          "medianMs": 83.550307,
+          "medianBytes": 7756,
+          "pairedSpeed": 0.4142371545677516,
+          "ci": [
+            0.02005929504213878,
+            0.8638128635411059
+          ],
+          "wins": 0,
+          "additionalFormal": 4
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 8.39134,
+          "medianBytes": 6879,
+          "pairedSpeed": 0.8724475528647471,
+          "ci": [
+            0.8177895936359485,
+            0.9685606216679752
+          ],
+          "wins": 1,
+          "additionalFormal": 0
+        }
+      ]
+    },
+    {
+      "family": 3,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 2.6304600000000002,
+          "medianBytes": 7224,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 0,
+          "infeasible": 8,
+          "accepted": 8,
+          "medianMs": 4.378322,
+          "medianBytes": 32394,
+          "pairedSpeed": 0.9700818477310071,
+          "ci": [
+            0.44623404925453614,
+            1.0981877743687694
+          ],
+          "wins": 4,
+          "additionalFormal": 8
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 0,
+          "infeasible": 8,
+          "accepted": 8,
+          "medianMs": 4.808706,
+          "medianBytes": 32394,
+          "pairedSpeed": 0.8662545955090842,
+          "ci": [
+            0.4118375183670754,
+            1.0770930853964076
+          ],
+          "wins": 3,
+          "additionalFormal": 8
+        }
+      ]
+    },
+    {
+      "family": 4,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 0,
+          "infeasible": 8,
+          "accepted": 0,
+          "medianMs": 2.184751,
+          "medianBytes": 10588,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 0,
+          "infeasible": 8,
+          "accepted": 8,
+          "medianMs": 4.7218365,
+          "medianBytes": 31041,
+          "pairedSpeed": 0.40551209335516836,
+          "ci": [
+            0.2701634102741151,
+            0.559817325177012
+          ],
+          "wins": 1,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 0,
+          "infeasible": 8,
+          "accepted": 8,
+          "medianMs": 4.695456500000001,
+          "medianBytes": 31041,
+          "pairedSpeed": 0.41403450384167984,
+          "ci": [
+            0.2683346100635408,
+            0.5991725959403923
+          ],
+          "wins": 1,
+          "additionalFormal": 0
+        }
+      ]
+    },
+    {
+      "family": 5,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 7.088392499999999,
+          "medianBytes": 6617,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 2.3056365,
+          "medianBytes": 10405.5,
+          "pairedSpeed": 2.8158908333154513,
+          "ci": [
+            2.7012401643595854,
+            4.811588373520757
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 2.109541,
+          "medianBytes": 10405.5,
+          "pairedSpeed": 2.9219749254278877,
+          "ci": [
+            2.759554715608032,
+            4.8858049543784094
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        }
+      ]
+    },
+    {
+      "family": 6,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 0,
+          "optimal": 0,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 3.9226275,
+          "medianBytes": 4879.5,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 2.0858615,
+          "medianBytes": 7929.5,
+          "pairedSpeed": 1.7309639733624957,
+          "ci": [
+            1.1070065925621435,
+            5.571802332306255
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 8,
+          "medianMs": 1.8338465,
+          "medianBytes": 7929.5,
+          "pairedSpeed": 1.6526072067029438,
+          "ci": [
+            1.3226313861899146,
+            4.387978607894345
+          ],
+          "wins": 8,
+          "additionalFormal": 8
+        }
+      ]
+    },
+    {
+      "family": 7,
+      "arms": [
+        {
+          "arm": "unified",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 0.6626235,
+          "medianBytes": 3267,
+          "pairedSpeed": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "wins": 0,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "unrestricted",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 0.8940539999999999,
+          "medianBytes": 3267,
+          "pairedSpeed": 0.9551830741532021,
+          "ci": [
+            0.6478673428341569,
+            1.1613535094265448
+          ],
+          "wins": 4,
+          "additionalFormal": 0
+        },
+        {
+          "arm": "gated",
+          "cases": 8,
+          "formal": 8,
+          "optimal": 8,
+          "infeasible": 0,
+          "accepted": 0,
+          "medianMs": 0.7392335,
+          "medianBytes": 3267,
+          "pairedSpeed": 0.9518168659474838,
+          "ci": [
+            0.7693264726662741,
+            1.1468318231729957
+          ],
+          "wins": 3,
+          "additionalFormal": 0
+        }
+      ]
+    }
+  ]
+}

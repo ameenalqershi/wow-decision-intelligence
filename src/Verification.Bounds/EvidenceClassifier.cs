@@ -15,7 +15,7 @@ namespace WowDi.Verification.Bounds;
 public sealed record EvidenceBinding(VerificationScope Scope,string? FactsSha256,string CatalogSha256);
 public sealed record BoundObservation(EvidenceBinding Binding,SolverResult Result);
 public sealed record MeasurementSnapshot(ImmutableArray<UnitDefinition> Units,ImmutableArray<string> Currencies,ImmutableArray<string> Calendars);
-public enum EvidenceStrength { None, SolverAttestation, IndependentlyVerifiedPrimal, ExactEnumeration }
+public enum EvidenceStrength { None, SolverAttestation, IndependentlyVerifiedPrimal, ExactEnumeration, IndependentExactFactoryProof }
 public sealed record EnumerationProof(int Checked,int Feasible,string? Optimum,ImmutableDictionary<string,string>? Witness)
 {
     public string Algorithm => "wowdi.s05.enumeration/1";
@@ -28,6 +28,8 @@ public sealed record BoundAssessment(EvidenceBinding Binding,bool Rejected,strin
 
 public static class EvidenceClassifier
 {
+    public static WowDi.Uadie.Factory.Verification.FactoryVerificationResult AssessFactory(ReadOnlyMemory<byte> original,WowDi.Uadie.Factory.Verification.FactoryRunScope expected,ReadOnlyMemory<byte> proof,CancellationToken ct=default) =>
+        WowDi.Uadie.Factory.Verification.OriginalFactoryProof.Verify(original,expected,proof,ct);
     private const int MaximumAssignments=4096;
     private const int MaximumWork=1000000;
     private static readonly JsonSerializerOptions JsonOptions=new()
