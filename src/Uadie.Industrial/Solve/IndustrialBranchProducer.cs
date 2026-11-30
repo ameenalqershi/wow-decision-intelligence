@@ -6,7 +6,7 @@ namespace WowDi.IndustrialPlanning;
 
 public static partial class StudySolver
 {
-    private static StudyRun? TryBranchProof(IndustrialStudy study,LinearModel source,StudyRun? incumbent,double seconds,CancellationToken ct)
+    private static StudyRun? TryBranchProof(IndustrialStudy study,LinearModel source,StudyRun? incumbent,string goal,double seconds,CancellationToken ct)
     {
         if(seconds<=0||source.Variables.Length>512||source.Rows.Length>1024)return null;
         var sw=Stopwatch.StartNew();var nodes=new List<IndustrialBranchNode>();
@@ -59,7 +59,7 @@ public static partial class StudySolver
             if(Remaining()<=0)return null;
             using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(Remaining()));
             using var linked=CancellationTokenSource.CreateLinkedTokenSource(ct,timeout.Token);
-            var proof=StudyVerifier.Evidence(study,"min-cost",incumbent is null?"branch-infeasibility":"branch-plan",incumbent?.Evidence?.Decisions??[],[]) with{Branches=nodes.ToArray()};
+            var proof=StudyVerifier.Evidence(study,goal,incumbent is null?"branch-infeasibility":"branch-plan",incumbent?.Evidence?.Decisions??[],[]) with{Branches=nodes.ToArray()};
             var verdict=StudyVerifier.Verify(study,proof,linked.Token);
             return new(verdict.Status,"exact-integer-branch-tree",verdict,proof,[]);
         }

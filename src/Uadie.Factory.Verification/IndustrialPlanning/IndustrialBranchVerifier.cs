@@ -10,11 +10,11 @@ internal static class IndustrialBranchVerifier
     internal const int DepthLimit=48;
     internal static bool Admit(StudyData d)=>d.Planning is {} p&&p.Activities.Length is >0 and <=256&&
         p.Activities.Any(a=>a.Integer)&&d.Orders.Length<=256&&(p.Capacities?.Length??0)<=256&&
-        (p.Budgets?.Length??0)<=64&&p.Activities.Sum(a=>(long)a.Flows.Length+(a.Uses?.Length??0)+(a.Costs?.Count??0))<=8192;
+        (p.Budgets?.Length??0)<=64&&(long)(p.Metrics?.Length??0)*p.Activities.Length<=8192&&p.Activities.Sum(a=>(long)a.Flows.Length+(a.Uses?.Length??0)+(a.Costs?.Count??0))<=8192;
     internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
     {
         var d=study.Data;var nodes=proof.Branches;
-        Admission.Require(Admit(d)&&proof.Goal=="min-cost"&&proof.Multipliers.Count==0&&nodes is {Length:>0 and <=NodeLimit},"Invalid branch certificate profile.");
+        Admission.Require(Admit(d)&&(proof.Goal is "min-cost" or "min-net-cost"||proof.Goal.StartsWith("min-metric:",StringComparison.Ordinal))&&proof.Multipliers.Count==0&&nodes is {Length:>0 and <=NodeLimit},"Invalid branch certificate profile.");
         bool infeasible=proof.Witness=="branch-infeasibility";
         Admission.Require(!infeasible||proof.Decisions.Count==0,"Infeasible tree has an incumbent.");
         StudyVerdict? primal=infeasible?null:StudyVerifier.Verify(study,proof with{Witness="plan",Branches=null},ct);
@@ -35,8 +35,8 @@ internal static class IndustrialBranchVerifier
             }
             if(n.Activity is not null||n.Cut is not null||n.Multipliers is null||n.Multipliers.Count>4096||
                 n.Kind is not ("bound" or "infeasible")||infeasible&&n.Kind!="infeasible")throw new StudyException("Invalid branch leaf.");
-            var local=IndustrialStudy.Read(StudyWire.Encode(d with{Planning=d.Planning with{Activities=work.Activities}}));
-            var witness=StudyVerifier.Evidence(local,"min-cost",n.Kind=="infeasible"?"infeasibility":"plan",[],n.Multipliers);
+            var local=IndustrialStudy.Read(StudyWire.Encode(d with{Planning=d.Planning with{Activities=work.Activities,LinkedCapacityProof=null,ReduceLinkedCapacity=null}}));
+            var witness=StudyVerifier.Evidence(local,proof.Goal,n.Kind=="infeasible"?"infeasibility":"plan",[],n.Multipliers);
             var v=StudyVerifier.VerifyCore(local,witness,ct,n.Kind=="bound");
             if(n.Kind=="bound")Admission.Require(v.LowerBound is {} lower&&primal!.Objective is {} z&&lower>=z,"Branch bound does not prove incumbent optimal.");
         }

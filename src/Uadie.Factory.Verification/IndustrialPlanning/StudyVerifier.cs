@@ -34,7 +34,7 @@ public static class StudyVerifier
         Admission.Require(metricId is null||metrics.Any(m=>m.Id==metricId),"Unknown impact metric.");
         bool minimize = evidence.Goal == "min-cost" || netCost || metricId is not null;
         Admission.Require(!netCost||data.Orders.All(o=>o.RevenuePerUnit is not null),"Missing order revenue.");
-        Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility","Specialized proof profile unsupported for this objective or metrics.");
+        Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility" or "branch-plan" or "branch-infeasibility" or "finite-plan" or "finite-infeasibility","Specialized proof profile unsupported for this objective or metrics.");
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
         if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);

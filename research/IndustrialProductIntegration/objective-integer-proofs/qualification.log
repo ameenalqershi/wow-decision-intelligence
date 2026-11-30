@@ -1,0 +1,5 @@
+{"case":"finite","status":"ProvenOptimal","objective":"-26","bound":"-26","kind":"finite-integer-enumeration","checked":16,"elapsedMs":1623,"verifyMs":917,"workerPeakBytes":21577728,"proofBytes":306}
+{"case":"profit","status":"ProvenOptimal","objective":"-26","bound":"-26","kind":"exact-integer-branch-tree","checked":3,"elapsedMs":1831,"verifyMs":825,"workerPeakBytes":23515136,"proofBytes":519}
+{"case":"emissions","status":"ProvenOptimal","objective":"4","bound":"4","kind":"exact-integer-branch-tree","checked":3,"elapsedMs":3983,"verifyMs":815,"workerPeakBytes":22945792,"proofBytes":527}
+{"case":"soft","status":"ProvenOptimal","objective":"-26","bound":"-26","kind":"exact-integer-branch-tree","checked":3,"elapsedMs":1823,"verifyMs":821,"workerPeakBytes":23351296,"proofBytes":518}
+{"case":"infeasible","status":"ProvenInfeasible","kind":"exact-integer-branch-tree","checked":3,"elapsedMs":1787,"verifyMs":901,"workerPeakBytes":23535616,"proofBytes":499}

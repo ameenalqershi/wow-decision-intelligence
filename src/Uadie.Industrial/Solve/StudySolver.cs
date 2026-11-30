@@ -13,7 +13,6 @@ public static partial class StudySolver
     {
         token.ThrowIfCancellationRequested();
         string? metricId=goal.StartsWith("min-metric:",StringComparison.Ordinal)?goal["min-metric:".Length..]:null;
-        bool metrics=(study.Data.Planning?.Metrics?.Length??0)>0;
         Admission.Require((goal is "min-cost" or "min-net-cost" or "feasibility"||metricId is not null&&study.Data.Planning?.Metrics?.Any(m=>m.Id==metricId)==true) && seconds is >= 1 and <= 3600, "Invalid goal or native solve time limit.");
         bool netCost=goal=="min-net-cost";
         bool minimize = goal == "min-cost"||netCost||metricId is not null;
@@ -28,7 +27,7 @@ public static partial class StudySolver
             catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
         }
         var m = StudyCompiler.Compile(study.Data,minimize,token,netCost,metricId);
-        if(!metrics&&!netCost&&minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
+        if(minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,goal,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
         if(goal=="min-cost"&&LinkedCapacityProfile.Discover(study.Data) is {} discovered)
         {
             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
@@ -52,8 +51,8 @@ public static partial class StudySolver
             var result = StudyVerifier.Verify(study,evidence,token);
             return new(result.Status,method,result,evidence,[]);
         }
-        StudyRun Upgrade(StudyRun run) => enableBranchProof&&!metrics&&!netCost&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05
-            ?TryBranchProof(study,m,run,Remaining(),token)??run:run;
+        StudyRun Upgrade(StudyRun run) => enableBranchProof&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05
+            ?TryBranchProof(study,m,run,goal,Remaining(),token)??run:run;
         using var lp = Open(m,false,Remaining(),token);
         if (lp.GetModelStatus() == HighsModelStatus.kInfeasible)
         {
@@ -82,8 +81,8 @@ public static partial class StudySolver
         if (!m.Variables.Any(v => v.Integer) || Remaining() <= 0) return incumbent ?? Unknown();
         using var mip = Open(m,true,Remaining(),token);
         var proposal = mip.getSolution().colvalue;
-        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? (enableBranchProof&&!metrics&&!netCost&&minimize&&mip.GetModelStatus()==HighsModelStatus.kInfeasible&&IndustrialBranchVerifier.Admit(study.Data)?TryBranchProof(study,m,null,Remaining(),token):null) ?? Unknown();
-        if(mip.GetModelStatus()==HighsModelStatus.kInfeasible&&incumbent is null&&enableBranchProof&&!metrics&&!netCost&&minimize&&IndustrialBranchVerifier.Admit(study.Data))return TryBranchProof(study,m,null,Remaining(),token)??Unknown();
+        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? (enableBranchProof&&minimize&&mip.GetModelStatus()==HighsModelStatus.kInfeasible&&IndustrialBranchVerifier.Admit(study.Data)?TryBranchProof(study,m,null,goal,Remaining(),token):null) ?? Unknown();
+        if(mip.GetModelStatus()==HighsModelStatus.kInfeasible&&incumbent is null&&enableBranchProof&&minimize&&IndustrialBranchVerifier.Admit(study.Data))return TryBranchProof(study,m,null,goal,Remaining(),token)??Unknown();
         var candidate = proposal.Select(Approximate).ToArray();
         for (int j = 0; j < candidate.Length; j++)
             if (m.Variables[j].Integer) candidate[j] = Q.FromDouble(Math.Round(proposal[j]));
@@ -155,7 +154,7 @@ public static partial class StudySolver
             if (r.Upper is not null) Slack(-1);
             rows[i] = r with { Terms = terms.ToArray() };
         }
-        return m with { Variables = vars.ToArray(), Rows = rows };
+        return m with { Offset=Q.Zero, Variables = vars.ToArray(), Rows = rows };
     }
 
     private static IEnumerable<(Q[] X,Q[] Y)> Proposals(LinearModel m, HighsLpSolver solver, CancellationToken token)
