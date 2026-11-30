@@ -1,0 +1,164 @@
+[
+  {
+    "id": "calibration-cost-0",
+    "split": "calibration",
+    "family": "cost",
+    "seed": 10100,
+    "goal": "min-cost",
+    "file": "calibration-cost-0.json",
+    "sha256": "f3bb645573c8e7534b988bc22306b7b555861d1afd2099fc3e2aabd1baa2f14b"
+  },
+  {
+    "id": "calibration-cost-1",
+    "split": "calibration",
+    "family": "cost",
+    "seed": 10101,
+    "goal": "min-cost",
+    "file": "calibration-cost-1.json",
+    "sha256": "2f8054779a3cb00ff5e1a56e24eb9eaa53a5a6fb3b231a8e507bf8bb244af222"
+  },
+  {
+    "id": "calibration-expiry-0",
+    "split": "calibration",
+    "family": "expiry",
+    "seed": 10200,
+    "goal": "min-fefo",
+    "file": "calibration-expiry-0.json",
+    "sha256": "f38f28e0e476400678189be5e84ea4d989ca3a14fc311ce9000f2dbf53e2da83"
+  },
+  {
+    "id": "calibration-expiry-1",
+    "split": "calibration",
+    "family": "expiry",
+    "seed": 10201,
+    "goal": "min-fefo",
+    "file": "calibration-expiry-1.json",
+    "sha256": "fee23e433810297c33f818b93780bf4cbfa2c09842f1ce2eb15dd3ebf5b5115e"
+  },
+  {
+    "id": "calibration-shortage-0",
+    "split": "calibration",
+    "family": "shortage",
+    "seed": 10300,
+    "goal": "min-fefo",
+    "file": "calibration-shortage-0.json",
+    "sha256": "70e184ee6cc550861a7f37daf7caffe01db3399d74d7da307c6fe9ee760d7216"
+  },
+  {
+    "id": "calibration-shortage-1",
+    "split": "calibration",
+    "family": "shortage",
+    "seed": 10301,
+    "goal": "min-fefo",
+    "file": "calibration-shortage-1.json",
+    "sha256": "f14e21eb1a211aeec9b4310bb8e34059c7d9d28dc214888c08f552b664b15969"
+  },
+  {
+    "id": "evaluation-cost-0",
+    "split": "evaluation",
+    "family": "cost",
+    "seed": 90100,
+    "goal": "min-cost",
+    "file": "evaluation-cost-0.json",
+    "sha256": "f6bb09ad91fd9fc85318c77ed7dfbb8823e2445a0a529abff32d53492458aeee"
+  },
+  {
+    "id": "evaluation-cost-1",
+    "split": "evaluation",
+    "family": "cost",
+    "seed": 90101,
+    "goal": "min-cost",
+    "file": "evaluation-cost-1.json",
+    "sha256": "ec9b41e24452dd66ca7328682c931e893d07ebe587bdaf6992d71c8ad5c07a90"
+  },
+  {
+    "id": "evaluation-cost-2",
+    "split": "evaluation",
+    "family": "cost",
+    "seed": 90102,
+    "goal": "min-cost",
+    "file": "evaluation-cost-2.json",
+    "sha256": "acb6d774657e1022cc2dcaa2e502f144647002b2f6475d1b36e0dcd86d2f2afb"
+  },
+  {
+    "id": "evaluation-cost-3",
+    "split": "evaluation",
+    "family": "cost",
+    "seed": 90103,
+    "goal": "min-cost",
+    "file": "evaluation-cost-3.json",
+    "sha256": "9a397f28db486167f969258903f0b5e579dbca6a62fd8bba423b1287c0fcec05"
+  },
+  {
+    "id": "evaluation-expiry-0",
+    "split": "evaluation",
+    "family": "expiry",
+    "seed": 90200,
+    "goal": "min-fefo",
+    "file": "evaluation-expiry-0.json",
+    "sha256": "c4fc29d39e9807147fb418128df81be31c3a8fa61f71c1fe46a461d240c2e129"
+  },
+  {
+    "id": "evaluation-expiry-1",
+    "split": "evaluation",
+    "family": "expiry",
+    "seed": 90201,
+    "goal": "min-fefo",
+    "file": "evaluation-expiry-1.json",
+    "sha256": "bfb276bcab8ea026b89bf07cb19a2ff5ceccea8c09f8f732c735918ba7bab738"
+  },
+  {
+    "id": "evaluation-expiry-2",
+    "split": "evaluation",
+    "family": "expiry",
+    "seed": 90202,
+    "goal": "min-fefo",
+    "file": "evaluation-expiry-2.json",
+    "sha256": "7c22c3480c4e5b844c2e8e98f859f617541a78db39b135cccab78ec6d09ac589"
+  },
+  {
+    "id": "evaluation-expiry-3",
+    "split": "evaluation",
+    "family": "expiry",
+    "seed": 90203,
+    "goal": "min-fefo",
+    "file": "evaluation-expiry-3.json",
+    "sha256": "b5058e233b625399d14f0860cef5f09d7af9474bfad01ee1266345e82154ab11"
+  },
+  {
+    "id": "evaluation-shortage-0",
+    "split": "evaluation",
+    "family": "shortage",
+    "seed": 90300,
+    "goal": "min-fefo",
+    "file": "evaluation-shortage-0.json",
+    "sha256": "9606df804ee1cd1aa2497675ec25400edee7f83dedfc482c51230eb34e3a9ac7"
+  },
+  {
+    "id": "evaluation-shortage-1",
+    "split": "evaluation",
+    "family": "shortage",
+    "seed": 90301,
+    "goal": "min-fefo",
+    "file": "evaluation-shortage-1.json",
+    "sha256": "ca39df38a00290de6309a06cff033223c0770fe9f2e0c211b70f7eb805ff5f9b"
+  },
+  {
+    "id": "evaluation-shortage-2",
+    "split": "evaluation",
+    "family": "shortage",
+    "seed": 90302,
+    "goal": "min-fefo",
+    "file": "evaluation-shortage-2.json",
+    "sha256": "8c870883f8ceacdc710830aae02c2052337e51e7283591f9b7bd9ea0573bea17"
+  },
+  {
+    "id": "evaluation-shortage-3",
+    "split": "evaluation",
+    "family": "shortage",
+    "seed": 90303,
+    "goal": "min-fefo",
+    "file": "evaluation-shortage-3.json",
+    "sha256": "0e8153cab809315cde973fa2a42d84f6a9fb91d1e5984520fd299e8dcf9eb776"
+  }
+]
