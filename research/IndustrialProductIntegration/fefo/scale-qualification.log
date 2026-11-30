@@ -1,0 +1,1 @@
+{"groups":1024,"orders":2048,"lots":2048,"allocationArcs":4096,"objective":"40960","bound":"40960","proofBytes":226542,"solve":"wallSeconds=0.78 userSeconds=0.66 systemSeconds=0.11 peakRssKiB=92620","verify":"wallSeconds=0.63 userSeconds=0.52 systemSeconds=0.08 peakRssKiB=78276"}

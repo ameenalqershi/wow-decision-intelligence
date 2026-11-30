@@ -28,11 +28,15 @@ public static class StudyVerifier
         Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
             evidence.TenantId == data.TenantId && evidence.ModelId == data.ModelId && evidence.RevisionId == data.RevisionId,
             "Evidence does not belong to this source and revision.");
+        bool fefo=evidence.Goal=="min-fefo";
+        if(fefo) Admission.Require(data.TraceLots==true && (data.FefoScoring is not null || data.Orders.Select(o=>o.Unit).Distinct(StringComparer.Ordinal).Count()==1) && data.Orders.All(o=>(o.EligibleLots is not null || o.Lot is not null) && (o.MinimumDelivery??o.Quantity)==o.Quantity && (o.ShortfallPenalty is null || o.MinimumDelivery==o.Quantity)) && evidence.Witness is "plan" or "infeasibility","Unsupported FEFO profile.");
+        var expiry=fefo?data.Lots!.ToDictionary(l=>l.Id,l=>l.ExpiresOn):null;
+        Q fefoTotal=0;
         bool netCost=evidence.Goal=="min-net-cost";
         string? metricId=evidence.Goal.StartsWith("min-metric:",StringComparison.Ordinal)?evidence.Goal["min-metric:".Length..]:null;
         var metrics=data.Planning?.Metrics??[];
         Admission.Require(metricId is null||metrics.Any(m=>m.Id==metricId),"Unknown impact metric.");
-        bool minimize = evidence.Goal == "min-cost" || netCost || metricId is not null;
+        bool minimize = evidence.Goal == "min-cost" || netCost || metricId is not null || fefo;
         Admission.Require(!netCost||data.Orders.All(o=>o.RevenuePerUnit is not null),"Missing order revenue.");
         Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility" or "branch-plan" or "branch-infeasibility" or "finite-plan" or "finite-infeasibility" or "component-plan" or "component-infeasibility","Specialized proof profile unsupported for this objective or metrics.");
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
@@ -98,12 +102,20 @@ public static class StudyVerifier
             lower += y * o.Quantity;
             Add(need,row,o.Quantity);
             if(netCost&&!exclusion)lower-=o.Quantity*o.RevenuePerUnit!.Value;
+            Q weight=fefo ? (o.FefoPriority??Q.One)*(data.FefoScoring?.UnitWeights[o.Unit]??Q.One) : Q.Zero;
+            if(fefo&&o.Lot is {} fixedLot&&!exclusion)
+            {
+                Q constant=weight*o.Quantity*Q.Of(expiry![fixedLot].DayNumber-o.Day.DayNumber);
+                fefoTotal+=constant;lower+=constant;
+            }
             if(o.EligibleLots is {} eligible)foreach(var lot in eligible)
             {
                 string lotRow=Keys.LotRow(o,lot);
                 Q x=Choice(Keys.Allocation(o.Id,lot),0,o.Quantity,false);
                 Add(net,row,x);Add(net,lotRow,-x);
-                Box(Price(lotRow)-y,0,o.Quantity);
+                Q preference=fefo ? weight*Q.Of(expiry![lot].DayNumber-o.Day.DayNumber) : Q.Zero;
+                fefoTotal+=preference*x;
+                Box(Price(lotRow)-y+(exclusion?Q.Zero:preference),0,o.Quantity);
             }
             Q shortage = 0;
             if (o.ShortfallPenalty is Q penalty)
@@ -111,7 +123,7 @@ public static class StudyVerifier
                 Q allowed = o.Quantity - (o.MinimumDelivery ?? 0);
                 shortage = Choice(Keys.Short(o.Id),0,allowed,false);
                 Q budgetDual = Account("shortfall",penalty,o.Day,shortage);
-                Box((minimize && !exclusion && metricId is null ? penalty+(netCost?o.RevenuePerUnit!.Value:Q.Zero) : Q.Zero) - y - budgetDual,0,allowed);
+                Box((minimize && !exclusion && !fefo && metricId is null ? penalty+(netCost?o.RevenuePerUnit!.Value:Q.Zero) : Q.Zero) - y - budgetDual,0,allowed);
                 total += penalty * shortage;
                 Add(net,row,shortage);
             }
@@ -149,7 +161,7 @@ public static class StudyVerifier
                 if(metric.Limit is not null)weighted+=Price(Keys.Metric(metric.Id))*rate;
                 if(metric.Id==metricId)cost=rate;
             }
-            Box((minimize && !exclusion ? cost : Q.Zero) - weighted,a.Minimum,a.Maximum);
+            Box((minimize && !exclusion && !fefo ? cost : Q.Zero) - weighted,a.Minimum,a.Maximum);
         }
         void Limit(string row, Q limit, Q usage)
         {
@@ -186,9 +198,9 @@ public static class StudyVerifier
         if (!minimize)
             return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered,
                 study.Readiness.CanOptimizeCost ? total-penalties : null,penalties,MetricTotals:metrics.Length==0?null:metricTotals);
-        Q objective=metricId is null?total-revenue:metricTotals[metricId];
+        Q objective=fefo?fefoTotal:metricId is null?total-revenue:metricTotals[metricId];
         Admission.Require(lower <= objective, "Bound exceeds verified objective.");
-        return new(lower == objective ? "ProvenOptimal" : "CertifiedGap", objective, lower, objective - lower, spend,resourceUse,delivered,total-penalties,penalties,Revenue:netCost?revenue:null,Profit:netCost?-objective:null,MetricTotals:metrics.Length==0?null:metricTotals,ObjectiveUnit:metricId is null?null:metrics.Single(m=>m.Id==metricId).Unit);
+        return new(lower == objective ? "ProvenOptimal" : "CertifiedGap", objective, lower, objective - lower, spend,resourceUse,delivered,total-penalties,penalties,Revenue:netCost?revenue:null,Profit:netCost?-objective:null,MetricTotals:metrics.Length==0?null:metricTotals,ObjectiveUnit:fefo?(data.FefoScoring is not null?"score-days":data.Orders.Any(o=>o.FefoPriority is not null)?"priority-unit-days":"unit-days"):metricId is null?null:metrics.Single(m=>m.Id==metricId).Unit);
     }
 }
 
@@ -201,6 +213,18 @@ public sealed record StudyComparison(StudyVerdict Baseline, StudyVerdict Revised
         var a = first.Data; var b = second.Data;
         Admission.Require(a.TenantId == b.TenantId && a.ModelId == b.ModelId && a.Currency == b.Currency &&
             a.RevisionId != b.RevisionId && firstEvidence.Goal == secondEvidence.Goal, "Incompatible scenario identity, goal or currency.");
+        if(firstEvidence.Goal=="min-fefo")
+        {
+            var x=a.FefoScoring;var y=b.FefoScoring;
+            Admission.Require(x is null&&y is null||x is not null&&y is not null&&x.Source==y.Source&&
+                x.UnitWeights.Count==y.UnitWeights.Count&&x.UnitWeights.All(kv=>y.UnitWeights.TryGetValue(kv.Key,out var weight)&&weight==kv.Value),
+                "FEFO scoring policy changed between scenarios.");
+            Admission.Require(x is not null||a.Orders.Select(o=>o.Unit).ToHashSet(StringComparer.Ordinal).SetEquals(b.Orders.Select(o=>o.Unit)),
+                "FEFO quantity units changed between scenarios.");
+            var original=a.Orders.ToDictionary(o=>o.Id);
+            Admission.Require(b.Orders.All(o=>!original.TryGetValue(o.Id,out var old)||(old.FefoPriority??Q.One)==(o.FefoPriority??Q.One)),
+                "FEFO priority changed between scenarios.");
+        }
         var left = StudyVerifier.Verify(first,firstEvidence,token);
         var right = StudyVerifier.Verify(second,secondEvidence,token);
         // A reused ID must still refer to a comparable physical quantity.

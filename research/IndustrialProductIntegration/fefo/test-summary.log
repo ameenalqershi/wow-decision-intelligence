@@ -1,0 +1,8 @@
+Passed!  - Failed:     0, Passed:   271, Skipped:     0, Total:   271, Duration: 7 s - WowDi.Cli.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 1 s - WowDi.Verification.Evidence.Tests.dll (net10.0)
+Studio review: 24 relationships (7 hard, 1 transitive, 16 capability); 7 specialized logical ports
+217 issues, 667 requirements, 442 direct dependencies, 126 sub-issue relationships
+Deferred with Justification: 90
+Fully Covered: 24
+Partially Covered: 502
+Research Hypothesis: 51

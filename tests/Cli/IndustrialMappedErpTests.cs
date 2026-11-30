@@ -270,4 +270,28 @@ public sealed class IndustrialMappedErpTests : IDisposable
     }
 
     public void Dispose() => dir.Delete(true);
+    [Fact]
+    public void MappedFefoPriorityAndQualityAreSourceBound()
+    {
+        var doc=Manifest("planning");
+        var orders=doc["tables"]!.AsArray().Single(x=>x!["kind"]!.GetValue<string>()=="orders")!;
+        var lots=doc["tables"]!.AsArray().Single(x=>x!["kind"]!.GetValue<string>()=="lots")!;
+        orders["columns"]!["fefoPriority"]="Priority";
+        lots["columns"]!["qualityStatus"]="Quality";
+        File.WriteAllLines(PathOf("orders.csv"),File.ReadAllLines(PathOf("orders.csv")).Select((l,i)=>l+(i==0?",Priority":i==1?",1":",2")));
+        File.WriteAllLines(PathOf("lots.csv"),File.ReadAllLines(PathOf("lots.csv")).Select((l,i)=>l+(i==0?",Quality":",released")));
+        var manifest=Save(doc);
+        var raw=ErpImport.Import(manifest);var data=StudyWire.Decode<StudyData>(raw);
+        Assert.Equal(Q.Of(2),data.Orders.Single(o=>o.Id=="O-A").FefoPriority);
+        Assert.All(data.Lots!,l=>Assert.Equal("released",l.QualityStatus));
+        var s=IndustrialStudy.Read(raw);var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenOptimal",r.Status);// Exhaustive original-unit oracle: 36 units total, 12 fixed to A.
+        // Quality cap B<=22; emissions 3*A+B<=72; procurement caps A<=20,B<=24.
+        var oracle=Enumerable.Range(0,25).Where(b=>b<=22&&36-b>=12&&36-b<=20&&3*(36-b)+b<=72)
+            .Select(b=>12*2*5+(24-b)*5+b*2).Min();
+        Assert.Equal(174,oracle);Assert.Equal(Q.Of(oracle),r.Result!.Objective);
+        Assert.Equal(r.Result.Objective,StudyVerifier.Verify(s,r.Evidence!).LowerBound);
+        Edit("lots.csv","2026-12-03,released","2026-12-03,quarantined");
+        Assert.Throws<StudyException>(()=>ErpImport.Import(manifest));
+    }
 }

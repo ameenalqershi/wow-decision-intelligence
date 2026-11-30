@@ -10,8 +10,9 @@ using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
 public sealed record Order(string Id, string Item, string Unit, DateOnly Day, Q Quantity,
-    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null, Q? RevenuePerUnit = null,string? Lot=null,string[]? EligibleLots=null);
-public sealed record MaterialLot(string Id,string Item,string Unit,DateOnly AvailableFrom,DateOnly ExpiresOn);
+    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null, Q? RevenuePerUnit = null,string? Lot=null,string[]? EligibleLots=null,Q? FefoPriority=null);
+public sealed record MaterialLot(string Id,string Item,string Unit,DateOnly AvailableFrom,DateOnly ExpiresOn,string? QualityStatus=null);
+public sealed record FefoScoring(string Source, Dictionary<string,Q> UnitWeights);
 public sealed record Flow(string Item, string Unit, DateOnly Day, Q Amount, string Site = "default",string? Lot=null);
 public sealed record Capacity(string Resource, string Unit, DateOnly Day, Q Limit);
 public sealed record Use(string Resource, string Unit, DateOnly Day, Q Amount);
@@ -33,7 +34,7 @@ public sealed record ErpOrigin(string Importer, string ManifestSha256, ErpFileId
     UnitConversion[]? UnitConversions=null,CurrencyConversion[]? CurrencyConversions=null,ErpRateSource[]? RateSources=null);
 public sealed record ScenarioOrigin(string BaseSha256, string PatchSemanticSha256);
 public sealed record StudyData(string Schema, string TenantId, string ModelId, string RevisionId,
-    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null, MaterialLot[]? Lots=null,bool? TraceLots=null);
+    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null, MaterialLot[]? Lots=null,bool? TraceLots=null,FefoScoring? FefoScoring=null);
 
 public sealed class StudyException(string message) : Exception(message);
 
