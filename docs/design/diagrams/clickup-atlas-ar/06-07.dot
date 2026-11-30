@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="مجالات التوسع",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="مجالات التوسع",fillcolor="#dbeafe"];
+"n0" [label="المواد وBOM، الطاقة، الآلات، الورديات، التكاليف،\nالمخزون، الموردون، الطلب، السيناريوهات، الأهداف\nوالمخاطر، كل منها يحتاج عقداً ومجالاً ووحدة ومصدر\nبيانات.",fillcolor="#e0f2fe"];
+"n1" [label="لا تُستنتج قابلية جميع المصانع من مثال اصطناعي.",fillcolor="#d1fae5"];
+"root" -> "n0";
+"root" -> "n1";
+{rank=same; "n0";"n1";}
+}

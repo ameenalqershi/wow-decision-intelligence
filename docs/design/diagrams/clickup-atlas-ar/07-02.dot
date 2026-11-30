@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="مخطط التنفيذ",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="مخطط التنفيذ",fillcolor="#dbeafe"];
+"n0" [label="Solver.Contracts\nSolverContracts: القدرات والنتائج والحدود\nوالميزانية وإصدار المحرك.",fillcolor="#e0f2fe"];
+"n1" [label="Solver.Planning\nSolverPlanner: رفض التركيبات غير المدعومة واختيار\nخطة قابلة للتفسير.",fillcolor="#d1fae5"];
+"n2" [label="Runtime.Governance\nWorkerGovernor وWorkerProcess: القبول والإلغاء\nوعمر العملية. LinuxCgroupScope وWindowsJobScope:\nعزل موارد النظام.",fillcolor="#ede9fe"];
+"n3" [label="Runtime.WorkerBootstrap\nProgram: تهيئة عملية العامل ضمن حدود التشغيل.",fillcolor="#ffedd5"];
+"n4" [label="apps/Uadie.Worker (بحث)\nIndustrialWorker وProgram: تشغيل المسارات\nالصناعية خارج المضيف.",fillcolor="#fce7f3"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+"root" -> "n4";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+"n2" -> "n4" [style=invis,weight=10];
+}

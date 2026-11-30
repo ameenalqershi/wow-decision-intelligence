@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="الفرع البحثي (2)",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="الفرع البحثي (2)",fillcolor="#dbeafe"];
+"n0" [label="GapCapacityDp وGapDpTree: برمجة ديناميكية دقيقة\nللسعات؛ شبه متعددة الحدود وليست حلاً عاماً سريعاً\nلكل GAP.",fillcolor="#e0f2fe"];
+"n1" [label="GapRevisionTransport وGapReplaySession\nوMatrixEvidenceRepository: نقل أدلة ضمن شروط\nوإعادة التحقق من المصدر.",fillcolor="#d1fae5"];
+"n2" [label="GapDpQualification وGapColdDeadlineReplay\nوGapAnytimeCheckpoint: إدارة الموعد النهائي\nوالاحتفاظ بأفضل نتيجة متحققة.",fillcolor="#ede9fe"];
+"n3" [label="WeightedMps وGapMpsControl: استيراد MPS ضمن نطاق\nمدعوم صراحة.",fillcolor="#ffedd5"];
+"n4" [label="هذه محفظة بحثية وليست خط إنتاج موحداً مثبتاً لكل\nالنماذج.",fillcolor="#fce7f3"];
+"n5" [label="MatrixDispatcher يحافظ على الافتراضات المحافظة،\nوالمجالات غير المدعومة تعود إلى المسار الأصلي أو\nتشخيص واضح.",fillcolor="#dbeafe"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+"root" -> "n4";
+"root" -> "n5";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+{rank=same; "n4";"n5";}
+"n2" -> "n4" [style=invis,weight=10];
+"n3" -> "n5" [style=invis,weight=10];
+}

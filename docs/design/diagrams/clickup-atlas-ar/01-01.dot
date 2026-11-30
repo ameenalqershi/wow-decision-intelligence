@@ -1,0 +1,36 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="01 | قنوات الاستخدام وأوضاع التشغيل",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"U" [label="User\nالمستخدم",fillcolor="#dbeafe"];
+"ST" [label="Studio\nواجهة رسومية",fillcolor="#e0f2fe"];
+"CL" [label="CLI\nأوامر الطرفية",fillcolor="#d1fae5"];
+"DEV" [label="Developer\nالمطور",fillcolor="#ede9fe"];
+"SDK" [label="SDK\nمكتبة .NET",fillcolor="#ffedd5"];
+"EXT" [label="External apps\nالأنظمة الخارجية",fillcolor="#fce7f3"];
+"API" [label="REST API\nالواجهة المؤسسية",fillcolor="#dbeafe"];
+"P" [label="Shared application ports\nعقود مشتركة",fillcolor="#e0f2fe"];
+"M" [label="Runtime mode\nوضع التشغيل",fillcolor="#d1fae5",shape=diamond];
+"L" [label="Local / Embedded\nمحلي ومدمج",fillcolor="#ede9fe"];
+"H" [label="Headless\nدون واجهة",fillcolor="#ffedd5"];
+"R" [label="Enterprise / Hybrid\nمؤسسي وهجين",fillcolor="#fce7f3"];
+"S" [label="SQLite + IPC",fillcolor="#dbeafe"];
+"PG" [label="PostgreSQL + leases",fillcolor="#e0f2fe"];
+"U" -> "ST";
+"U" -> "CL";
+"DEV" -> "SDK";
+"EXT" -> "API";
+"ST" -> "P";
+"CL" -> "P";
+"SDK" -> "P";
+"P" -> "M";
+"M" -> "L";
+"M" -> "H";
+"M" -> "R";
+"L" -> "S";
+"H" -> "L";
+"H" -> "R";
+"R" -> "API";
+"API" -> "PG";
+
+}

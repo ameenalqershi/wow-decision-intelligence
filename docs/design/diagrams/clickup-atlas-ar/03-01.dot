@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="03 | EDG وسجل النماذج والنسخ",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"T" [label="Tenant\nالمستأجر",fillcolor="#dbeafe"];
+"M" [label="Model\nالنموذج",fillcolor="#e0f2fe"];
+"R" [label="Immutable Revision\nنسخة ثابتة",fillcolor="#d1fae5"];
+"E" [label="EDG entities\nكيانات",fillcolor="#ede9fe"];
+"F" [label="Factors\nعوامل القيود",fillcolor="#ffedd5"];
+"I" [label="Incidence\nارتباطات",fillcolor="#fce7f3"];
+"X" [label="RevisionImpact\nنطاق التغير",fillcolor="#dbeafe"];
+"S" [label="Frozen inputs\nالمدخلات",fillcolor="#e0f2fe"];
+"C" [label="Compiler / reuse\nالترجمة وإعادة الاستخدام",fillcolor="#d1fae5"];
+"RUN" [label="Run\nتشغيل",fillcolor="#ede9fe"];
+"EV" [label="Evidence\nدليل",fillcolor="#ffedd5"];
+"T" -> "M";
+"M" -> "R";
+"R" -> "E";
+"R" -> "F";
+"E" -> "I";
+"F" -> "I";
+"I" -> "X";
+"R" -> "S";
+"X" -> "C";
+"R" -> "RUN";
+"RUN" -> "EV";
+
+}

@@ -1,0 +1,41 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="09 | المؤسسة والأمن ودورة القرار — دورة القرار",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"[*]" [label="[*]\nبداية",fillcolor="#dbeafe"];
+"Draft" [label="Draft\nمسودة",fillcolor="#e0f2fe"];
+"Validated" [label="Validated\nتم التحقق من المدخلات",fillcolor="#d1fae5"];
+"Compiled" [label="Compiled\nمترجم",fillcolor="#ede9fe"];
+"Queued" [label="Queued\nفي الانتظار",fillcolor="#ffedd5"];
+"Solving" [label="Solving\nقيد الحل",fillcolor="#fce7f3"];
+"Solved" [label="Solved\nانتهى الحل",fillcolor="#dbeafe"];
+"Failed" [label="Failed\nفشل",fillcolor="#fee2e2"];
+"Cancelled" [label="Cancelled\nملغى",fillcolor="#fee2e2"];
+"Verified" [label="Verified\nمتحقق رياضياً",fillcolor="#ede9fe"];
+"Proposed" [label="Proposed\nمقترح",fillcolor="#ffedd5"];
+"Approved" [label="Approved\nمعتمد",fillcolor="#fce7f3"];
+"Rejected" [label="Rejected\nمرفوض",fillcolor="#fee2e2"];
+"Executing" [label="Executing\nقيد التنفيذ",fillcolor="#e0f2fe"];
+"Executed" [label="Executed\nتم التنفيذ",fillcolor="#d1fae5"];
+"Monitoring" [label="Monitoring\nالمراقبة",fillcolor="#ede9fe"];
+"Superseded" [label="Superseded\nمستبدل",fillcolor="#ffedd5"];
+"[*]" -> "Draft";
+"Draft" -> "Validated";
+"Validated" -> "Compiled";
+"Compiled" -> "Queued";
+"Queued" -> "Solving";
+"Solving" -> "Solved";
+"Solving" -> "Failed";
+"Solving" -> "Cancelled";
+"Solved" -> "Verified";
+"Solved" -> "Failed";
+"Verified" -> "Proposed";
+"Proposed" -> "Approved";
+"Proposed" -> "Rejected";
+"Approved" -> "Executing";
+"Executing" -> "Executed";
+"Executing" -> "Failed";
+"Executed" -> "Monitoring";
+"Monitoring" -> "Superseded";
+
+}

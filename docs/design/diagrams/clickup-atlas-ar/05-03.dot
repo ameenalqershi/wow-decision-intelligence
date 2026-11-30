@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="الفرع البحثي (1)",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="الفرع البحثي (1)",fillcolor="#dbeafe"];
+"n0" [label="Structural search: الحصص، parity، orientation،\nالانتشار وإعادة الاستخدام.",fillcolor="#e0f2fe"];
+"n1" [label="Certified flow/assignment: تدفق وإسناد وعائلات\nlaminar؛ شهادات القطع أو الثنائية.",fillcolor="#d1fae5"];
+"n2" [label="MatrixUnified/MatrixReference: قبول نموذج صحيح\nمحدود وإسقاط الحل إلى الأصل.",fillcolor="#ede9fe"];
+"n3" [label="MatrixAffine وMatrixModular وMatrixDivisibility\nوMatrixPairConflict: عمليات صحيحة قابلة للإعادة\nوتناقضات القسمة.",fillcolor="#ffedd5"];
+"n4" [label="GapBound وGapCapacityBound وGapLpBound وGapPrimal\nوGapReducedCost وGapPhysicalReduction: حدود وحلول\nممكنة واختزالات.",fillcolor="#fce7f3"];
+"n5" [label="GapCertifiedTree وGapHybridDfs وGapResidualDag\nوGapComponentTree: بحث وتقسيم وإعادة استخدام\nأدلة.",fillcolor="#dbeafe"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+"root" -> "n4";
+"root" -> "n5";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+{rank=same; "n4";"n5";}
+"n2" -> "n4" [style=invis,weight=10];
+"n3" -> "n5" [style=invis,weight=10];
+}

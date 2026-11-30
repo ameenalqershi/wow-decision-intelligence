@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="12 | دليل التتبع وحالة المكونات والحدود",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"A" [label="GitHub\nالمصدر المثبت",fillcolor="#dbeafe"];
+"M" [label="main\nالمكونات الموجودة",fillcolor="#e0f2fe"];
+"R" [label="Research\nالمكونات البحثية",fillcolor="#d1fae5"];
+"P" [label="Design\nالمكونات المخططة",fillcolor="#ede9fe"];
+"T" [label="Traceability\nربط المتطلبات والقضايا",fillcolor="#ffedd5"];
+"V" [label="Qualification\nأدلة واختبارات",fillcolor="#fce7f3"];
+"A" -> "M";
+"A" -> "R";
+"A" -> "P";
+"M" -> "T";
+"R" -> "T";
+"P" -> "T";
+"T" -> "V";
+
+}

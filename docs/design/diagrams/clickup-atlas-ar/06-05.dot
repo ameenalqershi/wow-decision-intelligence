@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="السكيما الأساسية للطيار (17 حقلاً)",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="السكيما الأساسية للطيار (17 حقلاً)",fillcolor="#dbeafe"];
+"n0" [label="revisionId، machineId، operationId،\ndurationMinutes، releaseMinute، dueMinute،\ntardinessWeight، startMinute، runId،\nmathematicalStatus، termination، objectiveValue،\nbestBound، evidenceDigest، elapsedMs، cpuMs،\npeakBytes.",fillcolor="#e0f2fe"];
+"n1" [label="الأول للنسخة، التالي للآلة والعملية، ثم المدد\nوالموعد والتكلفة والتعيين، وأخيراً حالة التشغيل\nوالحدود والدليل والموارد.",fillcolor="#d1fae5"];
+"n2" [label="الحقول التي تسمح null تحفظ عدم توفر القياس.",fillcolor="#ede9fe"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+{rank=same; "n0";"n1";}
+"n0" -> "n2" [style=invis,weight=10];
+}

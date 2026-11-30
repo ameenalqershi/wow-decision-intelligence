@@ -1,0 +1,39 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="00 | المخطط الرئيسي وفهرس الأطلس",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"A" [label="Users / ERP\nالمستخدمون ومصادر البيانات",fillcolor="#dbeafe"];
+"B" [label="Studio / CLI / SDK / REST\nقنوات الاستخدام",fillcolor="#e0f2fe"];
+"C" [label="Application Host\nالمضيف المحلي أو المؤسسي",fillcolor="#d1fae5"];
+"D" [label="Integration Hub\nالاستيراد والموصلات",fillcolor="#ede9fe"];
+"E" [label="Registry / EDG\nسجل النسخ وشبكة القرار",fillcolor="#ffedd5"];
+"F" [label="DML / UDIR\nالمترجم والنموذج الوسيط",fillcolor="#fce7f3"];
+"G" [label="Presolve / Fingerprints\nالاختزال والبصمات",fillcolor="#dbeafe"];
+"H" [label="UADIE / Planner\nاختيار المسار الرياضي",fillcolor="#e0f2fe"];
+"I" [label="Governed Worker\nعامل معزول ومحدود الموارد",fillcolor="#d1fae5"];
+"J" [label="Independent Verification\nتحقق مستقل",fillcolor="#ede9fe"];
+"K" [label="Evidence / Bounds\nالأدلة والحدود",fillcolor="#ffedd5"];
+"L" [label="Decision Lifecycle\nالاعتماد ودورة القرار",fillcolor="#fce7f3"];
+"M" [label="Export / Outbox\nالتصدير والتنفيذ المصرح",fillcolor="#dbeafe"];
+"N" [label="Monitoring\nمتابعة النتائج",fillcolor="#e0f2fe"];
+"P" [label="SQLite / PostgreSQL\nالتخزين",fillcolor="#d1fae5"];
+"A" -> "B";
+"B" -> "C";
+"A" -> "D";
+"D" -> "E";
+"C" -> "E";
+"E" -> "F";
+"F" -> "G";
+"G" -> "H";
+"H" -> "I";
+"I" -> "J";
+"E" -> "J";
+"J" -> "K";
+"K" -> "L";
+"L" -> "M";
+"M" -> "N";
+"N" -> "D";
+"E" -> "P";
+"K" -> "P";
+
+}

@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="07 | العامل المعزول وحوكمة الموارد",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"s0" [label="المضيف → سجل الوظيفة\nتجميد النسخة والميزانية",fillcolor="#dbeafe"];
+"s1" [label="سجل الوظيفة → المضيف\nحجز وتوكن ملكية",fillcolor="#e0f2fe"];
+"s2" [label="المضيف → العامل المعزول\nبدء عملية محكومة",fillcolor="#d1fae5"];
+"s3" [label="العامل المعزول → محرك الحل\nحل وفق القدرات",fillcolor="#ede9fe"];
+"s4" [label="محرك الحل → العامل المعزول\nمرشح وحد وسبب توقف",fillcolor="#ffedd5"];
+"s5" [label="العامل المعزول → المضيف\nنتيجة ومقاييس",fillcolor="#fce7f3"];
+"s6" [label="المضيف → المدقق المستقل\nتحقق من المصدر الثابت",fillcolor="#dbeafe"];
+"s7" [label="المدقق المستقل → سجل الوظيفة\nحفظ الدليل عند القبول",fillcolor="#e0f2fe"];
+"start" [label="تسلسل الرسائل\nExecution sequence",fillcolor="#dbeafe"];
+"start" -> "s0";
+"s0" -> "s1";
+"s1" -> "s2";
+"s2" -> "s3";
+"s3" -> "s4";
+"s4" -> "s5";
+"s5" -> "s6";
+"s6" -> "s7";
+
+}

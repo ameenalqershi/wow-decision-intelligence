@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="wowdi.industrial-planning/1 — حقول المصدر الفعلية (1)",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="wowdi.industrial-planning/1 — حقول المصدر\nالفعلية (1)",fillcolor="#dbeafe"];
+"n0" [label="StudyData: Schema, TenantId, ModelId, RevisionId,\nOrders, Currency, Planning, ErpOrigin,\nScenarioOrigin, Lots. الهوية والملحقات.",fillcolor="#e0f2fe"];
+"n1" [label="Order: Id, Item, Unit, Day, Quantity, Site,\nMinimumDelivery, ShortfallPenalty. طلب عنصر في\nموقع وتاريخ وحد تسليم وعقوبة نقص.",fillcolor="#d1fae5"];
+"n2" [label="MaterialLot: Id, Item, Unit, AvailableFrom,\nExpiresOn. دفعة مادة وصلاحيتها.",fillcolor="#ede9fe"];
+"n3" [label="ProductionPlan: Activities, Capacities, Budgets.\nالأنشطة والسعات والميزانيات.",fillcolor="#ffedd5"];
+"n4" [label="Activity: Id, Kind, Day, Maximum, Flows, Minimum,\nInteger, Uses, Costs. نشاط وحدوده وتدفقاته\nوتكاليفه.",fillcolor="#fce7f3"];
+"n5" [label="Flow: Item, Unit, Day, Amount, Site, Lot. تدفق\nعنصر وموقع ودفعة.",fillcolor="#dbeafe"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+"root" -> "n4";
+"root" -> "n5";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+{rank=same; "n4";"n5";}
+"n2" -> "n4" [style=invis,weight=10];
+"n3" -> "n5" [style=invis,weight=10];
+}

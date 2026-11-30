@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="قراءة Excel في فرع البحث",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="قراءة Excel في فرع البحث",fillcolor="#dbeafe"];
+"n0" [label="WorkbookRows يستخدم OpenXML لقراءة ورقة محددة دون\nتنفيذ الصيغ، ويدعم تقويمي 1900 و1904 ويرفض اليوم\nالوهمي 60 في الأول.",fillcolor="#e0f2fe"];
+"n1" [label="يتحقق من عدد الأجزاء حتى 4096 وحجم الحزمة الموسع\nحتى 128 MiB.",fillcolor="#d1fae5"];
+"n2" [label="يرفض الصيغ والأخطاء والمراجع غير المرتبة\nوالبيانات التي تتجاوز رأس الأعمدة.",fillcolor="#ede9fe"];
+"n3" [label="هذا مكون في الملف الصناعي الموسع، وليس قارئ XLSX\nعاماً في ملف التخطيط لفترتين.",fillcolor="#ffedd5"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+}

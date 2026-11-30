@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#ffffff",pad="0.24",nodesep="0.24",ranksep="0.42",splines=polyline,fontname="DejaVu Sans",fontsize=21,labelloc=t,label="قائمة الواجهات المعتمدة في backlog (23) (2)",fontcolor="#172b4d"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,color="#52718e",fontcolor="#172b4d",margin="0.19,0.12",penwidth=1.35];
+edge [color="#64748b",arrowsize=0.75,penwidth=1.3,fontname="DejaVu Sans",fontsize=11];
+"root" [label="قائمة الواجهات المعتمدة في backlog (23) (2)",fillcolor="#dbeafe"];
+"n0" [label="UI07 · #96\nConstraint Editor — محرر القيود\nتحديد القيود الصلبة والناعمة والمجالات والوحدات\nوشروط التحقق.",fillcolor="#e0f2fe"];
+"n1" [label="UI08 · #97\nObjective Editor — محرر الأهداف\nتحديد اتجاه التحسين والتكاليف والأوزان والأولويات\nووحدات القياس.",fillcolor="#d1fae5"];
+"n2" [label="UI09 · #98\nMathematical Model Inspector — فاحص النموذج\nالرياضي\nعرض UDIR والرموز والتعبيرات والتحويلات والتشخيص\nدون تعديل الأصل بصمت.",fillcolor="#ede9fe"];
+"n3" [label="UI10 · #99\nSolver Configuration — إعداد محركات الحل\nالقدرات والمهلة والذاكرة والخيوط واختيار خطة\nمدعومة.",fillcolor="#ffedd5"];
+"n4" [label="UI11 · #100\nOptimization Monitor — مراقبة التحسين\nالتقدم والحل المرشح والحد والفجوة والموارد وطلب\nالإلغاء.",fillcolor="#fce7f3"];
+"n5" [label="UI12 · #101\nAlgorithm Execution Visualizer — تصوير تنفيذ\nالخوارزمية\nمراحل الحل والتقارب والتفكيك وإعادة الاستخدام مع\nبيانات قياس قابلة للتتبع.",fillcolor="#dbeafe"];
+"root" -> "n0";
+"root" -> "n1";
+"root" -> "n2";
+"root" -> "n3";
+"root" -> "n4";
+"root" -> "n5";
+{rank=same; "n0";"n1";}
+{rank=same; "n2";"n3";}
+"n0" -> "n2" [style=invis,weight=10];
+"n1" -> "n3" [style=invis,weight=10];
+{rank=same; "n4";"n5";}
+"n2" -> "n4" [style=invis,weight=10];
+"n3" -> "n5" [style=invis,weight=10];
+}
