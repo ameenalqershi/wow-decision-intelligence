@@ -17,3 +17,10 @@ dotnet "$cli" study policy-solve samples/IndustrialJoint/policy.json --evidence 
 dotnet "$cli" study policy-verify samples/IndustrialJoint/policy.json --evidence /tmp/new-policy-proof.json
 ```
 الحد 2–8 سيناريوهات، 128 زوجًا من السيناريو واختيار الدفعات، والحدود الأصلية لكل مصنع. الاحتمالات مدخلات موثوقة مفترضة وليست تنبؤات من بيانات تشغيل فعلية.
+
+## الحفظ والاستعادة في مخزن الأدلة
+```bash
+dotnet "$cli" study archive-advanced samples/IndustrialJoint/policy.json --profile policy --database /tmp/industrial-evidence.sqlite --tenant demo --run-id policy1 --evidence /tmp/new-policy-proof.json
+dotnet "$cli" study replay-advanced samples/IndustrialJoint/policy.json --profile policy --database /tmp/industrial-evidence.sqlite --tenant demo --run-id policy1 --evidence-id ID
+```
+استبدل ID بهوية الدليل الناتجة من الأرشفة. الخيارات schedule وjoint وpolicy تعرّف ملفات تحقق منفصلة، وتخضع الشهادة لإعادة التحقق عند الحفظ والاسترجاع. يجب توفير المصدر الأصلي نفسه؛ أي تغيير في بايتاته يرفض الدليل. معرّف مراجعة السياسة مشتق من بصمة كامل المصدر. لا يعني الحفظ اعتماد تشغيل الخادم أو ضمان ميزانية العامل الشاملة.

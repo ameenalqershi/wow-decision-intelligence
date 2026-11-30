@@ -12,7 +12,7 @@ namespace WowDi.Verification.Evidence;
 public sealed record IndustrialEvidenceKey(string TenantId,string ModelId,string RevisionId,string RunId,string EvidenceId);
 public sealed record IndustrialEvidenceManifest(string Profile,string TenantId,string ModelId,string RevisionId,string RunId,
     string SourceSha256,string ProofSha256,string VerdictSha256,string VerifierBuildSha256);
-public sealed class IndustrialStudyEvidence
+public sealed partial class IndustrialStudyEvidence
 {
     public const string Profile="wowdi.s10/industrial-study/1";
     public const int MaximumTotalBytes=128*1024*1024;
@@ -80,7 +80,7 @@ public sealed class SqliteIndustrialEvidenceStore
     public IndustrialEvidenceKey Save(string trustedTenant,IndustrialStudyEvidence evidence,CancellationToken ct=default)
     {
         ct.ThrowIfCancellationRequested();
-        var verified=IndustrialStudyEvidence.Capture(trustedTenant,evidence.Key.RunId,evidence.Source.ToArray(),evidence.Proof.ToArray(),ct);
+        var verified=IndustrialStudyEvidence.Rebuild(evidence.Manifest.Profile,trustedTenant,evidence.Key.RunId,evidence.Source.ToArray(),evidence.Proof.ToArray(),ct);
         if(verified.Key!=evidence.Key)throw EvidenceRecord.Error("industrialEvidenceMismatch");
         using var db=Open();using var tx=db.BeginTransaction(deferred:false);
         using var c=Command(tx,"""
@@ -118,7 +118,8 @@ public sealed class SqliteIndustrialEvidenceStore
         long size=0;for(int i=1;i<=4;i++){long length=r.GetBytes(i,0,null,0,0);if(length<1||i==1&&length>4096||i>1&&length>IndustrialStudyEvidence.MaximumTotalBytes-size)throw EvidenceRecord.Error("industrialSize");if(i>1)size+=length;}
         var manifest=(byte[])r[1];var source=(byte[])r[2];var proof=(byte[])r[3];var assessment=(byte[])r[4];
         if(!expectedSource.Span.SequenceEqual(source)||StudyWire.Hash(manifest)!=key.EvidenceId)throw EvidenceRecord.Error("industrialSourceOrDigest");
-        var replay=IndustrialStudyEvidence.Capture(key.TenantId,key.RunId,source,proof,ct);
+        var profile=StudyWire.Decode<IndustrialEvidenceManifest>(manifest).Profile;
+        var replay=IndustrialStudyEvidence.Rebuild(profile,key.TenantId,key.RunId,source,proof,ct);
         if(replay.Key!=key||!StudyWire.Encode(replay.Manifest).AsSpan().SequenceEqual(manifest)||!replay.Assessment.AsSpan().SequenceEqual(assessment))
             throw EvidenceRecord.Error("industrialReplayMismatch");
         return replay;

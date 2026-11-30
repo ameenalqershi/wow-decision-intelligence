@@ -1,0 +1,3 @@
+{"case":"schedule","profile":"wowdi.s10/precise-schedule/1","status":"ProvenOptimal","objective":[0,11,4,0,1],"proofBytes":460,"archive":"wallSeconds=0.41 peakRssKiB=63680","replay":"wallSeconds=0.42 peakRssKiB=60416"}
+{"case":"joint","profile":"wowdi.s10/joint-production/1","status":"ProvenOptimal","objective":"15","proofBytes":3014,"archive":"wallSeconds=0.57 peakRssKiB=65192","replay":"wallSeconds=0.59 peakRssKiB=64604"}
+{"case":"policy","profile":"wowdi.s10/joint-policy/1","status":"ProvenOptimal","objective":"15","proofBytes":6473,"archive":"wallSeconds=0.59 peakRssKiB=67880","replay":"wallSeconds=0.63 peakRssKiB=66108"}
