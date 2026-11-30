@@ -1,0 +1,83 @@
+[
+  {
+    "id": "calibration-n6-0",
+    "split": "calibration",
+    "family": "two-resource",
+    "seed": 71100,
+    "file": "calibration-n6-0.json",
+    "groups": 6,
+    "sha256": "b10c8a14831a708b19f198ff23e5144efb42c65fcebd69f6531359abe8c657ce"
+  },
+  {
+    "id": "calibration-n10-0",
+    "split": "calibration",
+    "family": "two-resource",
+    "seed": 71200,
+    "file": "calibration-n10-0.json",
+    "groups": 10,
+    "sha256": "b9049fb29e13361b489c33b8d6be6b1ddcc59918cef5730c8d00b45f718d35ae"
+  },
+  {
+    "id": "calibration-n14-0",
+    "split": "calibration",
+    "family": "two-resource",
+    "seed": 71300,
+    "file": "calibration-n14-0.json",
+    "groups": 14,
+    "sha256": "7db35cf03a19c762a9b32593fbf7b5ce2fa10bb0b4d92a3a440101966e20a025"
+  },
+  {
+    "id": "evaluation-n6-0",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97100,
+    "file": "evaluation-n6-0.json",
+    "groups": 6,
+    "sha256": "a04732fd9b7feb8b384924ed1f39663566288c008f5eb39109a885e57c9556a7"
+  },
+  {
+    "id": "evaluation-n6-1",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97101,
+    "file": "evaluation-n6-1.json",
+    "groups": 6,
+    "sha256": "7c05de201b780dd52f8bb6c2b83a5afaeb34256cc39df5309869d3a4f1d8fbe7"
+  },
+  {
+    "id": "evaluation-n10-0",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97200,
+    "file": "evaluation-n10-0.json",
+    "groups": 10,
+    "sha256": "437a8ca9d868c17299b62da584a169eb4451519dd3e6244c2544eb076c87ea94"
+  },
+  {
+    "id": "evaluation-n10-1",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97201,
+    "file": "evaluation-n10-1.json",
+    "groups": 10,
+    "sha256": "e1896abf9df8bba6e367c19b2582f261db5bed6683e5c464d2ed39e2ee799278"
+  },
+  {
+    "id": "evaluation-n14-0",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97300,
+    "file": "evaluation-n14-0.json",
+    "groups": 14,
+    "sha256": "53d68ee96ffb03a01811dcf2c898a2218650920b70eec772371e25b49472cee2"
+  },
+  {
+    "id": "evaluation-n14-1",
+    "split": "evaluation",
+    "family": "two-resource",
+    "seed": 97301,
+    "file": "evaluation-n14-1.json",
+    "groups": 14,
+    "sha256": "b6771a9191d26cc0c2140470b4e43856f7b8894f2160819228ade77fec214bc5"
+  }
+]

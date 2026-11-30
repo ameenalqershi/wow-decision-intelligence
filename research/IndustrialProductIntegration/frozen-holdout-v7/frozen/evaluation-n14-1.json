@@ -1,0 +1,825 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "evaluation-n14-1",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o0",
+      "item": "p0",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o1",
+      "item": "p1",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o2",
+      "item": "p2",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o3",
+      "item": "p3",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o4",
+      "item": "p4",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o5",
+      "item": "p5",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o6",
+      "item": "p6",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o7",
+      "item": "p7",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o8",
+      "item": "p8",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o9",
+      "item": "p9",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o10",
+      "item": "p10",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o11",
+      "item": "p11",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o12",
+      "item": "p12",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o13",
+      "item": "p13",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          }
+        ]
+      },
+      {
+        "id": "each0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "pack1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "5"
+          }
+        ]
+      },
+      {
+        "id": "each1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ]
+      },
+      {
+        "id": "each2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "pack3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          }
+        ]
+      },
+      {
+        "id": "each3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "pack4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "4"
+          }
+        ]
+      },
+      {
+        "id": "each4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "pack5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "each5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "7"
+          }
+        ]
+      },
+      {
+        "id": "each6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "15"
+        }
+      },
+      {
+        "id": "pack7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "each7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "pack8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "each8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "7"
+          }
+        ]
+      },
+      {
+        "id": "each9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "1"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ]
+      },
+      {
+        "id": "each10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "pack11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "4"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "7"
+          }
+        ]
+      },
+      {
+        "id": "each11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack12",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p12",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "4"
+          }
+        ]
+      },
+      {
+        "id": "each12",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p12",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "pack13",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p13",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        },
+        "uses": [
+          {
+            "resource": "A",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "6"
+          },
+          {
+            "resource": "B",
+            "unit": "slot",
+            "day": "2026-12-01",
+            "amount": "3"
+          }
+        ]
+      },
+      {
+        "id": "each13",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p13",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "A",
+        "unit": "slot",
+        "day": "2026-12-01",
+        "limit": "24"
+      },
+      {
+        "resource": "B",
+        "unit": "slot",
+        "day": "2026-12-01",
+        "limit": "30"
+      }
+    ]
+  }
+}
