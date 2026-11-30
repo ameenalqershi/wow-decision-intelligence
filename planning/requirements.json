@@ -16195,5 +16195,46 @@
         "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
       }
     ]
+  },
+  {
+    "issue": "AAI01",
+    "number": 283,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Independent research branch; administrative ledger registration only; no integration or change of research scope",
+    "verification": "Independent review of pinned source/license, proofs, adversarial tests, reproduction, preserved capabilities and Arabic handover; owner approval before research integration",
+    "fieldScope": "No production field expansion authorized by this registration",
+    "apiScope": "No production API expansion authorized by this registration",
+    "specifications": [
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-AAI01-A",
+        "oracle": "مصدر وإصدار وترخيص، إثبات مستقل، اختبارات خصمية، قياسات قابلة للإعادة، حماية القدرات السابقة، توثيق عربي وHANDOVER."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-AAI01",
+        "title": "UADIE — Advanced Algorithmic Intelligence: دراسة مقارنة وتأهيل خوارزمي موثق",
+        "description": "مصدر وإصدار وترخيص، إثبات مستقل، اختبارات خصمية، قياسات قابلة للإعادة، حماية القدرات السابقة، توثيق عربي وHANDOVER.",
+        "source": "Independent research initiative #283 (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مصدر وإصدار وترخيص، إثبات مستقل، اختبارات خصمية، قياسات قابلة للإعادة، حماية القدرات السابقة، توثيق عربي وHANDOVER.",
+        "tests": [
+          "TC-AAI01-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Research remains independent and unqualified; existing issue acceptance and owner approval are unchanged."
+      }
+    ]
   }
 ]
