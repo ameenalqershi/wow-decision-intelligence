@@ -21,7 +21,8 @@ public sealed record Budget(string Id, string[] Categories, Q Limit, DateOnly? F
 {
     internal bool Covers(DateOnly day) => (From is null || day >= From) && (Through is null || day <= Through);
 }
-public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacities = null, Budget[]? Budgets = null);
+public sealed record ImpactMetric(string Id,string Unit,string Source,Dictionary<string,Q> Rates,Q? Limit=null);
+public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacities = null, Budget[]? Budgets = null,ImpactMetric[]? Metrics=null);
 public sealed record ErpFileIdentity(string Path, string Sha256, long Bytes);
 public sealed record UnitConversion(string Item,string FromUnit,string ToUnit,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
 public sealed record CurrencyConversion(string FromCurrency,string ToCurrency,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
@@ -110,6 +111,7 @@ internal static class Keys
     internal static string Material(Flow f) => f.Lot is null?Material(f.Site, f.Item, f.Unit, f.Day):$"lot|{f.Site}|{f.Item}|{f.Unit}|{f.Lot}|{f.Day:yyyy-MM-dd}";
     internal static string Material(Order o) => Material(o.Site, o.Item, o.Unit, o.Day);
     internal static string Resource(string id, DateOnly day) => $"resource|{id}|{day:yyyy-MM-dd}";
+    internal static string Metric(string id) => "metric|" + id;
     internal static string Budget(string id) => "budget|" + id;
     internal static string Activity(string id) => "activity|" + id;
     internal static string Short(string id) => "short|" + id;

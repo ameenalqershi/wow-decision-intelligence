@@ -45,7 +45,7 @@ internal static class IndustrialStudyCommands
             var revisedEvidence = new Option<string>("--revised-evidence") { Required = true };
             var destination = new Option<string>("--output") { Required = true };
             var changes = new Option<string>("--changes") { Required = true };
-            var goal = new Option<string>("--goal") { DefaultValueFactory = _ => "min-cost", Description = "min-cost, min-net-cost or feasibility." };
+            var goal = new Option<string>("--goal") { DefaultValueFactory = _ => "min-cost", Description = "min-cost, min-net-cost, min-metric:<id> or feasibility." };
             var seconds = new Option<int>("--seconds") { DefaultValueFactory = _ => 30, Description = "Native search budget, 1–3600 seconds." };
             var database=new Option<string>("--database"){Required=true,Description="Local industrial evidence SQLite file."};
             var tenant=new Option<string>("--tenant"){Required=true,Description="Explicit trusted tenant scope."};

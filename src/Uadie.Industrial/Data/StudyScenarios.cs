@@ -46,6 +46,7 @@ public static class StudyScenarios
             token.ThrowIfCancellationRequested();
             if (change is not (SetDemand or ReplaceOrder) && data.Planning is null)
                 throw new StudyException("This scenario needs a declared planning model.");
+            if(data.Planning?.Metrics is {Length:>0}&&change is AddActivity or ReplaceActivity)throw new StudyException("Metric rates must be re-declared in a new source when activities change.");
             switch (change)
             {
                 case SetCapacity c:
@@ -73,7 +74,7 @@ public static class StudyScenarios
                 default: throw new StudyException("Invalid scenario operation.");
             }
         }
-        var plan = data.Planning is null ? null : new ProductionPlan(activities.Values.ToArray(),capacities.Values.ToArray(),budgets.Values.ToArray());
+        var plan = data.Planning is null ? null : new ProductionPlan(activities.Values.ToArray(),capacities.Values.ToArray(),budgets.Values.ToArray(),data.Planning.Metrics);
         var next = data with { RevisionId=patch.RevisionId, Orders=orders.Values.ToArray(), Planning=plan, ErpOrigin=null, ScenarioOrigin=new(baseline.SourceSha256,StudyWire.Hash(StudyWire.Encode(patch))) };
         Admission.Check(next);
         var bytes = StudyWire.Encode(next);

@@ -143,6 +143,16 @@ internal static class Admission
                 { Id(category,"cost category"); Require(category!="shortfall","The shortfall category is reserved for order penalties."); Require(amount >= 0, "Negative cost on " + a.Id + "."); }
                 CheckKind(a);
             }
+            var metricIds=new HashSet<string>(StringComparer.Ordinal);
+            Require((plan.Metrics?.Length??0)<=32,"Too many metrics.");
+            foreach(var metric in plan.Metrics??[])
+            {
+                if(metric is null)throw new StudyException("Null impact metric.");
+                Id(metric.Id,"metric");Id(metric.Unit,"metric.unit");
+                Require(metricIds.Add(metric.Id)&&!string.IsNullOrWhiteSpace(metric.Source)&&metric.Source.Length<=512&&!metric.Source.Any(char.IsControl)&&
+                    (metric.Limit is null||metric.Limit>=0)&&metric.Rates is not null&&metric.Rates.Count==ids.Count&&
+                    metric.Rates.All(x=>ids.Contains(x.Key)&&x.Value>=0),"Impact metric requires documented nonnegative rates for every activity, including explicit zeros.");
+            }
         }
         var totals = demand.OrderBy(p => p.Key.Site,StringComparer.Ordinal).ThenBy(p => p.Key.Item,StringComparer.Ordinal)
             .Select(p => new DemandTotal(p.Key.Site,p.Key.Item,p.Key.Unit,p.Value)).ToArray();

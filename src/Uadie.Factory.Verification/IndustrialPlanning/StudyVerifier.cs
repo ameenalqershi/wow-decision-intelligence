@@ -6,7 +6,7 @@ public sealed record StudyEvidence(string Schema, string SourceSha256, string Te
     string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers, IndustrialBranchNode[]? Branches=null);
 public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
     Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
-    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null,Q? Revenue=null,Q? Profit=null);
+    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null,Q? Revenue=null,Q? Profit=null,Dictionary<string,Q>? MetricTotals=null,string? ObjectiveUnit=null);
 
 public static class StudyVerifier
 {
@@ -29,9 +29,12 @@ public static class StudyVerifier
             evidence.TenantId == data.TenantId && evidence.ModelId == data.ModelId && evidence.RevisionId == data.RevisionId,
             "Evidence does not belong to this source and revision.");
         bool netCost=evidence.Goal=="min-net-cost";
-        bool minimize = evidence.Goal == "min-cost" || netCost;
+        string? metricId=evidence.Goal.StartsWith("min-metric:",StringComparison.Ordinal)?evidence.Goal["min-metric:".Length..]:null;
+        var metrics=data.Planning?.Metrics??[];
+        Admission.Require(metricId is null||metrics.Any(m=>m.Id==metricId),"Unknown impact metric.");
+        bool minimize = evidence.Goal == "min-cost" || netCost || metricId is not null;
         Admission.Require(!netCost||data.Orders.All(o=>o.RevenuePerUnit is not null),"Missing order revenue.");
-        Admission.Require(!netCost||evidence.Witness is "plan" or "infeasibility","Net-cost proof profile unsupported.");
+        Admission.Require((!netCost&&metrics.Length==0)||evidence.Witness is "plan" or "infeasibility","Specialized proof profile unsupported for this objective or metrics.");
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
         if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);
@@ -62,6 +65,7 @@ public static class StudyVerifier
         var budgetUse = new Dictionary<string,Q>();
         var spend = new Dictionary<string,Q>();
         var delivered = new Dictionary<string,Q>();
+        var metricTotals=metrics.ToDictionary(m=>m.Id,_=>Q.Zero,StringComparer.Ordinal);
         Q lower = 0, total = 0, revenue=0;
         static void Add(Dictionary<string,Q> target, string id, Q amount) => target[id] = target.GetValueOrDefault(id) + amount;
         void Box(Q reduced, Q lo, Q hi) => lower += reduced * (reduced.Sign >= 0 ? lo : hi);
@@ -93,7 +97,7 @@ public static class StudyVerifier
                 Q allowed = o.Quantity - (o.MinimumDelivery ?? 0);
                 shortage = Choice(Keys.Short(o.Id),0,allowed,false);
                 Q budgetDual = Account("shortfall",penalty,o.Day,shortage);
-                Box((minimize && !exclusion ? penalty+(netCost?o.RevenuePerUnit!.Value:Q.Zero) : Q.Zero) - y - budgetDual,0,allowed);
+                Box((minimize && !exclusion && metricId is null ? penalty+(netCost?o.RevenuePerUnit!.Value:Q.Zero) : Q.Zero) - y - budgetDual,0,allowed);
                 total += penalty * shortage;
                 Add(net,row,shortage);
             }
@@ -124,6 +128,13 @@ public static class StudyVerifier
                     weighted += Account(category,rate,a.Day,x);
                 }
             total += x * cost;
+            foreach(var metric in metrics)
+            {
+                Q rate=metric.Rates[a.Id];
+                metricTotals[metric.Id]+=rate*x;
+                if(metric.Limit is not null)weighted+=Price(Keys.Metric(metric.Id))*rate;
+                if(metric.Id==metricId)cost=rate;
+            }
             Box((minimize && !exclusion ? cost : Q.Zero) - weighted,a.Minimum,a.Maximum);
         }
         void Limit(string row, Q limit, Q usage)
@@ -143,6 +154,7 @@ public static class StudyVerifier
             string row = Keys.Budget(b.Id);
             Limit(row,b.Limit,budgetUse.GetValueOrDefault(row));
         }
+        foreach(var metric in metrics)if(metric.Limit is {} limit)Limit(Keys.Metric(metric.Id),limit,metricTotals[metric.Id]);
         Admission.Require(evidence.Decisions.Keys.All(seenDecisions.Contains) && multipliers.Keys.All(seenRows.Contains),
             "Unknown decision or multiplier.");
         if (exclusion)
@@ -159,10 +171,10 @@ public static class StudyVerifier
         // Reserve shortfall for order penalties; real activity expenses cannot use that category.
         if (!minimize)
             return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered,
-                study.Readiness.CanOptimizeCost ? total-penalties : null,penalties);
-        Q objective=total-revenue;
+                study.Readiness.CanOptimizeCost ? total-penalties : null,penalties,MetricTotals:metrics.Length==0?null:metricTotals);
+        Q objective=metricId is null?total-revenue:metricTotals[metricId];
         Admission.Require(lower <= objective, "Bound exceeds verified objective.");
-        return new(lower == objective ? "ProvenOptimal" : "CertifiedGap", objective, lower, objective - lower, spend,resourceUse,delivered,total-penalties,penalties,Revenue:netCost?revenue:null,Profit:netCost?-objective:null);
+        return new(lower == objective ? "ProvenOptimal" : "CertifiedGap", objective, lower, objective - lower, spend,resourceUse,delivered,total-penalties,penalties,Revenue:netCost?revenue:null,Profit:netCost?-objective:null,MetricTotals:metrics.Length==0?null:metricTotals,ObjectiveUnit:metricId is null?null:metrics.Single(m=>m.Id==metricId).Unit);
     }
 }
 
