@@ -1,0 +1,2 @@
+{"generation":2,"objective":"576","bound":"576","groups":120,"revalidated":103424,"executed":7824,"authorityBytes":445,"cold":"wallSeconds=0.49 peakRssKiB=68032","authorized":"wallSeconds=0.57 peakRssKiB=66684","historical":"wallSeconds=0.62 peakRssKiB=66912"}
+Six independent-process refusals: exit 4 (whole bundle rollback, altered authority, tenant, wrong snapshot, stale proof, forged math with pinned digest).

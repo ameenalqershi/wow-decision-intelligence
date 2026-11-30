@@ -15694,7 +15694,7 @@
     "priority": "P1",
     "release": "Research",
     "component": "Research engineering",
-    "implementation": "Persistent linked-capacity verifier snapshot with complete source-prefix revalidation and reusable restored handle; authoritative baseline supplied by caller.",
+    "implementation": "Persistent linked verifier snapshot, complete source-prefix revalidation, reusable handle and strict host-pinned current revision authority.",
     "verification": "Reproduce acceptance, independent review and merge before closure",
     "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
     "apiScope": "Research and CLI scope only unless separately approved",
@@ -15708,7 +15708,8 @@
     "fields": [],
     "apis": [],
     "evidence": [
-      "research/IndustrialProductIntegration/verified-linked-snapshot/PROTOCOL.md"
+      "research/IndustrialProductIntegration/verified-linked-snapshot/PROTOCOL.md",
+      "research/IndustrialProductIntegration/linked-revision-authority/PROTOCOL.md"
     ],
     "tests": [
       {
@@ -15728,7 +15729,7 @@
           "TC-UADIER21-A"
         ],
         "coverage": "Partially Covered",
-        "reason": "Bounded linked profile qualified; independent authoritative revision/rollback policy and broader durable reuse remain open."
+        "reason": "Bounded linked profile and external host-pin rollback rejection qualified; production authority lifecycle, fencing and broader durable reuse remain open."
       }
     ]
   },

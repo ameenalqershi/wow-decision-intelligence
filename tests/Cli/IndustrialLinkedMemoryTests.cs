@@ -120,4 +120,47 @@ public sealed class IndustrialLinkedMemoryTests
         Assert.True(actual<cold);
         Assert.Throws<StudyException>(()=>handle.Replay(old,proof));
     }
+    [Fact] public void HostPinnedAuthorityRejectsRollbackOfEntireUntrustedBundle()
+    {
+        var d=Fixture();var old=Read(d);var oldProof=StudySolver.Solve(old).Evidence!;
+        var prior=Read(Change(d,"slow11",6,"r2"));var priorProof=StudySolver.Solve(prior).Evidence!;
+        var current=Read(Change(d,"slow11",8,"r3"));var currentProof=StudySolver.Solve(current).Evidence!;
+        var earlierMemory=VerifiedLinkedSnapshot.Capture(old,oldProof,"demo",10);
+        var currentMemory=VerifiedLinkedSnapshot.Capture(prior,priorProof,"demo",10);
+        var previous=new LinkedRevisionAuthority("wowdi.linked-revision-authority/1","demo","memory",1,
+            "r1",old.SourceSha256,"r2",prior.SourceSha256,StudyWire.Hash(earlierMemory),10);
+        var now=new LinkedRevisionAuthority("wowdi.linked-revision-authority/1","demo","memory",2,
+            "r2",prior.SourceSha256,"r3",current.SourceSha256,StudyWire.Hash(currentMemory),10);
+        var raw=StudyWire.Encode(now);string pin=StudyWire.Hash(raw);
+        var valid=LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,raw,"demo",pin);
+        Assert.Equal(2,valid.Generation);Assert.Equal(pin,valid.AuthoritySha256);
+        Assert.Equal(10,valid.Result.Replay.ReusedGroups);
+        Assert.Equal(StudyWire.Encode(StudyVerifier.Verify(current,currentProof)),StudyWire.Encode(valid.Result.Replay.Verdict));
+        // The historical bundle is still mathematically valid but is not the authorized current operation.
+        var previousRaw=StudyWire.Encode(previous);
+        Assert.Equal("ProvenOptimal",VerifiedLinkedSnapshot.RestoreReplay(old,prior,priorProof,earlierMemory,"demo",10).Replay.Verdict.Status);
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(old,prior,priorProof,earlierMemory,previousRaw,"demo",pin));
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,raw,"other",pin));
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(old,current,currentProof,currentMemory,raw,"demo",pin));
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,priorProof,currentMemory,raw,"demo",pin));
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,earlierMemory,raw,"demo",pin));
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,StudyWire.Encode(now with{Generation=3}),"demo",pin));
+        // Even a pinned document does not waive mathematical or source verification.
+        foreach(var changed in new[]{
+            now with{Generation=0},now with{TenantId="other"},now with{ModelId="wrong"},
+            now with{BaselineSourceSha256="fake"},now with{TargetSourceSha256="fake"},
+            now with{TargetRevisionId="r2"},now with{SnapshotSha256="fake"},
+            now with{PrefixGroups=9},now with{Schema="old"}
+        })
+        {
+            var bad=StudyWire.Encode(changed);
+            Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,bad,"demo",StudyWire.Hash(bad)));
+        }
+        var memory=StudyWire.Decode<LinkedSnapshot>(currentMemory);
+        var forged=StudyWire.Encode(memory with{States=memory.States[..^1]});
+        var forgedAuthority=StudyWire.Encode(now with{SnapshotSha256=StudyWire.Hash(forged)});
+        Assert.Throws<StudyException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,forged,forgedAuthority,"demo",StudyWire.Hash(forgedAuthority)));
+        using var cancel=new CancellationTokenSource();cancel.Cancel();
+        Assert.Throws<OperationCanceledException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,raw,"demo",pin,cancel.Token));
+    }
 }
