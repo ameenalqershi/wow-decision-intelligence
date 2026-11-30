@@ -1,0 +1,2 @@
+{"generation":2,"objective":"576","bound":"576","groups":120,"dbBytes":20480,"first":"wallSeconds=0.66 peakRssKiB=72600","second":"wallSeconds=0.62 peakRssKiB=72236","replay":"wallSeconds=0.61 peakRssKiB=72316","cold":"wallSeconds=0.50 peakRssKiB=68284"}
+Five separate-process rejections: stale head, old revision, restored old DB with current external pin, tenant, stale proof.

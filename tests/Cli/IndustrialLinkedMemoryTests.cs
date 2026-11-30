@@ -163,4 +163,76 @@ public sealed class IndustrialLinkedMemoryTests
         using var cancel=new CancellationTokenSource();cancel.Cancel();
         Assert.Throws<OperationCanceledException>(()=>LinkedRevisionReplay.Replay(prior,current,currentProof,currentMemory,raw,"demo",pin,cancel.Token));
     }
+    [Fact] public void LedgerPersistsCurrentAuthorityAndRejectsStalePublication()
+    {
+        var root=Path.Combine(Path.GetTempPath(),"wowdi-ledger-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
+        try
+        {
+            var file=Path.Combine(root,"authority.sqlite");var backup=Path.Combine(root,"old.sqlite");
+            var d=Fixture();var old=Read(d);var oldProof=StudySolver.Solve(old).Evidence!;
+            var a=Read(Change(d,"slow11",6,"r2"));var ap=StudySolver.Solve(a).Evidence!;
+            var b=Read(Change(d,"slow11",8,"r3"));var bp=StudySolver.Solve(b).Evidence!;
+            var m1=VerifiedLinkedSnapshot.Capture(old,oldProof,"demo",10);
+            var m2=VerifiedLinkedSnapshot.Capture(a,ap,"demo",10);
+            var ledger=WowDi.Verification.Evidence.LinkedAuthorityLedger.Initialize(file);
+            Assert.Throws<IOException>(()=>WowDi.Verification.Evidence.LinkedAuthorityLedger.Initialize(file));
+            Assert.Throws<StudyException>(()=>ledger.ReplayCurrent("demo",old,a,ap,m1));
+            Assert.Throws<StudyException>(()=>ledger.Advance("demo","genesis",old,a,oldProof,m1,10));
+            var first=ledger.Advance("demo","genesis",old,a,ap,m1,10);
+            Assert.Equal(1,first.Generation);
+            File.Copy(file,backup);
+            ledger=WowDi.Verification.Evidence.LinkedAuthorityLedger.OpenExisting(file);
+            Assert.Throws<StudyException>(()=>ledger.Advance("demo","genesis",a,b,bp,m2,10));
+            Assert.Throws<StudyException>(()=>ledger.Advance("demo",first.AuthoritySha256,old,b,bp,m1,10));
+            Assert.Throws<StudyException>(()=>ledger.Advance("demo",first.AuthoritySha256,a,old,oldProof,m2,10));
+            Assert.Throws<StudyException>(()=>ledger.Advance("demo",first.AuthoritySha256,a,b,ap,m2,10));
+            using(var cancelled=new CancellationTokenSource())
+            {cancelled.Cancel();Assert.Throws<OperationCanceledException>(()=>ledger.Advance("demo",first.AuthoritySha256,a,b,bp,m2,10,cancelled.Token));}
+            var second=ledger.Advance("demo",first.AuthoritySha256,a,b,bp,m2,10);
+            Assert.Equal(2,second.Generation);
+            var opened=WowDi.Verification.Evidence.LinkedAuthorityLedger.OpenExisting(file);
+            var replay=opened.ReplayCurrent("demo",a,b,bp,m2,second.AuthoritySha256);
+            Assert.Equal(StudyWire.Encode(second),StudyWire.Encode(replay));
+            Assert.Equal(StudyWire.Encode(StudyVerifier.Verify(b,bp)),StudyWire.Encode(replay.Result.Replay.Verdict));
+            Assert.Throws<StudyException>(()=>opened.ReplayCurrent("demo",old,a,ap,m1));
+            Assert.Throws<StudyException>(()=>opened.ReplayCurrent("other",a,b,bp,m2));
+            Assert.Throws<StudyException>(()=>opened.ReplayCurrent("demo",a,b,bp,m2,first.AuthoritySha256));
+            var rolled=WowDi.Verification.Evidence.LinkedAuthorityLedger.OpenExisting(backup);
+            Assert.Throws<StudyException>(()=>rolled.ReplayCurrent("demo",old,a,ap,m1,second.AuthoritySha256));
+            Assert.Equal(first.AuthoritySha256,rolled.ReplayCurrent("demo",old,a,ap,m1).AuthoritySha256);
+            var absent=Path.Combine(root,"missing.sqlite");
+            Assert.Throws<Microsoft.Data.Sqlite.SqliteException>(()=>WowDi.Verification.Evidence.LinkedAuthorityLedger.OpenExisting(absent).ReplayCurrent("demo",a,b,bp,m2));
+            Assert.False(File.Exists(absent));
+        }
+        finally{Directory.Delete(root,true);}
+    }
+
+    [Fact] public async Task ConcurrentLedgerWritersCannotBothAdvanceSameHead()
+    {
+        var root=Path.Combine(Path.GetTempPath(),"wowdi-ledger-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
+        try
+        {
+            var path=Path.Combine(root,"authority.sqlite");
+            var ledger=WowDi.Verification.Evidence.LinkedAuthorityLedger.Initialize(path);
+            var d=Fixture();var old=Read(d);var a=Read(Change(d,"slow11",6,"r2"));
+            var first=ledger.Advance("demo","genesis",old,a,StudySolver.Solve(a).Evidence!,
+                VerifiedLinkedSnapshot.Capture(old,StudySolver.Solve(old).Evidence!,"demo",10),10);
+            var memory=VerifiedLinkedSnapshot.Capture(a,StudySolver.Solve(a).Evidence!,"demo",10);
+            var b=Read(Change(d,"slow11",8,"r3"));var c=Read(Change(d,"slow11",9,"r4"));
+            var bp=StudySolver.Solve(b).Evidence!;var cp=StudySolver.Solve(c).Evidence!;
+            using var start=new ManualResetEventSlim(false);
+            Task<AuthorizedLinkedReplay?> Write(IndustrialStudy next,StudyEvidence proof)=>Task.Run(()=>{
+                start.Wait();
+                try{return WowDi.Verification.Evidence.LinkedAuthorityLedger.OpenExisting(path).Advance("demo",first.AuthoritySha256,a,next,proof,memory,10);}
+                catch(StudyException e) when(e.Message=="Authority compare-and-swap conflict."){return null;}
+            });
+            var x=Write(b,bp);var y=Write(c,cp);start.Set();var results=await Task.WhenAll(x,y);
+            Assert.Single(results.OfType<AuthorizedLinkedReplay>());
+            int winner=results[0] is null?1:0;
+            var actual=ledger.ReplayCurrent("demo",a,winner==0?b:c,winner==0?bp:cp,memory);
+            Assert.Equal(2,actual.Generation);Assert.Equal(results[winner]!.AuthoritySha256,actual.AuthoritySha256);
+            Assert.Throws<StudyException>(()=>ledger.ReplayCurrent("demo",a,winner==0?c:b,winner==0?cp:bp,memory));
+        }
+        finally{Directory.Delete(root,true);}
+    }
 }
