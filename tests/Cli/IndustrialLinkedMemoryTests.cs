@@ -61,4 +61,63 @@ public sealed class IndustrialLinkedMemoryTests
         using var cancel=new CancellationTokenSource();cancel.Cancel();
         Assert.Throws<OperationCanceledException>(()=>memory.Replay(next,proof,cancel.Token));
     }
+    [Fact] public void DiskSnapshotRevalidatesEveryStateAndMatchesColdReplay()
+    {
+        var d=Fixture();var old=Read(d);var oldProof=StudySolver.Solve(old).Evidence!;
+        var raw=VerifiedLinkedSnapshot.Capture(old,oldProof,"demo",10);
+        var snapshot=StudyWire.Decode<LinkedSnapshot>(raw);
+        Assert.NotEmpty(snapshot.States);
+        var next=Read(Change(d,"slow11",8,"r2"));var run=StudySolver.Solve(next);
+        var r=VerifiedLinkedSnapshot.RestoreReplay(old,next,run.Evidence!,raw,"demo",10);
+        Assert.True(r.PrefixMatched);Assert.Equal(10,r.Replay.ReusedGroups);
+        Assert.Equal(snapshot.Transitions,r.RevalidatedTransitions);
+        Assert.Equal(r.RevalidatedTransitions,r.Replay.ReusedTransitions);
+        Assert.Equal(run.Result!.CheckedAssignments,r.RevalidatedTransitions+r.Replay.ExecutedTransitions);
+        Assert.Equal(StudyWire.Encode(run.Result),StudyWire.Encode(r.Replay.Verdict));
+        var changed=Read(Change(d,"slow0",8,"r3"));var c=StudySolver.Solve(changed);
+        var fallback=VerifiedLinkedSnapshot.RestoreReplay(old,changed,c.Evidence!,raw,"demo",10);
+        Assert.False(fallback.PrefixMatched);Assert.Equal(0,fallback.Replay.ReusedGroups);
+        Assert.Equal(StudyWire.Encode(c.Result),StudyWire.Encode(fallback.Replay.Verdict));
+    }
+    [Fact] public void DiskSnapshotRejectsForgedCoverageCostAndScope()
+    {
+        var d=Fixture();var old=Read(d);var proof=StudySolver.Solve(old).Evidence!;
+        var raw=VerifiedLinkedSnapshot.Capture(old,proof,"demo",10);
+        var s=StudyWire.Decode<LinkedSnapshot>(raw);
+        var next=Read(Change(d,"slow11",8,"r2"));var p=StudySolver.Solve(next).Evidence!;
+        foreach(var bad in new[]{
+            s with{VerifierBuild="old-build"},s with{Schema="old-schema"},
+            s with{TenantId="other"},s with{ModelId="other"},s with{RevisionId="r0"},
+            s with{SourceSha256="fake"},s with{PrefixGroups=9},s with{Transitions=s.Transitions+1},
+            s with{States=s.States[..^1]},s with{States=[..s.States,s.States[^1]]},
+            s with{States=[s.States[0] with{Cost=s.States[0].Cost-1},..s.States[1..]]},
+            s with{States=[..s.States.Reverse()]}
+        })
+            Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.RestoreReplay(old,next,p,StudyWire.Encode(bad),"demo",10));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.RestoreReplay(old,next,p,raw,"other",10));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.RestoreReplay(old,next,p,raw,"demo",9));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.RestoreReplay(Read(d with{RevisionId="r0"}),next,p,raw,"demo",10));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.RestoreReplay(old,next,proof,raw,"demo",10));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.Capture(old,proof with{SourceSha256="fake"},"demo",10));
+        Assert.Throws<StudyException>(()=>VerifiedLinkedSnapshot.Capture(old,proof,"other",10));
+        using var cancel=new CancellationTokenSource();cancel.Cancel();
+        Assert.Throws<OperationCanceledException>(()=>VerifiedLinkedSnapshot.RestoreReplay(old,next,p,raw,"demo",10,cancel.Token));
+    }
+    [Fact] public void RestoredHandleReusesVerifiedPrefixAcrossMultipleRevisions()
+    {
+        var d=Fixture();var old=Read(d);var proof=StudySolver.Solve(old).Evidence!;
+        var raw=VerifiedLinkedSnapshot.Capture(old,proof,"demo",10);
+        var handle=VerifiedLinkedSnapshot.Restore(old,raw,"demo",10);
+        long cold=0,actual=handle.RevalidatedTransitions;
+        for(int i=0;i<4;i++)
+        {
+            var next=Read(Change(d,"slow11",6+i,"batch"+i));var run=StudySolver.Solve(next);
+            var replay=handle.Replay(next,run.Evidence!);
+            Assert.Equal(10,replay.ReusedGroups);
+            Assert.Equal(StudyWire.Encode(run.Result),StudyWire.Encode(replay.Verdict));
+            cold+=run.Result!.CheckedAssignments!.Value;actual+=replay.ExecutedTransitions;
+        }
+        Assert.True(actual<cold);
+        Assert.Throws<StudyException>(()=>handle.Replay(old,proof));
+    }
 }
