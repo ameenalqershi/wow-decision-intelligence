@@ -24,3 +24,13 @@ dotnet "$cli" study archive-advanced samples/IndustrialJoint/policy.json --profi
 dotnet "$cli" study replay-advanced samples/IndustrialJoint/policy.json --profile policy --database /tmp/industrial-evidence.sqlite --tenant demo --run-id policy1 --evidence-id ID
 ```
 استبدل ID بهوية الدليل الناتجة من الأرشفة. الخيارات schedule وjoint وpolicy تعرّف ملفات تحقق منفصلة، وتخضع الشهادة لإعادة التحقق عند الحفظ والاسترجاع. يجب توفير المصدر الأصلي نفسه؛ أي تغيير في بايتاته يرفض الدليل. معرّف مراجعة السياسة مشتق من بصمة كامل المصدر. لا يعني الحفظ اعتماد تشغيل الخادم أو ضمان ميزانية العامل الشاملة.
+
+## قرارات متعددة مراحل المعلومات وتحسين مخاطر الذيل
+توسعة اختيارية متوافقة مع wowdi.joint-policy/1:
+- decisionStages: مصفوفة أعداد صحيحة، عنصر لكل links بالترتيب نفسه، من 0 إلى 3. المرحلة صفر قبل المعلومات، وكل مرحلة لاحقة تكشف ملاحظة جديدة قبل التزام الدفعات المخصصة لها. إذا غاب الحقل فكل الدفعات تلتزم في المرحلة صفر.
+- scenarios[].informationPath: تسلسل تسميات الملاحظات، طوله أكبر رقم مرحلة. تلتزم السيناريوهات التي لها بادئة ملاحظات متطابقة بالبتات نفسها في المرحلة ذاتها. تاريخ الملاحظات محفوظ، وليس آخر تسمية فقط.
+- objective: expected-cost أو worst-cost أو cvar-cost. الحقل confidence كسر دقيق في [0,1) مطلوب فقط للهدف cvar-cost. عند الصفر يساوي المتوسط، ويحسب CVaR متوسط أسوأ كتلة احتمالية مقدارها 1-confidence.
+- informationDecisions في النتيجة: stage,path,decisionMask,selectedBits. تمثل البتات حسب ترتيب links، ويعاد حساب السياسة من أدلة كل اختيار في كل سيناريو. sharedMask يغيب عند وجود مراحل لاحقة، ولكل سيناريو اختياره الكامل.
+- conditionalTailCost,confidence,evaluations: قيمة المخاطر، مستوى الثقة، وعدد التقييمات (ليس عدد الحلول الفيزيائية).
+هذه مراحل معلومات مجردة وليست مواعيد تنفيذ في تقويم المصنع. الشراء والجدولة تظل قرارات لاحقة بعد كشف السيناريو كاملاً؛ لا تُدّعى صلاحيتهما كقرارات وسيطة مشتركة. يتحمل صاحب البيانات مسؤولية معرفة وقت ظهور المعلومات فعليًا. الحدود الأصلية 2–8 سيناريوهات و128 زوج سيناريو/اختيار و6 دفعات، مع سقف مليوني تقييم وسياسة رفض عند نفاد الميزانية.
+أمثلة: policy-revealed.json وpolicy-hidden.json وpolicy-multistage-cvar.json وpolicy-risk-expected.json وpolicy-risk-tail.json. أوامر policy-solve وpolicy-verify وarchive-advanced وreplay-advanced السابقة نفسها. الأدلة مرتبطة ببايتات المصدر، وبالتالي يرفض تغيير أي احتمال أو ملاحظة أو مرحلة أو مستوى ثقة الشهادة السابقة.
