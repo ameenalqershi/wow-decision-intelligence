@@ -5,3 +5,5 @@
 |10000|2|20000|9999|67.94|22.27|
 |100000|2|200000|99999|277.27|92.64|
 ثلاث تشغيلات PASS؛ Peak RSS الكامل 81,248–84,044 KiB؛ لا قياس مقارنة مع منافس أو مكسب solve. هذه حالة مواتية اصطناعية، وليست benchmark qualification. raw evidence/parallel-*.log و*.resources. GeneralMath: 1.07s و65,172 KiB في تشغيل واحد.
+
+إعادة إنتاج CLST المرجعية في [CLST-REPLAY](benchmarks/CLST-REPLAY.md): fresh 100k و1M وsaved 10M proof verification، دون نسبة أداء جديدة أو ادعاء تفوق.

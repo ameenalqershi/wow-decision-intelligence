@@ -10,7 +10,7 @@
 | R07 Proof compression | #251 | غير مدقق | proof DAG |
 | R08 Memory | #250 #264 | VerifiedLinkedMemory/VerifiedLinkedSnapshot موجودان، غير مدققين هنا | dependency identity |
 | R09 Dispatcher | #248 | AdaptiveDecision موجود بحثياً | trusted time calibration |
-| R10 Scale | #249 #273 #261 | تقارير scale سابقة، غير معاد إنتاجها | 10M replay |
+| R10 Scale | #249 #273 #261 | CLST fresh 100k و1M؛ 10M saved proof rechecked | fresh 10M solve |
 | R11 Industrial | #256–#263 #265 #270 | تطبيقات صناعية موجودة، التأهيل العام مفتوح | industrial benchmark |
 | R12 Synthesis | #267 #268 #275 | فرضية | prior art + ablation |
 لا ننشئ قضايا مكررة أو نغيّر حالة الأعمال المحجوزة. القضية الجامعة #283 Active.
