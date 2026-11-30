@@ -24,6 +24,7 @@ internal static class IndustrialStudyCommands
         ParetoCommands.Register(study,shared,output,error);
         LinkedMemoryCommands.Register(study,shared,output,error);
         LinkedSnapshotCommands.Register(study,shared,output,error);
+        LinkedAuthorityCommands.Register(study,shared,output,error);
         LinkedSolverMemoryCommands.Register(study,shared,output,error);
         LinkedCheckpointCommands.Register(study,shared,output,error);
         AdvancedEvidenceCommands.Register(study,shared,output,error);
