@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"9b1d1786adda02689d22c9afdf32c1631d8af7655840e63ff002eb94e831cd0b","tenantId":"demo","modelId":"rank","revisionId":"contradiction","goal":"min-cost","witness":"infeasibility","decisions":{},"multipliers":{"material|default|p|ea|2026-12-01":"-1","material|default|q|ea|2026-12-01":"-1","material|default|r|ea|2026-12-01":"1"}}
