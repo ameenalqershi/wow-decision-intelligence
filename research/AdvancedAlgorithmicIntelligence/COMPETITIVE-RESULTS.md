@@ -9,3 +9,5 @@
 إعادة إنتاج CLST المرجعية في [CLST-REPLAY](benchmarks/CLST-REPLAY.md): fresh 100k و1M وsaved 10M proof verification، دون نسبة أداء جديدة أو ادعاء تفوق.
 
 AAI-R02-002: [DOMINANCE](benchmarks/DOMINANCE.md)، حذف 99,998 من 100,000 صف في نموذج اصطناعي متناسب؛ لا مقارنة solver.
+
+Fresh CLST 10M rerun: 181.7094464s search+checks, 625180672 peak bytes, certified gap 29505; external verifier confirms. No A/B superiority claim.

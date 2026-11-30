@@ -11,3 +11,5 @@ Netlib/MIPLIB: Not Started (fresh external replay). لا Production Ready أو B
 | القدرة الإضافية | الحالة | الدليل | المانع |
 |---|---|---|---|
 | AAI-R02-002 | Implemented (research prototype), theorem proved | 3×54k sampled checks, 17 targeted per run, separate process accepts valid/rejects 6 tampered cases | UDIR integration, real corpus, external reviewer, Windows, runtime governance, solver A/B |
+
+CLST synthetic scoped baseline: fresh 100k/1M/10M + separate verification PASS. Existing proof profile only; not broad Benchmark Qualified or new algorithm superiority. Netlib/MIPLIB, mixed external parser and industrial generality remain open.

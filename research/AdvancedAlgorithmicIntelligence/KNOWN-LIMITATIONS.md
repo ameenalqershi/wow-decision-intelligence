@@ -8,3 +8,5 @@
 7. لا ادعاء أصالة عالمية؛ proportional rows معروفة في الأدبيات.
 
 AAI-R02-002 يعالج جزئياً حدود النموذج الأول: verifier process منفصل وSHA256 wire ودليل dual lift. لا يحل مصادقة المستأجر أو UDIR authority أو mutable concurrent arrays أو parser resource isolation أو proof authority للمنتج. لا دمج حتى التأهيل.
+
+Fresh 10M CLST now reproduced for the saved candidate profile, not for original lower/upper figures; no general scale certification or direct A/B performance comparison.

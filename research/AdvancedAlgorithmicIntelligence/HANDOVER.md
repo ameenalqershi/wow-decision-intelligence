@@ -29,3 +29,5 @@ dotnet build research/AdvancedAlgorithmicIntelligence/dominance-verifier/Dominan
 # مثال فقط: استخرج fixture لمجلد جديد ثم تحقق بالـhash الموثوق:
 dotnet research/AdvancedAlgorithmicIntelligence/dominance/bin/Release/net10.0/Dominance.dll --export /tmp/aai-dominance-fixture
 dotnet research/AdvancedAlgorithmicIntelligence/dominance-verifier/bin/Release/net10.0/DominanceVerifier.dll /tmp/aai-dominance-fixture/model.json /tmp/aai-dominance-fixture/proof.json "$(cat /tmp/aai-dominance-fixture/source.sha256)"
+
+Fresh 10M completed (not running): 9,944,345 nnz, 3,333,300 vars, 2,222,240 rows, objective 74748350 and lower 74718845, both exact replay and separate verifier PASS. Evidence evidence/clst/fresh-10m. Budget CPUQuota=100%, MemoryMax=1500M, timeout 240s; command from previous handover using 55555 instead of 5555 with systemd-run scope. Previous historical 74723551/74718826 remains unmatched. Next: Netlib/MIPLIB and source studies, sparse rank, border decomposition, UDIR authority. Latest dominance commit c8cc647f2c09139db9674be9889e46ec2b0de54e; latest overall via git rev-parse HEAD. No merge.

@@ -15,3 +15,5 @@
 
 ## تحديث إعادة إنتاج CLST بعد الدفعة الأولى
 تحقق فعلي جديد من الشهادة التاريخية 10M، وحل جديد مع تحقق منفصل عند ~100k و~1M nnz. تفاصيل [CLST replay](benchmarks/CLST-REPLAY.md). لا fresh 10M solve ولا إعادة Netlib/MIPLIB. يلغي هذا التحديث وصف CLST "لم يُعد تشغيله" أعلاه جزئياً فقط.
+
+تحديث لاحق: fresh CLST 10M solve + separate verification PASS (scope 1500M/1 CPU, 240s). 74748350/74718845؛ gap 29505. لا تطابق مع أرقام algorithm-1 الأصلية المختلفة؛ يطابق نتيجة المرشح التاريخية. تفاصيل benchmarks/CLST-REPLAY.md.
