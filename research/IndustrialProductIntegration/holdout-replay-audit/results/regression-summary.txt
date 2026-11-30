@@ -1,0 +1,3 @@
+Passed!  - Failed:     0, Passed:   271, Skipped:     0, Total:   271, Duration: 5 s - WowDi.Cli.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 1 s - WowDi.Verification.Evidence.Tests.dll (net10.0)
+/root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/tests/Cli/IndustrialJointTests.cs(25,9): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/tests/Cli/WowDi.Cli.Tests.csproj]

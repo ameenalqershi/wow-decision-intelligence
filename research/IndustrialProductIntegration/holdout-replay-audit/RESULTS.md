@@ -1,0 +1,2 @@
+# Historical replay audit result
+81/81 exact structured verdict and exit-code matches. All four frozen input manifests passed SHA-256 and their freeze commits are ancestors; frozen source, generator and runner unchanged. Breakdown: campaign 1 18/18, campaign 2 21/21 (includes three extra cached proofs), campaign 3 9/9, campaign 4 9/9, adversarial 24/24. Replay wall time 41.90 seconds on the original Linux host. This audit does not change campaign 3's historical failed gate classification. No new independent samples or third-party review are claimed.
