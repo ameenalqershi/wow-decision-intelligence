@@ -1,0 +1,68 @@
+{
+  "schema": "wowdi.industrial-evidence/1",
+  "sourceSha256": "8d1e19567d8b9c1f31f330bd451fb03e976521c24e9d3e3377158c41eac0ff74",
+  "tenantId": "demo",
+  "modelId": "evaluation-mixed-1",
+  "revisionId": "r1",
+  "goal": "min-cost",
+  "witness": "branch-plan",
+  "decisions": {
+    "activity|pack0": "1",
+    "activity|each0": "1",
+    "activity|pack1": "1",
+    "activity|each1": "3"
+  },
+  "multipliers": {},
+  "branches": [
+    {
+      "kind": "split",
+      "activity": "pack0",
+      "cut": "1"
+    },
+    {
+      "kind": "split",
+      "activity": "pack1",
+      "cut": "1"
+    },
+    {
+      "kind": "bound",
+      "multipliers": {}
+    },
+    {
+      "kind": "split",
+      "activity": "pack0",
+      "cut": "0"
+    },
+    {
+      "kind": "split",
+      "activity": "pack1",
+      "cut": "2"
+    },
+    {
+      "kind": "bound",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "9",
+        "material|default|p1|ea|2026-12-01": "8"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "resource|shared|2026-12-01": "-1",
+        "material|default|p1|ea|2026-12-01": "-1"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "resource|shared|2026-12-01": "-1"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "-1"
+      }
+    }
+  ]
+}

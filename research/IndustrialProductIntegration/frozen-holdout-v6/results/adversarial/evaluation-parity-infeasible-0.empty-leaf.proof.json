@@ -1,0 +1,28 @@
+{
+  "schema": "wowdi.industrial-evidence/1",
+  "sourceSha256": "de32f4d556035ab654e5a1397ced5414232386de899e37101514a90373096ecf",
+  "tenantId": "demo",
+  "modelId": "evaluation-parity-infeasible-0",
+  "revisionId": "r1",
+  "goal": "min-cost",
+  "witness": "branch-infeasibility",
+  "decisions": {},
+  "multipliers": {},
+  "branches": [
+    {
+      "kind": "split",
+      "activity": "pack0",
+      "cut": "2"
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {}
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "-1"
+      }
+    }
+  ]
+}
