@@ -1,0 +1,6 @@
+{"id":"evaluation-n32-0","groups":32,"oracleOptimum":"643","status":"ProvenOptimal","verified":"ProvenOptimal","objective":"643","bound":"643","exit":0,"pass":true}
+{"id":"evaluation-n32-1","groups":32,"oracleOptimum":"706","status":"ProvenOptimal","verified":"ProvenOptimal","objective":"706","bound":"706","exit":0,"pass":true}
+{"id":"evaluation-n64-0","groups":64,"oracleOptimum":"1389","status":"CertifiedGap","verified":"CertifiedGap","objective":"1389","bound":"8321/6","exit":0,"pass":true}
+{"id":"evaluation-n64-1","groups":64,"oracleOptimum":"1318","status":"CertifiedGap","verified":"CertifiedGap","objective":"1318","bound":"9204/7","exit":0,"pass":true}
+{"id":"evaluation-n96-0","groups":96,"oracleOptimum":"1978","status":"ProvenOptimal","verified":"ProvenOptimal","objective":"1978","bound":"1978","exit":0,"pass":true}
+{"id":"evaluation-n96-1","groups":96,"oracleOptimum":"2057","status":"CertifiedGap","verified":"CertifiedGap","objective":"2057","bound":"10274/5","exit":0,"pass":true}
