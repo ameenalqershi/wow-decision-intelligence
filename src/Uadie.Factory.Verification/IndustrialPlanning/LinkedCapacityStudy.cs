@@ -100,24 +100,11 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int[
     internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
         =>ReplayCore(study,proof,Read(study.Data),0,null,0,null,ct);
 
-    internal static StudyVerdict ReplayCore(IndustrialStudy study,StudyEvidence proof,LinkedCapacityProfile profile,
-        int start,Dictionary<int,Q>? initial,long priorTransitions,Action<int,Dictionary<int,Q>,long>? observe,CancellationToken ct)
+    // Same source-derived exact recurrence for cold replay and cache revalidation.
+    internal static Dictionary<int,Q> Advance(LinkedCapacityProfile profile,int start,int end,
+        Dictionary<int,Q> frontier,ref long transitions,Action<int,Dictionary<int,Q>,long>? observe,CancellationToken ct)
     {
-        ct.ThrowIfCancellationRequested();
-        var d=study.Data;
-        Admission.Require(proof.Schema==StudyVerifier.EvidenceVersion&&proof.SourceSha256==study.SourceSha256&&
-            proof.TenantId==d.TenantId&&proof.ModelId==d.ModelId&&proof.RevisionId==d.RevisionId&&
-            study.Readiness.CanOptimizeCost&&proof.Goal=="min-cost"&&proof.Decisions is not null&&
-            proof.Multipliers is {Count:0}&&proof.Branches is null&&
-            proof.Witness is "linked-capacity-plan" or "linked-capacity-infeasibility","Invalid linked capacity proof.");
-        bool infeasible=proof.Witness=="linked-capacity-infeasibility";
-        Admission.Require(!infeasible||proof.Decisions!.Count==0,"Infeasible linked proof has decisions.");
-        // Forward exact-use frontier. Only the verifier's own in-process
-        // snapshot can supply an initial frontier; wire proofs cannot do so.
-        var frontier=initial is null?new Dictionary<int,Q>{{0,Q.Zero}}:new Dictionary<int,Q>(initial);
-        long transitions=priorTransitions;
-        observe?.Invoke(start,frontier,transitions);
-        for(int i=start;i<profile.Groups.Length;i++)
+        for(int i=start;i<end;i++)
         {
             ct.ThrowIfCancellationRequested();
             var group=profile.Groups[i];var next=new Dictionary<int,Q>();
@@ -139,6 +126,27 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int[
             frontier=next;
             observe?.Invoke(i+1,frontier,transitions);
         }
+        return frontier;
+    }
+
+    internal static StudyVerdict ReplayCore(IndustrialStudy study,StudyEvidence proof,LinkedCapacityProfile profile,
+        int start,Dictionary<int,Q>? initial,long priorTransitions,Action<int,Dictionary<int,Q>,long>? observe,CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        var d=study.Data;
+        Admission.Require(proof.Schema==StudyVerifier.EvidenceVersion&&proof.SourceSha256==study.SourceSha256&&
+            proof.TenantId==d.TenantId&&proof.ModelId==d.ModelId&&proof.RevisionId==d.RevisionId&&
+            study.Readiness.CanOptimizeCost&&proof.Goal=="min-cost"&&proof.Decisions is not null&&
+            proof.Multipliers is {Count:0}&&proof.Branches is null&&proof.Components is null&&
+            proof.Witness is "linked-capacity-plan" or "linked-capacity-infeasibility","Invalid linked capacity proof.");
+        bool infeasible=proof.Witness=="linked-capacity-infeasibility";
+        Admission.Require(!infeasible||proof.Decisions!.Count==0,"Infeasible linked proof has decisions.");
+        // Forward exact-use frontier. Only the verifier's own in-process
+        // snapshot can supply an initial frontier; wire proofs cannot do so.
+        var frontier=initial is null?new Dictionary<int,Q>{{0,Q.Zero}}:new Dictionary<int,Q>(initial);
+        long transitions=priorTransitions;
+        observe?.Invoke(start,frontier,transitions);
+        frontier=Advance(profile,start,profile.Groups.Length,frontier,ref transitions,observe,ct);
         if(infeasible)
         {
             Admission.Require(frontier.Count==0,"Linked capacity model has a feasible selection.");

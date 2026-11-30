@@ -15694,7 +15694,7 @@
     "priority": "P1",
     "release": "Research",
     "component": "Research engineering",
-    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "implementation": "Persistent linked-capacity verifier snapshot with complete source-prefix revalidation and reusable restored handle; authoritative baseline supplied by caller.",
     "verification": "Reproduce acceptance, independent review and merge before closure",
     "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
     "apiScope": "Research and CLI scope only unless separately approved",
@@ -15707,7 +15707,9 @@
     ],
     "fields": [],
     "apis": [],
-    "evidence": [],
+    "evidence": [
+      "research/IndustrialProductIntegration/verified-linked-snapshot/PROTOCOL.md"
+    ],
     "tests": [
       {
         "id": "TC-UADIER21-A",
@@ -15725,8 +15727,8 @@
         "tests": [
           "TC-UADIER21-A"
         ],
-        "coverage": "Research Hypothesis",
-        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+        "coverage": "Partially Covered",
+        "reason": "Bounded linked profile qualified; independent authoritative revision/rollback policy and broader durable reuse remain open."
       }
     ]
   },

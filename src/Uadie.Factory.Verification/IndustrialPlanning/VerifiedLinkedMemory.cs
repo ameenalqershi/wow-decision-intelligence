@@ -20,7 +20,7 @@ public sealed class VerifiedLinkedMemory
         this.groups=groups;this.transitions=transitions;BaselineVerdict=verdict;
     }
 
-    private static byte[] Prefix(StudyData d,LinkedCapacityProfile profile,int groups)
+    internal static byte[] Prefix(StudyData d,LinkedCapacityProfile profile,int groups)
     {
         var ids=profile.Groups.Take(groups).SelectMany(g=>g).Select(a=>a.Activity).ToHashSet(StringComparer.Ordinal);
         // Preserve ordered original capacity rows, order rows and all original
@@ -41,6 +41,9 @@ public sealed class VerifiedLinkedMemory
         },ct);
         return new(Prefix(baseline.Data,p,prefixGroups),checkpoint!,baseline.Data,prefixGroups,work,verdict);
     }
+
+    internal LinkedSnapshotState[] States()=>frontier.OrderBy(x=>x.Key).Select(x=>new LinkedSnapshotState(x.Key,x.Value)).ToArray();
+    internal long Transitions=>transitions;
 
     public LinkedMemoryReplay Replay(IndustrialStudy revised,StudyEvidence proof,CancellationToken ct=default)
     {
