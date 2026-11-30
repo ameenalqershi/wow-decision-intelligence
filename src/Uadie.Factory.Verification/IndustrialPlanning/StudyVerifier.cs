@@ -39,6 +39,7 @@ public static class StudyVerifier
             "Goal unavailable for this source.");
         if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);
         Admission.Require(evidence.Branches is null,"Unexpected branch payload.");
+        if(evidence.Witness is "linked-capacity-plan" or "linked-capacity-infeasibility")return LinkedCapacityProfile.Replay(study,evidence,token);
         if(evidence.Witness is "finite-plan" or "finite-infeasibility")return FiniteIntegerStudy.Replay(study,evidence,token);
         bool exclusion = evidence.Witness == "infeasibility";
         Admission.Require(evidence.Witness == "plan" || exclusion && evidence.Decisions.Count == 0, "Invalid witness type or payload.");

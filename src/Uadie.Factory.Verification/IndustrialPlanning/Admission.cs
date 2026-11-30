@@ -161,6 +161,7 @@ internal static class Admission
             }
         }
         LotTrace.Validate(data);
+        if(plan?.LinkedCapacityProof==true)LinkedCapacityProfile.Read(data);
         var totals = demand.OrderBy(p => p.Key.Site,StringComparer.Ordinal).ThenBy(p => p.Key.Item,StringComparer.Ordinal)
             .Select(p => new DemandTotal(p.Key.Site,p.Key.Item,p.Key.Unit,p.Value)).ToArray();
         return new(planNeeds.Count == 0, planNeeds.Count == 0 && costNeeds.Count == 0,

@@ -443,6 +443,16 @@
               "type": "null"
             }
           ]
+        },
+        "linkedCapacityProof": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

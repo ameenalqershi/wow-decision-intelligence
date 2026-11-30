@@ -20,6 +20,13 @@ public static partial class StudySolver
         var missing = minimize ? study.Readiness.MissingForCost : study.Readiness.MissingForPlanning;
         if(netCost)missing=[..missing,..study.Data.Orders.Where(o=>o.RevenuePerUnit is null).Select(o=>"orders["+o.Id+"].revenuePerUnit")];
         if (missing.Length != 0) return new("NeedsData","admission",null,null,missing);
+        if(goal=="min-cost"&&study.Data.Planning?.LinkedCapacityProof==true)
+        {
+            using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+            using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);
+            try{return LinkedCapacitySolver.Solve(study,linked.Token);}
+            catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
+        }
         var m = StudyCompiler.Compile(study.Data,minimize,token,netCost,metricId);
         if(!metrics&&!netCost&&minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
         var direct = IndependentOffers(m,token);

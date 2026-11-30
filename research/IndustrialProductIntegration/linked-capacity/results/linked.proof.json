@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"e060f734c52c924dbe8073c86e2cebab8164ce3a52deb86a77fe08e4ab46074b","tenantId":"demo","modelId":"linked-capacity","revisionId":"linked-3-3","goal":"min-cost","witness":"linked-capacity-plan","decisions":{"activity|fast0":"1","activity|slow1":"1","activity|slow2":"1"},"multipliers":{}}
