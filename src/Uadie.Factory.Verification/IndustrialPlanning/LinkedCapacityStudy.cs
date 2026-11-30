@@ -4,7 +4,7 @@ namespace WowDi.IndustrialPlanning;
 // A deliberately bounded multiple-choice integer resource profile.
 // A material balance forces exactly one binary offer for each order.
 internal sealed record LinkedOffer(string Activity,int[] Uses,Q Cost);
-internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int StateCount,LinkedOffer[][] Groups)
+internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int[] Divisors,int StateCount,LinkedOffer[][] Groups)
 {
     internal static LinkedCapacityProfile Read(StudyData d)
     {
@@ -14,15 +14,14 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int 
             (d.Lots?.Length??0)==0&&d.TraceLots!=true&&d.Orders.Length is >0 and <=2048&&
             p.Activities.Length<=16384,"Unsupported linked capacity profile.");
         var caps=p!.Capacities!;
-        var capacities=new int[caps.Length];var strides=new int[caps.Length];int states=1;
+        var capacities=new int[caps.Length];var strides=new int[caps.Length];var divisors=new int[caps.Length];int states=1;
+        bool reduce=p.ReduceLinkedCapacity==true;
         var resources=new Dictionary<string,int>(StringComparer.Ordinal);
         for(int i=0;i<caps.Length;i++)
         {
             var cap=caps[i];
-            Admission.Require(cap.Limit.IsInteger&&cap.Limit>=0&&cap.Limit<=10000,"Linked capacity must be integer in 0..10000.");
-            capacities[i]=(int)cap.Limit.N;strides[i]=states;
-            Admission.Require(states<=5000000/(capacities[i]+1),"Linked capacity state budget.");
-            states*=capacities[i]+1;
+            Admission.Require(cap.Limit.IsInteger&&cap.Limit>=0&&cap.Limit<=(reduce?1000000000:10000),"Linked capacity exceeds admitted integer range.");
+            capacities[i]=(int)cap.Limit.N;
             resources.Add(Keys.Resource(cap.Resource,cap.Day),i);
         }
         var groups=new Dictionary<string,List<LinkedOffer>>(StringComparer.Ordinal);
@@ -52,9 +51,41 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int 
             groups[row].Add(new(a.Id,uses,a.Costs!.Values.Aggregate(Q.Zero,(x,y)=>x+y)));
         }
         var result=groups.Values.Select(g=>g.ToArray()).ToArray();
-        Admission.Require(result.All(g=>g.Length is >0 and <=8)&&
+        Admission.Require(result.All(g=>g.Length is >0 and <=8),"Linked capacity requires 1..8 offers per order.");
+        for(int k=0;k<caps.Length;k++)
+        {
+            int divisor=1;
+            if(reduce)
+            {
+                // All attainable uses are multiples of the row GCD. Also,
+                // exactly one offer per group bounds total attainable use.
+                int g=0;long maximum=0;
+                foreach(var group in result)
+                {
+                    int largest=0;
+                    foreach(var offer in group)
+                    {
+                        int v=offer.Uses[k];g=Gcd(g,v);largest=Math.Max(largest,v);
+                    }
+                    maximum+=largest;
+                }
+                divisor=g==0?1:g;
+                capacities[k]=(int)(Math.Min((long)capacities[k],maximum)/divisor);
+                foreach(var group in result)foreach(var offer in group)offer.Uses[k]/=divisor;
+            }
+            divisors[k]=divisor;strides[k]=states;
+            Admission.Require(capacities[k]<=10000&&states<=5000000/(capacities[k]+1),"Linked capacity state budget.");
+            states*=capacities[k]+1;
+        }
+        Admission.Require(
             (long)p.Activities.Length*states<=5000000,"Linked capacity state/transition budget.");
-        return new(capacities,strides,states,result);
+        return new(capacities,strides,divisors,states,result);
+    }
+
+    private static int Gcd(int a,int b)
+    {
+        while(b!=0){int t=a%b;a=b;b=t;}
+        return a;
     }
 
     internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)

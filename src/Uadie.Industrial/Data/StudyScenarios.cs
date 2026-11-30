@@ -74,7 +74,7 @@ public static class StudyScenarios
                 default: throw new StudyException("Invalid scenario operation.");
             }
         }
-        var plan = data.Planning is null ? null : new ProductionPlan(activities.Values.ToArray(),capacities.Values.ToArray(),budgets.Values.ToArray(),data.Planning.Metrics,data.Planning.LinkedCapacityProof);
+        var plan = data.Planning is null ? null : new ProductionPlan(activities.Values.ToArray(),capacities.Values.ToArray(),budgets.Values.ToArray(),data.Planning.Metrics,data.Planning.LinkedCapacityProof,data.Planning.ReduceLinkedCapacity);
         var next = data with { RevisionId=patch.RevisionId, Orders=orders.Values.ToArray(), Planning=plan, ErpOrigin=null, ScenarioOrigin=new(baseline.SourceSha256,StudyWire.Hash(StudyWire.Encode(patch))) };
         Admission.Check(next);
         var bytes = StudyWire.Encode(next);

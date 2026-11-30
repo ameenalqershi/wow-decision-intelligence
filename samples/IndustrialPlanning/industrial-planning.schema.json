@@ -453,6 +453,16 @@
               "type": "null"
             }
           ]
+        },
+        "reduceLinkedCapacity": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

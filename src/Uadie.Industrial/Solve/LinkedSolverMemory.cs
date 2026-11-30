@@ -74,7 +74,7 @@ public sealed class LinkedSolverMemory
     {
         var ids=p.Groups.TakeLast(count).SelectMany(g=>g).Select(a=>a.Activity).ToHashSet(StringComparer.Ordinal);
         return StudyWire.Encode(new{d.Schema,d.TenantId,d.ModelId,d.Currency,
-            Capacities=d.Planning!.Capacities,Orders=d.Orders.TakeLast(count).ToArray(),
+            Capacities=d.Planning!.Capacities,d.Planning.ReduceLinkedCapacity,NormalizedCapacities=p.Capacities,Divisors=p.Divisors,Orders=d.Orders.TakeLast(count).ToArray(),
             Activities=d.Planning.Activities.Where(a=>ids.Contains(a.Id)).ToArray()});
     }
     public static LinkedSolverMemory Capture(IndustrialStudy baseline,int suffixGroups,CancellationToken ct=default)

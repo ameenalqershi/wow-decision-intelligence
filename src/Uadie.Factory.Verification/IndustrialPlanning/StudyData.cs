@@ -22,7 +22,7 @@ public sealed record Budget(string Id, string[] Categories, Q Limit, DateOnly? F
     internal bool Covers(DateOnly day) => (From is null || day >= From) && (Through is null || day <= Through);
 }
 public sealed record ImpactMetric(string Id,string Unit,string Source,Dictionary<string,Q> Rates,Q? Limit=null);
-public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacities = null, Budget[]? Budgets = null,ImpactMetric[]? Metrics=null,bool? LinkedCapacityProof=null);
+public sealed record ProductionPlan(Activity[] Activities, Capacity[]? Capacities = null, Budget[]? Budgets = null,ImpactMetric[]? Metrics=null,bool? LinkedCapacityProof=null,bool? ReduceLinkedCapacity=null);
 public sealed record ErpFileIdentity(string Path, string Sha256, long Bytes);
 public sealed record UnitConversion(string Item,string FromUnit,string ToUnit,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);
 public sealed record CurrencyConversion(string FromCurrency,string ToCurrency,Q Factor,DateOnly EffectiveFrom,[property:JsonIgnore(Condition=JsonIgnoreCondition.Never)] DateOnly? EffectiveThrough,string Source);

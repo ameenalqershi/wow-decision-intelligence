@@ -26,7 +26,7 @@ public sealed class VerifiedLinkedMemory
         // Preserve ordered original capacity rows, order rows and all original
         // activity definitions in the prefix, including nonobjective metadata.
         return StudyWire.Encode(new{d.Schema,d.TenantId,d.ModelId,d.Currency,
-            Capacities=d.Planning!.Capacities,Orders=d.Orders.Take(groups).ToArray(),
+            Capacities=d.Planning!.Capacities,d.Planning.ReduceLinkedCapacity,NormalizedCapacities=profile.Capacities,Divisors=profile.Divisors,Orders=d.Orders.Take(groups).ToArray(),
             Activities=d.Planning.Activities.Where(a=>ids.Contains(a.Id)).ToArray()});
     }
 
