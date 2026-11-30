@@ -9,3 +9,5 @@ AAI-R02-002 أنجز prototype لاحتواء الصفوف، standalone checker�
 Fresh 10M CLST solve and separate verification completed; next baseline task Netlib/MIPLIB (not done). Investigate discrepancy against original algorithm-1 results with controlled settings, not by hiding differing numbers.
 
 AAI-R02-003 modular minor + structural upper implemented. Next exact algebraic upper and RHS preservation; compare real corpus and FLINT; then border block decomposition. Keep frozen main baseline; assess new main separately before product integration.
+
+AAI-R02-004 equality dependency + RHS + rank composite + independent process done for scope. Remaining bounded sparse Bareiss and fill stress, actual corpus, production UDIR authority and benchmarks.

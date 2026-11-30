@@ -37,3 +37,11 @@ Fresh 10M completed (not running): 9,944,345 nnz, 3,333,300 vars, 2,222,240 rows
 dotnet build research/AdvancedAlgorithmicIntelligence/modular-rank/ModularRank.csproj -c Release
 dotnet research/AdvancedAlgorithmicIntelligence/modular-rank/bin/Release/net10.0/ModularRank.dll
 Next: exact upper certificate via sparse row combinations (including RHS verification if used for reductions)، Bareiss sparse bounded، structure decomposition؛ Netlib/MIPLIB; no production promotion.
+
+## AAI-R02-004
+استئناف من dbe2d16676e21ba62e2fd8e051e4aa15d961e7d3، main لم نغيره. Sparse Equality Span، exact RHS proofs، Farkas contradiction، rank upper via retained rows + modular lower، separate verifier model SHA. 3×337500 mixed-grid comparisons، 3×1500 independent Farkas، 24 targeted/run؛ 2 accepted/6 rejected wire. Evidence equality-span. 90k rows/vars، 210k nnz، 30k removed؛ synthetic. No production.
+dotnet build research/AdvancedAlgorithmicIntelligence/equality-span/EqualitySpan.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/equality-span/bin/Release/net10.0/EqualitySpan.dll
+dotnet build research/AdvancedAlgorithmicIntelligence/equality-span-verifier/EqualitySpanVerifier.csproj -c Release
+# use evidence/equality-span/wire model.json proof.json source.sha256 with verifier; fixture hash only for replay
+Next: Bareiss bounded fraction-free، actual Netlib/MIPLIB replay، GCG border decomposition، real corpus A/B. Disk ~12GB free/97% used؛ no deletion.

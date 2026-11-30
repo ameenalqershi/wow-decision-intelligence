@@ -17,3 +17,7 @@ CLST synthetic scoped baseline: fresh 100k/1M/10M + separate verification PASS. 
 | القدرة | الحالة | الدليل | المانع |
 |---|---|---|---|
 | AAI-R02-003 | Implemented research prototype; theorem scoped | 3×10000 oracle checks؛ 8577 exact per run؛ 19 targeted؛ sparse 100k square | exact upper for algebraic dependencies، source identity، independent process، sparse fill stress، external A/B، UDIR integration، Windows |
+
+| القدرة | الحالة | الدليل | المانع |
+|---|---|---|---|
+| AAI-R02-004 | Implemented research prototype; scoped theorem | 3×337500 sampled mixed checks، 3×1500 independent Farkas checks، 24 targeted/تشغيل، separate process 2 accepted/6 rejected | Bareiss, real corpus, fill stress, external review, UDIR identity/authority, Windows, A/B |

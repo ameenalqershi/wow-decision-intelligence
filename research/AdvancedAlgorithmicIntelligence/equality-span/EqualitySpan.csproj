@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NuGetAudit>false</NuGetAudit></PropertyGroup>
+<ItemGroup><Compile Include="../../IndustrialConvergenceAudit/candidate/Q.cs" Link="Q.cs"/><Compile Include="../../IndustrialGeneralMath/ExactLinear.cs" Link="ExactLinear.cs"/></ItemGroup>
+<ItemGroup><Compile Include="../modular-rank/*.cs" Exclude="../modular-rank/Program.cs" Link="Rank/%(Filename)%(Extension)"/><Compile Include="../dominance/DominanceProof.cs" Link="Shared/DominanceProof.cs"/><Compile Include="../dominance/ProofWire.cs" Link="Shared/ProofWire.cs"/></ItemGroup>
+</Project>

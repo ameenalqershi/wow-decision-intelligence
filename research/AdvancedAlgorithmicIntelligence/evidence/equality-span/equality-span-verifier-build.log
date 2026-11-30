@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /root/wowdi-uadie-advanced-research/product/research/AdvancedAlgorithmicIntelligence/equality-span-verifier/EqualitySpanVerifier.csproj (in 145 ms).
+  EqualitySpanVerifier -> /root/wowdi-uadie-advanced-research/product/research/AdvancedAlgorithmicIntelligence/equality-span-verifier/bin/Release/net10.0/EqualitySpanVerifier.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.34

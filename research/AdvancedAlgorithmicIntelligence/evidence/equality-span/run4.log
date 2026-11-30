@@ -1,0 +1,5 @@
+models=1500; mixed_grid_checks=337500; independent_infeasibility_checks=1500; targeted_checks=24; PASS
+rows=300; vars=300; nnz=700; removed=100; discovery_ms=1.31; verification_ms=0.15
+rows=3000; vars=3000; nnz=7000; removed=1000; discovery_ms=12.95; verification_ms=1.33
+rows=30000; vars=30000; nnz=70000; removed=10000; discovery_ms=177.45; verification_ms=22.08
+rows=90000; vars=90000; nnz=210000; removed=30000; discovery_ms=462.36; verification_ms=58.60

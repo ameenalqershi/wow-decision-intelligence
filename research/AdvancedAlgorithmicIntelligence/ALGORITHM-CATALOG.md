@@ -4,3 +4,5 @@ AAI-R02-001: proportional duplicate row removal (Prototype). المعادلات 
 AAI-R02-002: [proportional dominance](algorithms/AAI-R02-002.md), أقوى طرفين من الصفوف الأصلية، side witnesses وdual lift. [برهان](mathematical-proofs/proportional-dominance.md).
 
 AAI-R02-003: [Sparse Modular Rank Certificates](algorithms/AAI-R02-003.md) — modular nonzero minor + support-cover bound. [البرهان](mathematical-proofs/modular-rank.md).
+
+AAI-R02-004: [Sparse Equality Span](algorithms/AAI-R02-004.md) — nonproportional linear dependencies, RHS proof, infeasibility and composite rank. [برهان](mathematical-proofs/equality-span.md).

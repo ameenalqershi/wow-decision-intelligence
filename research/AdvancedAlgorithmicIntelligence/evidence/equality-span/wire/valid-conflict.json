@@ -1,0 +1,1 @@
+{"Schema":"aai-span/1","ModelSha256":"746eb7453c497e55b6c51e59c896504609f5baeda08f073c7f89fd9bdc04fcbc","Reductions":[],"Contradiction":{"Removed":2,"Terms":[{"Row":0,"Weight":"2"},{"Row":1,"Weight":"-3"}]},"Minor":null}
