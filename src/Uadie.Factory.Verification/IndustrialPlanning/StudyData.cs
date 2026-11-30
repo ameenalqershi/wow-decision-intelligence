@@ -80,18 +80,34 @@ public static class StudyWire
 
     public static void SaveNew(string path, byte[] bytes, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
         if (bytes.Length > MaximumBytes) throw new StudyException("Output exceeds 128 MiB.");
         var full = Path.GetFullPath(path);
         var temp = full + ".tmp-" + Guid.NewGuid().ToString("N");
+        bool ownsTemp = false;
         try
         {
             var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write, Share = FileShare.None };
             if (!OperatingSystem.IsWindows()) options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
-            using (var stream = new FileStream(temp, options)) { stream.Write(bytes); stream.Flush(true); }
             token.ThrowIfCancellationRequested();
-            File.Move(temp, full);
+            using (var stream = new FileStream(temp, options))
+            {
+                ownsTemp = true;
+                const int chunkSize = 64 * 1024;
+                for (int offset = 0; offset < bytes.Length; offset += chunkSize)
+                {
+                    token.ThrowIfCancellationRequested();
+                    stream.Write(bytes.AsSpan(offset, Math.Min(chunkSize, bytes.Length - offset)));
+                }
+                token.ThrowIfCancellationRequested();
+                stream.Flush(true);
+            }
+            token.ThrowIfCancellationRequested();
+            // Publication is the commit point; never overwrite existing evidence.
+            File.Move(temp, full, overwrite: false);
+            ownsTemp = false;
         }
-        finally { File.Delete(temp); }
+        finally { if (ownsTemp) File.Delete(temp); }
     }
 
     private sealed class QuantityConverter : JsonConverter<Q>

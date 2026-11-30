@@ -1,0 +1,32 @@
+{
+  "total": 81,
+  "passed": 81,
+  "failed": 0,
+  "groups": [
+    {
+      "campaign": "adversarial",
+      "total": 24,
+      "passed": 24
+    },
+    {
+      "campaign": "v1",
+      "total": 18,
+      "passed": 18
+    },
+    {
+      "campaign": "v2",
+      "total": 21,
+      "passed": 21
+    },
+    {
+      "campaign": "v3",
+      "total": 9,
+      "passed": 9
+    },
+    {
+      "campaign": "v4",
+      "total": 9,
+      "passed": 9
+    }
+  ]
+}

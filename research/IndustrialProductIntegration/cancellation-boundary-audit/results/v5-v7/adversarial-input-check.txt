@@ -1,0 +1,10 @@
+branch-adversarial.sh: OK
+frozen/manifest.json: OK
+results/evaluation/evaluation-integer-0.proof.json: OK
+results/evaluation/evaluation-integer-1.proof.json: OK
+results/evaluation/evaluation-mixed-0.proof.json: OK
+results/evaluation/evaluation-mixed-1.proof.json: OK
+results/evaluation/evaluation-parity-infeasible-0.proof.json: OK
+results/evaluation/evaluation-parity-infeasible-1.proof.json: OK
+results/evaluation/evaluation-three-groups-0.proof.json: OK
+results/evaluation/evaluation-three-groups-1.proof.json: OK

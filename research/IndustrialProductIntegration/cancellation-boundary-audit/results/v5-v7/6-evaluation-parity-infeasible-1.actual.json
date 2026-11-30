@@ -1,0 +1,8 @@
+{
+  "details": {
+    "checkedAssignments": 3,
+    "proofKind": "exact-integer-branch-tree",
+    "status": "ProvenInfeasible"
+  },
+  "status": "ProvenInfeasible"
+}

@@ -18,11 +18,15 @@ public static class StudyVerifier
 
     public static StudyVerdict Verify(IndustrialStudy study, StudyEvidence evidence, CancellationToken token = default)
     {
-        return VerifyCore(study,evidence,token,false);
+        token.ThrowIfCancellationRequested();
+        var result = VerifyCore(study,evidence,token,false);
+        token.ThrowIfCancellationRequested();
+        return result;
     }
 
     internal static StudyVerdict VerifyCore(IndustrialStudy study,StudyEvidence evidence,CancellationToken token,bool boundOnly)
     {
+        token.ThrowIfCancellationRequested();
         var data = study.Data;
         if(evidence.Decisions is null||evidence.Multipliers is null)throw new StudyException("Missing proof maps.");
         Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
@@ -137,12 +141,14 @@ public static class StudyVerifier
             Q weighted = 0, cost = 0;
             foreach (var f in a.Flows)
             {
+                token.ThrowIfCancellationRequested();
                 string row = Keys.Material(f);
                 Add(net,row,x * f.Amount);
                 weighted += Price(row) * f.Amount;
             }
             foreach (var u in a.Uses ?? [])
             {
+                token.ThrowIfCancellationRequested();
                 string row = Keys.Resource(u.Resource,u.Day);
                 Add(resourceUse,row,x * u.Amount);
                 weighted += Price(row) * u.Amount;
@@ -165,6 +171,7 @@ public static class StudyVerifier
         }
         void Limit(string row, Q limit, Q usage)
         {
+            token.ThrowIfCancellationRequested();
             Q y = Price(row);
             Admission.Require(y <= 0, "A capacity or budget multiplier has the wrong sign: " + row);
             lower += y * limit;
@@ -183,6 +190,7 @@ public static class StudyVerifier
         foreach(var metric in metrics)if(metric.Limit is {} limit)Limit(Keys.Metric(metric.Id),limit,metricTotals[metric.Id]);
         Admission.Require(evidence.Decisions.Keys.All(seenDecisions.Contains) && multipliers.Keys.All(seenRows.Contains),
             "Unknown decision or multiplier.");
+        token.ThrowIfCancellationRequested();
         if (exclusion)
         {
             Admission.Require(lower > 0, "Infeasibility witness does not establish a contradiction.");
