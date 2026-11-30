@@ -58,18 +58,29 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int 
     }
 
     internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
+        =>ReplayCore(study,proof,Read(study.Data),0,null,0,null,ct);
+
+    internal static StudyVerdict ReplayCore(IndustrialStudy study,StudyEvidence proof,LinkedCapacityProfile profile,
+        int start,Dictionary<int,Q>? initial,long priorTransitions,Action<int,Dictionary<int,Q>,long>? observe,CancellationToken ct)
     {
-        var profile=Read(study.Data);
-        Admission.Require(proof.Goal=="min-cost"&&proof.Multipliers.Count==0&&proof.Branches is null,"Invalid linked capacity proof.");
+        ct.ThrowIfCancellationRequested();
+        var d=study.Data;
+        Admission.Require(proof.Schema==StudyVerifier.EvidenceVersion&&proof.SourceSha256==study.SourceSha256&&
+            proof.TenantId==d.TenantId&&proof.ModelId==d.ModelId&&proof.RevisionId==d.RevisionId&&
+            study.Readiness.CanOptimizeCost&&proof.Goal=="min-cost"&&proof.Decisions is not null&&
+            proof.Multipliers is {Count:0}&&proof.Branches is null&&
+            proof.Witness is "linked-capacity-plan" or "linked-capacity-infeasibility","Invalid linked capacity proof.");
         bool infeasible=proof.Witness=="linked-capacity-infeasibility";
-        Admission.Require(!infeasible||proof.Decisions.Count==0,"Infeasible linked proof has decisions.");
-        // Source-side independent forward exact-use frontier. Every attainable
-        // resource total retains its least cost. No producer table is trusted.
-        var frontier=new Dictionary<int,Q>{{0,Q.Zero}};long transitions=0;
-        foreach(var group in profile.Groups)
+        Admission.Require(!infeasible||proof.Decisions!.Count==0,"Infeasible linked proof has decisions.");
+        // Forward exact-use frontier. Only the verifier's own in-process
+        // snapshot can supply an initial frontier; wire proofs cannot do so.
+        var frontier=initial is null?new Dictionary<int,Q>{{0,Q.Zero}}:new Dictionary<int,Q>(initial);
+        long transitions=priorTransitions;
+        observe?.Invoke(start,frontier,transitions);
+        for(int i=start;i<profile.Groups.Length;i++)
         {
             ct.ThrowIfCancellationRequested();
-            var next=new Dictionary<int,Q>();
+            var group=profile.Groups[i];var next=new Dictionary<int,Q>();
             foreach(var (used,cost) in frontier)
                 foreach(var offer in group)
                 {
@@ -86,6 +97,7 @@ internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int 
                     if(!next.TryGetValue(total,out var previous)||value<previous)next[total]=value;
                 }
             frontier=next;
+            observe?.Invoke(i+1,frontier,transitions);
         }
         if(infeasible)
         {

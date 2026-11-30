@@ -1,0 +1,26 @@
+  WowDi.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.DecisionGraph -> /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Udir -> /root/uadie-publish-review.2agiUp/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.ModelRegistry -> /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Dml.Syntax -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Manufacturing.Data -> /root/uadie-publish-review.2agiUp/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Dml.Binding -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Runtime.Governance -> /root/uadie-publish-review.2agiUp/repo/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.Verification.Independent -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Dml.Semantics -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Dml.Lowering -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Solver.Planning -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+  WowDi.Verification.Bounds -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Uadie.Factory.Adapter -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Adapter/bin/Release/net10.0/WowDi.Uadie.Factory.Adapter.dll
+  WowDi.Uadie.Industrial -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/bin/Release/net10.0/WowDi.Uadie.Industrial.dll
+  WowDi.Verification.Evidence -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/bin/Release/net10.0/WowDi.Verification.Evidence.dll
+  WowDi.Uadie.Factory.Runtime -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Runtime/bin/Release/net10.0/WowDi.Uadie.Factory.Runtime.dll
+  WowDi.Cli -> /root/uadie-publish-review.2agiUp/repo/apps/Cli/bin/Release/net10.0/wowdi.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.35
