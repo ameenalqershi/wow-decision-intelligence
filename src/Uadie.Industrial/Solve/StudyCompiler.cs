@@ -5,7 +5,7 @@ namespace WowDi.IndustrialPlanning;
 
 internal static class StudyCompiler
 {
-    internal static LinearModel Compile(StudyData data, bool minimize, CancellationToken token, bool netCost=false,string? metricId=null)
+    internal static LinearModel Compile(StudyData data, bool minimize, CancellationToken token, bool netCost=false,string? metricId=null,bool fefo=false)
     {
         var index = new Dictionary<string,int>(StringComparer.Ordinal);
         var names = new List<string>();
@@ -46,17 +46,18 @@ internal static class StudyCompiler
         var metrics=data.Planning.Metrics??[];
         foreach(var metric in metrics)if(metric.Limit is {} limit)rhs[Row(Keys.Metric(metric.Id),false)]=limit;
         Q offset=0;
+        var expiry = fefo ? data.Lots!.ToDictionary(l=>l.Id,l=>l.ExpiresOn.DayNumber) : null;
         foreach (var order in data.Orders)
         {
             token.ThrowIfCancellationRequested();
             int i = Row(order.EligibleLots is null?Keys.Material(order):Keys.OrderRow(order.Id),true); rhs[i] += order.Quantity;
             if(order.EligibleLots is {} eligible)foreach(var lot in eligible)
-                Column(Keys.Allocation(order.Id,lot),0,order.Quantity,false,Q.Zero,new(){[i]=1,[Row(Keys.LotRow(order,lot),true)]=-1});
+                Column(Keys.Allocation(order.Id,lot),0,order.Quantity,false,fefo ? Q.Of(expiry![lot]-order.Day.DayNumber) : Q.Zero,new(){[i]=1,[Row(Keys.LotRow(order,lot),true)]=-1});
             if(netCost)offset-=order.Quantity*order.RevenuePerUnit!.Value;
             if (order.ShortfallPenalty is not Q penalty) continue;
             var coefficients = new Dictionary<int,Q> { [i] = 1 };
             AddBudgets(coefficients,order.Day,"shortfall",penalty);
-            Column(Keys.Short(order.Id),0,order.Quantity - (order.MinimumDelivery ?? 0),false,metricId is null?penalty+(netCost?order.RevenuePerUnit!.Value:Q.Zero):Q.Zero,coefficients);
+            Column(Keys.Short(order.Id),0,order.Quantity - (order.MinimumDelivery ?? 0),false,!fefo&&metricId is null?penalty+(netCost?order.RevenuePerUnit!.Value:Q.Zero):Q.Zero,coefficients);
         }
         foreach (var a in data.Planning.Activities)
         {
@@ -76,6 +77,7 @@ internal static class StudyCompiler
             if (a.Costs is not null)
                 foreach (var (category,rate) in a.Costs) { cost += rate; AddBudgets(coefficients,a.Day,category,rate); }
             foreach(var metric in metrics)if(metric.Limit is not null)coefficients[Row(Keys.Metric(metric.Id),false)]=metric.Rates[a.Id];
+            if(fefo)cost=0;
             if(metricId is not null)cost=metrics.Single(m=>m.Id==metricId).Rates[a.Id];
             Column(Keys.Activity(a.Id),a.Minimum,a.Maximum,a.Integer,cost,coefficients);
         }

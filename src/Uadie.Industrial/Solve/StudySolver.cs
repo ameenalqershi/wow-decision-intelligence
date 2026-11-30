@@ -20,9 +20,11 @@ public static partial class StudySolver
     {
         token.ThrowIfCancellationRequested();
         string? metricId=goal.StartsWith("min-metric:",StringComparison.Ordinal)?goal["min-metric:".Length..]:null;
-        Admission.Require((goal is "min-cost" or "min-net-cost" or "feasibility"||metricId is not null&&study.Data.Planning?.Metrics?.Any(m=>m.Id==metricId)==true) && seconds is >= 1 and <= 3600, "Invalid goal or native solve time limit.");
+        Admission.Require((goal is "min-cost" or "min-net-cost" or "min-fefo" or "feasibility"||metricId is not null&&study.Data.Planning?.Metrics?.Any(m=>m.Id==metricId)==true) && seconds is >= 1 and <= 3600, "Invalid goal or native solve time limit.");
+        bool fefo=goal=="min-fefo";
+        if(fefo) Admission.Require(study.Data.TraceLots==true && study.Data.Orders.Select(o=>o.Unit).Distinct(StringComparer.Ordinal).Count()==1 && study.Data.Orders.All(o=>o.EligibleLots is not null && (o.MinimumDelivery??o.Quantity)==o.Quantity && (o.ShortfallPenalty is null || o.MinimumDelivery==o.Quantity)),"FEFO requires explicit eligible lots, full delivery and a common quantity unit.");
         bool netCost=goal=="min-net-cost";
-        bool minimize = goal == "min-cost"||netCost||metricId is not null;
+        bool minimize = goal == "min-cost"||netCost||metricId is not null||fefo;
         var missing = minimize ? study.Readiness.MissingForCost : study.Readiness.MissingForPlanning;
         if(netCost)missing=[..missing,..study.Data.Orders.Where(o=>o.RevenuePerUnit is null).Select(o=>"orders["+o.Id+"].revenuePerUnit")];
         if (missing.Length != 0) return new("NeedsData","admission",null,null,missing);
@@ -33,8 +35,8 @@ public static partial class StudySolver
             try{return LinkedCapacitySolver.Solve(study,linked.Token);}
             catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
         }
-        var m = StudyCompiler.Compile(study.Data,minimize,token,netCost,metricId);
-        if(minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,goal,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
+        var m = StudyCompiler.Compile(study.Data,minimize,token,netCost,metricId,fefo);
+        if(!fefo&&minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,goal,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
         if(goal=="min-cost"&&LinkedCapacityProfile.Discover(study.Data) is {} discovered)
         {
             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
@@ -42,7 +44,7 @@ public static partial class StudySolver
             try{return LinkedCapacitySolver.SolveCore(study,discovered,null,null,0,null,linked.Token).Run;}
             catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","exact-linked-capacity-dp",null,null,[]);}
         }
-        if(minimize&&enableBranchProof)
+        if(!fefo&&minimize&&enableBranchProof)
         {
             var componentTimer=Stopwatch.StartNew();
             if(TryComponents(study,goal,seconds,token,enableAffineReduction) is {} composed)
@@ -121,6 +123,7 @@ public static partial class StudySolver
         }
         StudyRun? Branch(StudyRun? run)
         {
+            if(fefo)return null;
             var proved=TryBranchProof(study,m,run,goal,Remaining(),token,singleton is null&&rank is null&&affine is null?null:Lift);
             return proved is null?null:proved with{Reduction=reduction.Statistics};
         }
