@@ -1,0 +1,6 @@
+{"case":"calibration-lp-0","status":"ProvenOptimal","objective":"64","bound":"64","expectedStatus":"ProvenOptimal","expectedObjective":"64","pass":true,"family":"lp"}
+{"case":"calibration-mixed-0","status":"ProvenOptimal","objective":"26","bound":"26","expectedStatus":"ProvenOptimal","expectedObjective":"26","pass":true,"family":"mixed"}
+{"case":"calibration-components-0","status":"ProvenOptimal","objective":"1692","bound":"1692","expectedStatus":"ProvenOptimal","expectedObjective":"1692","pass":true,"family":"components"}
+{"case":"calibration-schedule-0","status":"ProvenOptimal","objective":"[3,74]","bound":"[3,74]","expectedStatus":"ProvenOptimal","expectedObjective":"[3,74]","pass":true,"family":"schedule"}
+{"case":"calibration-policy-0","status":"ProvenOptimal","objective":"257/10","bound":"257/10","expectedStatus":"ProvenOptimal","expectedObjective":"257/10","pass":true,"family":"policy"}
+{"case":"calibration-memory-0","status":"ProvenOptimal","objective":"116","bound":"116","expectedStatus":"ProvenOptimal","expectedObjective":"116","pass":true,"family":"memory"}
