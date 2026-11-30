@@ -10,3 +10,5 @@ AAI-R02-004: [Sparse Equality Span](algorithms/AAI-R02-004.md) — nonproportion
 AAI-R02-005: [Sparse bounded Bareiss](algorithms/AAI-R02-005.md) — fraction-free exact elimination, LCM, provenance, DSU, fail-closed budgets. [البرهان](mathematical-proofs/bareiss.md).
 
 AAI-R04-001: [Certified row-bordered block angular](algorithms/AAI-R04-001.md) + finite integer Lagrangian evaluation. [برهان](mathematical-proofs/block-angular.md).
+
+AAI-R04-002: [Single-master multiplier search and repair](algorithms/AAI-R04-002.md) — exact candidate generation and independent bound/primal certificate. [برهان](mathematical-proofs/lagrangian-search.md).

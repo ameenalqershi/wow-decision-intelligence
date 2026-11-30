@@ -15,3 +15,5 @@ AAI-R02-004 equality dependency + RHS + rank composite + independent process don
 AAI-R02-005 bounded Bareiss implemented, paired internal synthetic A/B. Next structure decomposition with linking rows (not merely equality DSU), real corpus, external A/B, fallback route with certified checks. Preserve qualified prior paths.
 
 AAI-R04-001 row-border prototype implemented with finite integer exact bound. Remaining real corpus, linked-column support, adaptive partitioning and multiplier search/repair, verified mathematical memory, production authority and qualification.
+
+AAI-R04-002 completed scoped one-master candidate search/repair; next linked-column support, multiple-master bounds, certified persistent reuse, real corpus replay. Preserve old paths and qualify before integration.

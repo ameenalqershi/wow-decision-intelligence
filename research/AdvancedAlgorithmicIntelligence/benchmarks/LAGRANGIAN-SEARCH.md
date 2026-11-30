@@ -1,0 +1,10 @@
+# AAI-R04-002 — paired quality and cost measurements
+.NET 10 Linux shared host; seed 20261207, 1000 synthetic small 4–7 block weighted multiple-choice knapsack models with signed costs, integer binary local choices, upper capacity, alternating min/max and signed offsets. Exact original enumeration used as oracle. Per final run: 705 strict bound improvements, 295 unchanged, no weaker or invalid bounds; zero multiplier previous path 242 feasible and optimal; new path 1000 feasible, 339 proven optimal and 661 certified gaps. Same seed repeated three times, not independent 3000 models. 16 targeted checks per run including truncation, fractional multipliers, invalid certificates, lower/equality/upper master, infeasible repair only BoundOnly, unsupported multiple master and continuous cases. Run1 exploratory (11 tests); run2–4 final PASS.
+Uniform scale family (2 choices/block, cost -5 or 0, global capacity half the blocks, offset 7). At y=0 all blocks choose expensive-in-capacity option and violate the master; new y=-5 plus repair achieves exact optimality. Synthetic single-master structure, not general knapsack solver performance. Medians:
+|blocks|vars|rows|nnz|zero bound|new bound=objective|zero ms|search ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|100|200|101|300|-493|-243|0.35|1.22|
+|1000|2000|1001|3000|-4993|-2493|37.56|87.90|
+|10000|20000|10001|30000|-49993|-24993|81.55|307.03|
+|30000|60000|30001|90000|-149993|-74993|127.27|539.36|
+Scale 30k: 2 candidates, 15000 repairs, 1275003 counted work. Search is slower than zero-only path but certifies better bound and valid optimum; no equal-quality speedup claim. Whole-process RSS 138832–141140 KiB, includes oracles and both paths. Separate verifier accepts valid optimum and bound-only, rejects seven malformed or model-mismatched proofs. Large separate process from full model/proof accepts objective=bound=-74993, producerInvoked=false, elapsed 2.85s, RSS 173220 KiB, hard 768M/one CPU/30s. Model 8721320 bytes, proof 866867 bytes; payload local, regenerable from command; Git evidence includes exact hashes, sizes and receipts.

@@ -18,3 +18,5 @@ AAI-R02-004 handles equality rows only، producer rational Gaussian not fraction
 AAI-R02-005 fraction-free producer limited to connected equality support blocks ≤128 rows/cols; not general sparse decomposition, no large connected fill-in qualification, no automatic fallback integration. Bit measures for Bareiss only; whole RSS includes rational. Paired synthetic timings not external competition.
 
 AAI-R04-001 greedy row-border only, no shared linking columns or automatic multiplier search; finite integer enumeration restricted by work and assignment budgets. BoundOnly does not prove infeasibility. Large structured fixture has trivial zero-multiplier optimality. Real corpus and external comparisons pending.
+
+AAI-R04-002 one master row only, finite integer domains and small blocks; pairwise candidates capped, no assertion of globally optimal multiplier, repair greedy and may fail; no local infeasibility or general MILP claim. Actual runtime search slower than zero-only baseline on synthetic scale. No verified persistent mathematical memory or linking-column support.

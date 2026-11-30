@@ -6,3 +6,4 @@
 - AAI-R02-004: [اعتماد المعادلات وحفظ RHS](mathematical-proofs/equality-span.md) — المجال والهدف، تناقض، upper rank.
 - AAI-R02-005: [Bareiss مع التتبع والقسمة الصحيحة](mathematical-proofs/bareiss.md)، قبول الشهادة عبر R02-004.
 - AAI-R04-001: [تفكيك مع قيود رابطة وحد لاغرانجي مثبت](mathematical-proofs/block-angular.md).
+- AAI-R04-002: [تحسين مضاعفات Lagrangian وإصلاح الحل](mathematical-proofs/lagrangian-search.md).

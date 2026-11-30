@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /root/wowdi-uadie-advanced-research/product/research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/LagrangianSearchVerifier.csproj (in 139 ms).
+  LagrangianSearchVerifier -> /root/wowdi-uadie-advanced-research/product/research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/bin/Release/net10.0/LagrangianSearchVerifier.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.21

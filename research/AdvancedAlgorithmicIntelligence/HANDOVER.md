@@ -62,3 +62,12 @@ dotnet build research/AdvancedAlgorithmicIntelligence/block-angular-verifier/Blo
 dotnet research/AdvancedAlgorithmicIntelligence/block-angular/bin/Release/net10.0/BlockAngular.dll --export-scale /tmp/aai-block-30000 30000
 dotnet research/AdvancedAlgorithmicIntelligence/block-angular-verifier/bin/Release/net10.0/BlockAngularVerifier.dll /tmp/aai-block-30000/model.json /tmp/aai-block-30000/proof.json "$(cat /tmp/aai-block-30000/source.sha256)"
 Next: real Netlib/MIPLIB replay, link-column profile + partition heuristics, multiplier update/repair and verified reuse, external GCG/FLINT/PaPILO A/B. Disk 12GB free. No merge.
+
+## AAI-R04-002
+استئناف من 8e6cffc85e5b608a25e5338622094a800e4bcc74، main remote 732be64efafea795b5ca873d5cca524db6eef6b8، frozen baseline unchanged. Single-master exact option catalog, breakpoint candidate search and greedy repair, independent prior BlockBound + ExactLinear proof; 3×1000 exact oracle checks, 705 improved, 339 proven optimal, 1000 feasible per run vs 242 prior; 16 targeted, 7 wire negatives; 60k vars/30k blocks, nonzero multiplier -5, 15000 switches, exact -74993, independent 2.85s/173220KiB under 768M/1CPU. Synthetic only. Evidence lagrangian-search, large payload local regenerable. No merge.
+dotnet build research/AdvancedAlgorithmicIntelligence/lagrangian-search/LagrangianSearch.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search/bin/Release/net10.0/LagrangianSearch.dll
+dotnet build research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/LagrangianSearchVerifier.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search/bin/Release/net10.0/LagrangianSearch.dll --export-scale /tmp/aai-search-30000 30000
+dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/bin/Release/net10.0/LagrangianSearchVerifier.dll /tmp/aai-search-30000/model.json /tmp/aai-search-30000/proof.json "$(cat /tmp/aai-search-30000/source.sha256)"
+Next: multiple-master bounded search and repair, linked columns, verified mathematical memory, actual Netlib/MIPLIB and external A/B. Disk 11GB free/97% used; no deletion.
