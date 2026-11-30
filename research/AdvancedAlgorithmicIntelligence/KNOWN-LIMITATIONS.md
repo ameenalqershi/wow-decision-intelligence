@@ -16,3 +16,5 @@ AAI-R02-003 rank interval not exact for all matrices؛ modular prime may lose ra
 AAI-R02-004 handles equality rows only، producer rational Gaussian not fraction-free Bareiss، bounded fill can leave unproven dependencies. Composite rank only equality-only consistent-RHS proof profile؛ independent process shares Q and wire, caller hash trust remains. No real solver speedup proven.
 
 AAI-R02-005 fraction-free producer limited to connected equality support blocks ≤128 rows/cols; not general sparse decomposition, no large connected fill-in qualification, no automatic fallback integration. Bit measures for Bareiss only; whole RSS includes rational. Paired synthetic timings not external competition.
+
+AAI-R04-001 greedy row-border only, no shared linking columns or automatic multiplier search; finite integer enumeration restricted by work and assignment budgets. BoundOnly does not prove infeasibility. Large structured fixture has trivial zero-multiplier optimality. Real corpus and external comparisons pending.

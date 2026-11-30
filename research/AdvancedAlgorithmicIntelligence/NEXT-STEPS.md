@@ -13,3 +13,5 @@ AAI-R02-003 modular minor + structural upper implemented. Next exact algebraic u
 AAI-R02-004 equality dependency + RHS + rank composite + independent process done for scope. Remaining bounded sparse Bareiss and fill stress, actual corpus, production UDIR authority and benchmarks.
 
 AAI-R02-005 bounded Bareiss implemented, paired internal synthetic A/B. Next structure decomposition with linking rows (not merely equality DSU), real corpus, external A/B, fallback route with certified checks. Preserve qualified prior paths.
+
+AAI-R04-001 row-border prototype implemented with finite integer exact bound. Remaining real corpus, linked-column support, adaptive partitioning and multiplier search/repair, verified mathematical memory, production authority and qualification.

@@ -1,0 +1,23 @@
+	Command being timed: "timeout 30 taskset -c 0 dotnet research/AdvancedAlgorithmicIntelligence/block-angular-verifier/bin/Release/net10.0/BlockAngularVerifier.dll /root/wowdi-uadie-advanced-research/baseline/block-angular/scale-wire/model.json /root/wowdi-uadie-advanced-research/baseline/block-angular/scale-wire/proof.json c25279a893880f4a3d666d6ee9475259119888cd06aa11fe5328f52178153057"
+	User time (seconds): 1.93
+	System time (seconds): 0.23
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 205040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 47630
+	Voluntary context switches: 91
+	Involuntary context switches: 131
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

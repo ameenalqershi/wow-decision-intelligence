@@ -1,0 +1,11 @@
+# AAI-R04-001 — measured prototype results
+.NET 10.0.115 Linux shared host, seed 20261206. 600 synthetic two-block 6-binary models with local choose-one rows, shared capacity row, signed costs and objective offsets, min/max. Each exhaustive original oracle scans 64 assignments; five multipliers per model => 3000 bound comparisons, 718 ProvenOptimal (objective matches exact oracle), 1344 BoundOnly, 938 CertifiedGap, all valid. 25 targeted checks per final run. 3 final runs (run2–4) PASS. Same fixed seed; not 1800 distinct random models. run1 before final 4 tests.
+|blocks|rows|variables|nnz|median discovery ms|median structure verify ms|median exact bound and primal ms|enumerated assignments|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|100|101|300|400|0.34|0.07|0.82|800|
+|1000|1001|3000|4000|11.17|4.80|54.17|8000|
+|10000|10001|30000|40000|57.99|3.39|149.40|80000|
+|30000|30001|90000|120000|59.47|17.28|209.33|240000|
+All scale fixtures have 3 binary variables per block, choose-one equality, 1 global master equality; cheapest independent choices satisfy master at zero multiplier, objective=blocks+7, proven exact for this constructed family. No general NP-hard scalability or CLST/MIPLIB claim. Whole-process RSS 114968–118184 KiB.
+Separate process accepts small optimal fixture and changed-master BoundOnly with y=0, then ProvenOptimal with y=-2; rejects six invalid cases. Large separate verification from full source bytes + partition and multiplier certificate, 30000 blocks, 90000 variables, 120000 nnz, objective=bound=30007, producerInvoked=false, elapsed 2.18 s, RSS 205040 KiB, MemoryMax=768M CPUQuota=100% CPU affinity and timeout30s. Model 11723167 bytes, proof 795745 bytes. Large payload stays in isolated baseline directory; Git evidence has hashes, sizes and raw receipts, regenerable by --export-scale.
+Failed attempt 1: two-term master in oracle fixture classified as local by heuristic; nonzero local multiplier properly declined, test expectation erroneous. Corrected fixture to four-term master and assertion. Failed large export: duplicate fixture write overwrote partition with small 4-block proof; verifier rejected. Removed duplicate write, reran full verification successfully. Preserve negative logs/resources; no hiding failed runs.

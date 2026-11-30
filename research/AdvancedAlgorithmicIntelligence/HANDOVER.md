@@ -52,3 +52,13 @@ dotnet build research/AdvancedAlgorithmicIntelligence/bareiss/Bareiss.csproj -c 
 dotnet research/AdvancedAlgorithmicIntelligence/bareiss/bin/Release/net10.0/Bareiss.dll
 dotnet research/AdvancedAlgorithmicIntelligence/bareiss/bin/Release/net10.0/Bareiss.dll --reverse
 Next: GCG border/linked decomposition, real Netlib/MIPLIB corpus acquisition and exact admission/replay; inspect existing public logs (no .mps files in research/IndustrialGeneralMath/public), fallback dispatcher, independent review. No merge or promotion.
+
+## AAI-R04-001
+استئناف من 4a9a379430566076a86948aa22be9e21d9146109، main remote 7628482a07400647f0e2d35f9fcc1844aa36821a، frozen baseline unchanged. Bounded DSU row-border structure with independent validation, exact finite integer Lagrangian bound, original feasibility. 3×3000 oracle checks, 25 targeted/run, 6 wire negatives. Large separate full replay 90k binary vars/30k blocks/120k nnz, 30007 exact, 2.18s/205040KiB RSS, hard 768M/1CPU; synthetic. Evidence block-angular, large payload regenerable and local. Two failed attempts documented in benchmark. No integration.
+dotnet build research/AdvancedAlgorithmicIntelligence/block-angular/BlockAngular.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/block-angular/bin/Release/net10.0/BlockAngular.dll
+dotnet build research/AdvancedAlgorithmicIntelligence/block-angular-verifier/BlockAngularVerifier.csproj -c Release
+# new temporary directory; reproduce fixture:
+dotnet research/AdvancedAlgorithmicIntelligence/block-angular/bin/Release/net10.0/BlockAngular.dll --export-scale /tmp/aai-block-30000 30000
+dotnet research/AdvancedAlgorithmicIntelligence/block-angular-verifier/bin/Release/net10.0/BlockAngularVerifier.dll /tmp/aai-block-30000/model.json /tmp/aai-block-30000/proof.json "$(cat /tmp/aai-block-30000/source.sha256)"
+Next: real Netlib/MIPLIB replay, link-column profile + partition heuristics, multiplier update/repair and verified reuse, external GCG/FLINT/PaPILO A/B. Disk 12GB free. No merge.

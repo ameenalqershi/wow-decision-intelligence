@@ -1,3 +1,6 @@
 # GCG — دراسة أولية من المصدر
 c0e230a34ab836f9c344c60269fbd65fe4713f5b؛ Apache-2.0.
 src/gcg/dec_connectedbase.cpp: finishPartialdecConnectedbase يختار constraint adjacency عند عدم وجود linking variables وإلا completeByConnected. src/gcg/class_partialdecomp.cpp: completeByConnected (2327)، completeByConnectedConssAdjacency (2437)، assignBorderFromConstoblock (566). الفكرة فصل الصفوف والأعمدة المفتوحة مع الاحتفاظ بمتغيرات/صفوف الربط في توصيف التفكيك. لا يكفي اكتشاف graph لتأكيد استقلالية الأمثلية. BFS على graph جاهز O(V+E)، تكلفة إنشاء adjacency قد تتضخم مع كثافة الأعمدة. UADIE لديه ExactComponents وStudyComponents لكن تفكيك رابط عام مفتوح #246/#247. الأولوية: incidence/hypergraph ثم verifier يشمل كل صف وعمود؛ لا نعيد تنفيذ connected components البسيط. يلزم تتبع pricing/master وtests وورقة علمية لاحقاً.
+
+## R04 follow-up
+AAI-R04-001 implements separate C# bounded degree-ordered DSU row-border detector, no GCG code copied. It is not GCG's graph/hypergraph partitioning or column generation. Row border must remain explicit; local minima with arbitrary master multipliers give weak-duality bound, original feasibility check mandatory. Study still incomplete: pricing, master solving, linking-variable and hypergraph detectors require full review and direct comparison.

@@ -8,3 +8,5 @@ AAI-R02-003: [Sparse Modular Rank Certificates](algorithms/AAI-R02-003.md) — m
 AAI-R02-004: [Sparse Equality Span](algorithms/AAI-R02-004.md) — nonproportional linear dependencies, RHS proof, infeasibility and composite rank. [برهان](mathematical-proofs/equality-span.md).
 
 AAI-R02-005: [Sparse bounded Bareiss](algorithms/AAI-R02-005.md) — fraction-free exact elimination, LCM, provenance, DSU, fail-closed budgets. [البرهان](mathematical-proofs/bareiss.md).
+
+AAI-R04-001: [Certified row-bordered block angular](algorithms/AAI-R04-001.md) + finite integer Lagrangian evaluation. [برهان](mathematical-proofs/block-angular.md).

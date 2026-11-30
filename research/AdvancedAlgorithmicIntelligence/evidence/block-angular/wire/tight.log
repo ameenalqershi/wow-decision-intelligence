@@ -1,0 +1,1 @@
+{"status":"ProvenOptimal","modelSha256":"498a8f2931efc3a2cd96eaeba986f4b3589a14dd4696ab070dc5394b1382f883","structure":{"Blocks":4,"LocalRows":4,"LinkingRows":1,"LocalNonzeros":12,"LinkingNonzeros":4,"LargestBlock":3},"bound":"15","objective":"15","assignments":32,"producerInvoked":false}

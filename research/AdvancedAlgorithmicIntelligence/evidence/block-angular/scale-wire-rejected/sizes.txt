@@ -1,0 +1,3 @@
+11723167 /root/wowdi-uadie-advanced-research/baseline/block-angular/scale-wire/model.json
+     229 /root/wowdi-uadie-advanced-research/baseline/block-angular/scale-wire/proof.json
+11723396 total

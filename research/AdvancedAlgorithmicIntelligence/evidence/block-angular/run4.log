@@ -1,0 +1,5 @@
+models=600; bound_oracle_checks=3000; proven_optimal=718; bound_only=1344; targeted_checks=25; PASS
+blocks=100; rows=101; vars=300; nnz=400; linking=1; discovery_ms=0.34; verify_ms=0.07; bound_ms=0.77; assignments=800; objective=107
+blocks=1000; rows=1001; vars=3000; nnz=4000; linking=1; discovery_ms=10.41; verify_ms=4.43; bound_ms=54.17; assignments=8000; objective=1007
+blocks=10000; rows=10001; vars=30000; nnz=40000; linking=1; discovery_ms=54.24; verify_ms=3.08; bound_ms=125.21; assignments=80000; objective=10007
+blocks=30000; rows=30001; vars=90000; nnz=120000; linking=1; discovery_ms=53.52; verify_ms=16.27; bound_ms=195.77; assignments=240000; objective=30007
