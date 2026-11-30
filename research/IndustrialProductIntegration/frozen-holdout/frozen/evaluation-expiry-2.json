@@ -1,0 +1,128 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "holdout",
+  "modelId": "evaluation-expiry-2",
+  "revisionId": "r1",
+  "currency": "USD",
+  "traceLots": true,
+  "orders": [
+    {
+      "id": "O0",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "eligibleLots": [
+        "L2"
+      ],
+      "fefoPriority": "1"
+    },
+    {
+      "id": "O1",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4",
+      "eligibleLots": [
+        "L2"
+      ],
+      "fefoPriority": "2"
+    },
+    {
+      "id": "O2",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4",
+      "eligibleLots": [
+        "L0",
+        "L2"
+      ],
+      "fefoPriority": "3"
+    }
+  ],
+  "lots": [
+    {
+      "id": "L0",
+      "item": "part",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-07",
+      "qualityStatus": "released"
+    },
+    {
+      "id": "L1",
+      "item": "part",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-05",
+      "qualityStatus": "released"
+    },
+    {
+      "id": "L2",
+      "item": "part",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-06",
+      "qualityStatus": "released"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "L0"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "buy1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "L1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "buy2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "17",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "L2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+Generate.cs: OK
+run.sh: OK
+PROTOCOL.md: OK
+build.sha256: OK
+frozen/calibration-coupled-0.mps: OK
+frozen/calibration-infeasible-0.mps: OK
+frozen/calibration-unbounded-0.mps: OK
+frozen/evaluation-coupled-0.mps: OK
+frozen/evaluation-coupled-1.mps: OK
+frozen/evaluation-infeasible-0.mps: OK
+frozen/evaluation-infeasible-1.mps: OK
+frozen/evaluation-unbounded-0.mps: OK
+frozen/evaluation-unbounded-1.mps: OK
+frozen/manifest.json: OK

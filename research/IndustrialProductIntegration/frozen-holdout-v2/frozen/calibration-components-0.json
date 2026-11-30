@@ -1,0 +1,5603 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "calibration-components-0",
+  "revisionId": "r1",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "o0",
+      "item": "p0",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o1",
+      "item": "p1",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o2",
+      "item": "p2",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o3",
+      "item": "p3",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o4",
+      "item": "p4",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o5",
+      "item": "p5",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o6",
+      "item": "p6",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o7",
+      "item": "p7",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o8",
+      "item": "p8",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o9",
+      "item": "p9",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o10",
+      "item": "p10",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o11",
+      "item": "p11",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o12",
+      "item": "p12",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o13",
+      "item": "p13",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o14",
+      "item": "p14",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o15",
+      "item": "p15",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o16",
+      "item": "p16",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o17",
+      "item": "p17",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o18",
+      "item": "p18",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o19",
+      "item": "p19",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o20",
+      "item": "p20",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o21",
+      "item": "p21",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o22",
+      "item": "p22",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o23",
+      "item": "p23",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o24",
+      "item": "p24",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o25",
+      "item": "p25",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o26",
+      "item": "p26",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o27",
+      "item": "p27",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o28",
+      "item": "p28",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o29",
+      "item": "p29",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o30",
+      "item": "p30",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o31",
+      "item": "p31",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o32",
+      "item": "p32",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o33",
+      "item": "p33",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o34",
+      "item": "p34",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o35",
+      "item": "p35",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o36",
+      "item": "p36",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o37",
+      "item": "p37",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o38",
+      "item": "p38",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o39",
+      "item": "p39",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o40",
+      "item": "p40",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o41",
+      "item": "p41",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o42",
+      "item": "p42",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o43",
+      "item": "p43",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o44",
+      "item": "p44",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o45",
+      "item": "p45",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o46",
+      "item": "p46",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o47",
+      "item": "p47",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o48",
+      "item": "p48",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o49",
+      "item": "p49",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o50",
+      "item": "p50",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o51",
+      "item": "p51",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o52",
+      "item": "p52",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o53",
+      "item": "p53",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o54",
+      "item": "p54",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o55",
+      "item": "p55",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o56",
+      "item": "p56",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o57",
+      "item": "p57",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o58",
+      "item": "p58",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o59",
+      "item": "p59",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o60",
+      "item": "p60",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o61",
+      "item": "p61",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o62",
+      "item": "p62",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o63",
+      "item": "p63",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o64",
+      "item": "p64",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o65",
+      "item": "p65",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o66",
+      "item": "p66",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o67",
+      "item": "p67",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o68",
+      "item": "p68",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o69",
+      "item": "p69",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o70",
+      "item": "p70",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o71",
+      "item": "p71",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o72",
+      "item": "p72",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o73",
+      "item": "p73",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o74",
+      "item": "p74",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o75",
+      "item": "p75",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o76",
+      "item": "p76",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o77",
+      "item": "p77",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o78",
+      "item": "p78",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o79",
+      "item": "p79",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o80",
+      "item": "p80",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o81",
+      "item": "p81",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o82",
+      "item": "p82",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o83",
+      "item": "p83",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o84",
+      "item": "p84",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o85",
+      "item": "p85",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o86",
+      "item": "p86",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o87",
+      "item": "p87",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o88",
+      "item": "p88",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o89",
+      "item": "p89",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o90",
+      "item": "p90",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o91",
+      "item": "p91",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o92",
+      "item": "p92",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o93",
+      "item": "p93",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o94",
+      "item": "p94",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o95",
+      "item": "p95",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o96",
+      "item": "p96",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o97",
+      "item": "p97",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o98",
+      "item": "p98",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o99",
+      "item": "p99",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o100",
+      "item": "p100",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o101",
+      "item": "p101",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o102",
+      "item": "p102",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o103",
+      "item": "p103",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o104",
+      "item": "p104",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o105",
+      "item": "p105",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    },
+    {
+      "id": "o106",
+      "item": "p106",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o107",
+      "item": "p107",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o108",
+      "item": "p108",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o109",
+      "item": "p109",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o110",
+      "item": "p110",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o111",
+      "item": "p111",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o112",
+      "item": "p112",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o113",
+      "item": "p113",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "1"
+    },
+    {
+      "id": "o114",
+      "item": "p114",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o115",
+      "item": "p115",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o116",
+      "item": "p116",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o117",
+      "item": "p117",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o118",
+      "item": "p118",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o119",
+      "item": "p119",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o120",
+      "item": "p120",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o121",
+      "item": "p121",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o122",
+      "item": "p122",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o123",
+      "item": "p123",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "4"
+    },
+    {
+      "id": "o124",
+      "item": "p124",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o125",
+      "item": "p125",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2"
+    },
+    {
+      "id": "o126",
+      "item": "p126",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    },
+    {
+      "id": "o127",
+      "item": "p127",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "7"
+    },
+    {
+      "id": "o128",
+      "item": "p128",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "o129",
+      "item": "p129",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each0",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p0",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each1",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p1",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each2",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p2",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each3",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p3",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each4",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p4",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each5",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p5",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each6",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p6",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each7",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p7",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each8",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p8",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each9",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p9",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each10",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p10",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each11",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p11",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack12",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p12",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each12",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p12",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack13",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p13",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each13",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p13",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack14",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p14",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each14",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p14",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack15",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p15",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each15",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p15",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack16",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p16",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each16",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p16",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack17",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p17",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each17",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p17",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack18",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p18",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each18",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p18",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack19",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p19",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each19",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p19",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack20",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p20",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each20",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p20",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack21",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p21",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each21",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p21",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack22",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p22",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each22",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p22",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack23",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p23",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each23",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p23",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack24",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p24",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "each24",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p24",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack25",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p25",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each25",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p25",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack26",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p26",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each26",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p26",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack27",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p27",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each27",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p27",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack28",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p28",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each28",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p28",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack29",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p29",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each29",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p29",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack30",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p30",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each30",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p30",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack31",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p31",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each31",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p31",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack32",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p32",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each32",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p32",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack33",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p33",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each33",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p33",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack34",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p34",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each34",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p34",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack35",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p35",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each35",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p35",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack36",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p36",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each36",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p36",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack37",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p37",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each37",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p37",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack38",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p38",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each38",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p38",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack39",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p39",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each39",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p39",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack40",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p40",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each40",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p40",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack41",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p41",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each41",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p41",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack42",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p42",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each42",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p42",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack43",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p43",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each43",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p43",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack44",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p44",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each44",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p44",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack45",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p45",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each45",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p45",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack46",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p46",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each46",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p46",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack47",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p47",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each47",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p47",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack48",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p48",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each48",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p48",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack49",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p49",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each49",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p49",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack50",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p50",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each50",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p50",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack51",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p51",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each51",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p51",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack52",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p52",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each52",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p52",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack53",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p53",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each53",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p53",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack54",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p54",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each54",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p54",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack55",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p55",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each55",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p55",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack56",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p56",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each56",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p56",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack57",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p57",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each57",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p57",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack58",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p58",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each58",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p58",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack59",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p59",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each59",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p59",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack60",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p60",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each60",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p60",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack61",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p61",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each61",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p61",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack62",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p62",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each62",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p62",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack63",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p63",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each63",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p63",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack64",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p64",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each64",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p64",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack65",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p65",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each65",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p65",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack66",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p66",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each66",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p66",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack67",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p67",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each67",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p67",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack68",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p68",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each68",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p68",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack69",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p69",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "each69",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p69",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack70",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p70",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each70",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p70",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack71",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p71",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "each71",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p71",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack72",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p72",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each72",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p72",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack73",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p73",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each73",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p73",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack74",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p74",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each74",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p74",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack75",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p75",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each75",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p75",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack76",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p76",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each76",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p76",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack77",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p77",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each77",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p77",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack78",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p78",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each78",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p78",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack79",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p79",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each79",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p79",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack80",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p80",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each80",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p80",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack81",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p81",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each81",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p81",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack82",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p82",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each82",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p82",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack83",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p83",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each83",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p83",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack84",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p84",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each84",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p84",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack85",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p85",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each85",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p85",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack86",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p86",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each86",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p86",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack87",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p87",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each87",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p87",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack88",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p88",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each88",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p88",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack89",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p89",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each89",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p89",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack90",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p90",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each90",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p90",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack91",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p91",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each91",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p91",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack92",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p92",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each92",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p92",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack93",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p93",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "14"
+        }
+      },
+      {
+        "id": "each93",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p93",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack94",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p94",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each94",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p94",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack95",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p95",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each95",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p95",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack96",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p96",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each96",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p96",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack97",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p97",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each97",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p97",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack98",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p98",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "each98",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p98",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack99",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p99",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each99",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p99",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack100",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p100",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each100",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p100",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack101",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p101",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each101",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p101",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack102",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p102",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each102",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p102",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack103",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p103",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each103",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p103",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack104",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p104",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each104",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p104",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack105",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p105",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each105",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "6",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p105",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack106",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p106",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each106",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p106",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack107",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p107",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each107",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p107",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack108",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p108",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each108",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p108",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack109",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p109",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each109",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p109",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack110",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p110",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each110",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p110",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack111",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p111",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each111",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p111",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack112",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p112",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "each112",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p112",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack113",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p113",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each113",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "1",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p113",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack114",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p114",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each114",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p114",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack115",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p115",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "each115",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p115",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack116",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p116",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each116",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p116",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "4"
+        }
+      },
+      {
+        "id": "pack117",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p117",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each117",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p117",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "pack118",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p118",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "each118",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p118",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack119",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p119",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each119",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p119",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "pack120",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p120",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "10"
+        }
+      },
+      {
+        "id": "each120",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p120",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack121",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p121",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each121",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p121",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "pack122",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p122",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "7"
+        }
+      },
+      {
+        "id": "each122",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p122",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack123",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p123",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "11"
+        }
+      },
+      {
+        "id": "each123",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p123",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack124",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p124",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "each124",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p124",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "pack125",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p125",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "9"
+        }
+      },
+      {
+        "id": "each125",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p125",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "8"
+        }
+      },
+      {
+        "id": "pack126",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p126",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "13"
+        }
+      },
+      {
+        "id": "each126",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p126",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "pack127",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p127",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      },
+      {
+        "id": "each127",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "7",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p127",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      },
+      {
+        "id": "pack128",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p128",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        }
+      },
+      {
+        "id": "each128",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p128",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "5"
+        }
+      },
+      {
+        "id": "pack129",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p129",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "12"
+        }
+      },
+      {
+        "id": "each129",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p129",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "6"
+        }
+      }
+    ]
+  }
+}

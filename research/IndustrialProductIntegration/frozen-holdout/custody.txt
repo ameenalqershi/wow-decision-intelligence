@@ -1,0 +1,1 @@
+No solver or oracle has been run on these cases. Generator was executed by the same engineering session; this is a preregistered, unblinded holdout, not third-party blind custody.

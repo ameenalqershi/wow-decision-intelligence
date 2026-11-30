@@ -1,0 +1,6 @@
+{"id":"evaluation-coupled-0","family":"coupled","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"79","bound":"79","pass":false}
+{"id":"evaluation-coupled-1","family":"coupled","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"117/2","bound":"117/2","pass":false}
+{"id":"evaluation-infeasible-0","family":"infeasible","expected":"ProvenInfeasible","status":"ProvenInfeasible","objective":"-","bound":"-","pass":false}
+{"id":"evaluation-infeasible-1","family":"infeasible","expected":"ProvenInfeasible","status":"ProvenInfeasible","objective":"-","bound":"-","pass":false}
+{"id":"evaluation-unbounded-0","family":"unbounded","expected":"ProvenUnbounded","status":"ProvenUnbounded","objective":"-","bound":"-","pass":false}
+{"id":"evaluation-unbounded-1","family":"unbounded","expected":"ProvenUnbounded","status":"ProvenUnbounded","objective":"-","bound":"-","pass":false}

@@ -1,0 +1,4 @@
+# Campaign 3 original results (retained without alteration)
+Freeze: dae3901bc5b06ae2e6bbd32d615d49c7f33784e8.
+The preregistered harness reported 0/3 calibration and 0/6 evaluation; all nine failed the exact case-sensitive digest text comparison. No acceptance threshold is retrospectively modified. Every process returned 0 and every independent verifier verdict matched its expected status. All three coupled LP objectives and bounds matched the analytic oracle: 153/2, 79, 117/2. Three supplied contradiction witnesses and three supplied recession rays were accepted as expected. These latter cases qualify verifier checking, not solver discovery.
+Root cause: StrictMps emits uppercase hexadecimal SHA-256, whereas sha256sum emits lowercase. The underlying digest bytes match. Raw failures and logs are retained under results. A separately frozen campaign with new seeds will test a case-normalized digest comparison. No claim of campaign-3 gate pass.

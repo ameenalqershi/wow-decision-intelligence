@@ -1,0 +1,24 @@
+{
+  "schema": "wowdi.industrial-evidence/1",
+  "sourceSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "tenantId": "demo",
+  "modelId": "evaluation-memory-1",
+  "revisionId": "r2",
+  "goal": "min-cost",
+  "witness": "linked-capacity-plan",
+  "decisions": {
+    "activity|fast0": "1",
+    "activity|fast1": "1",
+    "activity|slow2": "1",
+    "activity|slow3": "1",
+    "activity|slow4": "1",
+    "activity|fast5": "1",
+    "activity|slow6": "1",
+    "activity|fast7": "1",
+    "activity|slow8": "1",
+    "activity|fast9": "1",
+    "activity|fast10": "1",
+    "activity|slow11": "1"
+  },
+  "multipliers": {}
+}

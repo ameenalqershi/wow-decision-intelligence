@@ -1,0 +1,12 @@
+{"case":"evaluation-lp-0","status":"ProvenOptimal","objective":"57/2","bound":"57/2","expectedStatus":"ProvenOptimal","expectedObjective":"57/2","pass":true,"family":"lp"}
+{"case":"evaluation-lp-1","status":"ProvenOptimal","objective":"85/2","bound":"85/2","expectedStatus":"ProvenOptimal","expectedObjective":"85/2","pass":true,"family":"lp"}
+{"case":"evaluation-mixed-0","status":"ProvenOptimal","objective":"57","bound":"57","expectedStatus":"ProvenOptimal","expectedObjective":"57","pass":true,"family":"mixed"}
+{"case":"evaluation-mixed-1","status":"ProvenOptimal","objective":"27","bound":"27","expectedStatus":"ProvenOptimal","expectedObjective":"27","pass":true,"family":"mixed"}
+{"case":"evaluation-components-0","status":"ProvenOptimal","objective":"1563","bound":"1563","expectedStatus":"ProvenOptimal","expectedObjective":"1563","pass":true,"family":"components"}
+{"case":"evaluation-components-1","status":"ProvenOptimal","objective":"1676","bound":"1676","expectedStatus":"ProvenOptimal","expectedObjective":"1676","pass":true,"family":"components"}
+{"case":"evaluation-schedule-0","status":"ProvenOptimal","objective":"[4,63]","bound":"[4,63]","expectedStatus":"ProvenOptimal","expectedObjective":"[4,63]","pass":true,"family":"schedule"}
+{"case":"evaluation-schedule-1","status":"ProvenOptimal","objective":"[3,59]","bound":"[3,59]","expectedStatus":"ProvenOptimal","expectedObjective":"[3,59]","pass":true,"family":"schedule"}
+{"case":"evaluation-policy-0","status":"ProvenOptimal","objective":"39/5","bound":"39/5","expectedStatus":"ProvenOptimal","expectedObjective":"39/5","pass":true,"family":"policy"}
+{"case":"evaluation-policy-1","status":"ProvenOptimal","objective":"161/5","bound":"161/5","expectedStatus":"ProvenOptimal","expectedObjective":"161/5","pass":true,"family":"policy"}
+{"case":"evaluation-memory-0","status":"ProvenOptimal","objective":"102","bound":"102","expectedStatus":"ProvenOptimal","expectedObjective":"102","pass":true,"family":"memory"}
+{"case":"evaluation-memory-1","status":"ProvenOptimal","objective":"94","bound":"94","expectedStatus":"ProvenOptimal","expectedObjective":"94","pass":true,"family":"memory"}

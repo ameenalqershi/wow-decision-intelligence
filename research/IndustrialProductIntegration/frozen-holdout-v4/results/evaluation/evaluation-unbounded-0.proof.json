@@ -1,0 +1,13 @@
+{
+  "kind": "unbounded",
+  "primal": {
+    "X": "0",
+    "Y": "0"
+  },
+  "ray": {
+    "X": "4",
+    "Y": "1"
+  },
+  "source": "715F6ABE4065A36E7EA2A93DC61F0674B690CB075E04F91D2E0EBB99BC08E35C",
+  "semantic": "720635CDCB3031B874016570076649182B0ECAA03DD68CB70FFC563B99CD836A"
+}

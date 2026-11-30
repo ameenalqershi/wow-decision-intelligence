@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"fee23e433810297c33f818b93780bf4cbfa2c09842f1ce2eb15dd3ebf5b5115e","tenantId":"holdout","modelId":"calibration-expiry-1","revisionId":"r1","goal":"min-fefo","witness":"plan","decisions":{"allocation|O2|L2":"1","allocation|O0|L2":"4","allocation|O1|L2":"4","activity|buy2":"9"},"multipliers":{"delivery|O1":"2"}}
