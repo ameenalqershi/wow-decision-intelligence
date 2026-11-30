@@ -7,9 +7,9 @@ namespace WowDi.IndustrialPlanning;
 
 public sealed record StudyRun(string Status, string Method, StudyVerdict? Result, StudyEvidence? Evidence, string[] Missing);
 
-public static class StudySolver
+public static partial class StudySolver
 {
-    public static StudyRun Solve(IndustrialStudy study, string goal = "min-cost", int seconds = 30, CancellationToken token = default)
+    public static StudyRun Solve(IndustrialStudy study, string goal = "min-cost", int seconds = 30, CancellationToken token = default, bool enableBranchProof = true)
     {
         token.ThrowIfCancellationRequested();
         Admission.Require(goal is "min-cost" or "feasibility" && seconds is >= 1 and <= 3600, "Invalid goal or native solve time limit.");
@@ -34,6 +34,8 @@ public static class StudySolver
             var result = StudyVerifier.Verify(study,evidence,token);
             return new(result.Status,method,result,evidence,[]);
         }
+        StudyRun Upgrade(StudyRun run) => enableBranchProof&&minimize&&run.Status=="CertifiedGap"&&IndustrialBranchVerifier.Admit(study.Data)&&Remaining()>.05
+            ?TryBranchProof(study,m,run,Remaining(),token)??run:run;
         using var lp = Open(m,false,Remaining(),token);
         if (lp.GetModelStatus() == HighsModelStatus.kInfeasible)
         {
@@ -62,18 +64,19 @@ public static class StudySolver
         if (!m.Variables.Any(v => v.Integer) || Remaining() <= 0) return incumbent ?? Unknown();
         using var mip = Open(m,true,Remaining(),token);
         var proposal = mip.getSolution().colvalue;
-        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? Unknown();
+        if (proposal is null || proposal.Length != m.Variables.Length || proposal.Any(v => !double.IsFinite(v))) return incumbent ?? (enableBranchProof&&minimize&&mip.GetModelStatus()==HighsModelStatus.kInfeasible&&IndustrialBranchVerifier.Admit(study.Data)?TryBranchProof(study,m,null,Remaining(),token):null) ?? Unknown();
+        if(mip.GetModelStatus()==HighsModelStatus.kInfeasible&&incumbent is null&&enableBranchProof&&minimize&&IndustrialBranchVerifier.Admit(study.Data))return TryBranchProof(study,m,null,Remaining(),token)??Unknown();
         var candidate = proposal.Select(Approximate).ToArray();
         for (int j = 0; j < candidate.Length; j++)
             if (m.Variables[j].Integer) candidate[j] = Q.FromDouble(Math.Round(proposal[j]));
-        if (ExactLinear.Check(m,candidate,null).Status == Verdict.VerifiedFeasible) return Best(Checked(candidate,dual,"sparse-mip"),incumbent);
+        if (ExactLinear.Check(m,candidate,null).Status == Verdict.VerifiedFeasible) return Upgrade(Best(Checked(candidate,dual,"sparse-mip"),incumbent));
         if (Remaining() <= 0) return incumbent ?? Unknown();
         for (int j = 0; j < candidate.Length; j++)
             if (m.Variables[j].Integer && (candidate[j] < m.Variables[j].Lower!.Value || candidate[j] > m.Variables[j].Upper!.Value)) return incumbent ?? Unknown();
         var fixedModel = m with { Variables = m.Variables.Select((v,j) => v.Integer ? v with { Lower=candidate[j], Upper=candidate[j] } : v).ToArray() };
         using var repair = Open(fixedModel,false,Remaining(),token);
         foreach (var pair in Proposals(fixedModel,repair,token))
-            if (ExactLinear.Check(m,pair.X,null).Status == Verdict.VerifiedFeasible) return Best(Checked(pair.X,dual,"fixed-integer-repair"),incumbent);
+            if (ExactLinear.Check(m,pair.X,null).Status == Verdict.VerifiedFeasible) return Upgrade(Best(Checked(pair.X,dual,"fixed-integer-repair"),incumbent));
         return incumbent ?? Unknown();
     }
 

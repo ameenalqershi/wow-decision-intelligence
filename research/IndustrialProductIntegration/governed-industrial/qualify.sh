@@ -51,9 +51,9 @@ cat > "$out/integer.source.json" <<'JSON'
 {"schema":"wowdi.industrial-planning/1","tenantId":"demo","modelId":"integer-gap","revisionId":"r1","currency":"USD","orders":[{"id":"O","item":"part","unit":"ea","day":"2026-11-02","quantity":"3"}],"planning":{"activities":[{"id":"pack","kind":"purchase","day":"2026-11-02","maximum":"2","integer":true,"flows":[{"item":"part","unit":"ea","day":"2026-11-02","amount":"2"}],"costs":{"raw":"1"}},{"id":"each","kind":"purchase","day":"2026-11-02","maximum":"3","flows":[{"item":"part","unit":"ea","day":"2026-11-02","amount":"1"}],"costs":{"raw":"3"}}]}}
 JSON
 expected gap 0 study solve "$out/integer.source.json" --evidence "$out/gap.proof.json" "${common[@]}"
-check "$out/gap.json" status CertifiedGap saved true cleanupConfirmed true
+check "$out/gap.json" status ProvenOptimal saved true cleanupConfirmed true
 expected gap-replay 0 study verify "$out/integer.source.json" --evidence "$out/gap.proof.json" "${common[@]}"
-check "$out/gap-replay.json" status CertifiedGap saved false
+check "$out/gap-replay.json" status ProvenOptimal saved false
 # Exercise annual ERP via actual worker cap; imports remain outside the worker scope.
 generator="$p/research/IndustrialProductIntegration/industrial-source-qualification/generate-annual.mjs"
 for mode in independent coupled; do

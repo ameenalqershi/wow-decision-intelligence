@@ -3,7 +3,7 @@ using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
 public sealed record StudyEvidence(string Schema, string SourceSha256, string TenantId, string ModelId,
-    string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers);
+    string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers, IndustrialBranchNode[]? Branches=null);
 public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
     Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
     Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null);
@@ -18,6 +18,11 @@ public static class StudyVerifier
 
     public static StudyVerdict Verify(IndustrialStudy study, StudyEvidence evidence, CancellationToken token = default)
     {
+        return VerifyCore(study,evidence,token,false);
+    }
+
+    internal static StudyVerdict VerifyCore(IndustrialStudy study,StudyEvidence evidence,CancellationToken token,bool boundOnly)
+    {
         var data = study.Data;
         if(evidence.Decisions is null||evidence.Multipliers is null)throw new StudyException("Missing proof maps.");
         Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
@@ -26,6 +31,8 @@ public static class StudyVerifier
         bool minimize = evidence.Goal == "min-cost";
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
+        if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);
+        Admission.Require(evidence.Branches is null,"Unexpected branch payload.");
         if(evidence.Witness is "finite-plan" or "finite-infeasibility")return FiniteIntegerStudy.Replay(study,evidence,token);
         bool exclusion = evidence.Witness == "infeasibility";
         Admission.Require(evidence.Witness == "plan" || exclusion && evidence.Decisions.Count == 0, "Invalid witness type or payload.");
@@ -41,7 +48,7 @@ public static class StudyVerifier
         {
             seenDecisions.Add(name);
             Q x = evidence.Decisions.GetValueOrDefault(name);
-            if (!exclusion)
+            if (!exclusion&&!boundOnly)
                 Admission.Require(x >= lo && x <= hi && (!integer || x.IsInteger), "Decision violates bounds or integrality: " + name);
             return x;
         }
@@ -138,6 +145,7 @@ public static class StudyVerifier
             Admission.Require(lower > 0, "Infeasibility witness does not establish a contradiction.");
             return new("ProvenInfeasible",null,null,null,null,null,null,ContradictionMargin:lower);
         }
+        if(boundOnly)return new("BoundOnly",LowerBound:lower);
         foreach (var (row,value) in need)
             Admission.Require(net.GetValueOrDefault(row) == value, "Unbalanced order material: " + row);
         foreach (var (row,value) in net)

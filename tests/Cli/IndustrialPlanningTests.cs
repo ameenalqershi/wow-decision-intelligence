@@ -134,7 +134,7 @@ public class IndustrialPlanningTests
         var package = Buy("pack",2,1) with { Integer=true, Flows=[new("part","ea",Day,2)] };
         var unit = Buy("each",3,3);
         var study = Admit(Small(3,new([package,unit])));
-        var run = StudySolver.Solve(study);
+        var run = StudySolver.Solve(study,enableBranchProof:false);
         Assert.Equal("CertifiedGap",run.Status);
         Assert.Equal(Q.Of(4),run.Result!.Objective!.Value);
         Assert.Equal(Q.Of(3,2),run.Result.LowerBound!.Value);
