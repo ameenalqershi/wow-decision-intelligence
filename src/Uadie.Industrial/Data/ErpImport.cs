@@ -4,18 +4,18 @@ namespace WowDi.IndustrialPlanning;
 
 public sealed record CsvManifest(string Schema, string TenantId, string ModelId, string RevisionId,
     CsvTable[] Tables, string? Currency = null, UnitConversion[]? UnitConversions = null, CurrencyConversion[]? CurrencyConversions = null,
-    bool? TraceLots = null, ErpFileIdentity[]? ExpectedFiles = null);
+    bool? TraceLots = null, ErpFileIdentity[]? ExpectedFiles = null, FefoScoring? FefoScoring = null);
 
 public static class ErpImport
 {
     private static readonly Dictionary<string,ErpFields> Fields = new()
     {
-        ["orders"] = new("id item unit day quantity", "site minimumDelivery shortfallPenalty revenuePerUnit currency lot"),
+        ["orders"] = new("id item unit day quantity", "site minimumDelivery shortfallPenalty revenuePerUnit currency lot fefoPriority"),
         ["orderLots"] = new("order lot"),
         ["orderPrices"] = new("order unit rate effectiveFrom source", "currency effectiveThrough"),
         ["activities"] = new("id kind day maximum", "minimum integer costsKnown"),
         ["flows"] = new("activity item unit day amount", "site lot"),
-        ["lots"] = new("id item unit availableFrom expiresOn"),
+        ["lots"] = new("id item unit availableFrom expiresOn", "qualityStatus"),
         ["uses"] = new("activity resource unit day amount"),
         ["costs"] = new("activity category", "rate currency"),
         ["capacities"] = new("resource unit day limit"),
@@ -80,7 +80,7 @@ public static class ErpImport
                     var (unit, factor) = conversions.Unit(item, row.Text("unit"), day);
                     Q? UnitPrice(string key) => row.OptionalNumber(key) is {} n ? conversions.Money(n, Currency(), day) / factor : null;
                     orders.Add(new(row.Text("id"), item, unit, day, row.Number("quantity") * factor, Site(),
-                        row.OptionalNumber("minimumDelivery") * factor, UnitPrice("shortfallPenalty"), UnitPrice("revenuePerUnit"), row.Value("lot")));
+                        row.OptionalNumber("minimumDelivery") * factor, UnitPrice("shortfallPenalty"), UnitPrice("revenuePerUnit"), row.Value("lot"), FefoPriority:row.Mapped("fefoPriority")?row.Number("fefoPriority"):null));
                     break;
                 }
                 case "orderLots":
@@ -112,7 +112,7 @@ public static class ErpImport
                     string item = row.Text("item");
                     var day = row.Date("availableFrom");
                     var (unit, _) = conversions.Unit(item, row.Text("unit"), day);
-                    lots.Add(new(row.Text("id"), item, unit, day, row.Date("expiresOn")));
+                    lots.Add(new(row.Text("id"), item, unit, day, row.Date("expiresOn"),row.Mapped("qualityStatus")?row.Text("qualityStatus"):null));
                     break;
                 }
                 case "uses":
@@ -187,14 +187,15 @@ public static class ErpImport
             capacities.ToArray(), budgets.Select(b => new Budget(b.Id, categories.GetValueOrDefault(b.Id)?.ToArray() ?? [], b.Limit, b.From, b.Through)).ToArray(),
             metrics.Count == 0 ? null : metrics.Values.ToArray()) : null;
         var normalizedOrders = orders.Select(AttachTerms).ToArray();
-        bool extended = manifest.ExpectedFiles is not null || manifest.TraceLots.HasValue ||
+        bool extended = manifest.FefoScoring is not null || manifest.ExpectedFiles is not null || manifest.TraceLots.HasValue ||
             manifest.Tables.Any(t => t.Kind is "orderLots" or "orderPrices" or "metrics" or "metricRates" ||
-                t.Kind == "orders" && (t.Columns.ContainsKey("lot") || t.Constants?.ContainsKey("lot") == true));
+                t.Kind == "orders" && (t.Columns.ContainsKey("lot") || t.Constants?.ContainsKey("lot") == true || t.Columns.ContainsKey("fefoPriority") || t.Constants?.ContainsKey("fefoPriority") == true) ||
+                t.Kind == "lots" && (t.Columns.ContainsKey("qualityStatus") || t.Constants?.ContainsKey("qualityStatus") == true));
         var origin = source.Origin(extended ? "wowdi.industrial-erp/import-3" : "wowdi.industrial-erp/import-2",
             manifestBytes, manifest.ExpectedFiles, manifest.UnitConversions, manifest.CurrencyConversions)
             with { RateSources = lineage.Count == 0 ? null : lineage.ToArray() };
         var data = new StudyData(StudyWire.Version, manifest.TenantId, manifest.ModelId, manifest.RevisionId, normalizedOrders,
-            manifest.Currency, plan, origin, Lots: lots.Count == 0 ? null : lots.ToArray(), TraceLots: manifest.TraceLots);
+            manifest.Currency, plan, origin, Lots: lots.Count == 0 ? null : lots.ToArray(), TraceLots: manifest.TraceLots, FefoScoring:manifest.FefoScoring);
         Admission.Check(data);
         var result = StudyWire.Encode(data);
         Admission.Require(result.Length <= StudyWire.MaximumBytes, "Normalized study exceeds 128 MiB.");

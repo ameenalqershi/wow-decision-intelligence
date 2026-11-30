@@ -51,8 +51,10 @@ internal static class StudyCompiler
         {
             token.ThrowIfCancellationRequested();
             int i = Row(order.EligibleLots is null?Keys.Material(order):Keys.OrderRow(order.Id),true); rhs[i] += order.Quantity;
+            Q weight=fefo ? (order.FefoPriority??Q.One)*(data.FefoScoring?.UnitWeights[order.Unit]??Q.One) : Q.Zero;
+            if(fefo&&order.Lot is {} fixedLot)offset+=weight*order.Quantity*Q.Of(expiry![fixedLot]-order.Day.DayNumber);
             if(order.EligibleLots is {} eligible)foreach(var lot in eligible)
-                Column(Keys.Allocation(order.Id,lot),0,order.Quantity,false,fefo ? Q.Of(expiry![lot]-order.Day.DayNumber) : Q.Zero,new(){[i]=1,[Row(Keys.LotRow(order,lot),true)]=-1});
+                Column(Keys.Allocation(order.Id,lot),0,order.Quantity,false,fefo ? weight*Q.Of(expiry![lot]-order.Day.DayNumber) : Q.Zero,new(){[i]=1,[Row(Keys.LotRow(order,lot),true)]=-1});
             if(netCost)offset-=order.Quantity*order.RevenuePerUnit!.Value;
             if (order.ShortfallPenalty is not Q penalty) continue;
             var coefficients = new Dictionary<int,Q> { [i] = 1 };

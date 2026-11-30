@@ -22,7 +22,7 @@ public static partial class StudySolver
         string? metricId=goal.StartsWith("min-metric:",StringComparison.Ordinal)?goal["min-metric:".Length..]:null;
         Admission.Require((goal is "min-cost" or "min-net-cost" or "min-fefo" or "feasibility"||metricId is not null&&study.Data.Planning?.Metrics?.Any(m=>m.Id==metricId)==true) && seconds is >= 1 and <= 3600, "Invalid goal or native solve time limit.");
         bool fefo=goal=="min-fefo";
-        if(fefo) Admission.Require(study.Data.TraceLots==true && study.Data.Orders.Select(o=>o.Unit).Distinct(StringComparer.Ordinal).Count()==1 && study.Data.Orders.All(o=>o.EligibleLots is not null && (o.MinimumDelivery??o.Quantity)==o.Quantity && (o.ShortfallPenalty is null || o.MinimumDelivery==o.Quantity)),"FEFO requires explicit eligible lots, full delivery and a common quantity unit.");
+        if(fefo) Admission.Require(study.Data.TraceLots==true && (study.Data.FefoScoring is not null || study.Data.Orders.Select(o=>o.Unit).Distinct(StringComparer.Ordinal).Count()==1) && study.Data.Orders.All(o=>(o.EligibleLots is not null || o.Lot is not null) && (o.MinimumDelivery??o.Quantity)==o.Quantity && (o.ShortfallPenalty is null || o.MinimumDelivery==o.Quantity)),"FEFO requires explicit eligible or fixed lots, full delivery and common units or declared scoring.");
         bool netCost=goal=="min-net-cost";
         bool minimize = goal == "min-cost"||netCost||metricId is not null||fefo;
         var missing = minimize ? study.Readiness.MissingForCost : study.Readiness.MissingForPlanning;

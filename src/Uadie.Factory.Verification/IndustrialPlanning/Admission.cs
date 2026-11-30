@@ -36,10 +36,12 @@ internal static class Admission
         var lots=new Dictionary<string,MaterialLot>(StringComparer.Ordinal);
         var tracked=new HashSet<string>(StringComparer.Ordinal);
         Require((data.Lots?.Length??0)<=100000,"Too many lots.");
+        bool explicitQuality=(data.Lots??[]).Any(l=>l?.QualityStatus is not null);
         foreach(var lot in data.Lots??[])
         {
             if(lot is null)throw new StudyException("Null material lot.");
             Id(lot.Id,"lot");Id(lot.Item,"lot.item");Id(lot.Unit,"lot.unit");
+            Require((!explicitQuality||lot.QualityStatus is not null)&&lot.QualityStatus is null or "released" or "quarantined" or "rejected","Invalid or incomplete lot quality status.");
             Require(lot.AvailableFrom<=lot.ExpiresOn&&lots.TryAdd(lot.Id,lot),"Invalid or duplicate lot.");
             Require(units.TryAdd(lot.Item,lot.Unit)||units[lot.Item]==lot.Unit,"Conflicting lot units.");
             tracked.Add(lot.Item);
@@ -52,9 +54,10 @@ internal static class Admission
             if(o.EligibleLots is {} eligible)
             {
                 Require(data.TraceLots==true&&o.Lot is null&&eligible.Length is >0 and <=2048&&eligible.Distinct(StringComparer.Ordinal).Count()==eligible.Length,"Invalid or duplicate eligible lots.");
-                foreach(var id in eligible)Require(id is not null&&lots.TryGetValue(id,out var lot)&&lot.Item==o.Item&&lot.Unit==o.Unit&&o.Day>=lot.AvailableFrom&&o.Day<=lot.ExpiresOn,"Invalid eligible order lot or expiry.");
+                foreach(var id in eligible)Require(id is not null&&lots.TryGetValue(id,out var lot)&&lot.Item==o.Item&&lot.Unit==o.Unit&&(lot.QualityStatus is null or "released")&&o.Day>=lot.AvailableFrom&&o.Day<=lot.ExpiresOn,"Invalid eligible order lot or expiry.");
             }
-            if(o.Lot is {} orderLot)Require(data.TraceLots==true&&lots.TryGetValue(orderLot,out var l)&&l.Item==o.Item&&l.Unit==o.Unit&&o.Day>=l.AvailableFrom&&o.Day<=l.ExpiresOn,"Invalid order lot or expiry.");
+            if(o.Lot is {} orderLot)Require(data.TraceLots==true&&lots.TryGetValue(orderLot,out var l)&&l.Item==o.Item&&l.Unit==o.Unit&&(l.QualityStatus is null or "released")&&o.Day>=l.AvailableFrom&&o.Day<=l.ExpiresOn,"Invalid order lot or expiry.");
+            Require(o.FefoPriority is null || o.FefoPriority > 0,"FEFO priority must be positive.");
             Require(o.RevenuePerUnit is null || o.RevenuePerUnit >= 0,"Negative order revenue.");
             Require(o.Quantity >= 0 && (o.MinimumDelivery ?? o.Quantity) >= 0 &&
                 (o.MinimumDelivery ?? o.Quantity) <= o.Quantity && (o.ShortfallPenalty ?? 0) >= 0, "Invalid delivery terms for " + o.Id + ".");
@@ -62,6 +65,12 @@ internal static class Admission
                 "A soft delivery commitment requires an explicit shortfall penalty for " + o.Id + ".");
             var key = (o.Site,o.Item,o.Unit);
             demand[key] = demand.GetValueOrDefault(key) + o.Quantity;
+        }
+        if(data.FefoScoring is {} scoring)
+        {
+            Require(!string.IsNullOrWhiteSpace(scoring.Source)&&scoring.Source.Length<=512&&!scoring.Source.Any(char.IsControl),"Invalid FEFO scoring authority.");
+            Require(scoring.UnitWeights is not null&&scoring.UnitWeights.Count<=2048&&scoring.UnitWeights.Count>0&&scoring.UnitWeights.Values.All(w=>w>0),"Invalid FEFO scoring weights.");
+            Require(scoring.UnitWeights!.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(data.Orders.Select(o=>o.Unit)),"FEFO scoring must cover exactly the canonical order units.");
         }
         var planNeeds = new List<string>();
         var costNeeds = new List<string>();
@@ -109,7 +118,7 @@ internal static class Admission
                     if(f.Lot is {} lotId)
                     {
                         Require(lots.TryGetValue(lotId,out var lot)&&lot.Item==f.Item&&lot.Unit==f.Unit&&
-                            f.Day>=lot.AvailableFrom&&f.Day<=lot.ExpiresOn,"Unknown, mismatched or expired material lot on "+a.Id+".");
+                            (a.Kind!="production"||f.Amount>0||lot.QualityStatus is null or "released")&&f.Day>=lot.AvailableFrom&&f.Day<=lot.ExpiresOn,"Unknown, mismatched or expired material lot on "+a.Id+".");
                     }
                     else if(tracked.Contains(f.Item))
                     {

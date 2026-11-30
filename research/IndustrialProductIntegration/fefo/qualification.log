@@ -1,1 +1,1 @@
-{"status":"ProvenOptimal","objective":"40","bound":"40","unit":"unit-days","proofBytes":431,"solve":"wallSeconds=0.59 peakRssKiB=65368","verify":"wallSeconds=0.69 peakRssKiB=59844","replay":"wallSeconds=0.76 peakRssKiB=64948"}
+{"status":"ProvenOptimal","objective":"40","bound":"40","unit":"unit-days","proofBytes":431,"solve":"wallSeconds=0.62 peakRssKiB=65736","verify":"wallSeconds=0.49 peakRssKiB=60412","replay":"wallSeconds=0.52 peakRssKiB=65304"}

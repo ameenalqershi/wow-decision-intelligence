@@ -141,4 +141,87 @@ public sealed class IndustrialMultiLotTests
         var cost=StudySolver.Solve(s);Assert.NotNull(cost.Evidence);
         Assert.Throws<StudyException>(()=>StudyVerifier.Verify(s,cost.Evidence! with{Goal="min-fefo"}));
     }
+    [Theory]
+    [InlineData(1,3,40,1)]
+    [InlineData(3,1,60,4)]
+    public void FefoPriorityMatchesExhaustiveCompetingOrderOracle(int p1,int p2,int expected,int firstA)
+    {
+        var d=Model();
+        d=d with{Orders=[d.Orders[0] with{FefoPriority=p1},d.Orders[1] with{EligibleLots=["A","B"],FefoPriority=p2}],
+            Lots=[d.Lots![0],d.Lots[1] with{ExpiresOn=D.AddDays(10)}]};
+        var oracle=(from a in Enumerable.Range(0,6) from b in Enumerable.Range(0,4)
+            where a+b<=4 && 8-a-b<=5 select 10*((5-a)*p1+(3-b)*p2)).Min();
+        Assert.Equal(expected,oracle);
+        var s=Read(d);var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenOptimal",r.Status);Assert.Equal(Q.Of(oracle),r.Result!.Objective);
+        Assert.Equal("priority-unit-days",r.Result.ObjectiveUnit);
+        Assert.Equal(Q.Of(firstA),r.Evidence!.Decisions["allocation|O1|A"]);
+        Assert.Equal(r.Result.Objective,StudyVerifier.Verify(s,r.Evidence).LowerBound);
+    }
+    [Fact] public void FefoFixedLotContributionAndInfeasibilityReplay()
+    {
+        var d=Model();var p=d.Planning!;
+        d=d with{Orders=[d.Orders[0],d.Orders[1] with{EligibleLots=null,Lot="A"}],
+            Lots=[d.Lots![0] with{ExpiresOn=D.AddDays(2)},d.Lots[1] with{ExpiresOn=D.AddDays(4)}]};
+        var s=Read(d);var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenOptimal",r.Status);Assert.Equal(Q.Of(24),r.Result!.Objective);
+        Assert.Equal(r.Result.Objective,StudyVerifier.Verify(s,r.Evidence!).LowerBound);
+        s=Read(d with{Planning=p with{Activities=[p.Activities[0] with{Maximum=2},p.Activities[1]]}});
+        r=StudySolver.Solve(s,"min-fefo");Assert.Equal("ProvenInfeasible",r.Status);
+        Assert.Equal("ProvenInfeasible",StudyVerifier.Verify(s,r.Evidence!).Status);
+    }
+    [Fact] public void FefoExplicitScoringSupportsMixedCanonicalUnitsAndSourceBinding()
+    {
+        var d=Model();var p=d.Planning!;
+        d=d with{Orders=[d.Orders[0] with{EligibleLots=["B"]},d.Orders[1] with{Item="other",Unit="kg",Lot="A",EligibleLots=null}],
+            Lots=[d.Lots![0] with{Item="other",Unit="kg",ExpiresOn=D.AddDays(2)},d.Lots[1] with{ExpiresOn=D.AddDays(4)}],
+            Planning=p with{Activities=[p.Activities[0] with{Flows=[p.Activities[0].Flows[0] with{Item="other",Unit="kg"}]},p.Activities[1]]},
+            FefoScoring=new("approved synthetic scoring",new(){{"ea",3},{"kg",2}})};
+        var s=Read(d);var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenOptimal",r.Status);Assert.Equal(Q.Of(72),r.Result!.Objective);
+        Assert.Equal("score-days",r.Result.ObjectiveUnit);
+        Assert.Equal(r.Result.Objective,StudyVerifier.Verify(s,r.Evidence!).LowerBound);
+        Assert.Throws<StudyException>(()=>StudyVerifier.Verify(Read(d with{FefoScoring=new("changed",new(){{"ea",3},{"kg",2}})}),r.Evidence!));
+        Assert.Throws<StudyException>(()=>Read(d with{FefoScoring=new("source",new(){{"ea",3}})}));
+        Assert.Throws<StudyException>(()=>Read(d with{FefoScoring=new("source",new(){{"ea",3},{"kg",0}})}));
+    }
+    [Theory]
+    [InlineData("quarantined")]
+    [InlineData("rejected")]
+    public void FefoQualityExcludesBlockedLotsEvenIfExpiryIsEarlier(string status)
+    {
+        var d=Model();
+        d=d with{Lots=[d.Lots![0] with{QualityStatus=status},d.Lots[1] with{ExpiresOn=D.AddDays(10),QualityStatus="released"}]};
+        Assert.Throws<StudyException>(()=>Read(d));
+        Assert.Throws<StudyException>(()=>Read(d with{Orders=[d.Orders[0] with{EligibleLots=null,Lot="A"}]}));
+        var s=Read(d with{Orders=[d.Orders[0] with{EligibleLots=["B"]}]});var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenOptimal",r.Status);Assert.Equal(Q.Of(50),r.Result!.Objective);
+        Assert.Throws<StudyException>(()=>StudyVerifier.Verify(s,r.Evidence! with{Decisions=new(r.Evidence!.Decisions){{"allocation|O1|A",1}}}));
+    }
+    [Fact] public void FefoRejectsInvalidPriorityAndQuality()
+    {
+        var d=Model();
+        Assert.Throws<StudyException>(()=>Read(d with{Orders=[d.Orders[0] with{FefoPriority=0},d.Orders[1]]}));
+        Assert.Throws<StudyException>(()=>Read(d with{Lots=[d.Lots![0] with{QualityStatus="unknown"},d.Lots[1]]}));
+    }
+    [Fact] public void ExplicitQualityCannotSilentlyDefaultAnUnknownLotToReleased()
+    {
+        var d=Model();
+        Assert.Throws<StudyException>(()=>Read(d with{Lots=[d.Lots![0] with{QualityStatus="released"},d.Lots[1]]}));
+    }
+    [Fact] public void FefoCannotConsumeStockAtAnotherSiteWithoutTransfer()
+    {
+        var d=Model();
+        var s=Read(d with{Orders=[d.Orders[0] with{Site="remote"},d.Orders[1]]});
+        var r=StudySolver.Solve(s,"min-fefo");
+        Assert.Equal("ProvenInfeasible",r.Status);
+        Assert.Equal("ProvenInfeasible",StudyVerifier.Verify(s,r.Evidence!).Status);
+    }
+    [Fact] public void FefoScenarioComparisonRejectsChangedPriority()
+    {
+        var d=Model();var a=Read(d);var first=StudySolver.Solve(a,"min-fefo");
+        var b=Read(d with{RevisionId="r2",Orders=[d.Orders[0] with{FefoPriority=2},d.Orders[1]]});
+        var second=StudySolver.Solve(b,"min-fefo");
+        Assert.Throws<StudyException>(()=>StudyComparison.Compare(a,first.Evidence!,b,second.Evidence!));
+    }
 }
