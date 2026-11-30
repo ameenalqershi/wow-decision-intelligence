@@ -127,6 +127,9 @@ public sealed record Readiness(bool CanPlan, bool CanOptimizeCost, string[] Miss
 public sealed class IndustrialStudy
 {
     internal StudyData Data { get; }
+    public string TenantId => Data.TenantId;
+    public string ModelId => Data.ModelId;
+    public string RevisionId => Data.RevisionId;
     public string SourceSha256 { get; }
     public Readiness Readiness { get; }
     private IndustrialStudy(StudyData data, string hash)
