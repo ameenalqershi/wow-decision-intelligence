@@ -1,0 +1,16 @@
+results/evaluation/evaluation-components-0.proof.json: OK
+results/evaluation/evaluation-components-1.proof.json: OK
+results/evaluation/evaluation-lp-0.proof.json: OK
+results/evaluation/evaluation-lp-1.proof.json: OK
+results/evaluation/evaluation-memory-0.cached.proof.json: OK
+results/evaluation/evaluation-memory-0.proof.json: OK
+results/evaluation/evaluation-memory-1.cached.proof.json: OK
+results/evaluation/evaluation-memory-1.proof.json: OK
+results/evaluation/evaluation-mixed-0.proof.json: OK
+results/evaluation/evaluation-mixed-1.proof.json: OK
+results/evaluation/evaluation-policy-0.proof.json: OK
+results/evaluation/evaluation-policy-1.proof.json: OK
+results/evaluation/evaluation-schedule-0.proof.json: OK
+results/evaluation/evaluation-schedule-1.proof.json: OK
+adversarial.sh: OK
+ADVERSARIAL.md: OK

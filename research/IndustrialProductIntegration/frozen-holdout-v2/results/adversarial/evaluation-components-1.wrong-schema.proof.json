@@ -1,0 +1,3410 @@
+{
+  "schema": "invalid-proof-schema",
+  "sourceSha256": "eaac7dda297045271e598d9c76f19241937af6ffd466256feeb3bdaa8aad75c9",
+  "tenantId": "demo",
+  "modelId": "evaluation-components-1",
+  "revisionId": "r1",
+  "goal": "min-cost",
+  "witness": "component-plan",
+  "decisions": {
+    "activity|each0": "1",
+    "activity|each1": "4",
+    "activity|each2": "7",
+    "activity|each3": "3",
+    "activity|each4": "1",
+    "activity|pack5": "3",
+    "activity|each5": "1",
+    "activity|pack6": "1",
+    "activity|each6": "1",
+    "activity|each7": "5",
+    "activity|each8": "6",
+    "activity|each9": "1",
+    "activity|pack10": "2",
+    "activity|each10": "1",
+    "activity|each11": "1",
+    "activity|each12": "4",
+    "activity|each13": "6",
+    "activity|pack14": "3",
+    "activity|pack15": "3",
+    "activity|pack16": "1",
+    "activity|each16": "1",
+    "activity|pack17": "3",
+    "activity|each18": "5",
+    "activity|each19": "1",
+    "activity|each20": "1",
+    "activity|each21": "5",
+    "activity|pack22": "2",
+    "activity|each23": "2",
+    "activity|each24": "4",
+    "activity|pack25": "3",
+    "activity|pack26": "2",
+    "activity|each26": "1",
+    "activity|pack27": "2",
+    "activity|each27": "1",
+    "activity|each28": "5",
+    "activity|each29": "1",
+    "activity|pack30": "2",
+    "activity|each30": "1",
+    "activity|pack31": "1",
+    "activity|each32": "1",
+    "activity|each33": "2",
+    "activity|each34": "1",
+    "activity|pack35": "3",
+    "activity|each35": "1",
+    "activity|each36": "5",
+    "activity|pack37": "1",
+    "activity|each37": "1",
+    "activity|each38": "7",
+    "activity|pack39": "2",
+    "activity|pack40": "3",
+    "activity|each40": "1",
+    "activity|pack41": "2",
+    "activity|each41": "1",
+    "activity|pack42": "2",
+    "activity|pack43": "1",
+    "activity|each43": "1",
+    "activity|pack44": "1",
+    "activity|pack45": "3",
+    "activity|each46": "4",
+    "activity|pack47": "2",
+    "activity|each47": "1",
+    "activity|each48": "2",
+    "activity|pack49": "3",
+    "activity|each50": "5",
+    "activity|pack51": "3",
+    "activity|pack52": "2",
+    "activity|each53": "2",
+    "activity|each54": "5",
+    "activity|each55": "1",
+    "activity|pack56": "1",
+    "activity|each57": "4",
+    "activity|pack58": "1",
+    "activity|each58": "1",
+    "activity|pack59": "3",
+    "activity|each59": "1",
+    "activity|pack60": "3",
+    "activity|each60": "1",
+    "activity|each61": "5",
+    "activity|pack62": "1",
+    "activity|pack63": "3",
+    "activity|pack64": "3",
+    "activity|each64": "1",
+    "activity|each65": "3",
+    "activity|pack66": "2",
+    "activity|each67": "2",
+    "activity|pack68": "1",
+    "activity|each68": "1",
+    "activity|pack69": "1",
+    "activity|each69": "1",
+    "activity|pack70": "3",
+    "activity|each70": "1",
+    "activity|pack71": "1",
+    "activity|each72": "1",
+    "activity|pack73": "3",
+    "activity|each73": "1",
+    "activity|pack74": "2",
+    "activity|each74": "1",
+    "activity|pack75": "2",
+    "activity|each75": "1",
+    "activity|each76": "5",
+    "activity|pack77": "2",
+    "activity|each77": "1",
+    "activity|each78": "4",
+    "activity|pack79": "3",
+    "activity|each79": "1",
+    "activity|pack80": "2",
+    "activity|pack81": "1",
+    "activity|each81": "1",
+    "activity|each82": "2",
+    "activity|each83": "6",
+    "activity|each84": "6",
+    "activity|each85": "7",
+    "activity|each86": "1",
+    "activity|pack87": "1",
+    "activity|each88": "3",
+    "activity|pack89": "2",
+    "activity|each89": "1",
+    "activity|pack90": "2",
+    "activity|pack91": "3",
+    "activity|each92": "1",
+    "activity|pack93": "1",
+    "activity|each94": "3",
+    "activity|pack95": "1",
+    "activity|each95": "1",
+    "activity|each96": "1",
+    "activity|each97": "7",
+    "activity|each98": "2",
+    "activity|pack99": "1",
+    "activity|each100": "5",
+    "activity|pack101": "2",
+    "activity|each102": "4",
+    "activity|each103": "3",
+    "activity|each104": "5",
+    "activity|pack105": "2",
+    "activity|each105": "1",
+    "activity|pack106": "3",
+    "activity|each106": "1",
+    "activity|each107": "3",
+    "activity|each108": "3",
+    "activity|each109": "1",
+    "activity|each110": "6",
+    "activity|each111": "1",
+    "activity|pack112": "2",
+    "activity|each112": "1",
+    "activity|pack113": "1",
+    "activity|each113": "1",
+    "activity|pack114": "1",
+    "activity|each114": "1",
+    "activity|pack115": "3",
+    "activity|each115": "1",
+    "activity|pack116": "1",
+    "activity|each116": "1",
+    "activity|pack117": "1",
+    "activity|each117": "1",
+    "activity|each118": "1",
+    "activity|each119": "1",
+    "activity|pack120": "3",
+    "activity|each121": "3",
+    "activity|each122": "1",
+    "activity|pack123": "1",
+    "activity|each123": "1",
+    "activity|each124": "1",
+    "activity|each125": "4",
+    "activity|pack126": "2",
+    "activity|each127": "3",
+    "activity|pack128": "1",
+    "activity|each128": "1",
+    "activity|each129": "2"
+  },
+  "multipliers": {},
+  "components": [
+    {
+      "index": 0,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "e799824217d946201db715da32662371938893b9494f1a5b46af2802aa637abe",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each0": "1"
+        },
+        "multipliers": {
+          "material|default|p0|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "a69d481aabde297c5d40e6fc1cf53412b995ff8d9d4000e606fff5d4a7c51ca6",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each1": "4"
+        },
+        "multipliers": {
+          "material|default|p1|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6c51e02bb2752db148f45a44f325957b112015fb460d578f10425023c071ac84",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each2": "7"
+        },
+        "multipliers": {
+          "material|default|p2|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c8e5f37ecbe930c9d0603e73e1d1c6a60ba3be4cc80409cecdcbddcb642b4906",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each3": "3"
+        },
+        "multipliers": {
+          "material|default|p3|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "343ca9d2967c8cac7c52910307bb5392218dd2a02c23454fd73b26d92ebddb7d",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each4": "1"
+        },
+        "multipliers": {
+          "material|default|p4|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6eccdbc0e41d71aaacf0b4704494e1fb26e31c1797e5e5b4a60b5d3a1fc40bf8",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack5": "3",
+          "activity|each5": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack5",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p5|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p5|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "338b9073ced448e5e52fa4cf188319e7e5c5dea6ef442d4d4e7d491d48d11d68",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack6": "1",
+          "activity|each6": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack6",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p6|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p6|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6b33c98a746dd374268a9a1eea4aee4a4d72968cd1335adef0b24ab930785c06",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each7": "5"
+        },
+        "multipliers": {
+          "material|default|p7|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "bde1311d69c8538e2562403d42db87a07fdff1c24308b7d354273ff069297d77",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each8": "6"
+        },
+        "multipliers": {
+          "material|default|p8|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "93190f29d254d5d14e1599deb1728e1959ceb48402555bd9d0e71ebe6f13d97f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each9": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack9",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p9|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p9|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "35d5bfa2d458fff4378347d7b08c78976b9ce66b03d2de1780ea1632fe3c4c04",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack10": "2",
+          "activity|each10": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack10",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p10|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p10|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f5f84a388f58b4ec95d582e2001e7f7d917c22da8f3cc7d2c8f98023876d55af",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each11": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack11",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p11|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p11|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "eaac186bfcf81cd4ee17914096432fa3518005f372b4fc90e378f7caf36cea16",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each12": "4"
+        },
+        "multipliers": {
+          "material|default|p12|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "49e94c9c6cb882a06c5bc2809135a8df9c597f2e23ab01d5d1d3c2cec2b56928",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each13": "6"
+        },
+        "multipliers": {
+          "material|default|p13|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "bde117c313b085b0c63622d41cdc6db5d37ac4f2c41a6086661490a10f6f619e",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack14": "3"
+        },
+        "multipliers": {
+          "material|default|p14|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b6b2c4c3b3fe6868b2e36bfcb3856eda70d36d569af6610decfc7082251e4683",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack15": "3"
+        },
+        "multipliers": {
+          "material|default|p15|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6f736c7d33713025aef1ba42c46d289d4521842bf3d558def551c4dbbaa39212",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack16": "1",
+          "activity|each16": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack16",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p16|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p16|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "196859ea35295ddb2fe276bf7ff7e4922d3fbe4171bd35420122fdd325c02a1c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack17": "3"
+        },
+        "multipliers": {
+          "material|default|p17|ea|2026-12-01": "1/2"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "23c279fee325258c896cfbf91e778dae10e11a68107ea56a873c6938fff3ba72",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each18": "5"
+        },
+        "multipliers": {
+          "material|default|p18|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "7cd804c9170e8ee78dc62d2fa77953cc7f0fbe63df773c92bae2b7db101cad99",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each19": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack19",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p19|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p19|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "0c708f88446ca0e33c9fa020ddff00b92fcc73d724da986a4fd7bc0e166f37a8",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each20": "1"
+        },
+        "multipliers": {
+          "material|default|p20|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4241067faa43d6322fd099cbb5742b59baea0e8edba35a41e812cdb00654c0bf",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each21": "5"
+        },
+        "multipliers": {
+          "material|default|p21|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "a6030460e0d19d813a5645e502e27bbc67d11139557f5b3f614d9474a6e6500f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack22": "2"
+        },
+        "multipliers": {
+          "material|default|p22|ea|2026-12-01": "1/2"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "5362fcd2ace7b76ff3a01a9d0556d2ed0dfcfa1d23ab7e3d3a66b752d5f9340b",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each23": "2"
+        },
+        "multipliers": {
+          "material|default|p23|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "58533a31637aeed4243bc37dc80919c101d69d7964a984a81022a08d6fc6fe86",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each24": "4"
+        },
+        "multipliers": {
+          "material|default|p24|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "a903623bc399fb01d3a52e35fc85a50ed28142d653da4e32838120c86dd66450",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack25": "3"
+        },
+        "multipliers": {
+          "material|default|p25|ea|2026-12-01": "6"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b3fa36312b0758aeb2d4f57ea7470cc99abc06c9b347ebf2325e8cac7b727627",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack26": "2",
+          "activity|each26": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack26",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p26|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p26|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "e88a51669ae237d2c6480a9664ec5e246587a00a45a5e5a8bc8b5e7a50c74a9c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack27": "2",
+          "activity|each27": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack27",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p27|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p27|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2026f4188149a1da7c235c563b89e5055cd17dcf5a789396e96a564ee58c1f85",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each28": "5"
+        },
+        "multipliers": {
+          "material|default|p28|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 29,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "66c7266b5a022940c1e4e843a6caa9ff2a8e2f3ad8a25401e9e7b12b7418efd4",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each29": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack29",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p29|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p29|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2ac197cceaa0d2a9a9cdb1f190cbac7892a162a074a6bc429e81c160b57b2eb5",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack30": "2",
+          "activity|each30": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack30",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p30|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p30|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2407c5a32db1d32f3fb8cb462bd07516f1eb3c4e6f7d5712506be84cf94e2c9e",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack31": "1"
+        },
+        "multipliers": {
+          "material|default|p31|ea|2026-12-01": "5"
+        }
+      }
+    },
+    {
+      "index": 32,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1d759e4ed9e46f249684df88e5b6f6c98c576770c7b719e025d1a01ba8626992",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each32": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack32",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p32|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p32|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4e0f712b4236124b788530a25debf11e4bdbd947601307e4dd3de9bec54f67d9",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each33": "2"
+        },
+        "multipliers": {
+          "material|default|p33|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 34,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "21e1d7e672d7a13ee724901b61d26124d28a43a72b1b25e6641d661459beff10",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each34": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack34",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p34|ea|2026-12-01": "2"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p34|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "d98614c83ed33374351fb49dae1977400904ec3aa88f7ec0f58c60af5b769d09",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack35": "3",
+          "activity|each35": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack35",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p35|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p35|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "5939d50b6181b4ac9418c67fdf1dac968be7b45f6f881e637671938024b6072a",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each36": "5"
+        },
+        "multipliers": {
+          "material|default|p36|ea|2026-12-01": "6"
+        }
+      }
+    },
+    {
+      "index": 37,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "06f29dfc790392049ce0b46d87ed3ea78836158c64ea051266d586149e72bd69",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack37": "1",
+          "activity|each37": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack37",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p37|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p37|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "8b214ab9b4ae4593881b8fd0d02990b7fec310c907a6e5e2495cb8eefd11ab7f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each38": "7"
+        },
+        "multipliers": {
+          "material|default|p38|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 39,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "3a12f472cc5c8074a19268ae143ce9ef43832793feeecf59bdbf765eede82aee",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack39": "2"
+        },
+        "multipliers": {
+          "material|default|p39|ea|2026-12-01": "13/2"
+        }
+      }
+    },
+    {
+      "index": 40,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "272c080348aaaabfa4ffb84b86344c23f8902701d54c622e4e641b97cf200ef8",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack40": "3",
+          "activity|each40": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack40",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p40|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p40|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6d21c0a807506e8ce1e99ed27a9396cd59f7ce57e0696b1111ffa0e621b08553",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack41": "2",
+          "activity|each41": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack41",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p41|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p41|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "9abea532ae9ea0131d5034da830e86fe0fcfdacc5239e810a61efeddb85004f8",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack42": "2"
+        },
+        "multipliers": {
+          "material|default|p42|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 43,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "bebad5ca70f04d9ee4454d20827fe0b512cd8ce03cff27577b75bd6a5aef188f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack43": "1",
+          "activity|each43": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack43",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p43|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p43|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1d428fd07fdd96993aa52317e291b82903c983e8b554ec2e0012be7b00a6febe",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack44": "1"
+        },
+        "multipliers": {
+          "material|default|p44|ea|2026-12-01": "7/2"
+        }
+      }
+    },
+    {
+      "index": 45,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "7062543fd3131b265a05aecd34ccee011286c58dfd9405fc912040156ce63b77",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack45": "3"
+        },
+        "multipliers": {
+          "material|default|p45|ea|2026-12-01": "9/2"
+        }
+      }
+    },
+    {
+      "index": 46,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "043a634d27e5f79f3db5dab8e7d85fafd972573bd08fb116799b8c9e6aa9b63d",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each46": "4"
+        },
+        "multipliers": {
+          "material|default|p46|ea|2026-12-01": "5"
+        }
+      }
+    },
+    {
+      "index": 47,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "9656dda161ddba19bf75de6b882717c2ddb5be97a00f01ae633e88e4dfbfb37c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack47": "2",
+          "activity|each47": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack47",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p47|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p47|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "30603bde15e41d7cac28dccaa046945cf1fde870f84af64d1e1bec754d6956f4",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each48": "2"
+        },
+        "multipliers": {
+          "material|default|p48|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 49,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "9ff360bffb02657fc9748493dc8a14e8fedb45031590b8f4aea7bb55dbd6c939",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack49": "3"
+        },
+        "multipliers": {
+          "material|default|p49|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 50,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c154a223992bc692b5b59dc377137e5b9edc46f63b14a332b82d36281e51f6e1",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each50": "5"
+        },
+        "multipliers": {
+          "material|default|p50|ea|2026-12-01": "4"
+        }
+      }
+    },
+    {
+      "index": 51,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f35565cda01479819aa1a36a6ea1732945c87ec797fd678e49db6ba3c6cfd907",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack51": "3"
+        },
+        "multipliers": {
+          "material|default|p51|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 52,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f0ff359428fee174a02b18d41f0a37fb92b2e66a95f284c5984c69f43251d5f3",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack52": "2"
+        },
+        "multipliers": {
+          "material|default|p52|ea|2026-12-01": "7/2"
+        }
+      }
+    },
+    {
+      "index": 53,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "9460922c5c7f62fbb830384019110bf579b45d4a939ea29f825298ab309add8f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each53": "2"
+        },
+        "multipliers": {
+          "material|default|p53|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 54,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b3767e665ae28b70dbbd108a3aacdc1bd4ab95c0152b9aa254a66e76d71493bd",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each54": "5"
+        },
+        "multipliers": {
+          "material|default|p54|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 55,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2f8f098e77cc185272fffa065a6595bd95b5482e8c5b81e89a886f19958a894a",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each55": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack55",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p55|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p55|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "29eb5b3c400eb220986f1b4dff9e65b13764b8b2986d759824b00073127e4013",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack56": "1"
+        },
+        "multipliers": {
+          "material|default|p56|ea|2026-12-01": "3/2"
+        }
+      }
+    },
+    {
+      "index": 57,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "798166c32925a44d826ae30926a3082fced35a350aa53504f8a1944cc7df3a2f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each57": "4"
+        },
+        "multipliers": {
+          "material|default|p57|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 58,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1f1d4844f781fc8180da7c925b9fafeeb33c926b878b383f88b35e932e2edc63",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack58": "1",
+          "activity|each58": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack58",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p58|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p58|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "8234acac34f5fcbbda87bec02bbc50f3cc8275cd54359b66c47995ceff249157",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack59": "3",
+          "activity|each59": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack59",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p59|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p59|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f627982bbe0f45bacadc3c3ac58268e99639d1cab783401bd57de2ea2b10d948",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack60": "3",
+          "activity|each60": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack60",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p60|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p60|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "530275bc71c160e860929422a0eb5c03d9b60061ba739d66a78c9ffe48628c94",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each61": "5"
+        },
+        "multipliers": {
+          "material|default|p61|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 62,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b2176c082fac480c45cc944ab6a0a2647939fc483c4565909b0dff0988fcf181",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack62": "1"
+        },
+        "multipliers": {
+          "material|default|p62|ea|2026-12-01": "5/2"
+        }
+      }
+    },
+    {
+      "index": 63,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "03a296b3069ee47082a0ad5690b4b3c9ae90864e6793cae41c88920d247323f4",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack63": "3"
+        },
+        "multipliers": {
+          "material|default|p63|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 64,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4a7ac1ba7e44b1922837670dc610e42310c7fe55e9974f5513f36ac02ebaf1e9",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack64": "3",
+          "activity|each64": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack64",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p64|ea|2026-12-01": "4"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p64|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1d6ed1c4032dd67f22eb569233a04faa8dba833a14adb0151d1c9a6dfe2bcc1a",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each65": "3"
+        },
+        "multipliers": {
+          "material|default|p65|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 66,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "42fe2fbb870a8023f9cd4b79d07ec28be8cb053a704f7ffa1cb0188876708766",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack66": "2"
+        },
+        "multipliers": {
+          "material|default|p66|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 67,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "58dc388d00ab0e5ac5bbe78b5b5b52eaa7c7b34d23c34c75f33d8656bb66c089",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each67": "2"
+        },
+        "multipliers": {
+          "material|default|p67|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 68,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "29a9a0bcb93e8a763561f8c92274d84a784292daf74a7ead08d5534b1a6809e2",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack68": "1",
+          "activity|each68": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack68",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p68|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p68|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "d592aa2f18daf61b2b4086d95918f687c17b2d00c487d7b785b8383a36aed6e3",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack69": "1",
+          "activity|each69": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack69",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p69|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p69|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "55166b7edf5ef909981ef8c6b8f67175ce6e584c1254a2d8e36fb23ed9f13fa9",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack70": "3",
+          "activity|each70": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack70",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p70|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p70|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c2949628df011d3de48053305fb83d32d87a1590010381971090de75a3b87f74",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack71": "1"
+        },
+        "multipliers": {
+          "material|default|p71|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 72,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "ac4493bb15ce1d902d20c396e884ee1f614406470cd9392752fa6fd368abf31d",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each72": "1"
+        },
+        "multipliers": {
+          "material|default|p72|ea|2026-12-01": "5"
+        }
+      }
+    },
+    {
+      "index": 73,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "950aadb7952d1ffca6007d731c6d870aa12739ac0af89f7391b0299c2b5327ce",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack73": "3",
+          "activity|each73": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack73",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p73|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p73|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "9a7133740bd6efaf42a0ac808f27aa85bb8a3b95d58448a1452b587cb2aa408c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack74": "2",
+          "activity|each74": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack74",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p74|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p74|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "89ef28a0b6990d7ce9b2b7779ba8d033090faeea751981100ee705bfddacdcbc",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack75": "2",
+          "activity|each75": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack75",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p75|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p75|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "8855ca32f5c71cd64dc7c1f403f83cb8a2118c97dd35cee81a05766ebde5cff3",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each76": "5"
+        },
+        "multipliers": {
+          "material|default|p76|ea|2026-12-01": "4"
+        }
+      }
+    },
+    {
+      "index": 77,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c8c94400d828d0e932d93ae58af2b97cc40fd00703d1671f5fee7efd87d94b90",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack77": "2",
+          "activity|each77": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack77",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p77|ea|2026-12-01": "4"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p77|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c498b97e8584c13165d74fc05cc54309a7f63b96f983e9f045cc7121ddef5d0c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each78": "4"
+        },
+        "multipliers": {
+          "material|default|p78|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 79,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "8ac573645d28f8b5a80850fa8e05edb2f04957df491c32543d4ca619683255c2",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack79": "3",
+          "activity|each79": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack79",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p79|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p79|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "ba40b86db64548cca0da4b6fa603c9d6fce27e950d9a1965500f09ab1c08864b",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack80": "2"
+        },
+        "multipliers": {
+          "material|default|p80|ea|2026-12-01": "13/2"
+        }
+      }
+    },
+    {
+      "index": 81,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2be0c8ddaf1c162aa4df1b168d81b02a4339460c642b4020a02d5b57e95682ea",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack81": "1",
+          "activity|each81": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack81",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p81|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p81|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c462bfd13a1cc4547ec85ff8bb847bf4ef7d54dcdac2946e62cdc7337e926933",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each82": "2"
+        },
+        "multipliers": {
+          "material|default|p82|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 83,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "09237aefd804179889dfcfd1dde6b9d07aa935b2d27fab9106c829e9ae78d96d",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each83": "6"
+        },
+        "multipliers": {
+          "material|default|p83|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 84,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "35f2d2434de0bba44d3600270ba1bcc8f2809b7060a77d0a164eb39a940b807b",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each84": "6"
+        },
+        "multipliers": {
+          "material|default|p84|ea|2026-12-01": "4"
+        }
+      }
+    },
+    {
+      "index": 85,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "5de4980174a8b384920bc11f0513ceb22179c99ca9cd1c8ebc62f49b970471d7",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each85": "7"
+        },
+        "multipliers": {
+          "material|default|p85|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 86,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "70e1d7c0f4a382b28fdb86747f0f16c9e2235c34d4c4286edff798d655cc350b",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each86": "1"
+        },
+        "multipliers": {
+          "material|default|p86|ea|2026-12-01": "5"
+        }
+      }
+    },
+    {
+      "index": 87,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4425f098d461e29566beade24a7a1fb4df64378aba893cd155c9f32770156697",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack87": "1"
+        },
+        "multipliers": {
+          "material|default|p87|ea|2026-12-01": "5"
+        }
+      }
+    },
+    {
+      "index": 88,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4d913093e20d2ccf51cf9045d29b5608354951652c4ca18273a54769832e041c",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each88": "3"
+        },
+        "multipliers": {
+          "material|default|p88|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 89,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "95fd02c2551bedbdd5b756ddd95425775ce6d3b316e061672f3ecbcb055bd5ad",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack89": "2",
+          "activity|each89": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack89",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p89|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p89|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "948ea56dadf173d795d03c8dc1065c148008915bc49bdb945b8f67c473d17ac9",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack90": "2"
+        },
+        "multipliers": {
+          "material|default|p90|ea|2026-12-01": "3/2"
+        }
+      }
+    },
+    {
+      "index": 91,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "732f1c28143ffc015ee7bd98babac0c8376a3e34170b857f7a96025f54a20a5b",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack91": "3"
+        },
+        "multipliers": {
+          "material|default|p91|ea|2026-12-01": "5/2"
+        }
+      }
+    },
+    {
+      "index": 92,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "af9011cad1e1f05ef5ade1bfe5c5bb0b83528ba31ad6d79477d2f9090a14bbf4",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each92": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack92",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p92|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p92|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "33f30fa551813a3deef3cd69426fe1cb5e0dc49bbdb4eb88fd4e9c3ac0efc4c4",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack93": "1"
+        },
+        "multipliers": {
+          "material|default|p93|ea|2026-12-01": "7/2"
+        }
+      }
+    },
+    {
+      "index": 94,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "e511fb93f6b3447bacfe31b545785ee705e38f01b0c02987aa0e8628544baa34",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each94": "3"
+        },
+        "multipliers": {
+          "material|default|p94|ea|2026-12-01": "6"
+        }
+      }
+    },
+    {
+      "index": 95,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "5f3da532246751dc494c968649dba099dc586f01a994652780daaa315b9536ba",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack95": "1",
+          "activity|each95": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack95",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p95|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p95|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "5115cad1814d64759f915ef624d117335c706d3df5fad4017487cc8488645036",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each96": "1"
+        },
+        "multipliers": {
+          "material|default|p96|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 97,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1343a74836eed0960e5a3a23b8543d54acc97a914578a78d4cf70107f88861a1",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each97": "7"
+        },
+        "multipliers": {
+          "material|default|p97|ea|2026-12-01": "6"
+        }
+      }
+    },
+    {
+      "index": 98,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "7b2963b37c186028d47cc4d63d543ac1c5f34527a9c779db44c77c730730b096",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each98": "2"
+        },
+        "multipliers": {
+          "material|default|p98|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 99,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c9e62b4b3d51dd13ae638021c3c652d1686b95d973496caebd4dd441e47d7a10",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack99": "1"
+        },
+        "multipliers": {
+          "material|default|p99|ea|2026-12-01": "1/2"
+        }
+      }
+    },
+    {
+      "index": 100,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2d353e7dc48958adcb9756dcf00fb8a695bbe9c6d84eba821480101b06bafb30",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each100": "5"
+        },
+        "multipliers": {
+          "material|default|p100|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 101,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1768ffd6d0906cacec79523c3f69b7457713bf00ccc00ae4bc1d09ececec0269",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack101": "2"
+        },
+        "multipliers": {
+          "material|default|p101|ea|2026-12-01": "3/2"
+        }
+      }
+    },
+    {
+      "index": 102,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2e609d966df6f6c22a94e3acca7ffc1a806028d9ad75700d8894f58c05937dcd",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each102": "4"
+        },
+        "multipliers": {
+          "material|default|p102|ea|2026-12-01": "4"
+        }
+      }
+    },
+    {
+      "index": 103,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "74b6fc65aaaa7ee9549bb9e9d0d0aabaa85dbfc2ccf08fd45f16255b0ebc5cfe",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each103": "3"
+        },
+        "multipliers": {
+          "material|default|p103|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 104,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "1d6d3cba917e3a3198fdca6faf38d0f74029c0c0f690b81b5a917672e9bb9295",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each104": "5"
+        },
+        "multipliers": {
+          "material|default|p104|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 105,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4ca4a3501d5f661bafdc13150d68a2c424fa7f40c90e5faaba72bbed17275b05",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack105": "2",
+          "activity|each105": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack105",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p105|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p105|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 106,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "6806a29f8a36065e06fbaca35885bbae9c26e1026ce66c6b009cc1e00f1c08ee",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack106": "3",
+          "activity|each106": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack106",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p106|ea|2026-12-01": "4"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p106|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 107,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "fdeca7824984cffdfd8ba0c6b365b8641bb504b1eab71aa94a58b67f6ed89950",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each107": "3"
+        },
+        "multipliers": {
+          "material|default|p107|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 108,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "923bd8599c9cb1d6dca8189b51ba372463a406057424350324015fa8f7d81a9f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each108": "3"
+        },
+        "multipliers": {
+          "material|default|p108|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 109,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "8d01077027075ed7e3e4b69234052cd9530d3004f12f80e32ce03e5cec31b40d",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each109": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack109",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p109|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p109|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 110,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f1742d25c8013c922ba108913c15cd1ac6dfca2ec4c22352d77404e6cd720543",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each110": "6"
+        },
+        "multipliers": {
+          "material|default|p110|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 111,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "cf5fb35448b5838049fcfc605eeab2afd5d4c8b8d99c49e7464e4250b0a4d896",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each111": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack111",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p111|ea|2026-12-01": "8"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p111|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 112,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2845f74e12b4dad1f59aa200065669c97486f2f2efb7bca196d46f18bf0e7d05",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack112": "2",
+          "activity|each112": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack112",
+            "cut": "2"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p112|ea|2026-12-01": "7"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p112|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 113,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "3830bf36834872a18a8ce9d9cd743b497305438bb8ddcf5741ed5bcb49b894d7",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack113": "1",
+          "activity|each113": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack113",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p113|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p113|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 114,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "4edaaa8dac1f6c2d21553573984a4f4a2124cdc3ab6b2321d72302d5be97d4ce",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack114": "1",
+          "activity|each114": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack114",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p114|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p114|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 115,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "fef462e5ac72f44c7a53fc5d9a700de23590984c492f0b50ac5765f3512b3d3f",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack115": "3",
+          "activity|each115": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack115",
+            "cut": "3"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p115|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p115|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 116,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "d6941c400e16e0019555a4eae2e613294ef0283b4b6b15fe6be66d2cba5bf5a5",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack116": "1",
+          "activity|each116": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack116",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p116|ea|2026-12-01": "6"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p116|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 117,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "a3542a2bc719182aa3eced51eba1f25974d2bce016d6e5ecc2444b2735598469",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack117": "1",
+          "activity|each117": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack117",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p117|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p117|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 118,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "db12c64cf58ee3d03cc54d73d1a5a0e0afc822b90ae1358388d64d1ea7861a35",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each118": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack118",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p118|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p118|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 119,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "f781498d02005a7bf3eca4482b7e27618e908de19ae8dea1a1dd951b76803551",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|each119": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack119",
+            "cut": "0"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p119|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p119|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 120,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c8d445a070d5157fbb3b7aab030a61588390a132726ad08567cb41620e0fd2a0",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack120": "3"
+        },
+        "multipliers": {
+          "material|default|p120|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 121,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "23e14c9ce61022c32e4e1d662189752fd27b3b349189f98f0f32a12e3cd25aab",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each121": "3"
+        },
+        "multipliers": {
+          "material|default|p121|ea|2026-12-01": "2"
+        }
+      }
+    },
+    {
+      "index": 122,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b6ae72f47a5312562c2455391a2ad2dfd780a679b204805102e6c34ee76ee3d1",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each122": "1"
+        },
+        "multipliers": {
+          "material|default|p122|ea|2026-12-01": "3"
+        }
+      }
+    },
+    {
+      "index": 123,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "839b3236f75662f497f3720fd1c6d54c1df7e5b6275e118638fde50fe6f5ae89",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack123": "1",
+          "activity|each123": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack123",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p123|ea|2026-12-01": "9"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p123|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 124,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "7ce92c6f05f940496d68648a9cb051dc6e58546fc17a9cdc33ad9060683921b5",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each124": "1"
+        },
+        "multipliers": {
+          "material|default|p124|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 125,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "2b1260dd25ba5958d06428cfbda70e3834447c96168db0cfd60817bad3a03531",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each125": "4"
+        },
+        "multipliers": {
+          "material|default|p125|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 126,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "b440fe7d48795eacc3b1764510adaa05185d631033a01528da4ed7018ea97022",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|pack126": "2"
+        },
+        "multipliers": {
+          "material|default|p126|ea|2026-12-01": "7/2"
+        }
+      }
+    },
+    {
+      "index": 127,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "e46d04d76137b3e4c88bd563d82bd0c2691d99e9cefeb8b5a2dc9e2746fd330e",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each127": "3"
+        },
+        "multipliers": {
+          "material|default|p127|ea|2026-12-01": "1"
+        }
+      }
+    },
+    {
+      "index": 128,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "68ae2c8c1514b88b9230947f2057e7c6db73d715ea1ee2c89e79169b4d3871e9",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "branch-plan",
+        "decisions": {
+          "activity|pack128": "1",
+          "activity|each128": "1"
+        },
+        "multipliers": {},
+        "branches": [
+          {
+            "kind": "split",
+            "activity": "pack128",
+            "cut": "1"
+          },
+          {
+            "kind": "bound",
+            "multipliers": {
+              "material|default|p128|ea|2026-12-01": "5"
+            }
+          },
+          {
+            "kind": "infeasible",
+            "multipliers": {
+              "material|default|p128|ea|2026-12-01": "-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 129,
+      "evidence": {
+        "schema": "wowdi.industrial-evidence/1",
+        "sourceSha256": "c06d3cefaa1b68883ad161458078247ca846ac73a0c9175b4b675f5c5e20304a",
+        "tenantId": "demo",
+        "modelId": "evaluation-components-1",
+        "revisionId": "r1",
+        "goal": "min-cost",
+        "witness": "plan",
+        "decisions": {
+          "activity|each129": "2"
+        },
+        "multipliers": {
+          "material|default|p129|ea|2026-12-01": "4"
+        }
+      }
+    }
+  ]
+}

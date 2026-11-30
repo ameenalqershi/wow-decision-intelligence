@@ -1,0 +1,384 @@
+{
+  "schema": "wowdi.joint-policy-proof/1",
+  "sourceSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scenarios": [
+    {
+      "id": "common",
+      "proof": {
+        "schema": "wowdi.joint-production-proof/1",
+        "sourceSha256": "fb9818e39aeb836a9b32b22fefe99591dfb3602a567a51bd18694b3e29d04b38",
+        "leaves": [
+          {
+            "mask": 0,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "b8505b08394c0652c48d97308db6b3f282551a3ff5945098e8388eb6b6b7c48c",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|outside": "2"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "14"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "6d1c574666f246049eeb126a656894d64026c7297f345071c43428772fc63bf6",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                6
+              ]
+            }
+          },
+          {
+            "mask": 1,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "fcc8ca868e44c38fa3067b68852e0f19b8d5bffcee96471307d6ba28d497b0ab",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-a": "1",
+                "activity|raw": "1",
+                "activity|outside": "1"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "14",
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "e2507f26d28a0a9ad24dac05c75f0e0208b80eb836ef06f5141e0b299271dd66",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-a",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                14
+              ]
+            }
+          },
+          {
+            "mask": 2,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "09fe28d9f10f5f0561a81422813cdedcaf5e3e8d97c78e76f691e60063454941",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-b": "1",
+                "activity|raw": "1",
+                "activity|outside": "1"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "14",
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "eb18d811c7b09e74cb40b1b82040653547bb4cdfd306bf0e50a0270ad8e4ff98",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-b",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                27
+              ]
+            }
+          },
+          {
+            "mask": 3,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "3de643e79c7d4bd1e61026bc548231ced3ff827bb72a93e802722b0cc6207267",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-a": "1",
+                "activity|batch-b": "1",
+                "activity|raw": "2"
+              },
+              "multipliers": {
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "e1c735cbeb3ed6f1e5836b97068026386941908fa6d2c2de138b40e46a423d83",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-common",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-a",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "job-b",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 2
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                35
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rare",
+      "proof": {
+        "schema": "wowdi.joint-production-proof/1",
+        "sourceSha256": "00642bbe15dbf9308d2f73cecefaa274b9f0761b54be7957984e9b34e71cbd46",
+        "leaves": [
+          {
+            "mask": 0,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "5c24db6f06e7a17986e6f3c04b16a43fd5f6b767da7db87b0511105bb1e38584",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|outside": "2"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "8"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "7633aa3367bea6c41926b60117c261e318ed11187ad14dcfdc46e4558e1ee464",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                18
+              ]
+            }
+          },
+          {
+            "mask": 1,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "b9a70c1eaff8289be67eb7141fe82d6b640ea0edbd56960f4c3de8e0f8f01066",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-a": "1",
+                "activity|raw": "1",
+                "activity|outside": "1"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "8",
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "6e66948731652240647ead592b48bcf618b2e5890ea0ae11257003cae46fa799",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-a",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                42
+              ]
+            }
+          },
+          {
+            "mask": 2,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "ec222616b9bd45eeecc0e7ed035f2c04d3e9b6adcf13f67e3aea8ce21d6092de",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-b": "1",
+                "activity|raw": "1",
+                "activity|outside": "1"
+              },
+              "multipliers": {
+                "material|default|part|ea|2026-12-01": "8",
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "f6524b92094cbad41bf74143d5e4e3783154b742d25ca58d2406f35aeec39aac",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-b",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                32
+              ]
+            }
+          },
+          {
+            "mask": 3,
+            "planning": {
+              "schema": "wowdi.industrial-evidence/1",
+              "sourceSha256": "fa7b0fb0de63cfdd253dcff6f81fc75ece6bd0affb8df1ae02ec4da822a66b88",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "goal": "min-cost",
+              "witness": "plan",
+              "decisions": {
+                "activity|batch-a": "1",
+                "activity|batch-b": "1",
+                "activity|raw": "2"
+              },
+              "multipliers": {
+                "material|default|raw|ea|2026-12-01": "1"
+              }
+            },
+            "schedule": {
+              "schema": "wowdi.precise-schedule-proof/1",
+              "sourceSha256": "290a58c4583862b200790d8646a285211c8e5522195a820b50e4e8b3b0a7209c",
+              "tenantId": "demo",
+              "modelId": "joint-cell",
+              "revisionId": "evaluation-policy-1-rare",
+              "status": "ProvenOptimal",
+              "placements": [
+                {
+                  "job": "job-a",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 0
+                },
+                {
+                  "job": "job-b",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 2
+                },
+                {
+                  "job": "service",
+                  "machine": "machine",
+                  "worker": "operator",
+                  "start": 4
+                }
+              ],
+              "objective": [
+                56
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
