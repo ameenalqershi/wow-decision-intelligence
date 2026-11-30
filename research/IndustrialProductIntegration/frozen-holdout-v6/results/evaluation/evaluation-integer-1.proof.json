@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"80c378b87743d8d31481b79383e64c5df72d906bfbc90ee5dc96424c2199b76a","tenantId":"demo","modelId":"evaluation-integer-1","revisionId":"r1","goal":"min-cost","witness":"finite-plan","decisions":{"activity|pack0":"2","activity|each0":"1","activity|pack1":"1","activity|each1":"3"},"multipliers":{}}
