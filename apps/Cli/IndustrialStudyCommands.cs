@@ -17,11 +17,13 @@ internal static class IndustrialStudyCommands
     {
         var study = new Command("study","Assess, optimize and independently replay a dated industrial planning study.");
         root.Subcommands.Add(study);
-        foreach (string name in new[] { "assess","solve","verify","compare","scenario","import-csv","import-erp","solve-erp","verify-erp","report","archive","replay" })
+        PreciseScheduleCommands.Register(study,shared,output,error);
+        foreach (string name in new[] { "assess","solve","verify","compare","scenario","import-csv","import-erp","solve-erp","verify-erp","report","archive","replay","risk" })
         {
             var command = new Command(name,name switch
             {
                 "scenario" => "Apply one or more operational changes to an exact baseline revision.",
+                "risk" => "Compute certified perfect-recourse scenario risk intervals.",
                 "assess" => "Report exact demand and missing fields for feasibility and cost studies.",
                 "solve" => "Generate and verify a plan or an infeasibility witness.",
                 "verify" => "Replay evidence against the original source without running a solver.",
@@ -68,7 +70,7 @@ internal static class IndustrialStudyCommands
             }
             if (name == "compare") { command.Options.Add(revised); command.Options.Add(revisedEvidence); }
             if (name is "import-csv" or "import-erp" or "scenario") command.Options.Add(destination);
-            if (name == "scenario") command.Options.Add(changes);
+            if (name is "scenario" or "risk") command.Options.Add(changes);
             study.Subcommands.Add(command);
             command.SetAction((args,token) =>
             {
@@ -146,6 +148,11 @@ internal static class IndustrialStudyCommands
                         var restored=new SqliteIndustrialEvidenceStore(args.GetValue(database)!).Find(trusted,expected,original,token)
                             ??throw new StudyException("Evidence not found in this scope.");
                         return Report(restored.Verdict.Status,new{key=restored.Key,restored.Manifest,restored.Verdict});
+                    }
+                    if(name=="risk")
+                    {
+                        var risk=StudyWire.Decode<RiskManifest>(StudyWire.ReadFile(args.GetValue(changes)!));
+                        var assessment=ScenarioRisk.Assess(input,risk,token);return Report(assessment.Status,assessment);
                     }
                     if (name == "scenario")
                     {

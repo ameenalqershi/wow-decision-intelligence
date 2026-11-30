@@ -17,6 +17,7 @@ public static class StudySolver
         var missing = minimize ? study.Readiness.MissingForCost : study.Readiness.MissingForPlanning;
         if (missing.Length != 0) return new("NeedsData","admission",null,null,missing);
         var m = StudyCompiler.Compile(study.Data,minimize,token);
+        if(minimize&&FiniteIntegerStudy.Admit(study.Data)){using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));using var linked=CancellationTokenSource.CreateLinkedTokenSource(token,deadline.Token);try{return FiniteIntegerSolver.Solve(study,m,linked.Token);}catch(OperationCanceledException)when(!token.IsCancellationRequested){return new("Unknown","finite-integer-enumeration",null,null,[]);}}
         var direct = IndependentOffers(m,token);
         if (direct is not null) return Checked(direct.Value.X,direct.Value.Y,"independent-offers");
         var timer = Stopwatch.StartNew();

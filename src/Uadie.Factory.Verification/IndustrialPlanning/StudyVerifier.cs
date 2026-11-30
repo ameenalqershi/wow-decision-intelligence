@@ -6,7 +6,7 @@ public sealed record StudyEvidence(string Schema, string SourceSha256, string Te
     string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers);
 public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
     Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
-    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null);
+    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null);
 
 public static class StudyVerifier
 {
@@ -19,12 +19,14 @@ public static class StudyVerifier
     public static StudyVerdict Verify(IndustrialStudy study, StudyEvidence evidence, CancellationToken token = default)
     {
         var data = study.Data;
+        if(evidence.Decisions is null||evidence.Multipliers is null)throw new StudyException("Missing proof maps.");
         Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
             evidence.TenantId == data.TenantId && evidence.ModelId == data.ModelId && evidence.RevisionId == data.RevisionId,
             "Evidence does not belong to this source and revision.");
         bool minimize = evidence.Goal == "min-cost";
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
+        if(evidence.Witness is "finite-plan" or "finite-infeasibility")return FiniteIntegerStudy.Replay(study,evidence,token);
         bool exclusion = evidence.Witness == "infeasibility";
         Admission.Require(evidence.Witness == "plan" || exclusion && evidence.Decisions.Count == 0, "Invalid witness type or payload.");
         var multipliers = evidence.Multipliers;

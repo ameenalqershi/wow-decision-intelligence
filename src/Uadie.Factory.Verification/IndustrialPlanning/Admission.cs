@@ -49,6 +49,17 @@ internal static class Admission
             Id(site,"site"); Id(item,"item"); Id(unit,"unit"); days.Add(day);
             Require(units.TryAdd(item,unit) || units[item] == unit, "Conflicting units for item " + item + ".");
         }
+        var lots=new Dictionary<string,MaterialLot>(StringComparer.Ordinal);
+        var tracked=new HashSet<string>(StringComparer.Ordinal);
+        Require((data.Lots?.Length??0)<=100000,"Too many lots.");
+        foreach(var lot in data.Lots??[])
+        {
+            if(lot is null)throw new StudyException("Null material lot.");
+            Id(lot.Id,"lot");Id(lot.Item,"lot.item");Id(lot.Unit,"lot.unit");
+            Require(lot.AvailableFrom<=lot.ExpiresOn&&lots.TryAdd(lot.Id,lot),"Invalid or duplicate lot.");
+            Require(units.TryAdd(lot.Item,lot.Unit)||units[lot.Item]==lot.Unit,"Conflicting lot units.");
+            tracked.Add(lot.Item);
+        }
         foreach (var o in data.Orders)
         {
             if (o is null) throw new StudyException("Null order.");
@@ -104,6 +115,16 @@ internal static class Admission
                     if (f is null) throw new StudyException("Null flow.");
                     Item(f.Site,f.Item,f.Unit,f.Day);
                     Require(f.Amount != 0 && f.Day >= a.Day, "Invalid material date or zero flow for " + a.Id + ".");
+                    if(f.Lot is {} lotId)
+                    {
+                        Require(lots.TryGetValue(lotId,out var lot)&&lot.Item==f.Item&&lot.Unit==f.Unit&&
+                            f.Day>=lot.AvailableFrom&&f.Day<=lot.ExpiresOn,"Unknown, mismatched or expired material lot on "+a.Id+".");
+                    }
+                    else if(tracked.Contains(f.Item))
+                    {
+                        Require(f.Amount>0?a.Kind=="release-lot":a.Kind is "production" or "disposal",
+                            "Tracked material requires an explicit lot or a same-day release on "+a.Id+".");
+                    }
                 }
                 foreach (var u in a.Uses ?? [])
                 {
@@ -173,10 +194,20 @@ internal static class Admission
             "production" => f.Any(p => p.Amount > 0) && f.Where(p => p.Amount < 0).All(p => p.Day == a.Day) &&
                 f.All(p => p.Site == f[0].Site),
             "maintenance" => f.Length == 0 && a.Uses is { Length: > 0 },
+            "release-lot" => ValidLotRelease(a),
             "carry" or "transfer" => ValidMovement(a),
             _ => false
         };
         Require(valid, "Unsupported or inconsistent " + a.Kind + " activity " + a.Id + ".");
+    }
+
+    private static bool ValidLotRelease(Activity a)
+    {
+        if(a.Flows.Length!=2)return false;
+        var from=a.Flows[0];var to=a.Flows[1];
+        if(from.Amount>0)(from,to)=(to,from);
+        return from.Lot is not null&&to.Lot is null&&from.Amount<0&&to.Amount==-from.Amount&&
+            from.Item==to.Item&&from.Unit==to.Unit&&from.Site==to.Site&&from.Day==a.Day&&to.Day==a.Day;
     }
 
     private static bool ValidMovement(Activity a)
@@ -184,7 +215,7 @@ internal static class Admission
         if (a.Flows.Length != 2) return false;
         var from = a.Flows[0]; var to = a.Flows[1];
         if (from.Amount > 0) (from,to) = (to,from);
-        return from.Amount < 0 && from.Amount == -to.Amount && from.Item == to.Item && from.Unit == to.Unit &&
+        return from.Amount < 0 && from.Amount == -to.Amount && from.Item == to.Item && from.Unit == to.Unit && from.Lot==to.Lot &&
             from.Day == a.Day && to.Day >= from.Day &&
             (a.Kind == "carry" ? to.Site == from.Site && to.Day > from.Day : to.Site != from.Site);
     }

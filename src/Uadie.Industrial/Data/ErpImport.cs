@@ -17,7 +17,8 @@ public static class ErpImport
     {
         ["orders"] = ["id","item","unit","day","quantity","site","minimumDelivery","shortfallPenalty","currency"],
         ["activities"] = ["id","kind","day","maximum","minimum","integer","costsKnown"],
-        ["flows"] = ["activity","item","unit","day","amount","site"],
+        ["flows"] = ["activity","item","unit","day","amount","site","lot"],
+        ["lots"] = ["id","item","unit","availableFrom","expiresOn"],
         ["uses"] = ["activity","resource","unit","day","amount"],
         ["costs"] = ["activity","category","rate","currency"],
         ["capacities"] = ["resource","unit","day","limit"],
@@ -55,7 +56,7 @@ public static class ErpImport
             if(rates.Length!=1)throw new StudyException("Provide a documented dated currency conversion from "+currency+" to "+manifest.Currency+".");
             return amount*rates[0].Factor;
         }
-        var orders = new List<Order>();
+        var orders = new List<Order>();var lots=new List<MaterialLot>();
         var activities = new List<Draft>(); var capacities = new List<Capacity>(); var budgets = new List<BudgetDraft>();
         var flows = new Dictionary<string,List<Flow>>(); var uses = new Dictionary<string,List<Use>>();
         var costs = new Dictionary<string,Dictionary<string,CostDraft>>(); var categories = new Dictionary<string,List<string>>();
@@ -149,8 +150,10 @@ public static class ErpImport
                     case "flows":
                     {
                         string item=Text("item");var day=Date("day");var (unit,factor)=NormalizeUnit(item,Text("unit"),day);
-                        Append(flows,Text("activity"),new Flow(item,unit,day,N("amount")*factor,Site()));break;
+                        Append(flows,Text("activity"),new Flow(item,unit,day,N("amount")*factor,Site(),Get("lot")));break;
                     }
+                    case "lots":
+                    {string item=Text("item");var day=Date("availableFrom");var (unit,_)=NormalizeUnit(item,Text("unit"),day);lots.Add(new(Text("id"),item,unit,day,Date("expiresOn")));break;}
                     case "uses": Append(uses,Text("activity"),new Use(Text("resource"),Text("unit"),Date("day"),N("amount"))); break;
                     case "costs":
                         string id = Text("activity");
@@ -184,7 +187,7 @@ public static class ErpImport
             flows.GetValueOrDefault(a.Id)?.ToArray() ?? [],a.Min,a.Integral,uses.GetValueOrDefault(a.Id)?.ToArray(),
             Rates(a))).ToArray(),capacities.ToArray(),
             budgets.Select(b => new Budget(b.Id,categories.GetValueOrDefault(b.Id)?.ToArray() ?? [],b.Limit,b.From,b.Through)).ToArray()) : null;
-        var data = new StudyData(StudyWire.Version,manifest.TenantId,manifest.ModelId,manifest.RevisionId,orders.ToArray(),manifest.Currency,plan,new("wowdi.industrial-erp/import-2",StudyWire.Hash(manifestBytes),files.Values.Select(x=>x.Identity).ToArray(),manifest.UnitConversions,manifest.CurrencyConversions));
+        var data = new StudyData(StudyWire.Version,manifest.TenantId,manifest.ModelId,manifest.RevisionId,orders.ToArray(),manifest.Currency,plan,new("wowdi.industrial-erp/import-2",StudyWire.Hash(manifestBytes),files.Values.Select(x=>x.Identity).ToArray(),manifest.UnitConversions,manifest.CurrencyConversions),Lots:lots.Count==0?null:lots.ToArray());
         Admission.Check(data);
         var result = StudyWire.Encode(data);
         Admission.Require(result.Length <= StudyWire.MaximumBytes,"Normalized study exceeds 128 MiB.");

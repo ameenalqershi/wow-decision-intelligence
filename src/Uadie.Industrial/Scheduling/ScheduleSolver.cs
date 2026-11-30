@@ -1,0 +1,61 @@
+using WowDi.PreciseScheduling;
+
+namespace WowDi.IndustrialPlanning;
+
+public static class ScheduleSolver
+{
+    public static ScheduleRun Solve(AdmittedSchedule admitted,CancellationToken ct=default)
+    {
+        var m=admitted.Source;var options=m.Jobs.Select(j=>
+            (from a in j.Alternatives from w in m.Workers where w.Skills.Contains(j.Skill)
+             from k in Enumerable.Range(0,Math.Max(0,(j.Deadline-j.Release-a.Seconds)/m.TickSeconds+1))
+             let t=j.Release+k*m.TickSeconds
+             where t+a.Seconds<=j.Deadline&&w.Available.Any(v=>v.Start<=t&&v.End>=t+a.Seconds)
+                &&m.Machines.Single(z=>z.Id==a.Machine).Available.Any(v=>v.Start<=t&&v.End>=t+a.Seconds)
+             select new Choice(j,a,w,t)).ToArray()).OrderBy(x=>x.Length).ToArray();
+        var picked=new List<Choice>();Placement[]? best=null;long[]? score=null;long leaves=0;
+        bool Overlap(int a,int b,int c,int d)=>a<d&&c<b;
+        void Search(int layer)
+        {
+            ct.ThrowIfCancellationRequested();
+            if(layer==options.Length)
+            {
+                leaves++;
+                var spans=new List<(Choice C,int Begin)>();long cash=0,setup=0,tardy=0,emissions=0,quality=0;
+                foreach(var machine in m.Machines)
+                {
+                    var previous=machine.InitialFamily;int free=0;
+                    foreach(var c in picked.Where(c=>c.A.Machine==machine.Id).OrderBy(c=>c.Start))
+                    {
+                        var rule=previous==c.J.Family?null:m.Setups.FirstOrDefault(s=>s.Machine==machine.Id&&s.From==previous&&s.To==c.J.Family);
+                        if(previous!=c.J.Family&&rule is null)return;
+                        int begin=c.Start-(rule?.Seconds??0);
+                        if(begin<free||begin<c.J.Release||!machine.Available.Any(v=>v.Start<=begin&&v.End>=c.End)||
+                            !c.W.Available.Any(v=>v.Start<=begin&&v.End>=c.End)||c.J.Predecessors.Any(id=>picked.Single(x=>x.J.Id==id).End>begin)||
+                            spans.Any(x=>x.C.W.Id==c.W.Id&&Overlap(x.Begin,x.C.End,begin,c.End)))return;
+                        spans.Add((c,begin));free=c.End;previous=c.J.Family;
+                        setup+=rule?.Seconds??0;cash+=c.A.Cost+(rule?.Cost??0);emissions+=c.A.Emissions;quality+=c.A.QualityLoss;
+                        tardy+=(long)c.J.Weight*Math.Max(0,c.End-c.J.Due);
+                    }
+                }
+                var v=m.Objectives.Select(o=>o switch{"cash"=>cash,"setupSeconds"=>setup,"emissions"=>emissions,"qualityLoss"=>quality,_=>tardy}).ToArray();
+                bool better=score is null;
+                if(score is not null)for(int i=0;i<v.Length;i++){if(v[i]==score[i])continue;better=v[i]<score[i];break;}
+                if(better){score=v;best=picked.Select(x=>new Placement(x.J.Id,x.A.Machine,x.W.Id,x.Start)).OrderBy(x=>x.Job,StringComparer.Ordinal).ToArray();}
+                return;
+            }
+            foreach(var c in options[layer])
+            {
+                if(picked.Any(x=>((x.A.Machine==c.A.Machine||x.W.Id==c.W.Id)&&Overlap(x.Start,x.End,c.Start,c.End))
+                    ||c.J.Predecessors.Contains(x.J.Id)&&x.End>c.Start||x.J.Predecessors.Contains(c.J.Id)&&c.End>x.Start))continue;
+                picked.Add(c);Search(layer+1);picked.RemoveAt(picked.Count-1);
+            }
+        }
+        Search(0);
+        var proof=new ScheduleProof("wowdi.precise-schedule-proof/1",admitted.Hash,m.TenantId,m.ModelId,m.RevisionId,
+            best is null?"ProvenInfeasible":"ProvenOptimal",best??[],score);
+        var verdict=ScheduleVerifier.Replay(admitted,proof,ct);
+        return new(verdict.Status,proof,verdict,leaves);
+    }
+    private sealed record Choice(Job J,Alternative A,Worker W,int Start){public int End=>Start+A.Seconds;}
+}

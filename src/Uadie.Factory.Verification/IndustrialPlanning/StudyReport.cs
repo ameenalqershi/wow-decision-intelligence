@@ -1,7 +1,7 @@
 using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
-public sealed record ExecutedFlow(string Item,string Unit,string Site,DateOnly Day,Q Quantity);
+public sealed record ExecutedFlow(string Item,string Unit,string Site,DateOnly Day,Q Quantity,string? Lot=null);
 public sealed record ExecutedUse(string Resource,string Unit,DateOnly Day,Q Quantity);
 public sealed record ExecutedActivity(string Id,string Kind,DateOnly Day,Q Quantity,ExecutedFlow[] Flows,ExecutedUse[] Uses,Dictionary<string,Q>? Cost);
 public sealed record OrderDelivery(string Id,string Item,string Unit,string Site,DateOnly Day,Q Requested,Q Delivered,Q Shortfall,Q? Penalty);
@@ -9,7 +9,7 @@ public sealed record ResourceBalance(string Resource,string Unit,DateOnly Day,Q 
 public sealed record BudgetBalance(string Id,Q Limit,Q Used,Q Remaining);
 public sealed record IndustrialReport(string TenantId,string ModelId,string RevisionId,string SourceSha256,string? Currency,
     StudyVerdict Verdict,ExecutedActivity[]? Activities,OrderDelivery[]? Orders,Dictionary<string,Q>? InfeasibilityMultipliers,
-    ResourceBalance[]? Resources=null,BudgetBalance[]? Budgets=null,Q? RelativeGap=null);
+    ResourceBalance[]? Resources=null,BudgetBalance[]? Budgets=null,Q? RelativeGap=null,MaterialLot[]? Lots=null);
 public static class StudyReport
 {
     public static IndustrialReport Build(IndustrialStudy study,StudyEvidence proof,CancellationToken ct=default)
@@ -23,7 +23,7 @@ public static class StudyReport
         {
             ct.ThrowIfCancellationRequested();
             Q x=proof.Decisions.GetValueOrDefault(Keys.Activity(a.Id));
-            activities.Add(new(a.Id,a.Kind,a.Day,x,a.Flows.Select(f=>new ExecutedFlow(f.Item,f.Unit,f.Site,f.Day,x*f.Amount)).ToArray(),
+            activities.Add(new(a.Id,a.Kind,a.Day,x,a.Flows.Select(f=>new ExecutedFlow(f.Item,f.Unit,f.Site,f.Day,x*f.Amount,f.Lot)).ToArray(),
                 (a.Uses??[]).Select(u=>new ExecutedUse(u.Resource,u.Unit,u.Day,x*u.Amount)).ToArray(),
                 a.Costs?.ToDictionary(c=>c.Key,c=>c.Value*x,StringComparer.Ordinal)));
         }
@@ -51,6 +51,6 @@ public static class StudyReport
         }
         Q? gap=verdict.Objective is {} objective&&verdict.AbsoluteGap is {} absolute
             ?objective==0?(absolute==0?Q.Zero:null):absolute/objective:null;
-        return new(d.TenantId,d.ModelId,d.RevisionId,study.SourceSha256,d.Currency,verdict,activities.ToArray(),orders,null,resources,budgets.ToArray(),gap);
+        return new(d.TenantId,d.ModelId,d.RevisionId,study.SourceSha256,d.Currency,verdict,activities.ToArray(),orders,null,resources,budgets.ToArray(),gap,d.Lots);
     }
 }

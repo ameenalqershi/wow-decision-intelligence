@@ -11,7 +11,8 @@ namespace WowDi.IndustrialPlanning;
 
 public sealed record Order(string Id, string Item, string Unit, DateOnly Day, Q Quantity,
     string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null);
-public sealed record Flow(string Item, string Unit, DateOnly Day, Q Amount, string Site = "default");
+public sealed record MaterialLot(string Id,string Item,string Unit,DateOnly AvailableFrom,DateOnly ExpiresOn);
+public sealed record Flow(string Item, string Unit, DateOnly Day, Q Amount, string Site = "default",string? Lot=null);
 public sealed record Capacity(string Resource, string Unit, DateOnly Day, Q Limit);
 public sealed record Use(string Resource, string Unit, DateOnly Day, Q Amount);
 public sealed record Activity(string Id, string Kind, DateOnly Day, Q Maximum, Flow[] Flows,
@@ -28,7 +29,7 @@ public sealed record ErpOrigin(string Importer, string ManifestSha256, ErpFileId
     UnitConversion[]? UnitConversions=null,CurrencyConversion[]? CurrencyConversions=null);
 public sealed record ScenarioOrigin(string BaseSha256, string PatchSemanticSha256);
 public sealed record StudyData(string Schema, string TenantId, string ModelId, string RevisionId,
-    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null);
+    Order[] Orders, string? Currency = null, ProductionPlan? Planning = null, ErpOrigin? ErpOrigin = null, ScenarioOrigin? ScenarioOrigin = null, MaterialLot[]? Lots=null);
 
 public sealed class StudyException(string message) : Exception(message);
 
@@ -106,7 +107,7 @@ internal static class Keys
 {
     internal static string Material(string site, string item, string unit, DateOnly day) =>
         $"material|{site}|{item}|{unit}|{day:yyyy-MM-dd}";
-    internal static string Material(Flow f) => Material(f.Site, f.Item, f.Unit, f.Day);
+    internal static string Material(Flow f) => f.Lot is null?Material(f.Site, f.Item, f.Unit, f.Day):$"lot|{f.Site}|{f.Item}|{f.Unit}|{f.Lot}|{f.Day:yyyy-MM-dd}";
     internal static string Material(Order o) => Material(o.Site, o.Item, o.Unit, o.Day);
     internal static string Resource(string id, DateOnly day) => $"resource|{id}|{day:yyyy-MM-dd}";
     internal static string Budget(string id) => "budget|" + id;

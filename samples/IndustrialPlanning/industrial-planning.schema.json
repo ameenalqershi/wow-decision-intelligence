@@ -56,6 +56,13 @@
     },
     "scenarioOrigin": {
       "$ref": "#/$defs/scenarioOrigin"
+    },
+    "lots": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/lot"
+      }
     }
   },
   "$defs": {
@@ -156,6 +163,9 @@
         "site": {
           "$ref": "#/$defs/id",
           "default": "default"
+        },
+        "lot": {
+          "$ref": "#/$defs/id"
         }
       }
     },
@@ -279,7 +289,8 @@
             "production",
             "maintenance",
             "carry",
-            "transfer"
+            "transfer",
+            "release-lot"
           ]
         },
         "day": {
@@ -547,6 +558,36 @@
         "patchSemanticSha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "lot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "item",
+        "unit",
+        "availableFrom",
+        "expiresOn"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "availableFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiresOn": {
+          "type": "string",
+          "format": "date"
         }
       }
     }
