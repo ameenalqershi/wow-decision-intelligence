@@ -1,0 +1,5 @@
+{"case":"linked","status":"ProvenOptimal","objective":"12","bound":"12","proofKind":"exact-linked-capacity-dp","checked":22,"elapsedMs":1706,"verifyMs":824,"workerPeakBytes":21901312,"proofBytes":361,"workersStarted":2}
+{"case":"direct","status":"ProvenOptimal","objective":"12","bound":"12","proofKind":"finite-integer-enumeration","checked":256,"elapsedMs":1681,"verifyMs":832,"workerPeakBytes":22167552,"proofBytes":352,"workersStarted":2}
+{"case":"infeasible","status":"ProvenInfeasible","proofKind":"exact-linked-capacity-dp","checked":6,"elapsedMs":1672,"verifyMs":798,"workerPeakBytes":21434368,"proofBytes":290,"workersStarted":2}
+{"case":"medium","status":"ProvenOptimal","objective":"384","bound":"384","proofKind":"exact-linked-capacity-dp","checked":186208,"elapsedMs":2127,"verifyMs":944,"workerPeakBytes":35389440,"proofBytes":3114,"workersStarted":2}
+{"case":"large","status":"ProvenOptimal","objective":"512","bound":"512","proofKind":"exact-linked-capacity-dp","checked":1347144,"elapsedMs":2856,"verifyMs":1217,"workerPeakBytes":31809536,"proofBytes":3113,"workersStarted":2}

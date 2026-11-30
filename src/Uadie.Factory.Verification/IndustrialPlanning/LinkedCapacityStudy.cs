@@ -3,19 +3,28 @@ namespace WowDi.IndustrialPlanning;
 
 // A deliberately bounded multiple-choice integer resource profile.
 // A material balance forces exactly one binary offer for each order.
-internal sealed record LinkedOffer(string Activity,int Use,Q Cost);
-internal sealed record LinkedCapacityProfile(int Capacity,LinkedOffer[][] Groups)
+internal sealed record LinkedOffer(string Activity,int[] Uses,Q Cost);
+internal sealed record LinkedCapacityProfile(int[] Capacities,int[] Strides,int StateCount,LinkedOffer[][] Groups)
 {
     internal static LinkedCapacityProfile Read(StudyData d)
     {
         var p=d.Planning;
-        Admission.Require(p is not null&&p.LinkedCapacityProof==true&&p.Capacities is {Length:1}&&
+        Admission.Require(p is not null&&p.LinkedCapacityProof==true&&p.Capacities is {Length:>=1 and <=4}&&
             (p.Budgets?.Length??0)==0&&(p.Metrics?.Length??0)==0&&
             (d.Lots?.Length??0)==0&&d.TraceLots!=true&&d.Orders.Length is >0 and <=2048&&
             p.Activities.Length<=16384,"Unsupported linked capacity profile.");
-        var cap=p!.Capacities![0];
-        Admission.Require(cap.Limit.IsInteger&&cap.Limit>=0&&cap.Limit<=10000,"Linked capacity must be integer in 0..10000.");
-        int capacity=(int)cap.Limit.N;
+        var caps=p!.Capacities!;
+        var capacities=new int[caps.Length];var strides=new int[caps.Length];int states=1;
+        var resources=new Dictionary<string,int>(StringComparer.Ordinal);
+        for(int i=0;i<caps.Length;i++)
+        {
+            var cap=caps[i];
+            Admission.Require(cap.Limit.IsInteger&&cap.Limit>=0&&cap.Limit<=10000,"Linked capacity must be integer in 0..10000.");
+            capacities[i]=(int)cap.Limit.N;strides[i]=states;
+            Admission.Require(states<=5000000/(capacities[i]+1),"Linked capacity state budget.");
+            states*=capacities[i]+1;
+            resources.Add(Keys.Resource(cap.Resource,cap.Day),i);
+        }
         var groups=new Dictionary<string,List<LinkedOffer>>(StringComparer.Ordinal);
         var quantities=new Dictionary<string,Q>(StringComparer.Ordinal);
         foreach(var o in d.Orders)
@@ -29,23 +38,23 @@ internal sealed record LinkedCapacityProfile(int Capacity,LinkedOffer[][] Groups
         {
             Admission.Require(a.Kind is "purchase" or "production"&&a.Integer&&a.Minimum==0&&a.Maximum==1&&
                 a.Flows.Length==1&&a.Flows[0].Amount>0&&a.Costs is not null&&
-                (a.Uses?.Length??0)<=1,"Linked capacity requires binary single-output offers with declared costs.");
+                (a.Uses?.Length??0)<=caps.Length,"Linked capacity requires binary single-output offers with declared costs.");
             string row=Keys.Material(a.Flows[0]);
             Admission.Require(groups.ContainsKey(row)&&a.Flows[0].Amount==quantities[row],"Offer does not supply exactly one declared order.");
-            Q use=0;
-            if(a.Uses is {Length:1})
+            var uses=new int[caps.Length];var seen=new HashSet<int>();
+            foreach(var u in a.Uses??[])
             {
-                var u=a.Uses[0];
-                Admission.Require(u.Resource==cap.Resource&&u.Day==cap.Day&&u.Unit==cap.Unit&&
-                    u.Amount.IsInteger&&u.Amount<=1000000000,"Linked use must be an exact integer in the shared resource.");
-                use=u.Amount;
+                Admission.Require(resources.TryGetValue(Keys.Resource(u.Resource,u.Day),out int k)&&
+                    caps[k].Unit==u.Unit&&seen.Add(k)&&u.Amount.IsInteger&&u.Amount>0&&u.Amount<=1000000000,
+                    "Linked use requires unique exact integer resource coefficients.");
+                uses[k]=(int)u.Amount.N;
             }
-            groups[row].Add(new(a.Id,(int)use.N,a.Costs!.Values.Aggregate(Q.Zero,(x,y)=>x+y)));
+            groups[row].Add(new(a.Id,uses,a.Costs!.Values.Aggregate(Q.Zero,(x,y)=>x+y)));
         }
         var result=groups.Values.Select(g=>g.ToArray()).ToArray();
         Admission.Require(result.All(g=>g.Length is >0 and <=8)&&
-            (long)p.Activities.Length*(capacity+1)<=5000000,"Linked capacity state/transition budget.");
-        return new(capacity,result);
+            (long)p.Activities.Length*states<=5000000,"Linked capacity state/transition budget.");
+        return new(capacities,strides,states,result);
     }
 
     internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
@@ -65,8 +74,15 @@ internal sealed record LinkedCapacityProfile(int Capacity,LinkedOffer[][] Groups
                 foreach(var offer in group)
                 {
                     ct.ThrowIfCancellationRequested();transitions++;
-                    if(offer.Use>profile.Capacity-used)continue;
-                    int total=used+offer.Use;Q value=cost+offer.Cost;
+                    int total=used;bool fits=true;
+                    for(int k=0;k<profile.Capacities.Length;k++)
+                    {
+                        int coordinate=(used/profile.Strides[k])%(profile.Capacities[k]+1);
+                        if(offer.Uses[k]>profile.Capacities[k]-coordinate){fits=false;break;}
+                        total+=offer.Uses[k]*profile.Strides[k];
+                    }
+                    if(!fits)continue;
+                    Q value=cost+offer.Cost;
                     if(!next.TryGetValue(total,out var previous)||value<previous)next[total]=value;
                 }
             frontier=next;

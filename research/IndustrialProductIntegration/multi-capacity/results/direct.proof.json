@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"6109e404f04646f8e80706e4a0b7c13aafc7c5ef0dd69dd1be14aac0121a4e57","tenantId":"demo","modelId":"multi-capacity","revisionId":"direct-4-2-1","goal":"min-cost","witness":"finite-plan","decisions":{"activity|slow0":"1","activity|slow1":"1","activity|fast2":"1","activity|fast3":"1"},"multipliers":{}}
