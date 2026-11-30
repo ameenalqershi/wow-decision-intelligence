@@ -8,7 +8,7 @@ public sealed record JointSource(string Schema,StudyData Planning,ScheduleSource
 public sealed record JointLeaf(int Mask,StudyEvidence Planning,ScheduleProof? Schedule=null);
 public sealed record JointProof(string Schema,string SourceSha256,JointLeaf[] Leaves);
 public sealed record JointVerdict(string Status,Q? Objective,Q? Bound,int? SelectedMask,int CheckedSubsets,
-    StudyEvidence? Plan=null,ScheduleProof? Schedule=null,Q? PlanningCost=null,Q? SchedulingCost=null);
+    StudyEvidence? Plan=null,ScheduleProof? Schedule=null,Q? PlanningCost=null,Q? SchedulingCost=null,ConditionForecast[]? ConditionForecasts=null);
 public sealed record JointRun(string Status,JointProof? Evidence=null,JointVerdict? Verdict=null,string? Reason=null);
 
 public sealed class JointModel
@@ -29,8 +29,8 @@ public sealed class JointModel
         var d=m.Planning;var plan=d.Planning;
         Need(p.Readiness.CanOptimizeCost&&plan is not null&&d.Currency==schedule.Currency&&d.TenantId==schedule.TenantId&&
             d.ModelId==schedule.ModelId&&d.RevisionId==schedule.RevisionId,"Joint identity/cost data mismatch.");
-        Need(d.ErpOrigin is null&&d.ScenarioOrigin is null&&d.Lots is null&&(plan!.Budgets?.Length??0)==0&&
-            schedule.MaintenancePolicies is null&&schedule.ConditionPolicies is null,"Joint profile does not admit derived lineage, lots, budgets or automatic maintenance.");
+        Need(d.ErpOrigin is null&&d.ScenarioOrigin is null&&d.Lots is null&&(plan!.Budgets?.Length??0)==0,
+            "Joint profile does not admit derived lineage, lots or budgets.");
         var day=DateOnly.FromDateTime(schedule.Origin.UtcDateTime);
         Need(schedule.Origin.TimeOfDay==TimeSpan.Zero&&d.Orders.All(o=>o.Day==day)&&plan!.Activities.Length<=64&&d.Orders.Length<=64&&
             (plan.Capacities??[]).All(c=>c.Day==day),"Joint profile requires one UTC day.");
@@ -71,7 +71,7 @@ public sealed class JointModel
         var plan=m.Planning with{Planning=p with{Activities=p.Activities.Select(a=>fixedBatches.TryGetValue(a.Id,out var x)?a with{Minimum=x,Maximum=x}:a).ToArray()}};
         var chosen=m.Links.Where((l,i)=>(mask&(1<<i))!=0).Select(l=>l.Job).ToHashSet(StringComparer.Ordinal);
         var jobs=m.Scheduling.Jobs.Where(j=>j.Kind=="maintenance"||chosen.Contains(j.Id)).ToArray();
-        var families=jobs.Select(j=>j.Family).Concat(m.Scheduling.Machines.Select(x=>x.InitialFamily)).ToHashSet(StringComparer.Ordinal);
+        var families=jobs.Select(j=>j.Family).Concat(AdmittedSchedule.Read(StudyWire.Encode(m.Scheduling)).Source.Jobs.Where(j=>j.Kind=="maintenance").Select(j=>j.Family)).Concat(m.Scheduling.Machines.Select(x=>x.InitialFamily)).ToHashSet(StringComparer.Ordinal);
         var s=m.Scheduling with{Jobs=jobs,Setups=m.Scheduling.Setups.Where(t=>families.Contains(t.From)&&families.Contains(t.To)).ToArray()};
         return(IndustrialStudy.Read(StudyWire.Encode(plan)),AdmittedSchedule.Read(StudyWire.Encode(s)));
     }
@@ -105,7 +105,7 @@ public static class JointVerifier
             if(s.Status!="ProvenOptimal"||s.Objective is not {Length:1})throw new StudyException("Unproved schedule.");
             Q scheduling=source.ScheduleCashScale*s.Objective[0];
             Q z=cost+scheduling;
-            choices[mask]=new("ProvenOptimal",z,z,mask,model.Count,leaf.Planning,leaf.Schedule,cost,scheduling);
+            choices[mask]=new("ProvenOptimal",z,z,mask,model.Count,leaf.Planning,leaf.Schedule,cost,scheduling,s.ConditionForecasts);
         }
         return choices;
     }
