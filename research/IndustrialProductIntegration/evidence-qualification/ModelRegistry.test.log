@@ -1,0 +1,12 @@
+  WowDi.DecisionGraph -> /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-publish-review.2agiUp/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.ModelRegistry -> /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.ModelRegistry.Tests -> /root/uadie-publish-review.2agiUp/repo/tests/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.Tests.dll
+Test run for /root/uadie-publish-review.2agiUp/repo/tests/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 968 ms - WowDi.ModelRegistry.Tests.dll (net10.0)

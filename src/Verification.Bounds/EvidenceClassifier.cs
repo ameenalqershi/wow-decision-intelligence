@@ -15,7 +15,7 @@ namespace WowDi.Verification.Bounds;
 public sealed record EvidenceBinding(VerificationScope Scope,string? FactsSha256,string CatalogSha256);
 public sealed record BoundObservation(EvidenceBinding Binding,SolverResult Result);
 public sealed record MeasurementSnapshot(ImmutableArray<UnitDefinition> Units,ImmutableArray<string> Currencies,ImmutableArray<string> Calendars);
-public enum EvidenceStrength { None, SolverAttestation, IndependentlyVerifiedPrimal, ExactEnumeration }
+public enum EvidenceStrength { None, SolverAttestation, IndependentlyVerifiedPrimal, ExactEnumeration, IndependentExactFactoryProof }
 public sealed record EnumerationProof(int Checked,int Feasible,string? Optimum,ImmutableDictionary<string,string>? Witness)
 {
     public string Algorithm => "wowdi.s05.enumeration/1";

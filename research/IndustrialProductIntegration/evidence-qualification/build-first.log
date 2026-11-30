@@ -1,0 +1,23 @@
+  Determining projects to restore...
+  Restored /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/WowDi.DecisionGraph.csproj (in 168 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/WowDi.ModelRegistry.csproj (in 264 ms).
+  Restored /root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/WowDi.Verification.Evidence.csproj (in 267 ms).
+  7 of 10 projects are up-to-date for restore.
+  WowDi.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.DecisionGraph -> /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Udir -> /root/uadie-publish-review.2agiUp/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.ModelRegistry -> /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Manufacturing.Data -> /root/uadie-publish-review.2agiUp/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Verification.Independent -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Verification.Bounds -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+/root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/FactoryEvidenceRecord.cs(62,51): error CS0118: 'Evidence' is a namespace but is used like a type [/root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/WowDi.Verification.Evidence.csproj]
+
+Build FAILED.
+
+/root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/FactoryEvidenceRecord.cs(62,51): error CS0118: 'Evidence' is a namespace but is used like a type [/root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/WowDi.Verification.Evidence.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:04.17
