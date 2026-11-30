@@ -28,6 +28,8 @@ public sealed record BoundAssessment(EvidenceBinding Binding,bool Rejected,strin
 
 public static class EvidenceClassifier
 {
+    public static WowDi.Uadie.Factory.Verification.FactoryVerificationResult AssessFactory(ReadOnlyMemory<byte> original,WowDi.Uadie.Factory.Verification.FactoryRunScope expected,ReadOnlyMemory<byte> proof,CancellationToken ct=default) =>
+        WowDi.Uadie.Factory.Verification.OriginalFactoryProof.Verify(original,expected,proof,ct);
     private const int MaximumAssignments=4096;
     private const int MaximumWork=1000000;
     private static readonly JsonSerializerOptions JsonOptions=new()

@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /root/uadie-private.rmfhn6/src/Runtime.WorkerBootstrap/WowDi.Runtime.WorkerBootstrap.csproj (in 154 ms).
+  WowDi.Runtime.WorkerBootstrap -> /root/uadie-private.rmfhn6/src/Runtime.WorkerBootstrap/bin/Release/net10.0/WowDi.Runtime.WorkerBootstrap.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.15

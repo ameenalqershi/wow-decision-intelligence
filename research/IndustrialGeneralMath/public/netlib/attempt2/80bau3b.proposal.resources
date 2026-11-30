@@ -1,0 +1,28 @@
+Unhandled exception. System.NotSupportedException: basis profile
+   at BasisRecovery.Recover(LinearModel m, HighsBasis basis) in /root/uadie-private.rmfhn6/research/IndustrialGeneralMath/proposal/BasisRecovery.cs:line 21
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialGeneralMath/proposal/Program.cs:line 40
+timeout: the monitored command dumped core
+Command terminated by signal 6
+	Command being timed: "timeout -k 2s 30s nice -n 15 dotnet proposal/bin/Release/net10.0/Proposal.dll public/netlib/80bau3b.mps.gz --basis"
+	User time (seconds): 0.59
+	System time (seconds): 0.09
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 99516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14955
+	Voluntary context switches: 52
+	Involuntary context switches: 12
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

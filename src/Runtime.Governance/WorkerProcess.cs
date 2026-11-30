@@ -7,7 +7,7 @@ namespace WowDi.Runtime.Governance;
 // These values are supplied exclusively by the host's qualified adapter registry.
 // Never bind these arguments, executable, directory or environment to an HTTP request or DML expression.
 public sealed record WorkerProgram(string Executable,ImmutableArray<string> Arguments,string WorkingDirectory);
-public sealed record ScopeCompletion(bool Empty,bool TerminatedResidual,long? CpuMs,long? PeakBytes,string? PeakMetric);
+public sealed record ScopeCompletion(bool Empty,bool TerminatedResidual,long? CpuMs,long? PeakBytes,string? PeakMetric,bool OomKilled=false);
 public sealed record BoundaryResult(Termination Termination,int? ExitCode,byte[]? Candidate,Measurement Resources,bool CleanupConfirmed,string? Diagnostic,long? ScopePeakBytes,string? ScopePeakMetric,long ReservedCoreMilliseconds);
 
 // A production scope MUST enforce aggregate memory, CPU and child-process limits before
@@ -116,6 +116,7 @@ public sealed class WorkerProcessBoundary(IWorkerProcessScopeFactory scopes,Work
                     if(started&&process is not null)await process.WaitForExitAsync(cleanup.Token);
                     clean=summary.Empty&&(!started||process!.HasExited);
                     cpu=summary.CpuMs;peak=summary.PeakBytes;peakMetric=summary.PeakMetric;
+                    if(summary.OomKilled&&termination!=Termination.Completed){candidate=null;diagnostic="worker.memoryLimit";}
                     if(termination==Termination.Completed&&summary.TerminatedResidual)
                     {candidate=null;termination=Termination.Failed;diagnostic="worker.residualProcesses";}
                 }

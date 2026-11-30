@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NuGetAudit>false</NuGetAudit></PropertyGroup>
+<ItemGroup>
+<Compile Include="../FactoryModel.cs" Link="FactoryModel.cs"/>
+<Compile Include="../FactoryVerifier.cs" Link="FactoryVerifier.cs"/>
+<Compile Include="../FactoryTransport.cs" Link="FactoryTransport.cs"/>
+<Compile Include="../../IndustrialGeneralMath/StrictMps.cs" Link="StrictMps.cs"/>
+<Compile Include="../../IndustrialGeneralMath/ExactLinear.cs" Link="ExactLinear.cs"/>
+<Compile Include="../../IndustrialGeneralMath/ExactToken.cs" Link="ExactToken.cs"/>
+<Compile Include="../../IndustrialConvergenceAudit/candidate/Q.cs" Link="Q.cs"/>
+</ItemGroup>
+</Project>

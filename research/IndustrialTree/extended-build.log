@@ -1,0 +1,13 @@
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(24,41): error CS0128: A local variable or function named 'sourcePath' is already defined in this scope [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(26,36): error CS8604: Possible null reference argument for parameter 'path' in 'SourceModel DomainAudit.Read(string path, out int extended)'. [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(26,36): error CS0165: Use of unassigned local variable 'sourcePath' [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+
+Build FAILED.
+
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(24,41): error CS0128: A local variable or function named 'sourcePath' is already defined in this scope [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(26,36): error CS8604: Possible null reference argument for parameter 'path' in 'SourceModel DomainAudit.Read(string path, out int extended)'. [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+/root/uadie-private.rmfhn6/research/IndustrialTree/TreeTests.cs(26,36): error CS0165: Use of unassigned local variable 'sourcePath' [/root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.csproj]
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:04.07

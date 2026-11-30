@@ -1,0 +1,30 @@
+Unhandled exception. System.NotSupportedException: factory state limit
+   at FactoryProducer.Solve(FactoryInput f, Int32 stateLimit, Int64 transitionLimit) in /root/uadie-private.rmfhn6/research/IndustrialFactory/FactoryModel.cs:line 87
+   at FactoryTests.Run(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialFactory/FactoryTests.cs:line 34
+   at IndustrialUnified.Command(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialUnified/IndustrialUnified.cs:line 187
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/WideNativeQuotient.cs:line 6
+timeout: the monitored command dumped core
+Command terminated by signal 6
+	Command being timed: "timeout -k 1s 25s nice -n 15 dotnet /root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/bin/Release/net10.0/WideNativeQuotient.dll industrial-convergence factory-scale 12 scale/12.jsonl"
+	User time (seconds): 0.29
+	System time (seconds): 0.09
+	Percent of CPU this job got: 66%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 97152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16088
+	Voluntary context switches: 60
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

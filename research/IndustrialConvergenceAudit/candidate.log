@@ -1,0 +1,13 @@
+bounded integer addition: PASS
+bounded integer multiplication: PASS
+default rational equals canonical zero: PASS
+exact scientific fraction: PASS
+original box bound: PASS
+untrusted box cannot certify false bound: PASS
+MPS unknown row: PASS
+MPS incomplete coefficient pair: PASS
+MPS missing ENDATA: PASS
+MPS unknown section: PASS
+MPS multiple RHS sets: PASS
+MPS invalid objective sense: PASS
+failures=0

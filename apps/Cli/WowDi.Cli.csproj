@@ -14,5 +14,5 @@
     <PackageReference Include="Spectre.Console" Version="0.54.0" />
     <PackageReference Include="System.CommandLine" Version="2.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
-  </ItemGroup>
+  <ProjectReference Include="../../src/Uadie.Factory.Runtime/WowDi.Uadie.Factory.Runtime.csproj"/></ItemGroup>
 </Project>

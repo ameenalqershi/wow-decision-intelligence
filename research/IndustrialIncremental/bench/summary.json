@@ -1,0 +1,32 @@
+[
+  {
+    "n": 64,
+    "trials": 7,
+    "coldMs": 183.8015,
+    "warmMs": 38.4162,
+    "speedup": 4.784478943778926,
+    "reused": 62,
+    "solved": 2,
+    "reductionPercent": 96.875
+  },
+  {
+    "n": 256,
+    "trials": 7,
+    "coldMs": 898.4293,
+    "warmMs": 116.8723,
+    "speedup": 7.687273203316783,
+    "reused": 254,
+    "solved": 2,
+    "reductionPercent": 99.21875
+  },
+  {
+    "n": 1024,
+    "trials": 7,
+    "coldMs": 2556.3352,
+    "warmMs": 202.615,
+    "speedup": 12.616712484268193,
+    "reused": 1022,
+    "solved": 2,
+    "reductionPercent": 99.8046875
+  }
+]

@@ -1,0 +1,21 @@
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/solve.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/verify.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/infeasible.json Infeasible Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/changed.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/dry.json Planned Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/wrong-changed.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/wrong-unit.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/wrong-direction.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/wrong-revision.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/wrong-run.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/missing-proof.json Rejected Completed factory.evidenceScope
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/precision.json Rejected Completed lower.overflow
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/disabled.json Unsupported Completed plan.optIn
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/timeout.json Unknown Timeout worker.timeout
+{"stage":"solve","observed":true,"pidGone":true,"scopesGone":true,"termination":2,"status":"Unknown","cleanupConfirmed":true,"saved":false,"workersStarted":1,"elapsedMs":772,"exists":false}
+{"stage":"verify","observed":true,"pidGone":true,"scopesGone":true,"termination":2,"status":"Unknown","cleanupConfirmed":true,"saved":false,"workersStarted":2,"elapsedMs":2153,"exists":false}
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/explain.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/inspect.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/export.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/export-replay.json Optimal Completed null
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/qualification-confirmed/timeout.json Unknown Timeout worker.timeout

@@ -1,0 +1,34 @@
+  Determining projects to restore...
+  Restored /root/uadie-private.rmfhn6/src/Dml.Lowering/WowDi.Dml.Lowering.csproj (in 183 ms).
+  Restored /root/uadie-private.rmfhn6/src/Dml.Semantics/WowDi.Dml.Semantics.csproj (in 183 ms).
+  Restored /root/uadie-private.rmfhn6/src/Contracts/WowDi.Contracts.csproj (in 154 ms).
+  Restored /root/uadie-private.rmfhn6/src/Dml.Binding/WowDi.Dml.Binding.csproj (in 183 ms).
+  Restored /root/uadie-private.rmfhn6/src/Solver.Planning/WowDi.Solver.Planning.csproj (in 183 ms).
+  Restored /root/uadie-private.rmfhn6/src/Uadie.Factory.Adapter/WowDi.Uadie.Factory.Adapter.csproj (in 186 ms).
+  Restored /root/uadie-private.rmfhn6/src/Udir/WowDi.Udir.csproj (in 2 ms).
+  Restored /root/uadie-private.rmfhn6/src/Runtime.Governance/WowDi.Runtime.Governance.csproj (in 3 ms).
+  Restored /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/WowDi.Uadie.Factory.Verification.csproj (in 3 ms).
+  Restored /root/uadie-private.rmfhn6/src/Verification.Independent/WowDi.Verification.Independent.csproj (in 24 ms).
+  Restored /root/uadie-private.rmfhn6/src/Manufacturing.Data/WowDi.Manufacturing.Data.csproj (in 24 ms).
+  Restored /root/uadie-private.rmfhn6/src/Solver.Contracts/WowDi.Solver.Contracts.csproj (in 27 ms).
+  Restored /root/uadie-private.rmfhn6/src/Dml.Syntax/WowDi.Dml.Syntax.csproj (in 2 ms).
+  WowDi.Contracts -> /root/uadie-private.rmfhn6/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-private.rmfhn6/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-private.rmfhn6/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Manufacturing.Data -> /root/uadie-private.rmfhn6/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Dml.Syntax -> /root/uadie-private.rmfhn6/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Runtime.Governance -> /root/uadie-private.rmfhn6/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.Dml.Binding -> /root/uadie-private.rmfhn6/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Verification.Independent -> /root/uadie-private.rmfhn6/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+/root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/FactoryProfile.cs(38,41): error CS0103: The name 'ExactToken' does not exist in the current context [/root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/WowDi.Uadie.Factory.Verification.csproj]
+  WowDi.Dml.Semantics -> /root/uadie-private.rmfhn6/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Dml.Lowering -> /root/uadie-private.rmfhn6/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Solver.Planning -> /root/uadie-private.rmfhn6/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+
+Build FAILED.
+
+/root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/FactoryProfile.cs(38,41): error CS0103: The name 'ExactToken' does not exist in the current context [/root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/WowDi.Uadie.Factory.Verification.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:13.22

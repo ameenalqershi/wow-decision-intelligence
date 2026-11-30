@@ -98,6 +98,24 @@
 <Compile Include="../../../../../research/ComponentStudy/Model.cs"/>
 <Compile Include="../../../../../research/ComponentStudy/Oracle.cs"/>
 <Compile Include="../../../../../research/ComponentStudy/ExactStudy.cs"/>
+<Compile Include="../../../../../research/IndustrialUnified/*.cs"/>
+<Compile Include="../../../../../research/IndustrialMip/*.cs"/>
+<Compile Include="../../../../../research/IndustrialSourceProfile/*.cs"/>
+<Compile Include="../../../../../research/IndustrialTree/*.cs"/>
+<Compile Include="../../../../../research/IndustrialExactPivot/*.cs"/>
+<Compile Include="../../../../../research/IndustrialLinking/*.cs"/>
+<Compile Include="../../../../../research/IndustrialIncremental/*.cs"/>
+<Compile Include="../../../../../research/IndustrialFactory/*.cs"/>
+<Compile Include="../../../../../research/IndustrialUnified/reference/*.cs"/>
+<Compile Include="../../../../../research/IndustrialConvergenceAudit/replay/LagrangianLotSizing.cs"/>
+<Compile Include="../../../../../research/IndustrialConvergenceAudit/verify/IndependentBound.cs"/>
+<Compile Include="../../../../../research/IndustrialConvergenceAudit/verify/SourceIdentity.cs"/>
+<Compile Include="../../../../../research/IndustrialGeneralMath/ExactLinear.cs"/>
+<Compile Include="../../../../../research/IndustrialGeneralMath/StrictMps.cs"/>
+<Compile Include="../../../../../research/IndustrialGeneralMath/ExactToken.cs"/>
+<Compile Include="../../../../../research/IndustrialGeneralMath/proposal/BasisRecovery.cs"/>
+<Compile Include="../../../../../research/IndustrialConvergenceAudit/candidate/Q.cs"/>
+<PackageReference Include="Highs.Native" Version="1.16.0"/>
 <PackageReference Include="Google.OrTools" Version="9.15.6755"/>
 </ItemGroup>
 </Project>

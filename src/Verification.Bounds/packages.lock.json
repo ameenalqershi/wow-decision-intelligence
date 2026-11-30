@@ -17,6 +17,12 @@
           "WowDi.Udir": "[1.0.0, )"
         }
       },
+      "wowdi.uadie.factory.verification": {
+        "type": "Project",
+        "dependencies": {
+          "WowDi.Verification.Independent": "[1.0.0, )"
+        }
+      },
       "wowdi.udir": {
         "type": "Project",
         "dependencies": {

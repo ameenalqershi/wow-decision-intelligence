@@ -1,0 +1,25 @@
+Description:
+  Optimize an admitted local UDIR model.
+
+Usage:
+  wowdi solve <model> [options]
+
+Arguments:
+  <model>  Original UDIR JSON document.
+
+Options:
+  --evidence <evidence> (REQUIRED)  New evidence file (never overwritten).
+  --run-id <run-id>                 Trusted run identity; required for independent verification.
+  --time-limit <time-limit>         Total deadline, in seconds. [default: 30]
+  --memory-limit <memory-limit>     Worker memory cap, in MiB. [default: 256]
+  --solver <auto|uadie-factory>     Opt-in solver: auto or uadie-factory. [default: auto]
+  --dry-run                         Check admission and planning without starting a worker.
+  --incremental                     Request reuse of prior verified state.
+  --explain                         Show verified objective, bound and evidence summary.
+  -?, -h, --help                    Show help and usage information
+  --format <csv|json|text>          Result format: text, json or csv. [default: text]
+  --non-interactive                 Never prompt for input.
+  --no-color                        Disable terminal colors.
+  --quiet                           Suppress progress and informational messages.
+  --verbose                         Include diagnostic detail on stderr.
+

@@ -1,0 +1,31 @@
+  Determining projects to restore...
+  Restored /root/wowdi-129-review.Eweell/repo/src/Contracts/WowDi.Contracts.csproj (in 241 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Manufacturing.Data/WowDi.Manufacturing.Data.csproj (in 254 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/DecisionGraph/WowDi.DecisionGraph.csproj (in 241 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Verification.Independent/WowDi.Verification.Independent.csproj (in 254 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Verification.Bounds/WowDi.Verification.Bounds.csproj (in 254 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Udir/WowDi.Udir.csproj (in 4 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Solver.Contracts/WowDi.Solver.Contracts.csproj (in 4 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/ModelRegistry/WowDi.ModelRegistry.csproj (in 30 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Verification.Evidence/WowDi.Verification.Evidence.csproj (in 318 ms).
+  Restored /root/wowdi-129-review.Eweell/repo/src/Hosting/WowDi.Hosting.csproj (in 58 ms).
+  Restored /root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/WorkspaceBridge.csproj (in 64 ms).
+  WowDi.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/wowdi-129-review.Eweell/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Manufacturing.Data -> /root/wowdi-129-review.Eweell/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Solver.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Verification.Independent -> /root/wowdi-129-review.Eweell/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.DecisionGraph -> /root/wowdi-129-review.Eweell/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.ModelRegistry -> /root/wowdi-129-review.Eweell/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Verification.Bounds -> /root/wowdi-129-review.Eweell/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Verification.Evidence -> /root/wowdi-129-review.Eweell/repo/src/Verification.Evidence/bin/Release/net10.0/WowDi.Verification.Evidence.dll
+  WowDi.Hosting -> /root/wowdi-129-review.Eweell/repo/src/Hosting/bin/Release/net10.0/WowDi.Hosting.dll
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/Program.cs(43,82): error CS9174: Cannot initialize type 'ReadOnlyMemory<byte>' with a collection expression because the type is not constructible. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/WorkspaceBridge.csproj]
+
+Build FAILED.
+
+/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/Program.cs(43,82): error CS9174: Cannot initialize type 'ReadOnlyMemory<byte>' with a collection expression because the type is not constructible. [/root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/WorkspaceBridge.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:03.45

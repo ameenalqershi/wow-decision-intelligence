@@ -1,0 +1,17 @@
+  WowDi.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.DecisionGraph -> /root/wowdi-129-review.Eweell/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Udir -> /root/wowdi-129-review.Eweell/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Manufacturing.Data -> /root/wowdi-129-review.Eweell/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Solver.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.ModelRegistry -> /root/wowdi-129-review.Eweell/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Verification.Independent -> /root/wowdi-129-review.Eweell/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Verification.Bounds -> /root/wowdi-129-review.Eweell/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Verification.Evidence -> /root/wowdi-129-review.Eweell/repo/src/Verification.Evidence/bin/Release/net10.0/WowDi.Verification.Evidence.dll
+  WowDi.Hosting -> /root/wowdi-129-review.Eweell/repo/src/Hosting/bin/Release/net10.0/WowDi.Hosting.dll
+  WorkspaceBridge -> /root/uadie-private.rmfhn6/research/IndustrialProductIntegration/workspace-bridge/bin/Release/net10.0/WorkspaceBridge.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.34

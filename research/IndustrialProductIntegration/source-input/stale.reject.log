@@ -1,0 +1,4 @@
+Unhandled exception. WowDi.Contracts.ContractException: Source and UDIR identities or periods differ.
+   at WowDi.Uadie.Factory.Verification.FactorySourceAdmission.VerifyMapping(ReadOnlyMemory`1 sourceBytes, ReadOnlyMemory`1 udirBytes, CancellationToken ct) in /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/FactorySourceAdmission.cs:line 29
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs:line 90
+   at Program.<Main>(String[] args)

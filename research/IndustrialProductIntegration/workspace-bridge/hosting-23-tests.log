@@ -1,0 +1,19 @@
+  WowDi.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.DecisionGraph -> /root/wowdi-129-review.Eweell/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Udir -> /root/wowdi-129-review.Eweell/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/wowdi-129-review.Eweell/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.ModelRegistry -> /root/wowdi-129-review.Eweell/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Manufacturing.Data -> /root/wowdi-129-review.Eweell/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Verification.Independent -> /root/wowdi-129-review.Eweell/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Verification.Bounds -> /root/wowdi-129-review.Eweell/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Verification.Evidence -> /root/wowdi-129-review.Eweell/repo/src/Verification.Evidence/bin/Release/net10.0/WowDi.Verification.Evidence.dll
+  WowDi.Hosting -> /root/wowdi-129-review.Eweell/repo/src/Hosting/bin/Release/net10.0/WowDi.Hosting.dll
+  WowDi.Hosting.ProcessProbe -> /root/wowdi-129-review.Eweell/repo/tests/Hosting.ProcessProbe/bin/Release/net10.0/WowDi.Hosting.ProcessProbe.dll
+  WowDi.Hosting.Tests -> /root/wowdi-129-review.Eweell/repo/tests/Hosting/bin/Release/net10.0/WowDi.Hosting.Tests.dll
+Test run for /root/wowdi-129-review.Eweell/repo/tests/Hosting/bin/Release/net10.0/WowDi.Hosting.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    23, Skipped:     0, Total:    23, Duration: 1 s - WowDi.Hosting.Tests.dll (net10.0)

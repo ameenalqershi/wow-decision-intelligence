@@ -1,0 +1,13 @@
+bounded integer addition: FAIL
+bounded integer multiplication: FAIL
+default rational equals canonical zero: FAIL
+exact scientific fraction: PASS
+original box bound: PASS
+untrusted box cannot certify false bound: FAIL
+MPS unknown row: FAIL
+MPS incomplete coefficient pair: FAIL
+MPS missing ENDATA: FAIL
+MPS unknown section: FAIL
+MPS multiple RHS sets: FAIL
+MPS invalid objective sense: FAIL
+failures=10

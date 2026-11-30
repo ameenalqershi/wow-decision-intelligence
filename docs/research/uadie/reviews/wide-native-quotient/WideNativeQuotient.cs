@@ -3,6 +3,7 @@ using Google.OrTools.Sat;
 using System.Diagnostics;
 using System.Text.Json;
 
+if(args.Length>0&&args[0]=="industrial-convergence"){IndustrialUnified.Command(args[1..]);return;}
 if(args is ["audit"]){Audit();return;}
 if(args is ["adaptive"]){Adaptive();return;}
 if(args is ["incremental",var split]){IncrementalStudy.Run(split,Original,m=>Quotient(m),(m,t)=>Select(m,t).Result,Check);return;}

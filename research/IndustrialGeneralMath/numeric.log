@@ -1,0 +1,5 @@
+adaptive_exact_checks=123513; PASS
+linear_checks=19372; feasible_enumerated_models=4840; PASS
+mps_checks=30; malformed_rejected=18; PASS
+source_certificate_checks=19; PASS
+strict_number_and_gzip_checks=25; PASS

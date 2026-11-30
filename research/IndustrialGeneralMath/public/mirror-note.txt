@@ -1,0 +1,1 @@
+afiro initial mirror: a75e56df8b3f44b09fcf7102546a3ca3cbf53a4f (master observed after fetch; downloaded bytes pinned by SHA256)

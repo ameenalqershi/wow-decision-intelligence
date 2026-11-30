@@ -1,0 +1,12 @@
+Unhandled exception. System.Text.Json.JsonException: Duplicate property 'profile' encountered during deserialization of type 'WowDi.Uadie.Factory.Verification.FactorySource'.
+   at System.Text.Json.ThrowHelper.ThrowJsonException_DuplicatePropertyNotAllowed(JsonPropertyInfo property)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.TryLookupConstructorParameter(ReadOnlySpan`1 unescapedPropertyName, ReadStack& state, JsonSerializerOptions options, JsonPropertyInfo& jsonPropertyInfo, JsonParameterInfo& jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Utf8JsonReader& reader, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at WowDi.Uadie.Factory.Verification.FactorySourceAdmission.Read(ReadOnlyMemory`1 raw) in /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/FactorySourceAdmission.cs:line 16
+   at WowDi.Uadie.Factory.Adapter.FactorySourceImport.Compile(ReadOnlyMemory`1 raw, CancellationToken ct) in /root/uadie-private.rmfhn6/src/Uadie.Factory.Adapter/FactorySourceImport.cs:line 12
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs:line 84
+   at Program.<Main>(String[] args)

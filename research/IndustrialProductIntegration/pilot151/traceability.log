@@ -1,0 +1,6 @@
+Studio review: 24 relationships (7 hard, 1 transitive, 16 capability); 7 specialized logical ports
+184 issues, 634 requirements, 394 direct dependencies, 94 sub-issue relationships
+Deferred with Justification: 90
+Fully Covered: 23
+Partially Covered: 479
+Research Hypothesis: 42
