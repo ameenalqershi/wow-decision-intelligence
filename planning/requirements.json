@@ -14843,5 +14843,1351 @@
         "reason": "Research result is not qualified until reproduced and independently reviewed."
       }
     ]
+  },
+  {
+    "issue": "UADIER01",
+    "number": 244,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER01-A",
+        "oracle": "اختبارات مصفوفات عقلانية عشوائية مقابل تعداد/حل دقيق؛ حدود ثنائية ومتغيرات مختلطة؛ إثبات اتجاهي للتكافؤ؛ قياس fill-in وطول البت؛ شهادة مستقلة على المصدر وتراجع آمن عند تجاوز الميزانية."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER01",
+        "title": "[UADIE-R01] الحذف الجبري العام للمتغيرات غير الثابتة",
+        "description": "اختبارات مصفوفات عقلانية عشوائية مقابل تعداد/حل دقيق؛ حدود ثنائية ومتغيرات مختلطة؛ إثبات اتجاهي للتكافؤ؛ قياس fill-in وطول البت؛ شهادة مستقلة على المصدر وتراجع آمن عند تجاوز الميزانية.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "اختبارات مصفوفات عقلانية عشوائية مقابل تعداد/حل دقيق؛ حدود ثنائية ومتغيرات مختلطة؛ إثبات اتجاهي للتكافؤ؛ قياس fill-in وطول البت؛ شهادة مستقلة على المصدر وتراجع آمن عند تجاوز الميزانية.",
+        "tests": [
+          "TC-UADIER01-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER02",
+    "number": 245,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER02-A",
+        "oracle": "مصفوفات معروفة الرتبة متفرقة ومفردة ومتعارضة؛ اختبار زيادة الحجم إلى مليون عنصر غير صفري على الأقل ضمن ميزانية معلنة؛ قياس الذاكرة/الوقت والتحقق من شهادات التبعية والتناقض الأصلية."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER02",
+        "title": "[UADIE-R02] تحليل الرتبة المتفرق والاعتماديات على نطاق واسع",
+        "description": "مصفوفات معروفة الرتبة متفرقة ومفردة ومتعارضة؛ اختبار زيادة الحجم إلى مليون عنصر غير صفري على الأقل ضمن ميزانية معلنة؛ قياس الذاكرة/الوقت والتحقق من شهادات التبعية والتناقض الأصلية.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مصفوفات معروفة الرتبة متفرقة ومفردة ومتعارضة؛ اختبار زيادة الحجم إلى مليون عنصر غير صفري على الأقل ضمن ميزانية معلنة؛ قياس الذاكرة/الوقت والتحقق من شهادات التبعية والتناقض الأصلية.",
+        "tests": [
+          "TC-UADIER02-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER03",
+    "number": 246,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER03-A",
+        "oracle": "أمثلة coupling كثيفة ومتفرقة، mixed variables، قيود موارد وميزانيات؛ مقارنة بمرجع كامل؛ تحقق مستقل من primal/dual؛ عدم ادعاء optimal إذا لم يتساو الحد؛ تقرير الحالات غير المدعومة."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER03",
+        "title": "[UADIE-R03] تفكيك القيود الرابطة العامة في MILP",
+        "description": "أمثلة coupling كثيفة ومتفرقة، mixed variables، قيود موارد وميزانيات؛ مقارنة بمرجع كامل؛ تحقق مستقل من primal/dual؛ عدم ادعاء optimal إذا لم يتساو الحد؛ تقرير الحالات غير المدعومة.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "أمثلة coupling كثيفة ومتفرقة، mixed variables، قيود موارد وميزانيات؛ مقارنة بمرجع كامل؛ تحقق مستقل من primal/dual؛ عدم ادعاء optimal إذا لم يتساو الحد؛ تقرير الحالات غير المدعومة.",
+        "tests": [
+          "TC-UADIER03-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER04",
+    "number": 247,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER04-A",
+        "oracle": "مجموعة موجبة وسالبة وخصمية لكل بنية؛ صفر قبول غير صحيح في corpus المعلن؛ قياس كلفة الاكتشاف ورفض حالات الحدود؛ اختبار التغيرات البنيوية بين المراجعات."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER04",
+        "title": "[UADIE-R04] اكتشاف البنية الرياضية العامة تلقائياً",
+        "description": "مجموعة موجبة وسالبة وخصمية لكل بنية؛ صفر قبول غير صحيح في corpus المعلن؛ قياس كلفة الاكتشاف ورفض حالات الحدود؛ اختبار التغيرات البنيوية بين المراجعات.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مجموعة موجبة وسالبة وخصمية لكل بنية؛ صفر قبول غير صحيح في corpus المعلن؛ قياس كلفة الاكتشاف ورفض حالات الحدود؛ اختبار التغيرات البنيوية بين المراجعات.",
+        "tests": [
+          "TC-UADIER04-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER05",
+    "number": 248,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER05-A",
+        "oracle": "مقارنة اختيار حتمي مع single-best على holdout عائلي؛ تكلفة استخراج الميزات محسوبة؛ حدود CPU والذاكرة والوقت مشتركة؛ تسجيل Unknown/timeout؛ لا اعتماد ML دون تفوق مثبت."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER05",
+        "title": "[UADIE-R05] اختيار المسار التكيفي وفق تكلفة الحل والبرهان",
+        "description": "مقارنة اختيار حتمي مع single-best على holdout عائلي؛ تكلفة استخراج الميزات محسوبة؛ حدود CPU والذاكرة والوقت مشتركة؛ تسجيل Unknown/timeout؛ لا اعتماد ML دون تفوق مثبت.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مقارنة اختيار حتمي مع single-best على holdout عائلي؛ تكلفة استخراج الميزات محسوبة؛ حدود CPU والذاكرة والوقت مشتركة؛ تسجيل Unknown/timeout؛ لا اعتماد ML دون تفوق مثبت.",
+        "tests": [
+          "TC-UADIER05-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER06",
+    "number": 249,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER06-A",
+        "oracle": "حالات حدية للفيض، الإشارات والمقامات، مقاييس وحدات متكافئة، differential/property tests؛ نتائج متطابقة مع المرجع الدقيق؛ قياس allocations/peak RSS/time قبل وبعد."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER06",
+        "title": "[UADIE-R06] الدقة العددية التكيفية والحساب المتفرق",
+        "description": "حالات حدية للفيض، الإشارات والمقامات، مقاييس وحدات متكافئة، differential/property tests؛ نتائج متطابقة مع المرجع الدقيق؛ قياس allocations/peak RSS/time قبل وبعد.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "حالات حدية للفيض، الإشارات والمقامات، مقاييس وحدات متكافئة، differential/property tests؛ نتائج متطابقة مع المرجع الدقيق؛ قياس allocations/peak RSS/time قبل وبعد.",
+        "tests": [
+          "TC-UADIER06-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER07",
+    "number": 250,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER07-A",
+        "oracle": "اختبارات تغير وحدة/هدف/معامل/سعة/تجزئة/بنية/إصدار؛ منع reuse بين المستأجرين؛ مقارنة الحل البارد؛ قياس كلفة بناء الذاكرة والاستعادة ومعدل الإصابة."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER07",
+        "title": "[UADIE-R07] تعميم الذاكرة الرياضية وإعادة التحسين",
+        "description": "اختبارات تغير وحدة/هدف/معامل/سعة/تجزئة/بنية/إصدار؛ منع reuse بين المستأجرين؛ مقارنة الحل البارد؛ قياس كلفة بناء الذاكرة والاستعادة ومعدل الإصابة.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "اختبارات تغير وحدة/هدف/معامل/سعة/تجزئة/بنية/إصدار؛ منع reuse بين المستأجرين؛ مقارنة الحل البارد؛ قياس كلفة بناء الذاكرة والاستعادة ومعدل الإصابة.",
+        "tests": [
+          "TC-UADIER07-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER08",
+    "number": 251,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER08-A",
+        "oracle": "أدلة شجرية كبيرة مع تكرار، تغيير كتلة واحدة، ملفات تالفة، decompression bomb؛ تطابق verdict والمصدر قبل وبعد؛ قياس bytes/CPU/RSS؛ لا حذف دليل لازم."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER08",
+        "title": "[UADIE-R08] ضغط البراهين وإعادة استخدام أجزائها",
+        "description": "أدلة شجرية كبيرة مع تكرار، تغيير كتلة واحدة، ملفات تالفة، decompression bomb؛ تطابق verdict والمصدر قبل وبعد؛ قياس bytes/CPU/RSS؛ لا حذف دليل لازم.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "أدلة شجرية كبيرة مع تكرار، تغيير كتلة واحدة، ملفات تالفة، decompression bomb؛ تطابق verdict والمصدر قبل وبعد؛ قياس bytes/CPU/RSS؛ لا حذف دليل لازم.",
+        "tests": [
+          "TC-UADIER08-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER09",
+    "number": 252,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER09-A",
+        "oracle": "حل مسائل مختلطة مرجعية ومتعارضة وغير محدودة وفق العقد؛ تحقق مستقل من كل leaf/dual/ray؛ رفض فجوة غير مبررة؛ ميزانية ومعايرة proof size ونشر حالات الفشل."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER09",
+        "title": "[UADIE-R09] إثبات أمثلية MILP العامة والكبيرة",
+        "description": "حل مسائل مختلطة مرجعية ومتعارضة وغير محدودة وفق العقد؛ تحقق مستقل من كل leaf/dual/ray؛ رفض فجوة غير مبررة؛ ميزانية ومعايرة proof size ونشر حالات الفشل.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "حل مسائل مختلطة مرجعية ومتعارضة وغير محدودة وفق العقد؛ تحقق مستقل من كل leaf/dual/ray؛ رفض فجوة غير مبررة؛ ميزانية ومعايرة proof size ونشر حالات الفشل.",
+        "tests": [
+          "TC-UADIER09-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER10",
+    "number": 253,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER10-A",
+        "oracle": "جدول 19/19 بمحاولات ونتائج feasible/gap/optimal/infeasible/unknown وأدلة كل ادعاء؛ عدم احتساب Unknown نجاحاً؛ توثيق timeout والإعدادات؛ لا نشر raw غير مرخص."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER10",
+        "title": "[UADIE-R10] استكمال تأهيل مجموعة MIPLIB المرجعية",
+        "description": "جدول 19/19 بمحاولات ونتائج feasible/gap/optimal/infeasible/unknown وأدلة كل ادعاء؛ عدم احتساب Unknown نجاحاً؛ توثيق timeout والإعدادات؛ لا نشر raw غير مرخص.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "جدول 19/19 بمحاولات ونتائج feasible/gap/optimal/infeasible/unknown وأدلة كل ادعاء؛ عدم احتساب Unknown نجاحاً؛ توثيق timeout والإعدادات؛ لا نشر raw غير مرخص.",
+        "tests": [
+          "TC-UADIER10-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER11",
+    "number": 254,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER11-A",
+        "oracle": "حزمة fixtures إيجابية وسلبية تشمل الكسور والـscientific والحدود الحرة وmin/max؛ مطابقة fingerprints والـobjective offset؛ differential reader وmalformed tests؛ حدود إدخال."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER11",
+        "title": "[UADIE-R11] تأهيل قراءة MPS وUDIR بالكامل",
+        "description": "حزمة fixtures إيجابية وسلبية تشمل الكسور والـscientific والحدود الحرة وmin/max؛ مطابقة fingerprints والـobjective offset؛ differential reader وmalformed tests؛ حدود إدخال.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "حزمة fixtures إيجابية وسلبية تشمل الكسور والـscientific والحدود الحرة وmin/max؛ مطابقة fingerprints والـobjective offset؛ differential reader وmalformed tests؛ حدود إدخال.",
+        "tests": [
+          "TC-UADIER11-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER12",
+    "number": 255,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER12-A",
+        "oracle": "دليل إعادة إنتاج للبناء والتشغيل؛ SBOM ورخص وإذن توزيع؛ tamper واختبار exit code؛ مقارنة مع verifier مستقل؛ عدم إعلان صلاحية توزيع قبل المراجعة."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER12",
+        "title": "[UADIE-R12] تأهيل المحركات الخارجية والتراخيص وشهادات LP/MIP",
+        "description": "دليل إعادة إنتاج للبناء والتشغيل؛ SBOM ورخص وإذن توزيع؛ tamper واختبار exit code؛ مقارنة مع verifier مستقل؛ عدم إعلان صلاحية توزيع قبل المراجعة.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "دليل إعادة إنتاج للبناء والتشغيل؛ SBOM ورخص وإذن توزيع؛ tamper واختبار exit code؛ مقارنة مع verifier مستقل؛ عدم إعلان صلاحية توزيع قبل المراجعة.",
+        "tests": [
+          "TC-UADIER12-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER13",
+    "number": 256,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER13-A",
+        "oracle": "مقارنة جدولة صغيرة بالتعداد، نماذج مترابطة أكبر، حالات تعارض وتقويم وصيانة؛ حدود/فجوة مثبتة؛ منع تداخل الموارد؛ تجارب Linux/Windows."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER13",
+        "title": "[UADIE-R13] توسيع الجدولة الصناعية للمكونات المترابطة",
+        "description": "مقارنة جدولة صغيرة بالتعداد، نماذج مترابطة أكبر، حالات تعارض وتقويم وصيانة؛ حدود/فجوة مثبتة؛ منع تداخل الموارد؛ تجارب Linux/Windows.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مقارنة جدولة صغيرة بالتعداد، نماذج مترابطة أكبر، حالات تعارض وتقويم وصيانة؛ حدود/فجوة مثبتة؛ منع تداخل الموارد؛ تجارب Linux/Windows.",
+        "tests": [
+          "TC-UADIER13-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER14",
+    "number": 257,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER14-A",
+        "oracle": "بيانات مصرح بها ومجهولة الهوية عند الحاجة؛ مقارنة baseline، error/calibration/false alarms؛ منع future leakage؛ رفض stale؛ لا ضمان سلامة فيزيائية غير مثبت."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER14",
+        "title": "[UADIE-R14] تأهيل الصيانة التنبؤية ببيانات حساسات حقيقية",
+        "description": "بيانات مصرح بها ومجهولة الهوية عند الحاجة؛ مقارنة baseline، error/calibration/false alarms؛ منع future leakage؛ رفض stale؛ لا ضمان سلامة فيزيائية غير مثبت.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "بيانات مصرح بها ومجهولة الهوية عند الحاجة؛ مقارنة baseline، error/calibration/false alarms؛ منع future leakage؛ رفض stale؛ لا ضمان سلامة فيزيائية غير مثبت.",
+        "tests": [
+          "TC-UADIER14-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER15",
+    "number": 258,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER15-A",
+        "oracle": "oracle صغير لجميع السياسات؛ rare events، infeasible recourse، تغير الاحتمال ووقت الكشف؛ لا تسريب معلومة مستقبلية؛ verify bound وpolicy source."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER15",
+        "title": "[UADIE-R15] تعميم القرارات تحت عدم اليقين متعددة المراحل",
+        "description": "oracle صغير لجميع السياسات؛ rare events، infeasible recourse، تغير الاحتمال ووقت الكشف؛ لا تسريب معلومة مستقبلية؛ verify bound وpolicy source.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "oracle صغير لجميع السياسات؛ rare events، infeasible recourse، تغير الاحتمال ووقت الكشف؛ لا تسريب معلومة مستقبلية؛ verify bound وpolicy source.",
+        "tests": [
+          "TC-UADIER15-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER16",
+    "number": 259,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER16-A",
+        "oracle": "oracle متعدد الأهداف مع shortfall وmixed/lot؛ رفض مراحل ناقصة أو متبادلة؛ مطابقة مصدر وunit؛ حفظ vector كامل، اختبارات caps."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER16",
+        "title": "[UADIE-R16] توسيع التحسين متعدد الأهداف والأقفال الدقيقة",
+        "description": "oracle متعدد الأهداف مع shortfall وmixed/lot؛ رفض مراحل ناقصة أو متبادلة؛ مطابقة مصدر وunit؛ حفظ vector كامل، اختبارات caps.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "oracle متعدد الأهداف مع shortfall وmixed/lot؛ رفض مراحل ناقصة أو متبادلة؛ مطابقة مصدر وunit؛ حفظ vector كامل، اختبارات caps.",
+        "tests": [
+          "TC-UADIER16-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER17",
+    "number": 260,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER17-A",
+        "oracle": "fixtures CSV/XLSX، missing/duplicate/ambiguous fields وstale files، hashes لكل ملف، oracle للقيم بعد conversion؛ لا اعتبار المفقود صفراً؛ replay مطابق."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER17",
+        "title": "[UADIE-R17] تعيين حقول ERP الصناعية الحديثة في الاستيراد",
+        "description": "fixtures CSV/XLSX، missing/duplicate/ambiguous fields وstale files، hashes لكل ملف، oracle للقيم بعد conversion؛ لا اعتبار المفقود صفراً؛ replay مطابق.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "fixtures CSV/XLSX، missing/duplicate/ambiguous fields وstale files، hashes لكل ملف، oracle للقيم بعد conversion؛ لا اعتبار المفقود صفراً؛ replay مطابق.",
+        "tests": [
+          "TC-UADIER17-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER18",
+    "number": 261,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER18-A",
+        "oracle": "timeout/OOM/cancel وmalformed/oversize proof، cleanup/no orphan/no partial publication، deny cross-tenant؛ اختبار worker منفصل للمنتج والمدقق، Linux/Windows بحسب الدعم."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER18",
+        "title": "[UADIE-R18] حوكمة جميع مسارات UADIE الجديدة",
+        "description": "timeout/OOM/cancel وmalformed/oversize proof، cleanup/no orphan/no partial publication، deny cross-tenant؛ اختبار worker منفصل للمنتج والمدقق، Linux/Windows بحسب الدعم.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "timeout/OOM/cancel وmalformed/oversize proof، cleanup/no orphan/no partial publication، deny cross-tenant؛ اختبار worker منفصل للمنتج والمدقق، Linux/Windows بحسب الدعم.",
+        "tests": [
+          "TC-UADIER18-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER19",
+    "number": 262,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER19-A",
+        "oracle": "اختبار end-to-end عبر CLI وSDK وREST وDesktop على نفس fixture؛ نسخة مصدر وشهادة واحدة قابلة للتحقق؛ cancellation/authorization وإعادة المحاولة؛ لا bypass للعزل."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER19",
+        "title": "[UADIE-R19] ربط قدرات المحرك الجديدة بالمنتج والخدمات والواجهات",
+        "description": "اختبار end-to-end عبر CLI وSDK وREST وDesktop على نفس fixture؛ نسخة مصدر وشهادة واحدة قابلة للتحقق؛ cancellation/authorization وإعادة المحاولة؛ لا bypass للعزل.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "اختبار end-to-end عبر CLI وSDK وREST وDesktop على نفس fixture؛ نسخة مصدر وشهادة واحدة قابلة للتحقق؛ cancellation/authorization وإعادة المحاولة؛ لا bypass للعزل.",
+        "tests": [
+          "TC-UADIER19-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER20",
+    "number": 263,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [
+      "research/IndustrialProductIntegration/pareto/PROTOCOL.md"
+    ],
+    "tests": [
+      {
+        "id": "TC-UADIER20-A",
+        "oracle": "oracle مستقل للتعداد ومجموعة غير مهيمن عليها، ties وnegative net cost وmetric caps وinfeasible وtamper ومصدر متغير؛ CLI solve/verify، إلغاء وحدود مساحة/حجم؛ أرشفة واسترجاع الأدلة؛ كل هدف بوحدته."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER20",
+        "title": "[UADIE-R20] استخراج جبهة Pareto المثبتة",
+        "description": "oracle مستقل للتعداد ومجموعة غير مهيمن عليها، ties وnegative net cost وmetric caps وinfeasible وtamper ومصدر متغير؛ CLI solve/verify، إلغاء وحدود مساحة/حجم؛ أرشفة واسترجاع الأدلة؛ كل هدف بوحدته.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "oracle مستقل للتعداد ومجموعة غير مهيمن عليها، ties وnegative net cost وmetric caps وinfeasible وtamper ومصدر متغير؛ CLI solve/verify، إلغاء وحدود مساحة/حجم؛ أرشفة واسترجاع الأدلة؛ كل هدف بوحدته.",
+        "tests": [
+          "TC-UADIER20-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER21",
+    "number": 264,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER21-A",
+        "oracle": "استعادة عبر عملية جديدة؛ تبديل ملف/تلاعب/rollback/تغيير إصدار أو مصدر؛ منع cross-tenant؛ مطابقة cold verdict؛ قياس كلفة capture/load/revalidate؛ فشل آمن بلا دليل ضعيف."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER21",
+        "title": "[UADIE-R21] ذاكرة المدقق الدائمة المثبتة",
+        "description": "استعادة عبر عملية جديدة؛ تبديل ملف/تلاعب/rollback/تغيير إصدار أو مصدر؛ منع cross-tenant؛ مطابقة cold verdict؛ قياس كلفة capture/load/revalidate؛ فشل آمن بلا دليل ضعيف.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "استعادة عبر عملية جديدة؛ تبديل ملف/تلاعب/rollback/تغيير إصدار أو مصدر؛ منع cross-tenant؛ مطابقة cold verdict؛ قياس كلفة capture/load/revalidate؛ فشل آمن بلا دليل ضعيف.",
+        "tests": [
+          "TC-UADIER21-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER22",
+    "number": 265,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER22-A",
+        "oracle": "oracle لدفعات مختلفة الصلاحية وتنافس الطلبات، استثناءات جودة وأهلية، تعارض سياسة، منع double-spend؛ proof/replay مع وحدات أصلية؛ لا خلط بين FEFO وFIFO."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER22",
+        "title": "[UADIE-R22] تخصيص FEFO المثبت وتتبع الصلاحية",
+        "description": "oracle لدفعات مختلفة الصلاحية وتنافس الطلبات، استثناءات جودة وأهلية، تعارض سياسة، منع double-spend؛ proof/replay مع وحدات أصلية؛ لا خلط بين FEFO وFIFO.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "oracle لدفعات مختلفة الصلاحية وتنافس الطلبات، استثناءات جودة وأهلية، تعارض سياسة، منع double-spend؛ proof/replay مع وحدات أصلية؛ لا خلط بين FEFO وFIFO.",
+        "tests": [
+          "TC-UADIER22-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER23",
+    "number": 266,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER23-A",
+        "oracle": "manifest مؤرخ وقابل للتدقيق، عينات مستقلة، تسجيل كل نتيجة سلبية أو timeout؛ مراجعة مستقلة وعدم تعديل الحدود بعد رؤية النتائج."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER23",
+        "title": "[UADIE-R23] تأهيل holdout مستقل ومجمّد",
+        "description": "manifest مؤرخ وقابل للتدقيق، عينات مستقلة، تسجيل كل نتيجة سلبية أو timeout؛ مراجعة مستقلة وعدم تعديل الحدود بعد رؤية النتائج.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "manifest مؤرخ وقابل للتدقيق، عينات مستقلة، تسجيل كل نتيجة سلبية أو timeout؛ مراجعة مستقلة وعدم تعديل الحدود بعد رؤية النتائج.",
+        "tests": [
+          "TC-UADIER23-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER24",
+    "number": 267,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER24-A",
+        "oracle": "تكرارات وwarm/cold وترتيب عشوائي موثق؛ نفس المصدر والهدف؛ فواصل ثقة ومقاييس gap/time/RSS/proof size؛ عدم حذف النتائج السلبية."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER24",
+        "title": "[UADIE-R24] دراسة Ablation لمساهمة الخوارزميات",
+        "description": "تكرارات وwarm/cold وترتيب عشوائي موثق؛ نفس المصدر والهدف؛ فواصل ثقة ومقاييس gap/time/RSS/proof size؛ عدم حذف النتائج السلبية.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "تكرارات وwarm/cold وترتيب عشوائي موثق؛ نفس المصدر والهدف؛ فواصل ثقة ومقاييس gap/time/RSS/proof size؛ عدم حذف النتائج السلبية.",
+        "tests": [
+          "TC-UADIER24-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER25",
+    "number": 268,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER25-A",
+        "oracle": "تنفيذ corpus مستقل متوازن، نشر جميع النتائج وcensoring؛ time-to-verified solution وobjective/bound/gap وproof cost؛ مقارنة عادلة دون paid services إلزامية."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER25",
+        "title": "[UADIE-R25] مقارنة A/B/C المرجعية المتساوية الميزانية",
+        "description": "تنفيذ corpus مستقل متوازن، نشر جميع النتائج وcensoring؛ time-to-verified solution وobjective/bound/gap وproof cost؛ مقارنة عادلة دون paid services إلزامية.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "تنفيذ corpus مستقل متوازن، نشر جميع النتائج وcensoring؛ time-to-verified solution وobjective/bound/gap وproof cost؛ مقارنة عادلة دون paid services إلزامية.",
+        "tests": [
+          "TC-UADIER25-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER26",
+    "number": 269,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER26-A",
+        "oracle": "sandbox بموافقة، snapshot/reconcile وتغيير وحذف وduplicate delivery وnetwork outage؛ audit lineage؛ لا كتابة خارجية بلا approval؛ لا نشر أسرار."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER26",
+        "title": "[UADIE-R26] تكامل ERP حي ومزامنة تشغيلية مباشرة",
+        "description": "sandbox بموافقة، snapshot/reconcile وتغيير وحذف وduplicate delivery وnetwork outage؛ audit lineage؛ لا كتابة خارجية بلا approval؛ لا نشر أسرار.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "sandbox بموافقة، snapshot/reconcile وتغيير وحذف وduplicate delivery وnetwork outage؛ audit lineage؛ لا كتابة خارجية بلا approval؛ لا نشر أسرار.",
+        "tests": [
+          "TC-UADIER26-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER27",
+    "number": 270,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER27-A",
+        "oracle": "اتفاق استخدام وخصوصية، data dictionary وجودة/تغطية، مقارنة قرارات مع الواقع، نتائج مدققة وتوقيع قبول الشريك؛ لا ادعاء توفير فعلي من بيانات مصطنعة."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER27",
+        "title": "[UADIE-R27] التأهيل الميداني لبيانات مصنع حقيقي",
+        "description": "اتفاق استخدام وخصوصية، data dictionary وجودة/تغطية، مقارنة قرارات مع الواقع، نتائج مدققة وتوقيع قبول الشريك؛ لا ادعاء توفير فعلي من بيانات مصطنعة.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "اتفاق استخدام وخصوصية، data dictionary وجودة/تغطية، مقارنة قرارات مع الواقع، نتائج مدققة وتوقيع قبول الشريك؛ لا ادعاء توفير فعلي من بيانات مصطنعة.",
+        "tests": [
+          "TC-UADIER27-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER28",
+    "number": 271,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER28-A",
+        "oracle": "مراجعة مستقلة للثغرات والرخص، release dossier وأدلة إصلاح، اختبار استعادة/rollback، موافقة إصدار وفق gates؛ لا إعلان جاهزية تجارية قبل استيفاء جميع الشروط."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER28",
+        "title": "[UADIE-R28] التأهيل التجاري والأمني النهائي",
+        "description": "مراجعة مستقلة للثغرات والرخص، release dossier وأدلة إصلاح، اختبار استعادة/rollback، موافقة إصدار وفق gates؛ لا إعلان جاهزية تجارية قبل استيفاء جميع الشروط.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "مراجعة مستقلة للثغرات والرخص، release dossier وأدلة إصلاح، اختبار استعادة/rollback، موافقة إصدار وفق gates؛ لا إعلان جاهزية تجارية قبل استيفاء جميع الشروط.",
+        "tests": [
+          "TC-UADIER28-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER29",
+    "number": 272,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER29-A",
+        "oracle": "CI فعلية Windows/Linux، نفس fixture/hash/goal/verdict، cancellation والأداء والذاكرة، سجلات build/test وأدلة واجهة عند الحاجة؛ لا إعلان دعم مسار غير معزول."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER29",
+        "title": "[UADIE-R29] تأهيل Windows للتوسعات الخوارزمية الجديدة",
+        "description": "CI فعلية Windows/Linux، نفس fixture/hash/goal/verdict، cancellation والأداء والذاكرة، سجلات build/test وأدلة واجهة عند الحاجة؛ لا إعلان دعم مسار غير معزول.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "CI فعلية Windows/Linux، نفس fixture/hash/goal/verdict، cancellation والأداء والذاكرة، سجلات build/test وأدلة واجهة عند الحاجة؛ لا إعلان دعم مسار غير معزول.",
+        "tests": [
+          "TC-UADIER29-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER30",
+    "number": 273,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER30-A",
+        "oracle": "اختبارات positive/negative structure وcounterexamples؛ 99k/994k/9.94M nnz؛ تحقق مستقل source-bound للقرار والحد؛ توثيق وقت وذاكرة وفرق المرجع، لا اعتبار فجوة صفراً ولا ادعاء تطابق غير مثبت."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER30",
+        "title": "[UADIE-R30] اكتشاف نموذج CLST من المصفوفة العامة وإعادة إنتاج تجربة 10M",
+        "description": "اختبارات positive/negative structure وcounterexamples؛ 99k/994k/9.94M nnz؛ تحقق مستقل source-bound للقرار والحد؛ توثيق وقت وذاكرة وفرق المرجع، لا اعتبار فجوة صفراً ولا ادعاء تطابق غير مثبت.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "اختبارات positive/negative structure وcounterexamples؛ 99k/994k/9.94M nnz؛ تحقق مستقل source-bound للقرار والحد؛ توثيق وقت وذاكرة وفرق المرجع، لا اعتبار فجوة صفراً ولا ادعاء تطابق غير مثبت.",
+        "tests": [
+          "TC-UADIER30-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER31",
+    "number": 274,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER31-A",
+        "oracle": "إعادة إنتاج Netlib التسعة عند توفر البيانات المصرح بها؛ corpus مستقل للحالات optimal/infeasible/unbounded؛ رفض شهادات مزورة، فصل parser مشترك عن verifier مستقل؛ توثيق حالات الرفض."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER31",
+        "title": "[UADIE-R31] تأهيل LP الدقيق المستقل وشهادات عدم الإمكان وعدم المحدودية",
+        "description": "إعادة إنتاج Netlib التسعة عند توفر البيانات المصرح بها؛ corpus مستقل للحالات optimal/infeasible/unbounded؛ رفض شهادات مزورة، فصل parser مشترك عن verifier مستقل؛ توثيق حالات الرفض.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "إعادة إنتاج Netlib التسعة عند توفر البيانات المصرح بها؛ corpus مستقل للحالات optimal/infeasible/unbounded؛ رفض شهادات مزورة، فصل parser مشترك عن verifier مستقل؛ توثيق حالات الرفض.",
+        "tests": [
+          "TC-UADIER31-A"
+        ],
+        "coverage": "Partially Covered",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
+  },
+  {
+    "issue": "UADIER32",
+    "number": 275,
+    "priority": "P1",
+    "release": "Research",
+    "component": "Research engineering",
+    "implementation": "Owner-directed scoped research extension; see live issue and evidence",
+    "verification": "Reproduce acceptance, independent review and merge before closure",
+    "fieldScope": "Use declared industrial research schema; no implicit production contract expansion",
+    "apiScope": "Research and CLI scope only unless separately approved",
+    "specifications": [
+      "research/IndustrialProductIntegration/REMAINING-ISSUES.ar.md",
+      "docs/research/comparison-protocol.md"
+    ],
+    "diagrams": [
+      "docs/design/operating-modes.md"
+    ],
+    "fields": [],
+    "apis": [],
+    "evidence": [],
+    "tests": [
+      {
+        "id": "TC-UADIER32-A",
+        "oracle": "جدول المحطات العشرين بتعريفاتها المجمدة وروابط الأدلة؛ تحقق مستقل من كل claim؛ مقارنة prior art موثقة؛ نتائج قابلة لإعادة الإنتاج ومراجعة مستقلة؛ لا تغيير threshold بعد رؤية holdout."
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-UADIER32",
+        "title": "[UADIE-R32] ملف البحث العلمي النهائي ومراجعة الأصالة والحدود",
+        "description": "جدول المحطات العشرين بتعريفاتها المجمدة وروابط الأدلة؛ تحقق مستقل من كل claim؛ مقارنة prior art موثقة؛ نتائج قابلة لإعادة الإنتاج ومراجعة مستقلة؛ لا تغيير threshold بعد رؤية holdout.",
+        "source": "Owner-directed UADIE research completion supplement (2026-11-30)",
+        "classification": "Functional",
+        "acceptance": "جدول المحطات العشرين بتعريفاتها المجمدة وروابط الأدلة؛ تحقق مستقل من كل claim؛ مقارنة prior art موثقة؛ نتائج قابلة لإعادة الإنتاج ومراجعة مستقلة؛ لا تغيير threshold بعد رؤية holdout.",
+        "tests": [
+          "TC-UADIER32-A"
+        ],
+        "coverage": "Research Hypothesis",
+        "reason": "Completion requires independent acceptance and merge; scope and limitations recorded in GitHub."
+      }
+    ]
   }
 ]
