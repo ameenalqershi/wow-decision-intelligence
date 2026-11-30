@@ -1,0 +1,2025 @@
+{
+  "source": "d71ddfcc9c4d3862c44f83bf99c4a3a587f32517",
+  "tasks": [
+    {
+      "n": 1,
+      "key": "R01",
+      "title": "دراسة منصات التخطيط والقرار المؤسسي",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 2,
+      "key": "R02",
+      "title": "مقارنة محركات التحسين ولغات النمذجة",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 3,
+      "key": "R03",
+      "title": "دراسة علوم التحسين وحدود الحساب",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 4,
+      "key": "R04",
+      "title": "مراجعة الأبحاث السابقة والبراءات",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 5,
+      "key": "R05",
+      "title": "اقتصاديات التجربة واختيار القطاعات",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 6,
+      "key": "R06",
+      "title": "التحقق من الطلب وبيانات العميل التجريبي",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 7,
+      "key": "R07",
+      "title": "تأهيل المحركات الأصلية وإعادة التوزيع",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 8,
+      "key": "R08",
+      "title": "اعتماد ملف أدلة المرحلة الصفرية",
+      "area": "Research",
+      "tests": 1,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 9,
+      "key": "F01",
+      "title": "حدود النظام والقرارات المعمارية",
+      "area": "Foundation",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 10,
+      "key": "F02",
+      "title": "تنظيم المساهمات والتنسيق",
+      "area": "Foundation",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 11,
+      "key": "F03",
+      "title": "خط تحقق متعدد المنصات",
+      "area": "Foundation",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 12,
+      "key": "F04",
+      "title": "نموذج تهديد المستأجر وحدود الثقة",
+      "area": "Foundation",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 13,
+      "key": "F05",
+      "title": "إصدارات عقود API والمخططات والإضافات",
+      "area": "Foundation",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 14,
+      "key": "M01",
+      "title": "رسم الكيانات والعلاقات الفائقة بإصدارات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 15,
+      "key": "M02",
+      "title": "فهرسة الاعتماديات والأثر بين الإصدارات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 16,
+      "key": "M03",
+      "title": "تمثيل UDIR محدد الأنواع ومواقع المصدر",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 17,
+      "key": "M04",
+      "title": "التحقق من الوحدات والتقويم والعملات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 18,
+      "key": "M05",
+      "title": "قواعد DML وشجرة AST والتشخيص",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 19,
+      "key": "M06",
+      "title": "محلل ومربط تصريحي محدود",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 20,
+      "key": "M07",
+      "title": "التحليل الدلالي والتطبيع",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 21,
+      "key": "M08",
+      "title": "خفض النموذج وفق قدرات المحرك",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 22,
+      "key": "M09",
+      "title": "SDK للنمذجة بلغة C# محددة الأنواع",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 23,
+      "key": "M10",
+      "title": "مخطط JSON واستيراد النماذج بإصدارات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 24,
+      "key": "M11",
+      "title": "سجل نماذج غير قابل للتعديل ومصدر البيانات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 25,
+      "key": "M12",
+      "title": "الاختزال الآمن وسجل التحويلات",
+      "area": "Model",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 26,
+      "key": "S01",
+      "title": "عقود قدرات المحركات ونتائجها",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 27,
+      "key": "S02",
+      "title": "تكامل محرك الجدولة الصحيحة",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 28,
+      "key": "S03",
+      "title": "تكامل محرك LP وMILP",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 29,
+      "key": "S04",
+      "title": "مدقق مستقل للصلاحية والتكلفة",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 30,
+      "key": "S05",
+      "title": "التحقق من الحدود وقوة الأدلة",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 31,
+      "key": "S06",
+      "title": "التخطيط بحسب قدرات المحرك أولاً",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 32,
+      "key": "S07",
+      "title": "حوكمة CPU والذاكرة والطوابير والمهل",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 33,
+      "key": "S08",
+      "title": "محفظة محركات بميزانية محددة",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 34,
+      "key": "S09",
+      "title": "التلميحات المتوافقة والتبديل بين المحركات",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 35,
+      "key": "S10",
+      "title": "حفظ الأدلة والمصدر وتقارير التدقيق",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 36,
+      "key": "S11",
+      "title": "آلة حالات القرار وسياسات الموافقة",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 37,
+      "key": "S12",
+      "title": "REST API وعامل مهام مقاوم للتكرار",
+      "area": "Runtime",
+      "tests": 1,
+      "dependencies": 5,
+      "engineering": 2
+    },
+    {
+      "n": 38,
+      "key": "X01",
+      "title": "تجربة شاملة للاستقلال وإعادة الاستخدام",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 39,
+      "key": "X02",
+      "title": "اكتشاف المكونات الدقيقة وإثبات الاستقلال",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 40,
+      "key": "X03",
+      "title": "البصمات القانونية وأذونات إعادة الاستخدام",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 41,
+      "key": "X04",
+      "title": "تدقيق الذاكرة ومنع إعادة استخدام الحدود القديمة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 42,
+      "key": "X05",
+      "title": "الإصلاح المحدود والرجوع للحل الكامل",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 43,
+      "key": "X06",
+      "title": "تقييم الفواصل وSCC والتفكيك المنسق",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 44,
+      "key": "X07",
+      "title": "منصة ومجموعة اختبارات قابلة للإعادة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 45,
+      "key": "X08",
+      "title": "تقييم فرضيات الحل التزايدي والمحفظة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 46,
+      "key": "X09",
+      "title": "مقارنة الاختيار المتعلم بالسياسة الحتمية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 47,
+      "key": "X10",
+      "title": "سجل الابتكارات وقرارات إيقاف البحث",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 48,
+      "key": "V01",
+      "title": "بيانات التصنيع ونموذج التحسين",
+      "area": "Manufacturing",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 49,
+      "key": "V02",
+      "title": "خط أساس الإرسال الحتمي",
+      "area": "Manufacturing",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 50,
+      "key": "V03",
+      "title": "جدولة الإنتاج محدودة السعة",
+      "area": "Manufacturing",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 51,
+      "key": "V04",
+      "title": "سيناريوهات التعطل وتغير الطلب",
+      "area": "Manufacturing",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 52,
+      "key": "V05",
+      "title": "مقارنة التجربة بجدول المخطط التاريخي",
+      "area": "Manufacturing",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 53,
+      "key": "V06",
+      "title": "نموذج مستقل لتغطية القوى العاملة",
+      "area": "Second sector",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 54,
+      "key": "V07",
+      "title": "إثبات إعادة استخدام النواة عبر القطاعات",
+      "area": "Second sector",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 55,
+      "key": "I01",
+      "title": "SDK الموصلات وبيانات تعيين الحقول",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 56,
+      "key": "I02",
+      "title": "استيراد لقطات CSV وJSON",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 57,
+      "key": "I03",
+      "title": "استقبال REST وWebhooks مصادق عليها",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 58,
+      "key": "I04",
+      "title": "المزامنة التزايدية والاستعادة والصحة",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 59,
+      "key": "I05",
+      "title": "موصل WOW ERP الاختياري",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 60,
+      "key": "I06",
+      "title": "تأهيل موصلات SAP وOracle وDynamics",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 61,
+      "key": "I07",
+      "title": "تأهيل Odoo وERPNext والأنظمة المخصصة",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 62,
+      "key": "I08",
+      "title": "موصلات SQL وExcel وتدفقات الأحداث",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 63,
+      "key": "I09",
+      "title": "تأهيل تغذيات CRM وMES وWMS وIoT",
+      "area": "Integrations",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 64,
+      "key": "A01",
+      "title": "مقارنة السيناريوهات غير القابلة للتعديل",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 65,
+      "key": "A02",
+      "title": "تفسير القرارات والبدائل والتعارضات",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 66,
+      "key": "A03",
+      "title": "حساسية LP وتحليل الاسترخاء",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 67,
+      "key": "A04",
+      "title": "محاكاة الأحداث المتقطعة وMonte Carlo",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 68,
+      "key": "A05",
+      "title": "عدم يقين التوقعات والمخاطر",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 69,
+      "key": "A06",
+      "title": "توصيات متحققة وMCP اختياري",
+      "area": "Intelligence",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 70,
+      "key": "U01",
+      "title": "تسليم CLI احترافي متعدد المنصات",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 71,
+      "key": "U02",
+      "title": "تأهيل تطبيق Blazor المكتبي",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 72,
+      "key": "U03",
+      "title": "مصمم النماذج المرئي ومستكشف الرسم",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 73,
+      "key": "U04",
+      "title": "مساحة الجدولة والسيناريوهات",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 74,
+      "key": "U05",
+      "title": "عارض الأدلة ولوحة المقارنات",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 88,
+      "key": "U06",
+      "title": "بوابات الإدارة والمطورين",
+      "area": "Applications",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 75,
+      "key": "E01",
+      "title": "الهوية والصلاحيات بحسب المستأجر",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 76,
+      "key": "E02",
+      "title": "حفظ النماذج والمهام عبر EF Core",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 77,
+      "key": "E03",
+      "title": "Outbox والجدولة والإشعارات",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 78,
+      "key": "E04",
+      "title": "الموافقات البشرية والتنفيذ الخارجي المقيد",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 79,
+      "key": "E05",
+      "title": "القياس والتدقيق وأدوات العمليات",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 80,
+      "key": "E06",
+      "title": "حزم Docker ذاتية الاستضافة وSaaS",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 81,
+      "key": "E07",
+      "title": "عزل الإضافات والعامل الأصلي",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 82,
+      "key": "E08",
+      "title": "طابور قابل للتوسع وعدالة الموارد",
+      "area": "Enterprise",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 83,
+      "key": "Q01",
+      "title": "اختبارات خصائص المترجم والمقارنة التفاضلية",
+      "area": "Quality",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 84,
+      "key": "Q02",
+      "title": "اختبارات التكامل والوصول والعزل",
+      "area": "Quality",
+      "tests": 1,
+      "dependencies": 4,
+      "engineering": 1
+    },
+    {
+      "n": 85,
+      "key": "Q03",
+      "title": "أدلة الإصدار وجرد التراخيص",
+      "area": "Quality",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 86,
+      "key": "Q04",
+      "title": "قرارات بوابات MVP والمؤسسات والتوسع",
+      "area": "Quality",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 87,
+      "key": "P01",
+      "title": "تقييم التوسع في القطاعات",
+      "area": "Portfolio",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 89,
+      "key": "T01",
+      "title": "تدقيق التتبع وتسوية الخطة الهندسية",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 90,
+      "key": "UI01",
+      "title": "غلاف التطبيق المكتبي",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 91,
+      "key": "UI02",
+      "title": "مدير مساحات العمل",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 92,
+      "key": "UI03",
+      "title": "لوحة النظرة العامة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 93,
+      "key": "UI04",
+      "title": "مصمم النموذج المرئي",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 94,
+      "key": "UI05",
+      "title": "مستكشف رسم القرار المؤسسي",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 95,
+      "key": "UI06",
+      "title": "محرر لغة القرار DML",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 96,
+      "key": "UI07",
+      "title": "محرر القيود",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 97,
+      "key": "UI08",
+      "title": "محرر الأهداف",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 98,
+      "key": "UI09",
+      "title": "فاحص النموذج الرياضي",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 99,
+      "key": "UI10",
+      "title": "إعدادات محرك الحل",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 100,
+      "key": "UI11",
+      "title": "مراقب التحسين",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 101,
+      "key": "UI12",
+      "title": "تصور تنفيذ الخوارزمية",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 102,
+      "key": "UI13",
+      "title": "استوديو مقارنة السيناريوهات",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 103,
+      "key": "UI14",
+      "title": "استوديو المحاكاة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 104,
+      "key": "UI15",
+      "title": "استوديو جدولة الإنتاج",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 105,
+      "key": "UI16",
+      "title": "تصور تخصيص الموارد",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 106,
+      "key": "UI17",
+      "title": "عارض أدلة القرار",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 107,
+      "key": "UI18",
+      "title": "استوديو التفسير",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 108,
+      "key": "UI19",
+      "title": "استوديو الأداء والمقارنات",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 109,
+      "key": "UI20",
+      "title": "مصمم تعيين حقول التكامل",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 110,
+      "key": "UI21",
+      "title": "بوابة الإدارة والمطورين",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 5,
+      "engineering": 0
+    },
+    {
+      "n": 111,
+      "key": "UI22",
+      "title": "لوحة الأوامر والإنتاجية",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 112,
+      "key": "UI23",
+      "title": "الإعدادات والتشخيص",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 113,
+      "key": "CLI01",
+      "title": "مضيف الأوامر وتسجيلها",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 114,
+      "key": "CLI02",
+      "title": "عرض الطرفية",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 115,
+      "key": "CLI03",
+      "title": "أوامر مساحات العمل",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 116,
+      "key": "CLI04",
+      "title": "أوامر النماذج",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 117,
+      "key": "CLI05",
+      "title": "أوامر التحسين",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 6,
+      "engineering": 0
+    },
+    {
+      "n": 118,
+      "key": "CLI06",
+      "title": "أوامر الرسم البياني",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 119,
+      "key": "CLI07",
+      "title": "أوامر السيناريو والمحاكاة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 120,
+      "key": "CLI08",
+      "title": "أوامر القرار والأدلة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 121,
+      "key": "CLI09",
+      "title": "أوامر المحركات والمقارنات",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 122,
+      "key": "CLI10",
+      "title": "أوامر التشخيص",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 123,
+      "key": "CLI11",
+      "title": "المخرجات الآلية والأتمتة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 124,
+      "key": "CLI12",
+      "title": "حزم وتثبيت CLI",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 125,
+      "key": "DS01",
+      "title": "رموز التصميم المشتركة",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 126,
+      "key": "DS02",
+      "title": "معرض مكونات قابل للوصول",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 127,
+      "key": "DS03",
+      "title": "تخطيطات سطح المكتب والتوطين",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 128,
+      "key": "DS04",
+      "title": "مكونات الرسوم والمخططات",
+      "area": "Applications",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 129,
+      "key": "RT01",
+      "title": "التشغيل المحلي دون اتصال",
+      "area": "Runtime",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 130,
+      "key": "RT02",
+      "title": "مطابقة المضيف المؤسسي",
+      "area": "Runtime",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 131,
+      "key": "RT03",
+      "title": "مطابقة التنفيذ دون واجهة",
+      "area": "Runtime",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 132,
+      "key": "RT04",
+      "title": "توزيع SDK المضمن",
+      "area": "Runtime",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 133,
+      "key": "RT05",
+      "title": "التوجيه الهجين وبيانات الاعتماد",
+      "area": "Runtime",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 134,
+      "key": "NUM01",
+      "title": "الثوابت العددية وقابلية إعادة الإنتاج",
+      "area": "Model",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 135,
+      "key": "NUM02",
+      "title": "دلالات التحسين متعدد الأهداف",
+      "area": "Model",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 136,
+      "key": "NUM03",
+      "title": "النماذج المتينة والاحتمالية",
+      "area": "Model",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 137,
+      "key": "NUM04",
+      "title": "دراسة إعادة التحسين أثناء التشغيل",
+      "area": "Model",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 138,
+      "key": "EXT01",
+      "title": "سجل إضافات الخوارزميات والمحركات",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 139,
+      "key": "AI01",
+      "title": "عقود مزودي الذكاء الاصطناعي الاختياريين",
+      "area": "Intelligence",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 140,
+      "key": "AI02",
+      "title": "مقترحات نماذج اللغة المتحقق منها",
+      "area": "Intelligence",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 141,
+      "key": "AI03",
+      "title": "تأهيل التوقعات",
+      "area": "Intelligence",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 142,
+      "key": "EXP01",
+      "title": "دراسة مقارنة خمس استراتيجيات",
+      "area": "Research engineering",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 143,
+      "key": "QA01",
+      "title": "اختبارات عقود التشغيل المحلي وSDK",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 144,
+      "key": "QA02",
+      "title": "تأهيل العرض والوصول المكتبي",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 145,
+      "key": "QA03",
+      "title": "مطابقة إصدار CLI",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 146,
+      "key": "QA04",
+      "title": "تأهيل موثوقية المؤسسات",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 147,
+      "key": "QA05",
+      "title": "اختبارات متانة المترجم والمحركات",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 148,
+      "key": "SEC01",
+      "title": "حركة البيانات الآمنة والاحتفاظ",
+      "area": "Enterprise",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 149,
+      "key": "SEC02",
+      "title": "مصدر الإصدار والتحديثات الآمنة",
+      "area": "Enterprise",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 150,
+      "key": "SEC03",
+      "title": "الاستعادة والتعافي من الكوارث",
+      "area": "Enterprise",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 151,
+      "key": "SL01",
+      "title": "مسار المصنع المتكامل وأدلته",
+      "area": "Manufacturing",
+      "tests": 2,
+      "dependencies": 10,
+      "engineering": 0
+    },
+    {
+      "n": 152,
+      "key": "SL02",
+      "title": "مسار مستقل للقوى العاملة من البداية للنهاية",
+      "area": "Second sector",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 153,
+      "key": "G01",
+      "title": "بوابة النموذج البحثي",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 154,
+      "key": "G02",
+      "title": "بوابة MVP",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 155,
+      "key": "G03",
+      "title": "بوابة الإصدار الإنتاجي",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 156,
+      "key": "G04",
+      "title": "بوابة الإصدار المؤسسي",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 157,
+      "key": "G05",
+      "title": "بوابة المنصة متعددة القطاعات",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 158,
+      "key": "G06",
+      "title": "بوابة التوسع",
+      "area": "Quality",
+      "tests": 2,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 159,
+      "key": "SP01",
+      "title": "قاموس الحقول والعقود بإصدارات",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 160,
+      "key": "SP02",
+      "title": "مواصفات وحدات Studio ومراجعة التصميم",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 161,
+      "key": "SP03",
+      "title": "المخططات المعمارية والفرعية القابلة للتحرير",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 162,
+      "key": "SP04",
+      "title": "مواصفات المنتج والتسليم",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 163,
+      "key": "SP05",
+      "title": "ملفات فرضيات البحث",
+      "area": "Research engineering",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 179,
+      "key": "EP01",
+      "title": "ملحمة Studio ونظام التصميم والتجربة المكتبية",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 180,
+      "key": "EP02",
+      "title": "ملحمة أوضاع التشغيل وعقود التوزيع",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 181,
+      "key": "EP03",
+      "title": "ملحمة المواصفات والمخططات الهندسية",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 182,
+      "key": "EP04",
+      "title": "ملحمة التأهيل العددي والإضافات والبحث",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 183,
+      "key": "EP05",
+      "title": "ملحمة الأمان والتعافي",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 184,
+      "key": "EP06",
+      "title": "ملحمة قبول المسارات المتكاملة عبر المنتجات",
+      "area": "Foundation",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 164,
+      "key": "IND01",
+      "title": "دراسة جدوى ونمذجة المخزون",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 165,
+      "key": "IND02",
+      "title": "دراسة جدوى ونمذجة سلسلة الإمداد",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 166,
+      "key": "IND03",
+      "title": "دراسة جدوى ونمذجة الخدمات اللوجستية",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 167,
+      "key": "IND04",
+      "title": "دراسة جدوى ونمذجة النقل",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 168,
+      "key": "IND05",
+      "title": "دراسة جدوى ونمذجة التجزئة",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 169,
+      "key": "IND06",
+      "title": "دراسة جدوى ونمذجة الرعاية الصحية",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 170,
+      "key": "IND07",
+      "title": "دراسة جدوى ونمذجة التمويل",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 171,
+      "key": "IND08",
+      "title": "دراسة جدوى ونمذجة التدفقات النقدية",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 172,
+      "key": "IND09",
+      "title": "دراسة جدوى ونمذجة الطاقة",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 173,
+      "key": "IND10",
+      "title": "دراسة جدوى ونمذجة البناء",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 174,
+      "key": "IND11",
+      "title": "دراسة جدوى ونمذجة إدارة المشاريع",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 175,
+      "key": "IND12",
+      "title": "دراسة جدوى ونمذجة الزراعة",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 176,
+      "key": "IND13",
+      "title": "دراسة جدوى ونمذجة الاتصالات",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 177,
+      "key": "IND14",
+      "title": "دراسة جدوى ونمذجة موارد السحابة",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 178,
+      "key": "IND15",
+      "title": "دراسة جدوى ونمذجة مراكز البيانات",
+      "area": "Portfolio",
+      "tests": 2,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 236,
+      "key": "X11",
+      "title": "دراسة شهادات تغير الهدف وملف أدلة ثنائي اللغة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 244,
+      "key": "UADIER01",
+      "title": "الحذف الجبري العام للمتغيرات غير الثابتة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 245,
+      "key": "UADIER02",
+      "title": "تحليل الرتبة المتفرق واسع النطاق",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 246,
+      "key": "UADIER03",
+      "title": "تفكيك القيود الرابطة العامة في MILP",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 247,
+      "key": "UADIER04",
+      "title": "اكتشاف البنية الرياضية العامة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 248,
+      "key": "UADIER05",
+      "title": "اختيار المسار التكيفي وفق تكلفة الحل والبرهان",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 249,
+      "key": "UADIER06",
+      "title": "الدقة العددية التكيفية والحساب المتفرق",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 250,
+      "key": "UADIER07",
+      "title": "تعميم الذاكرة الرياضية وإعادة التحسين",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 251,
+      "key": "UADIER08",
+      "title": "ضغط البراهين وإعادة استخدام أجزائها",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 252,
+      "key": "UADIER09",
+      "title": "إثبات أمثلية MILP العامة والكبيرة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 253,
+      "key": "UADIER10",
+      "title": "استكمال تأهيل MIPLIB",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 254,
+      "key": "UADIER11",
+      "title": "تأهيل قراءة MPS وUDIR",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 255,
+      "key": "UADIER12",
+      "title": "المحركات الخارجية والتراخيص وشهادات LP/MIP",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 256,
+      "key": "UADIER13",
+      "title": "توسيع الجدولة الصناعية للمكونات المترابطة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 257,
+      "key": "UADIER14",
+      "title": "تأهيل الصيانة التنبؤية ببيانات حساسات حقيقية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 258,
+      "key": "UADIER15",
+      "title": "تعميم القرارات تحت عدم اليقين متعددة المراحل",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 259,
+      "key": "UADIER16",
+      "title": "توسيع التحسين متعدد الأهداف والأقفال الدقيقة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 260,
+      "key": "UADIER17",
+      "title": "تعيين حقول ERP الصناعية الحديثة في الاستيراد",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 261,
+      "key": "UADIER18",
+      "title": "حوكمة جميع مسارات UADIE الجديدة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 262,
+      "key": "UADIER19",
+      "title": "ربط القدرات الجديدة بالمنتج والخدمات والواجهات",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 263,
+      "key": "UADIER20",
+      "title": "استخراج جبهة Pareto المثبتة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 264,
+      "key": "UADIER21",
+      "title": "ذاكرة المدقق الدائمة المثبتة",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 265,
+      "key": "UADIER22",
+      "title": "تخصيص FEFO المثبت وتتبع الصلاحية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 266,
+      "key": "UADIER23",
+      "title": "تأهيل holdout مستقل ومجمّد",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 267,
+      "key": "UADIER24",
+      "title": "دراسة Ablation لمساهمة الخوارزميات",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 1,
+      "engineering": 0
+    },
+    {
+      "n": 268,
+      "key": "UADIER25",
+      "title": "مقارنة A/B/C المرجعية المتساوية الميزانية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 3,
+      "engineering": 0
+    },
+    {
+      "n": 269,
+      "key": "UADIER26",
+      "title": "تكامل ERP حي ومزامنة تشغيلية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 270,
+      "key": "UADIER27",
+      "title": "التأهيل الميداني لمصنع حقيقي",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 0,
+      "engineering": 0
+    },
+    {
+      "n": 271,
+      "key": "UADIER28",
+      "title": "التأهيل التجاري والأمني النهائي",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 4,
+      "engineering": 0
+    },
+    {
+      "n": 272,
+      "key": "UADIER29",
+      "title": "تأهيل Windows للتوسعات الخوارزمية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 273,
+      "key": "UADIER30",
+      "title": "اكتشاف CLST من المصفوفة العامة وإعادة تجربة 10M",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 274,
+      "key": "UADIER31",
+      "title": "تأهيل LP الدقيق المستقل وشهادات عدم الإمكان وعدم المحدودية",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 2,
+      "engineering": 0
+    },
+    {
+      "n": 275,
+      "key": "UADIER32",
+      "title": "ملف البحث العلمي النهائي ومراجعة الأصالة والحدود",
+      "area": "Research engineering",
+      "tests": 1,
+      "dependencies": 4,
+      "engineering": 0
+    }
+  ],
+  "areas": [
+    {
+      "file": "area-01",
+      "name": "البحث",
+      "count": 8
+    },
+    {
+      "file": "area-02",
+      "name": "البنية الأساسية",
+      "count": 17
+    },
+    {
+      "file": "area-03",
+      "name": "النموذج والمترجم",
+      "count": 16
+    },
+    {
+      "file": "area-04",
+      "name": "التشغيل والمحركات",
+      "count": 17
+    },
+    {
+      "file": "area-05",
+      "name": "الهندسة البحثية وUADIE",
+      "count": 45
+    },
+    {
+      "file": "area-06",
+      "name": "التصنيع",
+      "count": 6
+    },
+    {
+      "file": "area-07",
+      "name": "القطاع الثاني",
+      "count": 3
+    },
+    {
+      "file": "area-08",
+      "name": "التكامل",
+      "count": 9
+    },
+    {
+      "file": "area-09",
+      "name": "ذكاء القرار",
+      "count": 9
+    },
+    {
+      "file": "area-10",
+      "name": "التطبيقات وواجهات الاستخدام",
+      "count": 45
+    },
+    {
+      "file": "area-11",
+      "name": "المؤسسة",
+      "count": 11
+    },
+    {
+      "file": "area-12",
+      "name": "الجودة والأمن",
+      "count": 15
+    },
+    {
+      "file": "area-13",
+      "name": "بوابات المنتج والمحفظة",
+      "count": 16
+    }
+  ]
+}
