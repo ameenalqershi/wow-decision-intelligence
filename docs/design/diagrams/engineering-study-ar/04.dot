@@ -1,0 +1,18 @@
+digraph G {graph [rankdir=TB,bgcolor=white,pad="0.35",nodesep="0.36",ranksep="0.55",splines=polyline,fontname="DejaVu Sans",labelloc=t,labeljust=c,label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12"><TR><TD BGCOLOR="#C9E5F8"><FONT COLOR="#102A43" POINT-SIZE="25"><B>04 · كيف يفهم المحرك المشكلة الواقعية؟</B></FONT></TD></TR><TR><TD><FONT COLOR="#32658B" POINT-SIZE="17">Decision Variables · Objective · Constraints · Domain</FONT></TD></TR></TABLE>>]; node [fontname="DejaVu Sans",color="#214E72",penwidth=1.5,margin="0.13,0.09",gradientangle=90]; edge [fontname="DejaVu Sans",fontsize=13,color="#183A58",penwidth=1.8,arrowsize=0.8]; A [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>مصنع الكراسي والطاولات</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Factory Example</FONT></TD></TR></TABLE>>];
+B [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>عدد الكراسي x وعدد الطاولات y</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Decision Variables</FONT></TD></TR></TABLE>>];
+C [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>تعظيم الربح</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Maximize 40x + 30y</FONT></TD></TR></TABLE>>];
+D [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>ساعات العمل: 100</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">2x + y ≤ 100</FONT></TD></TR></TABLE>>];
+E [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>المواد الخام: 80</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">x + y ≤ 80</FONT></TD></TR></TABLE>>];
+F [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>أعداد صحيحة غير سالبة</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">x, y ∈ ℤ≥0</FONT></TD></TR></TABLE>>];
+G [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◇</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>النموذج الرياضي القابل للحل</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Mathematical Model</FONT></TD></TR></TABLE>>];
+A -> B;
+A -> C;
+A -> D;
+A -> E;
+A -> F;
+B -> G;
+C -> G;
+D -> G;
+E -> G;
+F -> G;
+}

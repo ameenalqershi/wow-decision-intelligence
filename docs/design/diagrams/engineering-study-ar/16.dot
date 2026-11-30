@@ -1,0 +1,19 @@
+digraph G {graph [rankdir=TB,bgcolor=white,pad="0.35",nodesep="0.36",ranksep="0.55",splines=polyline,fontname="DejaVu Sans",labelloc=t,labeljust=c,label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12"><TR><TD BGCOLOR="#C9E5F8"><FONT COLOR="#102A43" POINT-SIZE="25"><B>16 · ما الذي يميز فكرتنا عن محركات الحل التقليدية؟</B></FONT></TD></TR><TR><TD><FONT COLOR="#32658B" POINT-SIZE="17">Known Techniques vs Research Directions</FONT></TD></TR></TABLE>>]; node [fontname="DejaVu Sans",color="#214E72",penwidth=1.5,margin="0.13,0.09",gradientangle=90]; edge [fontname="DejaVu Sans",fontsize=13,color="#183A58",penwidth=1.8,arrowsize=0.8]; A [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>الخوارزميات والتقنيات المعروفة</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Established Methods</FONT></TD></TR></TABLE>>];
+B [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">⚙</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>Branch and Bound / Lagrangian</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Known Algorithms</FONT></TD></TR></TABLE>>];
+C [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">⚙</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>Wagner–Whitin / Network Flow</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Known Algorithms</FONT></TD></TR></TABLE>>];
+D [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>Sparse Matrix / Exact<BR/>Arithmetic</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Known Techniques</FONT></TD></TR></TABLE>>];
+E [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>اكتشاف البنية واختيار المسار</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Adaptive Dispatcher</FONT></TD></TR></TABLE>>];
+F [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>الذاكرة الرياضية الموثقة</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Verified Mathematical Memory</FONT></TD></TR></TABLE>>];
+G [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">✓</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>حوكمة تكلفة الحل والإثبات</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Adaptive Proof-Cost Governance</FONT></TD></TR></TABLE>>];
+H [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>الابتكار المحتمل يحتاج أدلة<BR/>مستقلة</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Research Qualification</FONT></TD></TR></TABLE>>];
+A -> B;
+A -> C;
+A -> D;
+B -> E;
+C -> E;
+D -> E;
+E -> F;
+E -> G;
+F -> H;
+G -> H;
+}

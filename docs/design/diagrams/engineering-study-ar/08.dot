@@ -1,0 +1,18 @@
+digraph G {graph [rankdir=TB,bgcolor=white,pad="0.35",nodesep="0.36",ranksep="0.55",splines=polyline,fontname="DejaVu Sans",labelloc=t,labeljust=c,label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12"><TR><TD BGCOLOR="#C9E5F8"><FONT COLOR="#102A43" POINT-SIZE="25"><B>08 · خوارزمية تفكيك المشكلة</B></FONT></TD></TR><TR><TD><FONT COLOR="#32658B" POINT-SIZE="17">Decomposition</FONT></TD></TR></TABLE>>]; node [fontname="DejaVu Sans",color="#214E72",penwidth=1.5,margin="0.13,0.09",gradientangle=90]; edge [fontname="DejaVu Sans",fontsize=13,color="#183A58",penwidth=1.8,arrowsize=0.8]; A [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◇</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>المشكلة الكاملة</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Original Model</FONT></TD></TR></TABLE>>];
+B [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>تحليل مصفوفة القيود والهدف</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Block Structure</FONT></TD></TR></TABLE>>];
+C [shape=diamond,style="filled",fillcolor="#D7EBFC",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>هل المكونات مستقلة والهدف قابل<BR/>للفصل؟</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Separability</FONT></TD></TR></TABLE>>];
+D [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>المصنع الأول</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Subproblem 1</FONT></TD></TR></TABLE>>];
+E [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>المصنع الثاني</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Subproblem 2</FONT></TD></TR></TABLE>>];
+F [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>المصنع الثالث</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Subproblem 3</FONT></TD></TR></TABLE>>];
+G [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">◈</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>دمج الحلول المثلى</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Combine Solutions</FONT></TD></TR></TABLE>>];
+H [shape=box,style="rounded,filled",fillcolor="#EFF8FF:#D4EBFA",label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD><FONT POINT-SIZE="24" COLOR="#0965A6">∑</FONT></TD><TD><FONT POINT-SIZE="18" COLOR="#122B45"><B>قيود مشتركة: مسار أكثر تقدماً</B></FONT><BR/><FONT POINT-SIZE="16" COLOR="#17466B">Coupling Constraints</FONT></TD></TR></TABLE>>];
+A -> B;
+B -> C;
+C -> D [label="نعم"];
+C -> E;
+C -> F;
+D -> G;
+E -> G;
+F -> G;
+C -> H [label="لا"];
+}
