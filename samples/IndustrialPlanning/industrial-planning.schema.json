@@ -134,6 +134,16 @@
               "type": "null"
             }
           ]
+        },
+        "revenuePerUnit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

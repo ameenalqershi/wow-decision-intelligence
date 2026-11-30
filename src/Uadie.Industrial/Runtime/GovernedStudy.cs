@@ -30,7 +30,7 @@ public sealed class GovernedStudy(IndustrialDeployment deployment)
         if(!OperatingSystem.IsLinux()||!File.Exists(deployment.Dotnet)||!File.Exists(deployment.Bootstrap)||!File.Exists(deployment.Worker)||
             string.IsNullOrWhiteSpace(deployment.CgroupRoot))return End("Unsupported",Termination.Completed,"industrial.worker.deployment");
         if(budget.Threads!=1||budget.MemoryBytes<64*1024*1024||budget.MemoryBytes>768*1024*1024||
-            budget.Deadline<=TimeSpan.Zero||budget.Deadline>TimeSpan.FromSeconds(120)||goal is not ("min-cost" or "feasibility")||
+            budget.Deadline<=TimeSpan.Zero||budget.Deadline>TimeSpan.FromSeconds(120)||goal is not ("min-cost" or "min-net-cost" or "feasibility")||
             string.IsNullOrWhiteSpace(run)||run.Length>240||run.Trim()!=run||run.Any(char.IsControl))
             return End("Rejected",Termination.Completed,"industrial.worker.arguments");
         using var deadline=new CancellationTokenSource(budget.Deadline);

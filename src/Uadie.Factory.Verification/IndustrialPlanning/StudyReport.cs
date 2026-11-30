@@ -4,7 +4,7 @@ namespace WowDi.IndustrialPlanning;
 public sealed record ExecutedFlow(string Item,string Unit,string Site,DateOnly Day,Q Quantity,string? Lot=null);
 public sealed record ExecutedUse(string Resource,string Unit,DateOnly Day,Q Quantity);
 public sealed record ExecutedActivity(string Id,string Kind,DateOnly Day,Q Quantity,ExecutedFlow[] Flows,ExecutedUse[] Uses,Dictionary<string,Q>? Cost);
-public sealed record OrderDelivery(string Id,string Item,string Unit,string Site,DateOnly Day,Q Requested,Q Delivered,Q Shortfall,Q? Penalty);
+public sealed record OrderDelivery(string Id,string Item,string Unit,string Site,DateOnly Day,Q Requested,Q Delivered,Q Shortfall,Q? Penalty,Q? Revenue=null);
 public sealed record ResourceBalance(string Resource,string Unit,DateOnly Day,Q Limit,Q Used,Q Remaining);
 public sealed record BudgetBalance(string Id,Q Limit,Q Used,Q Remaining);
 public sealed record IndustrialReport(string TenantId,string ModelId,string RevisionId,string SourceSha256,string? Currency,
@@ -29,7 +29,7 @@ public static class StudyReport
         }
         var orders=d.Orders.Select(o=>{
             Q delivered=verdict.Delivered![o.Id],shortfall=o.Quantity-delivered;
-            return new OrderDelivery(o.Id,o.Item,o.Unit,o.Site,o.Day,o.Quantity,delivered,shortfall,o.ShortfallPenalty is {} p?p*shortfall:null);
+            return new OrderDelivery(o.Id,o.Item,o.Unit,o.Site,o.Day,o.Quantity,delivered,shortfall,o.ShortfallPenalty is {} p?p*shortfall:null,o.RevenuePerUnit is {} r?r*delivered:null);
         }).ToArray();
         var resources=(d.Planning.Capacities??[]).Select(c=>{
             Q used=verdict.ResourceUse!.GetValueOrDefault(Keys.Resource(c.Resource,c.Day));
@@ -50,7 +50,7 @@ public static class StudyReport
             budgets.Add(new(b.Id,b.Limit,used,b.Limit-used));
         }
         Q? gap=verdict.Objective is {} objective&&verdict.AbsoluteGap is {} absolute
-            ?objective==0?(absolute==0?Q.Zero:null):absolute/objective:null;
+            ?objective==0?(absolute==0?Q.Zero:null):absolute/(objective<0?-objective:objective):null;
         return new(d.TenantId,d.ModelId,d.RevisionId,study.SourceSha256,d.Currency,verdict,activities.ToArray(),orders,null,resources,budgets.ToArray(),gap,d.Lots);
     }
 }

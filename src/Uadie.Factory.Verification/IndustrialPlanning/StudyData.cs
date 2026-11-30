@@ -10,7 +10,7 @@ using WowDi.Research.Sparse;
 namespace WowDi.IndustrialPlanning;
 
 public sealed record Order(string Id, string Item, string Unit, DateOnly Day, Q Quantity,
-    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null);
+    string Site = "default", Q? MinimumDelivery = null, Q? ShortfallPenalty = null, Q? RevenuePerUnit = null);
 public sealed record MaterialLot(string Id,string Item,string Unit,DateOnly AvailableFrom,DateOnly ExpiresOn);
 public sealed record Flow(string Item, string Unit, DateOnly Day, Q Amount, string Site = "default",string? Lot=null);
 public sealed record Capacity(string Resource, string Unit, DateOnly Day, Q Limit);

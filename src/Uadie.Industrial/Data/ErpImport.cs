@@ -15,7 +15,7 @@ public static class ErpImport
 {
     private static readonly Dictionary<string,string[]> Fields = new()
     {
-        ["orders"] = ["id","item","unit","day","quantity","site","minimumDelivery","shortfallPenalty","currency"],
+        ["orders"] = ["id","item","unit","day","quantity","site","minimumDelivery","shortfallPenalty","revenuePerUnit","currency"],
         ["activities"] = ["id","kind","day","maximum","minimum","integer","costsKnown"],
         ["flows"] = ["activity","item","unit","day","amount","site","lot"],
         ["lots"] = ["id","item","unit","availableFrom","expiresOn"],
@@ -140,9 +140,9 @@ public static class ErpImport
                     case "orders":
                     {
                         string item=Text("item");var day=Date("day");var (unit,factor)=NormalizeUnit(item,Text("unit"),day);
-                        Q? penalty=OptionalNumber("shortfallPenalty");
+                        Q? penalty=OptionalNumber("shortfallPenalty"),revenue=OptionalNumber("revenuePerUnit");
                         orders.Add(new(Text("id"),item,unit,day,N("quantity")*factor,Site(),OptionalNumber("minimumDelivery")*factor,
-                            penalty is {} p?Money(p,Currency(),day)/factor:null));
+                            penalty is {} p?Money(p,Currency(),day)/factor:null,revenue is {} r?Money(r,Currency(),day)/factor:null));
                         break;
                     }
                     case "capacities": capacities.Add(new(Text("resource"),Text("unit"),Date("day"),N("limit"))); break;

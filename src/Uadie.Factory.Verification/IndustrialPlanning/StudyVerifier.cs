@@ -6,7 +6,7 @@ public sealed record StudyEvidence(string Schema, string SourceSha256, string Te
     string RevisionId, string Goal, string Witness, Dictionary<string,Q> Decisions, Dictionary<string,Q> Multipliers, IndustrialBranchNode[]? Branches=null);
 public sealed record StudyVerdict(string Status, Q? Objective=null, Q? LowerBound=null, Q? AbsoluteGap=null,
     Dictionary<string,Q>? SpendByCategory=null, Dictionary<string,Q>? ResourceUse=null, Dictionary<string,Q>? Delivered=null,
-    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null);
+    Q? CashSpend = null, Q? ShortfallPenalty = null, Q? ContradictionMargin = null,string? ProofKind=null,long? CheckedAssignments=null,Q? Revenue=null,Q? Profit=null);
 
 public static class StudyVerifier
 {
@@ -28,7 +28,10 @@ public static class StudyVerifier
         Admission.Require(evidence.Schema == EvidenceVersion && evidence.SourceSha256 == study.SourceSha256 &&
             evidence.TenantId == data.TenantId && evidence.ModelId == data.ModelId && evidence.RevisionId == data.RevisionId,
             "Evidence does not belong to this source and revision.");
-        bool minimize = evidence.Goal == "min-cost";
+        bool netCost=evidence.Goal=="min-net-cost";
+        bool minimize = evidence.Goal == "min-cost" || netCost;
+        Admission.Require(!netCost||data.Orders.All(o=>o.RevenuePerUnit is not null),"Missing order revenue.");
+        Admission.Require(!netCost||evidence.Witness is "plan" or "infeasibility","Net-cost proof profile unsupported.");
         Admission.Require(minimize ? study.Readiness.CanOptimizeCost : evidence.Goal == "feasibility" && study.Readiness.CanPlan,
             "Goal unavailable for this source.");
         if(evidence.Witness is "branch-plan" or "branch-infeasibility")return IndustrialBranchVerifier.Replay(study,evidence,token);
@@ -59,7 +62,7 @@ public static class StudyVerifier
         var budgetUse = new Dictionary<string,Q>();
         var spend = new Dictionary<string,Q>();
         var delivered = new Dictionary<string,Q>();
-        Q lower = 0, total = 0;
+        Q lower = 0, total = 0, revenue=0;
         static void Add(Dictionary<string,Q> target, string id, Q amount) => target[id] = target.GetValueOrDefault(id) + amount;
         void Box(Q reduced, Q lo, Q hi) => lower += reduced * (reduced.Sign >= 0 ? lo : hi);
         Q Account(string category, Q price, DateOnly day, Q quantity)
@@ -83,17 +86,19 @@ public static class StudyVerifier
             Q y = Price(row);
             lower += y * o.Quantity;
             Add(need,row,o.Quantity);
+            if(netCost&&!exclusion)lower-=o.Quantity*o.RevenuePerUnit!.Value;
             Q shortage = 0;
             if (o.ShortfallPenalty is Q penalty)
             {
                 Q allowed = o.Quantity - (o.MinimumDelivery ?? 0);
                 shortage = Choice(Keys.Short(o.Id),0,allowed,false);
                 Q budgetDual = Account("shortfall",penalty,o.Day,shortage);
-                Box((minimize && !exclusion ? penalty : Q.Zero) - y - budgetDual,0,allowed);
+                Box((minimize && !exclusion ? penalty+(netCost?o.RevenuePerUnit!.Value:Q.Zero) : Q.Zero) - y - budgetDual,0,allowed);
                 total += penalty * shortage;
                 Add(net,row,shortage);
             }
             delivered.Add(o.Id,o.Quantity - shortage);
+            if(netCost)revenue+=(o.Quantity-shortage)*o.RevenuePerUnit!.Value;
         }
         foreach (var a in data.Planning.Activities)
         {
@@ -155,8 +160,9 @@ public static class StudyVerifier
         if (!minimize)
             return new("VerifiedFeasible",null,null,null,study.Readiness.CanOptimizeCost ? spend : null,resourceUse,delivered,
                 study.Readiness.CanOptimizeCost ? total-penalties : null,penalties);
-        Admission.Require(lower <= total, "Bound exceeds verified expenditure.");
-        return new(lower == total ? "ProvenOptimal" : "CertifiedGap", total, lower, total - lower, spend,resourceUse,delivered,total-penalties,penalties);
+        Q objective=total-revenue;
+        Admission.Require(lower <= objective, "Bound exceeds verified objective.");
+        return new(lower == objective ? "ProvenOptimal" : "CertifiedGap", objective, lower, objective - lower, spend,resourceUse,delivered,total-penalties,penalties,Revenue:netCost?revenue:null,Profit:netCost?-objective:null);
     }
 }
 

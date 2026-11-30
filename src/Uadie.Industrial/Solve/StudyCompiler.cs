@@ -5,7 +5,7 @@ namespace WowDi.IndustrialPlanning;
 
 internal static class StudyCompiler
 {
-    internal static LinearModel Compile(StudyData data, bool minimize, CancellationToken token)
+    internal static LinearModel Compile(StudyData data, bool minimize, CancellationToken token, bool netCost=false)
     {
         var index = new Dictionary<string,int>(StringComparer.Ordinal);
         var names = new List<string>();
@@ -43,14 +43,16 @@ internal static class StudyCompiler
             rhs[Row(Keys.Resource(cap.Resource,cap.Day),false)] = cap.Limit;
         foreach (var b in data.Planning.Budgets ?? [])
             rhs[Row(Keys.Budget(b.Id),false)] = b.Limit;
+        Q offset=0;
         foreach (var order in data.Orders)
         {
             token.ThrowIfCancellationRequested();
             int i = Row(Keys.Material(order),true); rhs[i] += order.Quantity;
+            if(netCost)offset-=order.Quantity*order.RevenuePerUnit!.Value;
             if (order.ShortfallPenalty is not Q penalty) continue;
             var coefficients = new Dictionary<int,Q> { [i] = 1 };
             AddBudgets(coefficients,order.Day,"shortfall",penalty);
-            Column(Keys.Short(order.Id),0,order.Quantity - (order.MinimumDelivery ?? 0),false,penalty,coefficients);
+            Column(Keys.Short(order.Id),0,order.Quantity - (order.MinimumDelivery ?? 0),false,penalty+(netCost?order.RevenuePerUnit!.Value:Q.Zero),coefficients);
         }
         foreach (var a in data.Planning.Activities)
         {
@@ -72,6 +74,6 @@ internal static class StudyCompiler
             Column(Keys.Activity(a.Id),a.Minimum,a.Maximum,a.Integer,cost,coefficients);
         }
         var rows = names.Select((id,i) => new LinearRow(id,equal[i] ? rhs[i] : null,rhs[i],terms[i].ToArray())).ToArray();
-        return new(false,0,variables.ToArray(),rows);
+        return new(false,offset,variables.ToArray(),rows);
     }
 }

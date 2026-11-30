@@ -65,6 +65,7 @@ internal static class Admission
             if (o is null) throw new StudyException("Null order.");
             Id(o.Id,"order"); Require(ids.Add(o.Id), "Duplicate order " + o.Id + ".");
             Item(o.Site,o.Item,o.Unit,o.Day);
+            Require(o.RevenuePerUnit is null || o.RevenuePerUnit >= 0,"Negative order revenue.");
             Require(o.Quantity >= 0 && (o.MinimumDelivery ?? o.Quantity) >= 0 &&
                 (o.MinimumDelivery ?? o.Quantity) <= o.Quantity && (o.ShortfallPenalty ?? 0) >= 0, "Invalid delivery terms for " + o.Id + ".");
             Require(o.MinimumDelivery is null || o.MinimumDelivery == o.Quantity || o.ShortfallPenalty is not null,

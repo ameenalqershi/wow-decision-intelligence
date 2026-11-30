@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"c352432f21c2a2837248f24197681e153b22015c73a44d73447813df5e054670","tenantId":"demo","modelId":"profit","revisionId":"loss","goal":"min-net-cost","witness":"plan","decisions":{"short|order":"10"},"multipliers":{"material|default|part|ea|2026-12-01":"3"}}
