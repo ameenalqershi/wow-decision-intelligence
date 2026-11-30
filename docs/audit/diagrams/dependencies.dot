@@ -661,4 +661,5 @@ digraph Dependencies {
   "UADIER25" -> "UADIER32";
   "UADIER30" -> "UADIER32";
   "UADIER31" -> "UADIER32";
+  "AAI01" [label="AAI01  #283", tooltip="Research engineering / UADIE — Advanced Algorithmic Intelligence: دراسة مقارنة وتأهيل خوارزمي موثق", URL="https://github.com/ameenalqershi/wow-decision-intelligence/issues/283"];
 }
