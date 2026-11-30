@@ -23,6 +23,7 @@ internal static class IndustrialStudyCommands
         LexCommands.Register(study,shared,output,error);
         LinkedMemoryCommands.Register(study,shared,output,error);
         LinkedSolverMemoryCommands.Register(study,shared,output,error);
+        LinkedCheckpointCommands.Register(study,shared,output,error);
         AdvancedEvidenceCommands.Register(study,shared,output,error);
         foreach (string name in new[] { "assess","solve","verify","compare","scenario","import-csv","import-erp","solve-erp","verify-erp","report","archive","replay","risk" })
         {

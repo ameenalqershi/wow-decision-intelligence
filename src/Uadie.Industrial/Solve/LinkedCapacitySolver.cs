@@ -57,7 +57,11 @@ internal static class LinkedCapacitySolver
             int c=capacity;
             for(int i=0;i<p.Groups.Length;i++)
             {
-                var offer=p.Groups[i][choices[i][c]-1];
+                int choice=choices[i][c]-1;
+                Admission.Require(choice>=0&&choice<p.Groups[i].Length,"Invalid cached choice.");
+                var offer=p.Groups[i][choice];
+                for(int k=0;k<p.Capacities.Length;k++)
+                    Admission.Require(offer.Uses[k]<=(c/p.Strides[k])%(p.Capacities[k]+1),"Invalid cached capacity.");
                 decisions.Add(Keys.Activity(offer.Activity),Q.One);for(int k=0;k<p.Capacities.Length;k++)c-=offer.Uses[k]*p.Strides[k];
             }
         }
