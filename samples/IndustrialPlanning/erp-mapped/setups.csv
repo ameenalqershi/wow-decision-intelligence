@@ -1,0 +1,3 @@
+Asset,OldFamily,NewFamily,SetupSeconds,SetupCost
+press,F,P,1800,1
+press,P,F,1800,1

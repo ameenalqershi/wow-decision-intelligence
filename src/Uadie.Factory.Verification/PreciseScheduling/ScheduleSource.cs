@@ -11,7 +11,7 @@ public sealed record Job(string Id,string Family,string Skill,int Release,int Du
     string[] Predecessors,int Weight=1,string Kind="production");
 public sealed record MaintenancePolicy(string Id,string Machine,string Family,string Skill,int FirstDue,int IntervalSeconds,int DurationSeconds,int LeadSeconds,string Source,long Cost=0);
 public sealed record ScheduleSource(string Schema,string TenantId,string ModelId,string RevisionId,DateTimeOffset Origin,
-    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null,ConditionPolicy[]? ConditionPolicies=null,bool? Decompose=null);
+    int HorizonSeconds,int TickSeconds,string Currency,Machine[] Machines,Worker[] Workers,Setup[] Setups,Job[] Jobs,string[] Objectives,MaintenancePolicy[]? MaintenancePolicies=null,ConditionPolicy[]? ConditionPolicies=null,bool? Decompose=null,ErpOrigin? ErpOrigin=null);
 public sealed record Placement(string Job,string Machine,string Worker,int Start);
 public sealed record ScheduleProof(string Schema,string SourceSha256,string TenantId,string ModelId,string RevisionId,
     string Status,Placement[] Placements,long[]? Objective=null);
@@ -60,6 +60,11 @@ public sealed class AdmittedSchedule
         Need(m.Schema=="wowdi.precise-scheduling/1"&&m.Origin.Offset==TimeSpan.Zero&&m.Origin<=DateTimeOffset.MaxValue.AddDays(-1)
             &&m.HorizonSeconds is >=1 and <=86400&&m.TickSeconds is >=1 and <=3600&&m.HorizonSeconds%m.TickSeconds==0,"clock");
         Need(m.Currency is {Length:3}&&m.Currency.All(c=>c is >= 'A' and <= 'Z'),"currency");
+        if (m.ErpOrigin is {} origin)
+        {
+            Need(origin.UnitConversions is null, "ERP schedule units");
+            Admission.ValidateErpOrigin(origin, m.Currency, "wowdi.schedule-erp/import-1");
+        }
         bool Tick(int t)=>t>=0&&t<=m.HorizonSeconds&&t%m.TickSeconds==0;
         void Windows(Window[]? windows)
         {

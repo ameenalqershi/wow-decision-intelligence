@@ -8,15 +8,24 @@ internal static class PreciseScheduleCommands
 {
     internal static void Register(Command study,CommandOptions shared,TextWriter output,TextWriter error)
     {
-        foreach(bool verify in new[]{false,true})
+        foreach (string name in new[] { "schedule-solve", "schedule-verify", "schedule-import-erp" })
         {
-            var name=verify?"schedule-verify":"schedule-solve";
+            bool verify = name == "schedule-verify";
+            bool import = name == "schedule-import-erp";
             var command=new Command(name,"Bounded exact finite-grid scheduling with independent source replay.");
             var source=new Argument<string>("source");var evidence=new Option<string>("--evidence"){Required=true};
             var seconds=new Option<int>("--seconds"){DefaultValueFactory=_=>30};
             var baseline=new Option<string?>("--baseline");var baselineEvidence=new Option<string?>("--baseline-evidence");
-            if(!verify){command.Options.Add(baseline);command.Options.Add(baselineEvidence);}
-            command.Arguments.Add(source);command.Options.Add(evidence);command.Options.Add(seconds);study.Subcommands.Add(command);
+            var erp = new Option<bool>("--erp") { Description = "Read and bind the original ERP mapping and data files." };
+            var baselineErp = new Option<bool>("--baseline-erp") { Description = "Read the baseline from its original ERP mapping." };
+            var destination = new Option<string>("--output") { Required = true };
+            if (!verify && !import)
+            {
+                command.Options.Add(baseline); command.Options.Add(baselineEvidence); command.Options.Add(baselineErp);
+            }
+            if (import) command.Options.Add(destination);
+            else { command.Options.Add(evidence); command.Options.Add(erp); }
+            command.Arguments.Add(source);command.Options.Add(seconds);study.Subcommands.Add(command);
             command.SetAction((args,ct)=>{
                 var writer=new CliOutput(output,error,shared.Read(args));
                 Task<int> Report(string status,object details,int code=0)
@@ -26,7 +35,14 @@ internal static class PreciseScheduleCommands
                 using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(limit));using var linked=CancellationTokenSource.CreateLinkedTokenSource(ct,deadline.Token);
                 try
                 {
-                    var raw=WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(args.GetValue(source)!,AdmittedSchedule.MaxSourceBytes);
+                    byte[] SourceBytes(string path, bool mapped) => mapped ? ScheduleErpImport.Import(path, linked.Token)
+                        : WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(path, AdmittedSchedule.MaxSourceBytes);
+                    var raw = SourceBytes(args.GetValue(source)!, import || args.GetValue(erp));
+                    if (import)
+                    {
+                        StudyWire.SaveNew(args.GetValue(destination)!, raw, linked.Token);
+                        return Report("Imported", new { sourceSha256 = StudyWire.Hash(raw) });
+                    }
                     var model=AdmittedSchedule.Read(raw);
                     if(verify)
                     {
@@ -35,11 +51,12 @@ internal static class PreciseScheduleCommands
                     }
                     var basePath=args.GetValue(baseline);var baseProofPath=args.GetValue(baselineEvidence);
                     if((basePath is null)!=(baseProofPath is null))throw new StudyException("Both baseline and baseline evidence are required.");
+                    if (args.GetValue(baselineErp) && basePath is null) throw new StudyException("A baseline ERP manifest is required.");
                     ScheduleRun result;
                     if(basePath is null)result=ScheduleSolver.Solve(model,linked.Token);
                     else
                     {
-                        var prior=AdmittedSchedule.Read(WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(basePath,AdmittedSchedule.MaxSourceBytes));
+                        var prior=AdmittedSchedule.Read(SourceBytes(basePath,args.GetValue(baselineErp)));
                         var priorProof=StudyWire.Decode<ScheduleProof>(WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(baseProofPath!,AdmittedSchedule.MaxSourceBytes));
                         result=ScheduleSolver.Reoptimize(prior,priorProof,model,linked.Token);
                     }

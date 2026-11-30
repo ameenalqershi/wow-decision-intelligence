@@ -1,0 +1,2 @@
+PM,Asset,SetupFamily,Qualification,FirstDue,CycleSec,ServiceSec,LeadSec,Cost,Manual,From,Through
+PM1,press,F,service,2026-12-01T16:00:00+03:00,43200,3600,7200,2,synthetic PM manual,2026-12-01,2026-12-31

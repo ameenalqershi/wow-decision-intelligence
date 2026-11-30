@@ -1,0 +1,189 @@
+{
+  "schema": "wowdi.schedule-erp/1",
+  "tenantId": "demo",
+  "modelId": "mapped-shift",
+  "revisionId": "r1",
+  "origin": "2026-12-01T06:00:00+03:00",
+  "horizonSeconds": 43200,
+  "tickSeconds": 1800,
+  "currency": "USD",
+  "objectives": [
+    "tardiness",
+    "cash",
+    "emissions",
+    "qualityLoss"
+  ],
+  "currencyConversions": [
+    {
+      "fromCurrency": "EUR",
+      "toCurrency": "USD",
+      "factor": "3/2",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic treasury register"
+    }
+  ],
+  "tables": [
+    {
+      "kind": "machines",
+      "file": "plant.xlsx",
+      "sheet": "machines",
+      "columns": {
+        "id": "Asset",
+        "initialFamily": "InitialSetup"
+      }
+    },
+    {
+      "kind": "machineWindows",
+      "file": "plant.xlsx",
+      "sheet": "machineWindows",
+      "columns": {
+        "machine": "Asset",
+        "start": "AvailableFrom",
+        "end": "AvailableTo"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "workers",
+      "file": "plant.xlsx",
+      "sheet": "workers",
+      "columns": {
+        "id": "Employee"
+      }
+    },
+    {
+      "kind": "workerSkills",
+      "file": "plant.xlsx",
+      "sheet": "workerSkills",
+      "columns": {
+        "worker": "Employee",
+        "skill": "Qualification"
+      }
+    },
+    {
+      "kind": "workerWindows",
+      "file": "plant.xlsx",
+      "sheet": "workerWindows",
+      "columns": {
+        "worker": "Employee",
+        "start": "ShiftFrom",
+        "end": "ShiftTo"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "jobs",
+      "file": "plant.xlsx",
+      "sheet": "jobs",
+      "columns": {
+        "id": "WorkOrder",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "release": "Release",
+        "due": "Promise",
+        "deadline": "Latest"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "alternatives",
+      "file": "plant.xlsx",
+      "sheet": "alternatives",
+      "columns": {
+        "job": "WorkOrder",
+        "machine": "Asset",
+        "seconds": "RunSeconds",
+        "cost": "RunCost",
+        "currency": "CCY",
+        "rateDate": "FXDate",
+        "emissions": "CO2e",
+        "qualityLoss": "DefectEq"
+      }
+    },
+    {
+      "kind": "predecessors",
+      "file": "plant.xlsx",
+      "sheet": "predecessors",
+      "columns": {
+        "job": "WorkOrder",
+        "predecessor": "AfterOrder"
+      }
+    },
+    {
+      "kind": "setups",
+      "file": "plant.xlsx",
+      "sheet": "setups",
+      "columns": {
+        "machine": "Asset",
+        "from": "OldFamily",
+        "to": "NewFamily",
+        "seconds": "SetupSeconds",
+        "cost": "SetupCost"
+      }
+    },
+    {
+      "kind": "maintenance",
+      "file": "plant.xlsx",
+      "sheet": "maintenance",
+      "columns": {
+        "id": "PM",
+        "machine": "Asset",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "firstDue": "FirstDue",
+        "intervalSeconds": "CycleSec",
+        "durationSeconds": "ServiceSec",
+        "leadSeconds": "LeadSec",
+        "cost": "Cost",
+        "source": "Manual",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "conditionPolicies",
+      "file": "plant.xlsx",
+      "sheet": "conditionPolicies",
+      "columns": {
+        "id": "Rule",
+        "machine": "Asset",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "metric": "Measure",
+        "unit": "UOM",
+        "threshold": "Alarm",
+        "maximumAgeSeconds": "MaxAge",
+        "maximumGapSeconds": "MaxGap",
+        "forecastSeconds": "LookAhead",
+        "durationSeconds": "ServiceSec",
+        "leadSeconds": "LeadSec",
+        "readingSource": "Historian",
+        "policySource": "Standard",
+        "cost": "Cost",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      }
+    },
+    {
+      "kind": "readings",
+      "file": "plant.xlsx",
+      "sheet": "readings",
+      "columns": {
+        "policy": "Rule",
+        "time": "ObservedAt",
+        "value": "Reading",
+        "unit": "UOM"
+      },
+      "clockFormat": "iso-offset"
+    }
+  ],
+  "expectedFiles": [
+    {
+      "path": "plant.xlsx",
+      "sha256": "679dd012554ae372b214636fa7d6ff77ebfd3f0cdc0b3b490886329ea5fb4554",
+      "bytes": 19692
+    }
+  ]
+}
