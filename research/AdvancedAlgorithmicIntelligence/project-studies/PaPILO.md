@@ -1,0 +1,5 @@
+# PaPILO — دراسة أولية من المصدر
+3992d8704222e3f15d2dae134be26b7c3eae3b67؛ Apache-2.0.
+src/papilo/presolvers/ParallelRowDetection.hpp: SupportHashCompare (hash/equal) ثم computeRowHashes، findParallelRows (140+)، execute/handleRows (299+). تجميع الدعم والمؤثرات ثم مقارنة المعاملات بعد scaling؛ تقاطع حدود الصفوف المتوازية واختيار ممثل، تسجيل markRowRedundant (489). يستخدم REAL templated (double/Quad/Rational) وNum للمقارنة، وتوجد حلقة TBB اختيارية. لا نستورد tolerance إلى الدليل الدقيق. التجميع المتوقع خطي في nnz زائد الفرز/مقارنات المجموعات؛ لا نضمن ذلك في أسوأ تصادم.
+مقابل UADIE: FixedColumnReduction/SingletonElimination/EqualityRankReduction موجودة؛ لم يثبت وجود مسار عام للصفوف المتناسبة. النموذج الجديد أضيق: مساواة المجال المقيّد بعد التطبيع فقط، لا تقاطع حدود مختلفة أو حذف الأعمدة. القبول: تطابق معاملات وbounds exact، قلب الأطراف عند scale سالب، إثبات مستقل، لا حذف الممثل.
+المرجع: Gleixner, Gottwald, Hoen (2023), https://doi.org/10.1287/IJOC.2022.0171 . نظام معاملات لتفادي تضارب الاختزالات المتوازية؛ دراسة أوسع مطلوبة لـ transactions/postsolve وproof logging.

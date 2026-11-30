@@ -1,0 +1,3 @@
+# SCIP — دراسة أولية من المصدر
+00eb621df6f0993f2e9fdd3bfd45bcfc5f2e74da؛ Apache-2.0.
+src/scip/lpexact_bounding.c: projectShiftChooseDualSubmatrix، projectShiftFactorizeDualSubmatrix، projectShift، chooseInitialBoundingMethod، chooseFallbackBoundingMethod، boundShift، SCIPlpExactComputeSafeBound. يجمع بين مرشحات LP عددية ومصفوفات dual وحساب دقيق، ومسارات fallback. src/scip/certificate.cpp موجود؛ يلزم تتبع السلسلة كاملة قبل تكامل الشهادات. مقابل UADIE: ExactLinear.Lower يحسب bound من الأصل وصندوق المتغيرات، وBasisRecovery. المطلوب مقارنة قوة bound وزمن الوصول لشهادة تحت نفس الميزانية؛ لا اعتماد على حل عددي وحده. لا benchmark خارجي في الدفعة.

@@ -1,0 +1,4 @@
+oracle_assignments=25000; targeted_checks=12; PASS
+rows=1000; variables=2; nnz=2000; removed=999; discover_ms=3.14; verify_ms=2.03
+rows=10000; variables=2; nnz=20000; removed=9999; discover_ms=67.66; verify_ms=23.68
+rows=100000; variables=2; nnz=200000; removed=99999; discover_ms=277.27; verify_ms=78.60

@@ -1,0 +1,8 @@
+# الحدود
+1. لا proof identity أو tenant/revision lineage؛ لا نشر دليل.
+2. Model arrays قابلة للتعديل؛ يفترض snapshot ثابتاً أثناء العمل.
+3. لا general dominance/interval intersection أو dual lift فعلي، لا production integration.
+4. لا مقارنة زمن solve مع المنافسين، لا Windows، لا corpus real، لا 10M.
+5. لا hard resource isolation؛ حدود منطقية فقط وtimeout. مساحة القرص قليلة.
+6. لا اكتمال دراسات المشاريع؛ ترخيص المشروع الأساسي غير محدد بملف LICENSE.
+7. لا ادعاء أصالة عالمية؛ proportional rows معروفة في الأدبيات.
