@@ -1,0 +1,4 @@
+{"case":"baseline","status":"ProvenOptimal","objective":[0,320],"candidateLeaves":192,"checked":576,"resources":"wallSeconds=0.44 peakRssKiB=55552"}
+{"case":"cold","status":"ProvenOptimal","objective":[0,325],"candidateLeaves":192,"checked":576,"resources":"wallSeconds=0.48 peakRssKiB=55424"}
+{"case":"incremental","status":"ProvenOptimal","objective":[0,325],"candidateLeaves":3,"reused":63,"solved":1,"baselineChecked":576,"checked":576,"resources":"wallSeconds=0.46 peakRssKiB=59180"}
+{"proofBytes":7219,"verify":"wallSeconds=0.40 peakRssKiB=53692","replay":"wallSeconds=0.57 peakRssKiB=64512","status":"ProvenOptimal"}

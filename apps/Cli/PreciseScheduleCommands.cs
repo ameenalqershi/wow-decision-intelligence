@@ -14,6 +14,8 @@ internal static class PreciseScheduleCommands
             var command=new Command(name,"Bounded exact finite-grid scheduling with independent source replay.");
             var source=new Argument<string>("source");var evidence=new Option<string>("--evidence"){Required=true};
             var seconds=new Option<int>("--seconds"){DefaultValueFactory=_=>30};
+            var baseline=new Option<string?>("--baseline");var baselineEvidence=new Option<string?>("--baseline-evidence");
+            if(!verify){command.Options.Add(baseline);command.Options.Add(baselineEvidence);}
             command.Arguments.Add(source);command.Options.Add(evidence);command.Options.Add(seconds);study.Subcommands.Add(command);
             command.SetAction((args,ct)=>{
                 var writer=new CliOutput(output,error,shared.Read(args));
@@ -31,7 +33,16 @@ internal static class PreciseScheduleCommands
                         var proof=StudyWire.Decode<ScheduleProof>(WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(args.GetValue(evidence)!,AdmittedSchedule.MaxSourceBytes));
                         var verdict=ScheduleVerifier.Replay(model,proof,linked.Token);return Report(verdict.Status,verdict);
                     }
-                    var result=ScheduleSolver.Solve(model,linked.Token);
+                    var basePath=args.GetValue(baseline);var baseProofPath=args.GetValue(baselineEvidence);
+                    if((basePath is null)!=(baseProofPath is null))throw new StudyException("Both baseline and baseline evidence are required.");
+                    ScheduleRun result;
+                    if(basePath is null)result=ScheduleSolver.Solve(model,linked.Token);
+                    else
+                    {
+                        var prior=AdmittedSchedule.Read(WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(basePath,AdmittedSchedule.MaxSourceBytes));
+                        var priorProof=StudyWire.Decode<ScheduleProof>(WowDi.Uadie.Factory.Verification.FactoryWire.ReadBounded(baseProofPath!,AdmittedSchedule.MaxSourceBytes));
+                        result=ScheduleSolver.Reoptimize(prior,priorProof,model,linked.Token);
+                    }
                     StudyWire.SaveNew(args.GetValue(evidence)!,StudyWire.Encode(result.Evidence!),linked.Token);
                     return Report(result.Status,result);
                 }

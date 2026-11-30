@@ -76,7 +76,7 @@ public static class ScheduleVerifier
     private static int Compare(long[] a,long[] b){for(int i=0;i<a.Length;i++){int c=a[i].CompareTo(b[i]);if(c!=0)return c;}return 0;}
     // Direct source semantics, including setup interval (nonanticipatory and
     // immediately before production), same assigned worker for setup and run.
-    private static long[]? Evaluate(ScheduleSource m,Placement[] p)
+    internal static long[]? Evaluate(ScheduleSource m,Placement[] p)
     {
         if(p.Length!=m.Jobs.Length||p.Any(x=>x is null)||p.Select(x=>x.Job).Distinct().Count()!=p.Length)return null;
         var rows=new List<(Job J,Placement P,Alternative A,Worker W,int End)>();

@@ -6,10 +6,44 @@ public static class ScheduleSolver
 {
     public static ScheduleRun Solve(AdmittedSchedule admitted,CancellationToken ct=default)
     {
+        return SolveCore(admitted,null,null,ct);
+    }
+    public static ScheduleRun Reoptimize(AdmittedSchedule baseline,ScheduleProof previous,AdmittedSchedule revised,CancellationToken ct=default)
+    {
+        var old=baseline.Source;var next=revised.Source;
+        if(old.TenantId!=next.TenantId||old.ModelId!=next.ModelId||old.RevisionId==next.RevisionId||
+            old.Decompose!=true||next.Decompose!=true)
+            throw new StudyException("Incremental scheduling requires distinct revisions of the same decomposed model.");
+        var verified=ScheduleVerifier.Replay(baseline,previous,ct);
+        if(verified.Status!="ProvenOptimal")throw new NotSupportedException("Incremental scheduling requires an optimal baseline.");
+        var cache=new Dictionary<string,(byte[] Bytes,Placement[] Placements,long[] Score)>(StringComparer.Ordinal);
+        foreach(var part in ScheduleComponents.Partition(old))
+        {
+            ct.ThrowIfCancellationRequested();
+            var bytes=ComponentBytes(part);
+            var ids=part.Jobs.Select(j=>j.Id).ToHashSet(StringComparer.Ordinal);
+            var placements=previous.Placements.Where(p=>ids.Contains(p.Job)).ToArray();
+            var score=ScheduleVerifier.Evaluate(part,placements)??throw new StudyException("Invalid baseline component.");
+            cache.Add(StudyWire.Hash(bytes),(bytes,placements,score));
+        }
+        return SolveCore(revised,cache,verified.CheckedAssignments,ct);
+    }
+    // Only revision identity is normalized. All source semantics, clock,
+    // alternative resources, calendars, setup rules and objectives remain bound.
+    private static byte[] ComponentBytes(ScheduleSource part)=>StudyWire.Encode(part with{RevisionId="component"});
+    private static ScheduleRun SolveCore(AdmittedSchedule admitted,Dictionary<string,(byte[] Bytes,Placement[] Placements,long[] Score)>? cache,long? baselineChecked,CancellationToken ct)
+    {
+        int reused=0,solved=0;
         var m=admitted.Source;var placements=new List<Placement>();long[]? score=new long[m.Objectives.Length];long leaves=0;
         foreach(var part in ScheduleComponents.Partition(m))
         {
-            var local=SolvePart(part,ct);leaves+=local.Leaves;
+            ct.ThrowIfCancellationRequested();
+            (Placement[]? Best,long[]? Score,long Leaves) local;
+            var bytes=cache is null?null:ComponentBytes(part);
+            if(bytes is not null&&cache!.TryGetValue(StudyWire.Hash(bytes),out var entry)&&bytes.AsSpan().SequenceEqual(entry.Bytes))
+            {local=(entry.Placements,entry.Score,0);reused++;}
+            else {local=SolvePart(part,ct);solved++;}
+            leaves+=local.Leaves;
             if(local.Score is null){score=null;break;}
             for(int i=0;i<score!.Length;i++)score[i]=checked(score[i]+local.Score[i]);
             placements.AddRange(local.Best!);
@@ -17,7 +51,7 @@ public static class ScheduleSolver
         var proof=new ScheduleProof("wowdi.precise-schedule-proof/1",admitted.Hash,m.TenantId,m.ModelId,m.RevisionId,
             score is null?"ProvenInfeasible":"ProvenOptimal",score is null?[]:placements.OrderBy(x=>x.Job,StringComparer.Ordinal).ToArray(),score);
         var verdict=ScheduleVerifier.Replay(admitted,proof,ct);
-        return new(verdict.Status,proof,verdict,leaves);
+        return new(verdict.Status,proof,verdict,leaves,ReusedComponents:cache is null?null:reused,SolvedComponents:cache is null?null:solved,BaselineCheckedAssignments:baselineChecked);
     }
     private static (Placement[]? Best,long[]? Score,long Leaves) SolvePart(ScheduleSource m,CancellationToken ct)
     {

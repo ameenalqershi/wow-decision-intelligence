@@ -16,7 +16,7 @@ public sealed record Placement(string Job,string Machine,string Worker,int Start
 public sealed record ScheduleProof(string Schema,string SourceSha256,string TenantId,string ModelId,string RevisionId,
     string Status,Placement[] Placements,long[]? Objective=null);
 public sealed record ScheduleVerdict(string Status,string[] Objectives,long[]? Objective,long[]? Bound,long CheckedAssignments,ConditionForecast[]? ConditionForecasts=null,int? ComponentCount=null);
-public sealed record ScheduleRun(string Status,ScheduleProof? Evidence,ScheduleVerdict? Verdict,long CandidateLeaves,string? Reason=null);
+public sealed record ScheduleRun(string Status,ScheduleProof? Evidence,ScheduleVerdict? Verdict,long CandidateLeaves,string? Reason=null,int? ReusedComponents=null,int? SolvedComponents=null,long? BaselineCheckedAssignments=null);
 
 public sealed class AdmittedSchedule
 {
