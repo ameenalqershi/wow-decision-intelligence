@@ -32,6 +32,7 @@ public static class CliApplication
         root.Subcommands.Add(version);
         DiagnosticCommands.Register(root, options, output, error);
         FactoryCommands.Register(root, options, output, error);
+        FactoryImportCommands.Register(root, options, output, error);
 
         var parsed = root.Parse(args, new ParserConfiguration { ResponseFileTokenReplacer = null });
         if (!ReferenceEquals(parsed.Action, suggest.Action) && (parsed.Errors.Count != 0 || options.Read(parsed) is { Quiet: true, Verbose: true }))

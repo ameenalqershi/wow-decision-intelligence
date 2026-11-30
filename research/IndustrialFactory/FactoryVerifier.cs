@@ -25,11 +25,20 @@ internal static class FactoryVerifier
                 if(best is {} z)choices[i].Add(new([b1*p.Labor1,b1*p.Energy1,b1*p.Material1,b2*p.Labor2,b2*p.Energy2,b2*p.Material2,b1*p.BatchCost1+b2*p.BatchCost2],z));
             }
         }
+        // Compute suffix maxima independently from the verifier's own enumerated choices.
+        var maxRemaining=new int[choices.Length+1,7];
+        for(int i=choices.Length-1;i>=0;i--)
+        {
+            if(choices[i].Count==0)return null;
+            for(int j=0;j<7;j++)maxRemaining[i,j]=checked(maxRemaining[i+1,j]+choices[i].Max(o=>o.Use[j]));
+        }
         var memo=new Dictionary<(int,FactoryResources),long?>();long calls=0;var watch=System.Diagnostics.Stopwatch.StartNew();
         long? Visit(int i,FactoryResources remaining)
         {
             if(++calls>2000000||watch.Elapsed.TotalSeconds>10)throw new NotSupportedException("verification budget");
             if(i==choices.Length)return 0;
+            int R(int j)=>Math.Min(remaining.At(j),maxRemaining[i,j]);
+            remaining=new(R(0),R(1),R(2),R(3),R(4),R(5),R(6));
             if(memo.TryGetValue((i,remaining),out var old))return old;
             if(memo.Count>=500000)throw new NotSupportedException("verification states");
             long? min=null;

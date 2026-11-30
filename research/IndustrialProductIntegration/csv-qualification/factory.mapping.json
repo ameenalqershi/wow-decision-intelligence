@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"model verify-source","fields":{"status":"Verified","sourceSha256":"aa0102f5df67ca465d679957a29b05f202ba38f85afd8dd1bf127627799ee48c","modelSha256":"59750f4d74997aeb6453d40df39c2c4a4d7d748794322846dcfac6fe20610094","mappingVerified":"true"}}}

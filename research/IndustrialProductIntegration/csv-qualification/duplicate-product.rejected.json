@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"model import","fields":{"status":"Rejected","diagnostic":"factory.source.invalid"}}}

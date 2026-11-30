@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"model import","fields":{"status":"Imported","sourceSha256":"b44000d5d529e0f466e1fdcc184a6c11b6fd5af683334462d8ac80a5234ab0ce","modelSha256":"bb1992100ee0807e753f5bb5d080d3537bd588d86d3ea452dccd1025fb89ad8e","mappingVerified":"true"}}}

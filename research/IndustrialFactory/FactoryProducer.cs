@@ -23,16 +23,27 @@ internal static class FactoryProducer
     {
         if(stateLimit is <1 or >100000||transitionLimit is <1 or >2000000)throw new NotSupportedException("factory budget");
         var m=FactoryModel.Compile(f);string digest=StrictMps.SemanticHash(m);
-        var states=new Dictionary<FactoryResources,Path>{{default,new(0,"")}};int peak=1;long transitions=0;
-        var watch=System.Diagnostics.Stopwatch.StartNew();
-        foreach(var p in f.Products)
+        var optionsByProduct=f.Products.Select(Options).ToArray();
+        var suffix=new FactoryResources[f.Products.Length+1];
+        static FactoryResources Cap(FactoryResources a,FactoryResources b)=>new(Math.Min(a.L1,b.L1),Math.Min(a.E1,b.E1),Math.Min(a.M1,b.M1),Math.Min(a.L2,b.L2),Math.Min(a.E2,b.E2),Math.Min(a.M2,b.M2),Math.Min(a.Budget,b.Budget));
+        static FactoryResources Subtract(FactoryResources a,FactoryResources b)=>new(a.L1-b.L1,a.E1-b.E1,a.M1-b.M1,a.L2-b.L2,a.E2-b.E2,a.M2-b.M2,a.Budget-b.Budget);
+        for(int i=f.Products.Length-1;i>=0;i--)
         {
-            var options=Options(p);var next=new Dictionary<FactoryResources,Path>();
-            foreach(var (used,path) in states)
+            if(optionsByProduct[i].Length==0)return new(digest,"ProvenInfeasible",null,null,1,0);
+            int Max(int k)=>optionsByProduct[i].Max(o=>o.Use.At(k));
+            suffix[i]=suffix[i+1].Add(new(Max(0),Max(1),Max(2),Max(3),Max(4),Max(5),Max(6)));
+        }
+        var states=new Dictionary<FactoryResources,Path>{{Cap(f.Limits,suffix[0]),new(0,"")}};int peak=1;long transitions=0;
+        var watch=System.Diagnostics.Stopwatch.StartNew();
+        for(int i=0;i<f.Products.Length;i++)
+        {
+            var options=optionsByProduct[i];var next=new Dictionary<FactoryResources,Path>();
+            foreach(var (remaining,path) in states)
             foreach(var o in options)
             {
                 if(++transitions>transitionLimit||watch.Elapsed.TotalSeconds>10)throw new NotSupportedException("factory transition/deadline");
-                var use=used.Add(o.Use);if(!use.Fits(f.Limits))continue;
+                if(!o.Use.Fits(remaining))continue;
+                var use=Cap(Subtract(remaining,o.Use),suffix[i+1]);
                 long cost=checked(path.Cost+o.Cost);
                 if(next.TryGetValue(use,out var existing)&&existing.Cost<=cost)continue;
                 if(!next.ContainsKey(use)&&next.Count>=stateLimit)throw new NotSupportedException("factory state limit");

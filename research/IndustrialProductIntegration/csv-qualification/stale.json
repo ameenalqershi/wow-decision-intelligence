@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"model verify-source","fields":{"status":"Rejected","diagnostic":"factory.source.identity"}}}

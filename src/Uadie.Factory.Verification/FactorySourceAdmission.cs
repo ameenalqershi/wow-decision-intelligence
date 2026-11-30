@@ -13,7 +13,8 @@ public static class FactorySourceAdmission
     {
         if(raw.Length is <1 or >MaximumBytes)throw FactoryProfile.Bad("factory.source.size","Source size exceeds the admitted limit.");
         var frozen=raw.ToArray();
-        var source=JsonSerializer.Deserialize<FactorySource>(frozen,FactoryProfile.Json)??throw FactoryProfile.Bad("factory.source","Missing source.");
+        var text=new UTF8Encoding(false,true).GetString(frozen);
+        var source=text.TrimStart().StartsWith('{')?(JsonSerializer.Deserialize<FactorySource>(frozen,FactoryProfile.Json)??throw FactoryProfile.Bad("factory.source","Missing source.")):FactoryCsvSource.Read(text);
         if(source.Profile!=Profile)throw FactoryProfile.Bad("factory.source.profile","Unsupported factory source profile.");
         if(!DateTimeOffset.TryParseExact(source.PeriodOrigin,"yyyy-MM-dd'T'00:00:00'Z'",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.AssumeUniversal|System.Globalization.DateTimeStyles.AdjustToUniversal,out var origin)||origin>DateTimeOffset.MaxValue.AddDays(-2))
             throw FactoryProfile.Bad("factory.source.period","Expected a UTC midnight with a representable two-day horizon.");
