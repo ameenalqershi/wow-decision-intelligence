@@ -10,6 +10,7 @@ public sealed partial class IndustrialStudyEvidence
     public const string JointProfile="wowdi.s10/joint-production/1";
     public const string PolicyProfile="wowdi.s10/joint-policy/1";
     public const string LexProfile="wowdi.s10/industrial-lex/1";
+    public const string ParetoProfile="wowdi.s10/industrial-pareto/1";
     public const int AdvancedInputLimit=1048576;
     internal static IndustrialStudyEvidence Rebuild(string profile,string tenant,string run,ReadOnlyMemory<byte> source,ReadOnlyMemory<byte> proof,CancellationToken ct)
         =>profile==Profile?Capture(tenant,run,source,proof,ct):CaptureAdvanced(profile,tenant,run,source,proof,ct);
@@ -26,6 +27,7 @@ public sealed partial class IndustrialStudyEvidence
             JointProfile=>PlanIdentity(JointModel.Read(source.ToArray()).Source.Planning),
             PolicyProfile=>PolicyIdentity(JointPolicyModel.Read(source.ToArray())),
             LexProfile=>LexIdentity(LexModel.Read(source.ToArray())),
+            ParetoProfile=>ParetoIdentity(ParetoModel.Read(source.ToArray())),
             _=>throw EvidenceRecord.Error("advancedIndustrialProfile")
         };
     }
@@ -37,6 +39,8 @@ public sealed partial class IndustrialStudyEvidence
     {var s=p.Source.Scenarios[0].Model.Planning;return(s.TenantId,s.ModelId,"policy-"+p.Hash);}
     private static (string,string,string) LexIdentity(LexModel p)
     {var s=p.Source.Model;return(s.TenantId,s.ModelId,"lex-"+p.Hash);}
+    private static (string,string,string) ParetoIdentity(ParetoModel p)
+    {var s=p.Source.Model;return(s.TenantId,s.ModelId,"pareto-"+p.Hash);}
     public static IndustrialStudyEvidence CaptureAdvanced(string profile,string trustedTenant,string run,ReadOnlyMemory<byte> source,ReadOnlyMemory<byte> proof,CancellationToken ct=default)
     {
         ct.ThrowIfCancellationRequested();
@@ -60,6 +64,9 @@ public sealed partial class IndustrialStudyEvidence
             case LexProfile:
                 var lex=LexVerifier.Replay(LexModel.Read(raw),StudyWire.Decode<LexProof>(certificate),ct);
                 assessment=StudyWire.Encode(lex);summary=new(lex.Status,ProofKind:LexProfile);break;
+            case ParetoProfile:
+                var pareto=ParetoVerifier.Replay(ParetoModel.Read(raw),StudyWire.Decode<ParetoProof>(certificate),ct);
+                assessment=StudyWire.Encode(pareto);summary=new(pareto.Status,ProofKind:ParetoProfile);break;
             default:throw EvidenceRecord.Error("advancedIndustrialProfile");
         }
         if((long)raw.Length+certificate.Length+assessment.Length>MaximumTotalBytes)throw EvidenceRecord.Error("advancedIndustrialSize");

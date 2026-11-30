@@ -15,7 +15,7 @@ internal static class AdvancedEvidenceCommands
             string name=replay?"replay-advanced":"archive-advanced";
             var command=new Command(name,"Verify and persist/replay a precise schedule, joint production or joint policy certificate.");
             var source=new Argument<string>("source");
-            var profile=new Option<string>("--profile"){Required=true,Description="schedule, joint, policy or lex"};
+            var profile=new Option<string>("--profile"){Required=true,Description="schedule, joint, policy, lex or pareto"};
             var db=new Option<string>("--database"){Required=true};var tenant=new Option<string>("--tenant"){Required=true};
             var run=new Option<string>("--run-id"){Required=true};var proof=new Option<string>("--evidence"){Required=true};
             var id=new Option<string>("--evidence-id"){Required=true};var seconds=new Option<int>("--seconds"){DefaultValueFactory=_=>30};
@@ -31,7 +31,7 @@ internal static class AdvancedEvidenceCommands
                 using var timer=new CancellationTokenSource(TimeSpan.FromSeconds(timeout));using var stop=CancellationTokenSource.CreateLinkedTokenSource(ct,timer.Token);
                 try
                 {
-                    string p=args.GetValue(profile) switch{"schedule"=>IndustrialStudyEvidence.ScheduleProfile,"joint"=>IndustrialStudyEvidence.JointProfile,"policy"=>IndustrialStudyEvidence.PolicyProfile,"lex"=>IndustrialStudyEvidence.LexProfile,_=>throw new StudyException("Unknown advanced profile.")};
+                    string p=args.GetValue(profile) switch{"schedule"=>IndustrialStudyEvidence.ScheduleProfile,"joint"=>IndustrialStudyEvidence.JointProfile,"policy"=>IndustrialStudyEvidence.PolicyProfile,"lex"=>IndustrialStudyEvidence.LexProfile,"pareto"=>IndustrialStudyEvidence.ParetoProfile,_=>throw new StudyException("Unknown advanced profile.")};
                     var raw=FactoryWire.ReadBounded(args.GetValue(source)!,IndustrialStudyEvidence.AdvancedInputLimit);
                     string trusted=args.GetValue(tenant)!,r=args.GetValue(run)!,path=args.GetValue(db)!;
                     var scope=IndustrialStudyEvidence.AdvancedIdentity(p,raw);

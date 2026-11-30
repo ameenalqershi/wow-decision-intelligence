@@ -17,17 +17,12 @@ internal static class FiniteIntegerStudy
         foreach(var v in a){long count=(long)(v.Maximum-v.Minimum).N+1;if(size>Limit/count)return false;size*=count;}
         return true;
     }
-    internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
+    // The source-side enumerator is independent of compiler matrices.
+    internal static long EnumerateFeasible(StudyData d,Action<Q[],Q,Dictionary<string,Q>> visit,CancellationToken ct)
     {
-        var d=study.Data;
-        Admission.Require(Admit(d)&&(proof.Goal is "min-cost" or "min-net-cost"||proof.Goal.StartsWith("min-metric:",StringComparison.Ordinal))&&proof.Multipliers.Count==0,"Finite integer proof profile unavailable.");
-        bool infeasible=proof.Witness=="finite-infeasibility";
-        Admission.Require(!infeasible||proof.Decisions.Count==0,"Finite infeasibility cannot contain decisions.");
-        bool netCost=proof.Goal=="min-net-cost";
-        string? metricId=proof.Goal.StartsWith("min-metric:",StringComparison.Ordinal)?proof.Goal["min-metric:".Length..]:null;
+        Admission.Require(Admit(d),"Finite integer domain unavailable.");
         var metrics=d.Planning!.Metrics??[];
-        Q offset=netCost?-d.Orders.Aggregate(Q.Zero,(sum,o)=>sum+o.Quantity*o.RevenuePerUnit!.Value):Q.Zero;
-        var a=d.Planning.Activities;var values=new Q[a.Length];Q? best=null;long checkedAssignments=0;
+        var a=d.Planning.Activities;var values=new Q[a.Length];long checkedAssignments=0;
         var demand=new Dictionary<string,Q>();
         static void Add(Dictionary<string,Q> target,string key,Q value)=>target[key]=target.GetValueOrDefault(key)+value;
         foreach(var o in d.Orders)Add(demand,Keys.Material(o),o.Quantity);
@@ -40,7 +35,8 @@ internal static class FiniteIntegerStudy
                 return;
             }
             checkedAssignments++;
-            var net=new Dictionary<string,Q>();var uses=new Dictionary<string,Q>();var budgetUse=new Dictionary<string,Q>();var impact=new Dictionary<string,Q>();Q cost=offset;
+            var net=new Dictionary<string,Q>();var uses=new Dictionary<string,Q>();var budgetUse=new Dictionary<string,Q>();
+            var impact=metrics.ToDictionary(m=>m.Id,_=>Q.Zero,StringComparer.Ordinal);Q cost=0;
             for(int i=0;i<a.Length;i++)
             {
                 var item=a[i];Q x=values[i];
@@ -57,10 +53,25 @@ internal static class FiniteIntegerStudy
                 (d.Planning.Capacities??[]).Any(c=>uses.GetValueOrDefault(Keys.Resource(c.Resource,c.Day))>c.Limit)||
                 (d.Planning.Budgets??[]).Any(b=>budgetUse.GetValueOrDefault(b.Id)>b.Limit)||
                 metrics.Any(m=>m.Limit is {} cap&&impact.GetValueOrDefault(m.Id)>cap))return;
-            if(metricId is not null)cost=impact.GetValueOrDefault(metricId);
-            if(best is null||cost<best.Value)best=cost;
+            visit(values,cost,impact);
         }
-        Enumerate(0);
+        Enumerate(0);return checkedAssignments;
+    }
+
+    internal static StudyVerdict Replay(IndustrialStudy study,StudyEvidence proof,CancellationToken ct)
+    {
+        var d=study.Data;
+        Admission.Require(Admit(d)&&(proof.Goal is "min-cost" or "min-net-cost"||proof.Goal.StartsWith("min-metric:",StringComparison.Ordinal))&&proof.Multipliers.Count==0,"Finite integer proof profile unavailable.");
+        bool infeasible=proof.Witness=="finite-infeasibility";
+        Admission.Require(!infeasible||proof.Decisions.Count==0,"Finite infeasibility cannot contain decisions.");
+        bool netCost=proof.Goal=="min-net-cost";
+        string? metricId=proof.Goal.StartsWith("min-metric:",StringComparison.Ordinal)?proof.Goal["min-metric:".Length..]:null;
+        Q offset=netCost?-d.Orders.Aggregate(Q.Zero,(sum,o)=>sum+o.Quantity*o.RevenuePerUnit!.Value):Q.Zero;
+        Q? best=null;
+        long checkedAssignments=EnumerateFeasible(d,(_,cash,impact)=>{
+            Q cost=metricId is null?cash+offset:impact[metricId];
+            if(best is null||cost<best.Value)best=cost;
+        },ct);
         if(infeasible)
         {
             Admission.Require(best is null,"Finite domain contains a feasible plan.");
