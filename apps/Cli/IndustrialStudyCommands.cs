@@ -20,6 +20,7 @@ internal static class IndustrialStudyCommands
         PreciseScheduleCommands.Register(study,shared,output,error);
         JointCommands.Register(study,shared,output,error);
         JointPolicyCommands.Register(study,shared,output,error);
+        LexCommands.Register(study,shared,output,error);
         AdvancedEvidenceCommands.Register(study,shared,output,error);
         foreach (string name in new[] { "assess","solve","verify","compare","scenario","import-csv","import-erp","solve-erp","verify-erp","report","archive","replay","risk" })
         {

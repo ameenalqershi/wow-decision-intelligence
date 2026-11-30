@@ -9,6 +9,7 @@ public sealed partial class IndustrialStudyEvidence
     public const string ScheduleProfile="wowdi.s10/precise-schedule/1";
     public const string JointProfile="wowdi.s10/joint-production/1";
     public const string PolicyProfile="wowdi.s10/joint-policy/1";
+    public const string LexProfile="wowdi.s10/industrial-lex/1";
     public const int AdvancedInputLimit=1048576;
     internal static IndustrialStudyEvidence Rebuild(string profile,string tenant,string run,ReadOnlyMemory<byte> source,ReadOnlyMemory<byte> proof,CancellationToken ct)
         =>profile==Profile?Capture(tenant,run,source,proof,ct):CaptureAdvanced(profile,tenant,run,source,proof,ct);
@@ -24,6 +25,7 @@ public sealed partial class IndustrialStudyEvidence
             ScheduleProfile=>ScheduleIdentity(AdmittedSchedule.Read(source.ToArray()).Original),
             JointProfile=>PlanIdentity(JointModel.Read(source.ToArray()).Source.Planning),
             PolicyProfile=>PolicyIdentity(JointPolicyModel.Read(source.ToArray())),
+            LexProfile=>LexIdentity(LexModel.Read(source.ToArray())),
             _=>throw EvidenceRecord.Error("advancedIndustrialProfile")
         };
     }
@@ -33,6 +35,8 @@ public sealed partial class IndustrialStudyEvidence
     // is the full policy source identity rather than any one scenario revision.
     private static (string,string,string) PolicyIdentity(JointPolicyModel p)
     {var s=p.Source.Scenarios[0].Model.Planning;return(s.TenantId,s.ModelId,"policy-"+p.Hash);}
+    private static (string,string,string) LexIdentity(LexModel p)
+    {var s=p.Source.Model;return(s.TenantId,s.ModelId,"lex-"+p.Hash);}
     public static IndustrialStudyEvidence CaptureAdvanced(string profile,string trustedTenant,string run,ReadOnlyMemory<byte> source,ReadOnlyMemory<byte> proof,CancellationToken ct=default)
     {
         ct.ThrowIfCancellationRequested();
@@ -53,6 +57,9 @@ public sealed partial class IndustrialStudyEvidence
             case PolicyProfile:
                 var policy=JointPolicyVerifier.Replay(JointPolicyModel.Read(raw),StudyWire.Decode<JointPolicyProof>(certificate),ct);
                 assessment=StudyWire.Encode(policy);summary=new(policy.Status,policy.Objective,policy.Bound,policy.Objective-policy.Bound,ProofKind:PolicyProfile);break;
+            case LexProfile:
+                var lex=LexVerifier.Replay(LexModel.Read(raw),StudyWire.Decode<LexProof>(certificate),ct);
+                assessment=StudyWire.Encode(lex);summary=new(lex.Status,ProofKind:LexProfile);break;
             default:throw EvidenceRecord.Error("advancedIndustrialProfile");
         }
         if((long)raw.Length+certificate.Length+assessment.Length>MaximumTotalBytes)throw EvidenceRecord.Error("advancedIndustrialSize");
