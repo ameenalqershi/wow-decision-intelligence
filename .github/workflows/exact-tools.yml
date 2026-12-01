@@ -38,7 +38,7 @@ jobs:
       - name: Dependencies (Windows, vcpkg)
         if: runner.os == 'Windows'
         run: |
-          "$VCPKG_INSTALLATION_ROOT/vcpkg" install gmp mpfr boost-multiprecision boost-program-options boost-serialization zlib --triplet x64-windows
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install gmp mpfr boost-multiprecision boost-program-options boost-serialization boost-format zlib --triplet x64-windows
           echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> $GITHUB_ENV
           echo "$VCPKG_INSTALLATION_ROOT/installed/x64-windows/bin" >> $GITHUB_PATH
       - name: Sources (pinned tags; VIPR commit recorded)
@@ -55,7 +55,7 @@ jobs:
           cmake --build soplex/build --config Release -j 4 && cmake --install soplex/build --config Release
           cmake -S scip -B scip/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DSOPLEX_DIR="$P" -DLPS=spx -DEXACTSOLVE=on -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off -DZIMPL=off -DIPOPT=off -DTPI=none -DREADLINE=off -DAUTOBUILD=off $CMAKE_EXTRA
           cmake --build scip/build --config Release -j 4 && cmake --install scip/build --config Release
-          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P" $CMAKE_EXTRA
+          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P/lib/cmake/soplex" $CMAKE_EXTRA   # viprcomp is only built when SoPlex is found
           cmake --build vipr/build --config Release -j 4
           # multi-config generators (Visual Studio) put binaries under Release/: normalise to vipr/build/
           for f in viprcomp viprchk; do src=$(find vipr/build -name "$f" -o -name "$f.exe" | head -1); [ -n "$src" ] && cp "$src" vipr/build/ || true; done
