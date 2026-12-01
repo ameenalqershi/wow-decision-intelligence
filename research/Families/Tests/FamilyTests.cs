@@ -184,3 +184,57 @@ public sealed class SelectorTests
         Assert.Null(s.Learned("flowshop","20x5",["neh+iterated-greedy"]));
     }
 }
+
+public sealed class VrptwBoundTests
+{
+    private static Vrptw Tiny(int seed,int n)
+    {
+        var r=new Random(seed);int k=n+1;
+        var due=Enumerable.Range(0,k).Select(i=>i==0?5000L:r.Next(300,2000)).ToArray();
+        return new Vrptw{Name="t"+seed,Vehicles=r.Next(1,4),Capacity=r.Next(10,40),X=Enumerable.Range(0,k).Select(_=>r.Next(0,50)).ToArray(),
+            Y=Enumerable.Range(0,k).Select(_=>r.Next(0,50)).ToArray(),Demand=Enumerable.Range(0,k).Select(i=>i==0?0:r.Next(1,10)).ToArray(),
+            Ready=due.Select((d,i)=>i==0?0:Math.Max(0,d-r.Next(100,900))).ToArray(),Due=due,Service=Enumerable.Range(0,k).Select(i=>i==0?0L:r.Next(0,60)).ToArray()};
+    }
+    private static long? Brute(Vrptw p)
+    {
+        int n=p.Nodes-1;long? best=null;var routes=new List<List<int>>();
+        void Rec(int c)
+        {
+            if(c>n){var v=VrptwVerifier.Check(p,routes);if(v.Valid&&(best is null||v.Distance<best))best=v.Distance;return;}
+            for(int ri=0;ri<routes.Count;ri++)for(int pos=0;pos<=routes[ri].Count;pos++){routes[ri].Insert(pos,c);Rec(c+1);routes[ri].RemoveAt(pos);}
+            if(routes.Count<p.Vehicles){routes.Add([c]);Rec(c+1);routes.RemoveAt(routes.Count-1);}
+        }
+        Rec(1);return best;
+    }
+
+    [Fact]
+    public void CertifiedBoundNeverExceedsTheBruteForceOptimumAndIsIndependentlyChecked()
+    {
+        int certified=0;
+        for(int s=0;s<120;s++)
+        {
+            var p=Tiny(s,new Random(s).Next(1,7));var opt=Brute(p);
+            var r=VrptwBound.Solve(p,[],TimeSpan.FromSeconds(5),ngSize:3);
+            if(r.Cert is not {} c)continue;
+            var chk=VrptwBoundChecker.Check(p,c,TimeSpan.FromSeconds(30));
+            Assert.True(chk.Valid,chk.Detail);certified++;
+            if(opt is {} o)Assert.True(c.BoundCeil<=o,$"instance {s}: bound {c.BoundCeil} > optimum {o}");
+        }
+        Assert.True(certified>80);
+    }
+
+    [Fact]
+    public void CheckerRejectsTamperedCertificates()
+    {
+        var p=Tiny(3,6);var r=VrptwBound.Solve(p,[],TimeSpan.FromSeconds(5),ngSize:3);var c=r.Cert!;
+        Assert.True(VrptwBoundChecker.Check(p,c,TimeSpan.FromSeconds(30)).Valid);
+        // inflate every dual: the true minimum reduced cost drops, the claimed one does not -> must be rejected
+        var inflated=c with{PiScaled=c.PiScaled.Select((v,i)=>i==0?0:v+50_000).ToArray()};
+        inflated=inflated with{BoundCeil=VrptwBound.MakeCert(inflated.PiScaled,c.K,c.MinReducedCostScaled,c.NgSize).BoundCeil};
+        Assert.False(VrptwBoundChecker.Check(p,inflated,TimeSpan.FromSeconds(30)).Valid);
+        Assert.False(VrptwBoundChecker.Check(p,c with{MinReducedCostScaled=c.MinReducedCostScaled+1_000_000},TimeSpan.FromSeconds(30)).Valid);
+        Assert.False(VrptwBoundChecker.Check(p,c with{K=c.K+1},TimeSpan.FromSeconds(30)).Valid);
+        Assert.False(VrptwBoundChecker.Check(p,c with{BoundCeil=c.BoundCeil+1},TimeSpan.FromSeconds(30)).Valid);
+        Assert.False(VrptwBoundChecker.Check(p,c with{PiScaled=c.PiScaled[..^1]},TimeSpan.FromSeconds(30)).Valid);
+    }
+}

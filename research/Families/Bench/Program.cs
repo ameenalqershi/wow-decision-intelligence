@@ -82,6 +82,22 @@ switch(args[0])
         }
         break;
     }
+    case "vrptw-bound":   // vrptw-bound <file> <alnsSeconds> <boundSeconds> <seed>
+    {
+        var p=Vrptw.ParseSolomon(args[1]);double secs=double.Parse(args[2],inv),bsecs=double.Parse(args[3],inv);int seed=int.Parse(args[4],inv);
+        var a=VrptwAlns.Solve(p,TimeSpan.FromSeconds(secs),seed);var va=a.Routes is null?null:VrptwVerifier.Check(p,a.Routes,a.Distance);
+        if(va is {Valid:false})invalid++;
+        var sw=System.Diagnostics.Stopwatch.StartNew();
+        var r=VrptwBound.Solve(p,a.Routes?.Select(x=>(IReadOnlyList<int>)x)??[],TimeSpan.FromSeconds(bsecs));var boundSecs=sw.Elapsed.TotalSeconds;
+        VrptwBoundChecker.Verdict? chk=null;double checkSecs=0;
+        if(r.Cert is {} c){sw.Restart();chk=VrptwBoundChecker.Check(p,c,TimeSpan.FromSeconds(Math.Max(60,bsecs)));checkSecs=sw.Elapsed.TotalSeconds;}
+        long? lb=chk is {Valid:true}?r.Cert!.BoundCeil:null;
+        var o=Outcome.Classify("vrptw",p.Name,"alns+ng-route-CG-bound",va is not null,va?.Valid==true,va?.Distance??0,lb,secs+boundSecs,a.SecondsToFirst,a.SecondsToBest,chk?.Detail??r.Stop);
+        Solomon.Reference.TryGetValue(p.Name,out var reference);
+        Emit(new{o,reference,referenceRespectsBound=lb is null||reference==0||reference>=lb,lpValue=r.LpValue,columns=r.Columns,iterations=r.Iterations,boundSeconds=boundSecs,
+            checkSeconds=checkSecs,stop=r.Stop,claimedMinRc=r.Cert?.MinReducedCostScaled,checkerMinRc=chk?.RecomputedMinRc,checkerValid=chk?.Valid,trace=r.Trace.Select(x=>new[]{x.T,(double)x.Lb}),seed});
+        break;
+    }
     case "selector-eval":   // selector-eval <jsonl>...
         Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;
