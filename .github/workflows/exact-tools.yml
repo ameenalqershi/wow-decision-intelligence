@@ -55,7 +55,18 @@ jobs:
           cmake --build soplex/build --config Release -j 4 && cmake --install soplex/build --config Release
           cmake -S scip -B scip/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DSOPLEX_DIR="$P" -DLPS=spx -DEXACTSOLVE=on -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off -DZIMPL=off -DIPOPT=off -DTPI=none -DREADLINE=off -DAUTOBUILD=off $CMAKE_EXTRA
           cmake --build scip/build --config Release -j 4 && cmake --install scip/build --config Release
-          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P/lib/cmake/soplex" $CMAKE_EXTRA   # viprcomp is only built when SoPlex is found
+          # Windows: viprcomp includes <sys/time.h> only to time itself (gettimeofday). A timing-only shim keeps VIPR's
+          # checking logic untouched; Linux builds use the real header.
+          VARGS=()
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            mkdir -p "$TOOLS/winshim/sys"
+            printf '%s\n' '#pragma once' '#ifndef NOMINMAX' '#define NOMINMAX' '#endif' '#ifndef WIN32_LEAN_AND_MEAN' '#define WIN32_LEAN_AND_MEAN' '#endif' \
+              '#include <winsock2.h>' '#include <chrono>' \
+              'inline int gettimeofday(struct timeval* tv, void*) { auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count(); tv->tv_sec = (long)(us / 1000000); tv->tv_usec = (long)(us % 1000000); return 0; }' \
+              > "$TOOLS/winshim/sys/time.h"
+            VARGS=("-DCMAKE_CXX_FLAGS=/I$TOOLS/winshim /EHsc /DNOMINMAX")
+          fi
+          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P/lib/cmake/soplex" $CMAKE_EXTRA "${VARGS[@]}"   # viprcomp is only built when SoPlex is found
           # only the two tools the proof path uses (viprttn/vipr2html/viprchk_parallel use POSIX-only APIs, not needed)
           cmake --build vipr/build --config Release -j 4 --target viprchk viprcomp
           # multi-config generators (Visual Studio) put binaries under Release/: normalise to vipr/build/
