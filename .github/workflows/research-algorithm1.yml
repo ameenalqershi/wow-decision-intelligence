@@ -1,0 +1,43 @@
+name: Algorithm-1 research (exact sparse, certificates, decomposition, families)
+# Research projects only (not production). Runs the independent verifiers' tests and the problem-family tests on
+# Linux and Windows so cross-platform claims rest on executed tests, not on other components' CI.
+on:
+  pull_request:
+    paths:
+      - research/ScaleStudy/**
+      - research/Certificates/**
+      - research/Decomposition/**
+      - research/Families/**
+      - .github/workflows/research-algorithm1.yml
+  push:
+    branches: [algorithm-1]
+    paths:
+      - research/ScaleStudy/**
+      - research/Certificates/**
+      - research/Decomposition/**
+      - research/Families/**
+      - .github/workflows/research-algorithm1.yml
+permissions:
+  contents: read
+jobs:
+  research:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore research/ScaleStudy/Tests --locked-mode
+      - run: dotnet test research/ScaleStudy/Tests --no-restore -c Release
+      - run: dotnet restore research/Families/Tests --locked-mode
+      - run: dotnet test research/Families/Tests --no-restore -c Release
+      - run: dotnet restore research/Families/Bench --locked-mode
+      # Native engines on this OS: one short Taillard run (IG, CP-SAT, hybrid) and one Solomon-format run (ALNS,
+      # OR-Tools Routing), every result re-verified exactly by the family verifier.
+      - run: dotnet run --project research/Families/Bench --no-restore -c Release -- flowshop ta001 2 1
+      - run: dotnet run --project research/Families/Bench --no-restore -c Release -- taillard-validate

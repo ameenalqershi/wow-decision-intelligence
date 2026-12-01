@@ -1,0 +1,95 @@
+using System.Text.Json;
+using WowDi.Research.Families;
+
+// RESEARCH bench for phase-5 families. Every reported objective is re-verified exactly by the family verifier;
+// engine statuses/bounds are recorded as claims only. One JSON line per run on stdout, prefixed RESULT.
+var json=new JsonSerializerOptions{NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals};
+void Emit(object o)=>Console.WriteLine("RESULT "+JsonSerializer.Serialize(o,json));
+var inv=System.Globalization.CultureInfo.InvariantCulture;
+int invalid=0;   // any result rejected by an exact verifier makes the run fail (CI must not pass silently)
+
+switch(args[0])
+{
+    case "taillard-validate":
+        foreach(var t in Taillard.All){var f=t.Instance();var lb=FlowShopVerifier.LowerBound(f);var neh=FlowShopVerifier.Check(f,FlowShopSearch.Neh(f)).Makespan;
+            Emit(new{t.Name,t.Jobs,t.Machines,computedLb=lb,publishedLb=t.PublishedLb,lbMatches=lb==t.PublishedLb,neh,t.Bks,nehAboveBks=neh>=t.Bks});}
+        break;
+    case "flowshop":
+    {   // flowshop <name|all> <seconds> <seed>
+        double secs=double.Parse(args[2],inv);int seed=int.Parse(args[3],inv);
+        foreach(var t in Taillard.All.Where(t=>args[1]=="all"||t.Name==args[1]||t.Class==args[1]))
+        {
+            var f=t.Instance();var lb=FlowShopVerifier.LowerBound(f);
+            var ig=FlowShopSearch.IteratedGreedy(f,TimeSpan.FromSeconds(secs),seed);
+            var v=FlowShopVerifier.Check(f,ig.Permutation,ig.Makespan);
+            var o=Outcome.Classify("flowshop",t.Name,"neh+iterated-greedy",true,v.Valid,v.Makespan,lb,ig.Seconds,null,ig.SecondsToBest,v.Detail);
+            if(o.Evidence==Evidence.Invalid)invalid++;
+            Emit(new{o,t.Bks,gapToBksPercent=100.0*(v.Makespan-t.Bks)/t.Bks,ig.NehMakespan,ig.Iterations,seed});
+            var cp=FlowShopCpSat.Solve(f,secs,1,null,seed);var oc=Score(f,t,cp,"cp-sat(1 worker)",lb);if(oc.Evidence==Evidence.Invalid)invalid++;
+            Emit(new{o=oc,t.Bks,engineStatus=cp.Status,engineBound=cp.EngineBound,seed});
+            var hy=FlowShopCpSat.Solve(f,secs,1,ig.Permutation,seed);var oh=Score(f,t,hy,"cp-sat+IG hint",lb);if(oh.Evidence==Evidence.Invalid)invalid++;
+            Emit(new{o=oh,t.Bks,engineStatus=hy.Status,engineBound=hy.EngineBound,seed});
+        }
+        break;
+    }
+    case "solomon":
+    {   // solomon <file> <seconds> <seed> [customers]
+        var p=Vrptw.ParseSolomon(args[1],args.Length>4?int.Parse(args[4],inv):null);double secs=double.Parse(args[2],inv);int seed=int.Parse(args[3],inv);
+        Solomon.Reference.TryGetValue(p.Name,out var reference);
+        var a=VrptwAlns.Solve(p,TimeSpan.FromSeconds(secs),seed);
+        var va=a.Routes is null?null:VrptwVerifier.Check(p,a.Routes,a.Distance);if(va is {Valid:false})invalid++;
+        Emit(new{o=Outcome.Classify("vrptw",p.Name,"alns",a.Routes is not null,va?.Valid==true,va?.Distance??0,null,a.Seconds,a.SecondsToFirst,a.SecondsToBest,va?.Detail??"no complete solution"),
+            routes=va?.Routes,a.Iterations,reference,gapToReferencePercent=va?.Valid==true&&reference>0?100.0*(va.Distance-reference)/reference:(double?)null,seed});
+        var r=VrptwOrTools.Solve(p,secs);
+        var vr=r.Routes is null?null:VrptwVerifier.Check(p,r.Routes,r.Distance);if(vr is {Valid:false})invalid++;
+        Emit(new{o=Outcome.Classify("vrptw",p.Name,"ortools-routing-gls",r.Routes is not null,vr?.Valid==true,vr?.Distance??0,null,r.Seconds,null,null,vr?.Detail??r.Status),
+            routes=vr?.Routes,engineStatus=r.Status,reference,gapToReferencePercent=vr?.Valid==true&&reference>0?100.0*(vr.Distance-reference)/reference:(double?)null,seed});
+        break;
+    }
+    default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;
+}
+if(invalid>0)Console.Error.WriteLine($"{invalid} result(s) rejected by the exact verifier");
+return invalid>0?1:0;
+
+static Outcome Score(FlowShop f,Taillard t,FlowShopCpSat.Result r,string name,long lb)
+{
+    if(r.Permutation is null)return Outcome.Classify("flowshop",t.Name,name,false,false,0,lb,r.Seconds,r.SecondsToFirst,null,r.Status);
+    var v=FlowShopVerifier.Check(f,r.Permutation);
+    // the CP-SAT objective is a claim: the permutation re-evaluates to a semi-active schedule whose makespan can only be <= it
+    var detail=v.Makespan<=r.Makespan?v.Detail:$"re-evaluated {v.Makespan} > engine {r.Makespan}";
+    return Outcome.Classify("flowshop",t.Name,name,true,v.Valid&&v.Makespan<=r.Makespan,v.Makespan,lb,r.Seconds,r.SecondsToFirst,null,detail);
+}
+
+/// <summary>Taillard (1993) instances: time seed, published lower bound, best known upper bound (optimal where proven).</summary>
+sealed record Taillard(string Name,string Class,int Jobs,int Machines,long Seed,long PublishedLb,long Bks)
+{
+    public FlowShop Instance()=>FlowShop.Taillard(Name,Jobs,Machines,Seed);
+    private static IEnumerable<Taillard> Class_(string cls,int n,int m,int first,long[] seeds,long[] lb,long[] ub)=>
+        seeds.Select((s,k)=>new Taillard($"ta{first+k:000}",cls,n,m,s,lb[k],ub[k]));
+    public static readonly Taillard[] All=
+    [
+        ..Class_("20x5",20,5,1,[873654221,379008056,1866992158,216771124,495070989,402959317,1369363414,2021925980,573109518,88325120],
+            [1232,1290,1073,1268,1198,1180,1226,1170,1206,1082],[1278,1359,1081,1293,1235,1195,1234,1206,1230,1108]),
+        ..Class_("20x10",20,10,11,[587595453,1401007982,873136276,268827376,1634173168,691823909,73807235,1273398721,2065119309,1672900551],
+            [1448,1479,1407,1308,1325,1290,1388,1363,1472,1356],[1582,1659,1496,1377,1419,1397,1484,1538,1593,1591]),
+        ..Class_("20x20",20,20,21,[479340445,268827376,1958948863,918272953,555010963,2010851491,1519833303,1748670931,1923497586,1829909967],
+            [1911,1711,1844,1810,1899,1875,1875,1880,1840,1900],[2297,2099,2326,2223,2291,2226,2273,2200,2237,2178]),
+        ..Class_("50x5",50,5,31,[1328042058,200382020,496319842,1203030903,1730708564,450926852,1303135678,1273398721,587288402,248421594],
+            [2712,2808,2596,2740,2837,2793,2689,2667,2527,2776],[2724,2834,2621,2751,2863,2829,2725,2683,2552,2782]),
+        ..Class_("50x10",50,10,41,[1958948863,575633267,655816003,1977864101,93805469,1803345551,49612559,1899802599,2013025619,578962478],
+            [2907,2821,2801,2968,2908,2941,3062,2959,2795,3046],[2991,2867,2839,3063,2976,3006,3093,3037,2897,3065]),
+    ];
+}
+
+/// <summary>Published optimal total distances for the 1-decimal truncated convention (minimum distance, no vehicle
+/// minimisation), as x10 integers. Used only as reference values to report a gap; never as proof.</summary>
+static class Solomon
+{
+    public static readonly Dictionary<string,long> Reference=new()
+    {
+        ["R101"]=16377,["R102"]=14666,["R103"]=12087,["R104"]=9715,["R105"]=13553,["R106"]=12346,["R107"]=10646,["R108"]=9321,
+        ["R109"]=11469,["R110"]=10680,["R111"]=10487,["R112"]=9486,
+        ["C101"]=8273,["C102"]=8273,["C103"]=8263,["C104"]=8229,["C105"]=8273,["C106"]=8273,["C107"]=8273,["C108"]=8273,["C109"]=8273,
+        ["RC101"]=16198,["RC102"]=14574,["RC103"]=12580,["RC104"]=11323,["RC105"]=15137,["RC106"]=13727,["RC107"]=12078,["RC108"]=11142,
+    };
+}
