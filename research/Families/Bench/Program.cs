@@ -115,6 +115,17 @@ switch(args[0])
         }
         break;
     }
+    case "roster":   // roster <employees> <days> <seconds> <seed>: CP-SAT (1 worker) vs greedy, equal wall budget
+    {
+        var r=Roster.Generate($"roster-{args[1]}x{args[2]}-s{args[4]}",int.Parse(args[1],inv),int.Parse(args[2],inv),int.Parse(args[4],inv));double secs=double.Parse(args[3],inv);
+        var lp=RosterBound.Certify(r);var lb=Math.Max(RosterVerifier.LowerBound(r),lp.Bound??long.MinValue);
+        Console.Error.WriteLine($"LP bound {lp.Bound} (lp {lp.LpValue:F1}, {lp.Seconds:F2}s, {lp.Detail}); simple bound {RosterVerifier.LowerBound(r)}");
+        var g=RosterSolvers.Greedy(r);var vg=RosterVerifier.Check(r,g.Assign!);if(!vg.Valid)invalid++;
+        Emit(new{o=Outcome.Classify("roster",r.Name,"greedy",true,vg.Valid,vg.Cost,lb,g.Seconds,null,null,vg.Detail),shortage=vg.Shortage});
+        var c=RosterSolvers.CpSat(r,secs,1);var vc=c.Assign is null?null:RosterVerifier.Check(r,c.Assign,c.Cost);if(vc is {Valid:false})invalid++;
+        Emit(new{o=Outcome.Classify("roster",r.Name,"cp-sat(1 worker)",c.Assign is not null,vc?.Valid==true,vc?.Cost??0,lb,c.Seconds,null,null,vc?.Detail??c.Status),shortage=vc?.Shortage,engineStatus=c.Status,engineBound=c.EngineBound});
+        break;
+    }
     case "selector-eval":   // selector-eval <jsonl>...
         Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;

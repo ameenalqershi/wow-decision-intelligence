@@ -306,3 +306,48 @@ public sealed class JobShopTests
         if(c[j2][k2]==c[0][0])Assert.False(JobShopVerifier.Check(js,c).Valid);
     }
 }
+
+public sealed class RosterTests
+{
+    private static long Brute(Roster r)
+    {
+        var a=Enumerable.Range(0,r.E).Select(_=>new int[r.D]).ToArray();long best=long.MaxValue;int cells=r.E*r.D;
+        void Rec(int k)
+        {
+            if(k==cells){var v=RosterVerifier.Check(r,a);if(v.Valid&&v.Cost<best)best=v.Cost;return;}
+            int e=k/r.D,d=k%r.D;for(int s=-1;s<r.S;s++){a[e][d]=s;Rec(k+1);}
+        }
+        Rec(0);return best;
+    }
+
+    [Fact]
+    public void BoundNeverExceedsTheBruteForceOptimumAndCpSatReachesIt()
+    {
+        for(int s=0;s<60;s++)
+        {
+            var rr=new Random(s);var r=Roster.Generate("t",rr.Next(1,4),rr.Next(1,4),s);var opt=Brute(r);
+            Assert.True(RosterVerifier.LowerBound(r)<=opt,$"instance {s}");
+            var lpb=RosterBound.Certify(r);Assert.NotNull(lpb.Bound);Assert.True(lpb.Bound<=opt,$"instance {s}: LP safe bound {lpb.Bound} > optimum {opt}");
+            var c=RosterSolvers.CpSat(r,10,1);var v=RosterVerifier.Check(r,c.Assign!,c.Cost);Assert.True(v.Valid,v.Detail);Assert.Equal(opt,v.Cost);
+            var g=RosterSolvers.Greedy(r);var vg=RosterVerifier.Check(r,g.Assign!);Assert.True(vg.Valid,vg.Detail);Assert.True(vg.Cost>=opt);
+        }
+    }
+
+    [Fact]
+    public void VerifierRejectsEveryRuleViolation()
+    {
+        var r=Roster.Generate("v",6,7,3);var g=RosterSolvers.Greedy(r);var a=g.Assign!;Assert.True(RosterVerifier.Check(r,a).Valid);
+        int[][] C()=>a.Select(x=>(int[])x.Clone()).ToArray();
+        int e0=Enumerable.Range(0,r.E).First(e=>Enumerable.Range(0,r.D).Any(d=>!r.Unavailable[e,d]));
+        var un=Enumerable.Range(0,r.E).SelectMany(e=>Enumerable.Range(0,r.D).Where(d=>r.Unavailable[e,d]).Select(d=>(e,d))).FirstOrDefault((-1,-1));
+        if(un.Item1>=0){var b=C();b[un.Item1][un.Item2]=1;Assert.False(RosterVerifier.Check(r,b).Valid);}           // unavailable
+        var c=C();c[e0]=Enumerable.Repeat(-1,r.D).ToArray();
+        int d1=Enumerable.Range(1,r.D-1).First(d=>!r.Unavailable[e0,d-1]&&!r.Unavailable[e0,d]);c[e0][d1-1]=r.S-1;c[e0][d1]=0;
+        Assert.False(RosterVerifier.Check(r,c).Valid);                                                                  // early after night
+        var dd=C();dd[e0]=Enumerable.Range(0,r.D).Select(d=>r.Unavailable[e0,d]?-1:1).ToArray();
+        if(dd[e0].Count(x=>x>=0)>r.MaxDays)Assert.False(RosterVerifier.Check(r,dd).Valid);                             // too many days
+        var o=C();o[0][0]=7;Assert.False(RosterVerifier.Check(r,o).Valid);                                               // shift out of range
+        Assert.False(RosterVerifier.Check(r,a,RosterVerifier.Check(r,a).Cost-1).Valid);                                  // understated cost
+        Assert.False(RosterVerifier.Check(r,a[..^1]).Valid);
+    }
+}

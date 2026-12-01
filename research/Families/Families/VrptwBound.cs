@@ -1,4 +1,5 @@
 using Google.OrTools.LinearSolver;
+using LpSolver = Google.OrTools.LinearSolver.Solver;
 
 namespace WowDi.Research.Families;
 
@@ -121,7 +122,7 @@ public static class VrptwBound
 
     private static (double Value,double[] Pi,double Mu) Master(Vrptw p,List<int[]> cols,bool alternative)
     {
-        using var s=Solver.CreateSolver("GLOP")!;
+        using var s=LpSolver.CreateSolver("GLOP")!;
         if(alternative)s.SetSolverSpecificParametersAsString("use_dual_simplex:true use_scaling:false");   // retry after numerical trouble
         var D=p.D;int n=p.Nodes;
         var lam=cols.Select((_,k)=>s.MakeNumVar(0,double.PositiveInfinity,"l"+k)).ToArray();
@@ -138,7 +139,7 @@ public static class VrptwBound
             foreach(var g in r.GroupBy(j=>j))cover[g.Key].SetCoefficient(lam[k],g.Count());
         }
         obj.SetMinimization();
-        var st=s.Solve();if(st!=Solver.ResultStatus.OPTIMAL)throw new InvalidOperationException("master LP: "+st);
+        var st=s.Solve();if(st!=LpSolver.ResultStatus.OPTIMAL)throw new InvalidOperationException("master LP: "+st);
         var pi=new double[n];for(int i=1;i<n;i++)pi[i]=cover[i].DualValue();
         // fold the fleet dual (<= 0) into nothing: the Lasdon bound uses K explicitly
         return (obj.Value(),pi,fleet.DualValue());
