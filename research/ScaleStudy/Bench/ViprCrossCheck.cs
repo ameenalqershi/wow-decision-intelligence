@@ -14,14 +14,22 @@ public static class ViprCrossCheck
 
     public static Report Check(SparseModel m,string[] names,string viprPath)
     {
-        try{return CheckCore(m,names,viprPath);}
+        try{using var r=new StreamReader(viprPath);return Check(m,names,r);}
+        catch(IOException ex){return new(false,"unreadable certificate: "+ex.Message,0,false,null,null,null);}
+    }
+
+    /// <summary>Streaming form: reads the certificate once, sequentially (e.g. from a decompressor), never holding it whole.</summary>
+    public static Report Check(SparseModel m,string[] names,TextReader reader)
+    {
+        try{return CheckCore(m,names,reader);}
         catch(Exception ex) when(ex is FormatException or OverflowException or KeyNotFoundException or IndexOutOfRangeException or IOException)
         {return new(false,"malformed certificate: "+ex.Message,0,false,null,null,null);}
     }
 
-    private static Report CheckCore(SparseModel m,string[] names,string viprPath)
+    private static Report CheckCore(SparseModel m,string[] names,TextReader reader)
     {
-        var lines=File.ReadLines(viprPath).GetEnumerator();
+        IEnumerable<string> All(){string? l;while((l=reader.ReadLine()) is not null)yield return l;}
+        var lines=All().GetEnumerator();
         string[] Next(){while(lines.MoveNext()){var t=lines.Current.Trim();if(t.Length>0&&!t.StartsWith('%'))return t.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);}return [];}
         // tokens may span lines: use a token stream
         IEnumerable<string> Tokens(){string[] cur;while((cur=Next()).Length>0)foreach(var t in cur)yield return t;}

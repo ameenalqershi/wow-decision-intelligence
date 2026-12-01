@@ -318,28 +318,68 @@ static class Bench
             ["nonzeros"]=m.Nonzeros,["integers"]=m.Integer.Count(b=>b)};
         var cert=Path.Combine(dir,name+".vipr");foreach(var f in Directory.GetFiles(dir))File.Delete(f);
         var input=Path.Combine(dir,name+".rational.mps");File.WriteAllText(input,ExactLp.WriteMps(m,rational:true)!);
+        // Certificate storage policy (phase 5): hard size cap; on Linux the certificate is streamed through a FIFO into zstd
+        // so the uncompressed file never exists on disk; certificates of unfinished solves are deleted at once (they prove
+        // nothing about optimality); proven certificates are kept compressed for re-verification when under the keep limit.
+        var capMb=int.TryParse(Environment.GetEnvironmentVariable("WOWDI_VIPR_CAP_MB"),out var cm)?cm:1024;
+        var keepMb=int.TryParse(Environment.GetEnvironmentVariable("WOWDI_VIPR_KEEP_MB"),out var km)?km:64;
+        bool stream=OperatingSystem.IsLinux()&&Environment.GetEnvironmentVariable("WOWDI_VIPR_STREAM")!="0";
+        d["certificateCapMB"]=capMb;d["streamed"]=stream;
+        var raw=Path.Combine(dir,name+".vipr.zst");Process? zip=null;
+        if(stream)
+        {
+            Exec("/usr/bin/mkfifo",cert,dir,10);
+            zip=Process.Start(new ProcessStartInfo("/bin/bash",["-c",$"zstd -q -T1 -3 < '{cert}' > '{raw}'"]){UseShellExecute=false});
+        }
         var scip=Exec(Path.Combine(Tools,"install/bin/scip"),
-            $"-c \"set exact enable TRUE set certificate filename {cert} set certificate maxfilesize 3000 set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input} optimize quit\"",dir,limit+120);
+            $"-c \"set exact enable TRUE set certificate filename {cert} set certificate maxfilesize {capMb} set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input} optimize quit\"",dir,limit+120);
+        if(zip is not null){if(!zip.WaitForExit(TimeSpan.FromSeconds(120)))zip.Kill(true);zip.WaitForExit();zip.Dispose();File.Delete(cert);}
         string? Grab(string key){var l=scip.Out.Split('\n').FirstOrDefault(x=>x.TrimStart().StartsWith(key,StringComparison.Ordinal));return l?[(l.IndexOf(':')+1)..].Trim();}
         d["scipStatus"]=Grab("SCIP Status");d["scipPrimal"]=Grab("Primal Bound");d["scipDual"]=Grab("Dual Bound");d["scipGap"]=Grab("Gap");
         d["scipSeconds"]=Math.Round(scip.Secs,2);d["scipRssMB"]=scip.RssKb/1024;
-        if(!File.Exists(cert)){d["verdict"]="no certificate";d["scipTail"]=scip.Out[^Math.Min(400,scip.Out.Length)..];return Mem(d);}
-        d["certificateMB"]=Math.Round(new FileInfo(cert).Length/1048576.0,2);
+        var wrote=System.Text.RegularExpressions.Regex.Match(scip.Out,@"wrote approx\. ([0-9.]+) MB");
+        var stored=stream?raw:cert;
+        if(!File.Exists(stored)||new FileInfo(stored).Length==0){d["verdict"]="no certificate";d["scipTail"]=scip.Out[^Math.Min(400,scip.Out.Length)..];return Mem(d);}
+        d["storedCertificateMB"]=Math.Round(new FileInfo(stored).Length/1048576.0,2);
+        d["certificateMB"]=wrote.Success?double.Parse(wrote.Groups[1].Value,CultureInfo.InvariantCulture):d["storedCertificateMB"];
         bool optimal=d["scipStatus"] is string st&&st.Contains("optimal solution found");
-        if(!optimal){d["verdict"]="not solved to optimality within limit (certificate not checkable as optimality proof)";return Mem(d);}
-        var comp=Exec(Path.Combine(Tools,"vipr/build/viprcomp"),cert,dir,limit*4+120);
-        var done=Path.Combine(dir,name+"_complete.vipr");
+        bool capped=d["certificateMB"] is double mb&&mb>=capMb*0.99;
+        d["certificateCapped"]=capped;
+        if(!optimal||capped)
+        {
+            File.Delete(stored);d["certificateDeleted"]=true;
+            d["verdict"]=capped?"certificate reached the size cap (incomplete, not a proof)":"not solved to optimality within limit (certificate not checkable as optimality proof)";
+            return Mem(d);
+        }
+        var done=Path.Combine(dir,name+"_complete.vipr");var doneZ=done+".zst";
+        var viprcomp=Path.Combine(Tools,"vipr/build/viprcomp");var viprchk=Path.Combine(Tools,"vipr/build/viprchk");
+        var comp=stream
+            ?Exec("/bin/bash",$"-c \"mkfifo '{cert}' '{done}' && (zstd -dcq '{raw}' > '{cert}' &) && (zstd -q -T1 -3 < '{done}' > '{doneZ}' &) && {viprcomp} '{cert}'; sleep 1\"",dir,limit*4+120)
+            :Exec(viprcomp,cert,dir,limit*4+120);
+        if(stream){File.Delete(cert);File.Delete(done);}
+        var doneStored=stream?doneZ:done;
         d["completeSeconds"]=Math.Round(comp.Secs,2);d["completeRssMB"]=comp.RssKb/1024;
-        if(!File.Exists(done)){d["verdict"]="viprcomp failed";d["completeTail"]=comp.Out[^Math.Min(300,comp.Out.Length)..];return Mem(d);}
-        d["completeCertificateMB"]=Math.Round(new FileInfo(done).Length/1048576.0,2);
-        var chk=Exec(Path.Combine(Tools,"vipr/build/viprchk"),done,dir,limit*4+120);
+        if(!File.Exists(doneStored)||new FileInfo(doneStored).Length==0){d["verdict"]="viprcomp failed";d["completeTail"]=comp.Out[^Math.Min(300,comp.Out.Length)..];return Mem(d);}
+        d["completeStoredMB"]=Math.Round(new FileInfo(doneStored).Length/1048576.0,2);
+        var chk=stream
+            ?Exec("/bin/bash",$"-c \"{viprchk} <(zstd -dcq '{doneZ}')\"",dir,limit*4+120)
+            :Exec(viprchk,done,dir,limit*4+120);
         d["checkSeconds"]=Math.Round(chk.Secs,2);d["checkRssMB"]=chk.RssKb/1024;
         var okLine=chk.Out.Split('\n').FirstOrDefault(l=>l.StartsWith("Successfully verified",StringComparison.Ordinal));
         d["viprchk"]=okLine??"FAILED: "+chk.Out[^Math.Min(200,chk.Out.Length)..].Replace('\n',' ');
-        var x=ViprCrossCheck.Check(m,names,done);
+        ViprCrossCheck.Report x;
+        if(stream)
+        {
+            using var dz=Process.Start(new ProcessStartInfo("zstd",["-dcq",doneZ]){RedirectStandardOutput=true,UseShellExecute=false})!;
+            x=ViprCrossCheck.Check(m,names,dz.StandardOutput);
+            if(!dz.HasExited)dz.Kill();dz.WaitForExit();   // the cross-check stops before the derivations; never wait on a full pipe
+        }
+        else x=ViprCrossCheck.Check(m,names,done);
         d["certificateMatchesModel"]=x.Matches;d["crossCheckDetail"]=x.Detail;d["certificateSolutions"]=x.Solutions;
         d["solutionsExactFeasibleOnOriginal"]=x.SolutionsExactFeasible;d["bestVerifiedSolution"]=x.BestSolutionValue?.ToString();
         d["provenLower"]=x.ProvenLower?.ToString();d["provenUpper"]=x.ProvenUpper?.ToString();
+        File.Delete(stored);
+        if(new FileInfo(doneStored).Length>keepMb*1048576L){File.Delete(doneStored);d["certificateKept"]=false;}else d["certificateKept"]=Path.GetFileName(doneStored);
         // proven optimal iff: viprchk verified, certificate problem == our model, a certificate solution is exactly feasible on OUR
         // model, and its exact objective equals the verified range (lower == upper == objective, accounting for the objective offset).
         // VIPR certifies the dual side of c.x (no constant): the lower end for minimisation, the upper end for maximisation.
