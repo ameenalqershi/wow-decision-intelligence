@@ -28,17 +28,20 @@ public struct Timer
     public double Lap(){var now=_sw.Elapsed.TotalMilliseconds;var d=now-_last;_last=now;return d;}
 }
 
-public sealed class StandaloneEngine(string storeRoot)
+public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler>? extraHandlers=null)
 {
     private readonly Dictionary<string,IFamilyHandler> _handlers=new(StringComparer.Ordinal)
     {
         ["factory"]=new FactoryHandler(),["flowshop"]=new FlowShopHandler(),["vrptw"]=new VrptwHandler(),["lot-sizing"]=new LotSizingHandler(),
     };
     public Selector Selector{get;}=new();
+    private bool _init;
+    private void Init(){if(_init)return;_init=true;foreach(var h in extraHandlers??[])_handlers[h.Family]=h;}
     public IReadOnlyCollection<string> Families=>_handlers.Keys;
 
     public DecisionResult Decide(byte[] requestBytes)
     {
+        Init();
         var timer=new Timer();DecisionRequest? req;
         try{req=JsonSerializer.Deserialize<DecisionRequest>(requestBytes,Json.Options);}
         catch(JsonException ex){return Reject("?","?",[$"request is not a valid wowdi.engine.request/1 document: {ex.Message}"],timer);}
@@ -72,8 +75,10 @@ public sealed class StandaloneEngine(string storeRoot)
         else if(!run.ExactValid)v=Verdict.Invalid;
         else if(run.Bound is {} b)
         {
-            if(b>run.Objective)throw new InvalidOperationException("certified bound above a verified objective: model, data or verifier error");
-            v=b==run.Objective?Verdict.ProvenOptimal:Verdict.CertifiedGap;gap=run.Objective==0?0:100.0*(run.Objective-b)/Math.Abs(run.Objective);
+            v=Verdict.Invalid;
+            if(b>run.Objective)   // impossible for a valid bound: something upstream is wrong -> reject, never report
+                run=run with{ExactValid=false,Bound=null,Detail=$"certified bound {b} exceeds the verified objective {run.Objective}: model, data or bound error; result rejected"};
+            else{v=b==run.Objective?Verdict.ProvenOptimal:Verdict.CertifiedGap;gap=run.Objective==0?0:100.0*(run.Objective-b)/Math.Abs(run.Objective);}
         }
         else v=Verdict.ExactFeasible;
         bool meets=v is Verdict.ExactFeasible or Verdict.CertifiedGap or Verdict.ProvenOptimal&&(int)v>=(int)req.Policy.RequiredEvidence;
