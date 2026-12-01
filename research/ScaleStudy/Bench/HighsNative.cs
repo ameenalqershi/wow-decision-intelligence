@@ -9,7 +9,9 @@ namespace ScaleBench;
 /// still solves (time_limit + external kill remain in force) but runs without the native interrupt.</summary>
 public sealed class HighsNative:SafeHandle
 {
-    private const string Lib="highs";
+    // own file name: OR-Tools ships a different HiGHS build also called highs.dll on Windows; sharing the name broke
+    // CP-SAT loading in the same process (found by the engine selftest on windows-latest)
+    private const string Lib="highs_wowdi";
     public const int Colwise=1,Rowwise=2,Minimize=1,Maximize=-1;
     /// <summary>Versions whose HighsCallbackDataOut/In prefix was checked against HighsCallbackStruct.h.</summary>
     public static readonly (int Major,int Minor)[] CallbackLayoutVerified=[(1,16)];

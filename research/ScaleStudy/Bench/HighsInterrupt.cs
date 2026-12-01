@@ -13,9 +13,9 @@ public sealed class HighsInterrupt:IDisposable
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void Callback(int type,IntPtr message,IntPtr dataOut,IntPtr dataIn,IntPtr user);
-    [DllImport("highs",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_setCallback(IntPtr highs,Callback cb,IntPtr user);
-    [DllImport("highs",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_startCallback(IntPtr highs,int type);
-    [DllImport("highs",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_stopCallback(IntPtr highs,int type);
+    [DllImport("highs_wowdi",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_setCallback(IntPtr highs,Callback cb,IntPtr user);
+    [DllImport("highs_wowdi",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_startCallback(IntPtr highs,int type);
+    [DllImport("highs_wowdi",CallingConvention=CallingConvention.Cdecl)] private static extern int Highs_stopCallback(IntPtr highs,int type);
     private readonly Callback _keep;   // keep the delegate alive while native code may call it
     private readonly IntPtr _h;
     private readonly long _deadline;

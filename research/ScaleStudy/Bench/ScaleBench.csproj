@@ -15,6 +15,16 @@
     <ProjectReference Include="../../Certificates/Certificates/WowDi.Research.Certificates.csproj" />
     <ProjectReference Include="../../../src/Verification.Independent/WowDi.Verification.Independent.csproj" />
     <ProjectReference Include="../../../src/Dml.Binding/WowDi.Dml.Binding.csproj" />
-    <PackageReference Include="Highs.Native" Version="1.16.0" />
+    <!-- Native HiGHS is shipped under our own file name (highs_wowdi.*): OR-Tools bundles another HiGHS build named highs.dll
+         on Windows, and two DLLs with one name in one output broke CP-SAT loading. The managed Highs.Native wrapper is unused. -->
+    <PackageReference Include="Highs.Native" Version="1.16.0" ExcludeAssets="native" GeneratePathProperty="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(PkgHighs_Native)/runtimes/linux-x64/native/highs.so" Link="runtimes/linux-x64/native/highs_wowdi.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgHighs_Native)/runtimes/linux-arm64/native/highs.so" Link="runtimes/linux-arm64/native/highs_wowdi.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgHighs_Native)/runtimes/win-x64/native/highs.dll" Link="runtimes/win-x64/native/highs_wowdi.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgHighs_Native)/runtimes/win-arm64/native/highs.dll" Link="runtimes/win-arm64/native/highs_wowdi.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgHighs_Native)/runtimes/osx-x64/native/highs.dylib" Link="runtimes/osx-x64/native/highs_wowdi.dylib" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgHighs_Native)/runtimes/osx-arm64/native/highs.dylib" Link="runtimes/osx-arm64/native/highs_wowdi.dylib" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 </Project>
