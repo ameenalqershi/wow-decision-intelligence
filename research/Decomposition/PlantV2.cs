@@ -20,6 +20,8 @@ public sealed class PlantV2
     public string Scenario="base";
     /// <summary>Columns fixed to executed values (rolling-horizon replanning: the past cannot change).</summary>
     public Dictionary<int,long>? Fixed;
+    /// <summary>Valid inequalities appended after the model rows (e.g. separated (l,S) cuts): (columns, coefficients, upper).</summary>
+    public List<(int[] Cols,long[] Vals,long Upper)> Cuts=[];
     /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
     /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
     /// and any bound of the tightened model is a bound of the original.</summary>
@@ -141,6 +143,7 @@ public sealed class PlantV2
         if(BudProc is {} bp){for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)Add(B(v,m,t),PriceT[v,m,t]);Row(null,bp);}
         if(BudDist is {} bd){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(Z(p,c,t),Transport[c]);Row(null,bd);}
         if(BudHr is {} bh){for(int t=0;t<T;t++)Add(O(t),OtCost);Row(null,bh);}
+        foreach(var (cc,vv,up) in Cuts)b.AddRow(cc,vv,null,up);
         return b0.Build();
     }
 

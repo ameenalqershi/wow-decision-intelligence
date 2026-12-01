@@ -29,6 +29,7 @@ var res=mode switch
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "bigm"=>Bench.BigMStudy(int.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args[3]),
+    "plantcuts"=>Bench.PlantCutsRun(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
     "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
@@ -453,6 +454,45 @@ static class Bench
             var silo=g.Baseline("siloed");d[key+"SiloedFeasible"]=SparseVerifier.Check(m,silo,2).ExactFeasible;   // same plans stay feasible
         }
         return d;
+    }
+
+    /// <summary>Equal total budget: (A) MIP on the original model; (B) (l,S) cut rounds on the LP, then MIP on the tightened
+    /// model for the remaining time. Plans are verified on the ORIGINAL model; bounds come from the safe bound on LP duals of
+    /// each model (the tightened model has the same integer feasible set, guarded at runtime by checking every known plan).</summary>
+    public static Dictionary<string,object?> PlantCutsRun(string scenario,double budget,int products,int seed)
+    {
+        var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);var m0=g.BuildModel();
+        var d=new Dictionary<string,object?>{["mode"]="plantcuts",["scenario"]=scenario,["seed"]=seed,["products"]=products,["budget"]=budget,["columns"]=m0.Columns,["rows"]=m0.Rows};
+        var known=new List<long[]>{g.Baseline("siloed"),g.Baseline("mrp")};
+        (double? obj,Q? bound,long[]? plan,string status) Solve(SparseModel m,double secs)
+        {
+            var mip=HighsBridge.Solve(m,false,secs,2,interruptAt:secs);
+            long[]? plan=mip.X?.Select(v=>(long)Math.Round(v)).ToArray();double? obj=null;
+            if(plan is not null){var c=SparseVerifier.Check(m0,plan,2);if(c.ExactFeasible)obj=c.Objective.ToDouble();else plan=null;}
+            return (obj,null,plan,mip.Status);
+        }
+        Q? LpBound(SparseModel m){var lp=HighsBridge.Solve(m,true,60,2);return lp.RowDual is {} y?WowDi.Research.Certificates.SafeBound.Cleaned(m,y).Bound:null;}
+        // (A) original
+        var sw=Stopwatch.StartNew();var a=Solve(m0,budget);var la=LpBound(m0);d["A_seconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);
+        d["A_objective"]=a.obj;d["A_bound"]=la?.ToDouble();d["A_status"]=a.status;if(a.plan is not null)known.Add(a.plan);
+        // (B) cut loop
+        sw.Restart();int rounds=0;double lpObj=double.NaN;var trace=new List<double>();
+        while(rounds<40&&sw.Elapsed.TotalSeconds<0.3*budget)
+        {
+            var m=g.BuildModel();var lp=HighsBridge.Solve(m,true,budget,2);if(lp.X is not {} x)break;lpObj=lp.Objective??double.NaN;trace.Add(Math.Round(lpObj,1));
+            var cuts=WowDi.Research.Decomposition.PlantCuts.Separate(g,x);if(cuts.Count==0)break;g.Cuts.AddRange(cuts);rounds++;
+        }
+        var cutSeconds=sw.Elapsed.TotalSeconds;var mc=g.BuildModel();
+        d["B_cutRounds"]=rounds;d["B_cuts"]=g.Cuts.Count;d["B_cutSeconds"]=Math.Round(cutSeconds,2);d["B_lpTrace"]=trace;
+        var b=Solve(mc,Math.Max(1,budget-cutSeconds));var lb=LpBound(mc);d["B_seconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);
+        d["B_objective"]=b.obj;d["B_bound"]=lb?.ToDouble();d["B_status"]=b.status;if(b.plan is not null)known.Add(b.plan);
+        // runtime guard: no known integer-feasible plan may violate any cut
+        d["cutViolationsByKnownPlans"]=known.Sum(pl=>WowDi.Research.Decomposition.PlantCuts.Violations(g,pl));d["knownPlans"]=known.Count;
+        double? best=new[]{a.obj,b.obj}.Where(v=>v is not null).Select(v=>v!.Value).DefaultIfEmpty(double.NaN).Min();
+        if(double.IsNaN(best??double.NaN))best=null;
+        double? Gap(double? obj,Q? bd)=>obj is {} o&&bd is {} q?(o-q.ToDouble())/Math.Abs(o):null;
+        d["A_gapOwn"]=Gap(a.obj,la);d["B_gapOwn"]=Gap(b.obj,lb);
+        return Mem(d);
     }
 
     /// <summary>Rolling-horizon replanning: a plan made on base data is executed for k=T/3 periods; then the disruption
