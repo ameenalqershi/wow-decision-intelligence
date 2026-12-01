@@ -24,7 +24,7 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - name: Tool directory (forward slashes: CMake treats Windows backslashes as escapes)
+      - name: Tool directory (forward slashes, because CMake treats Windows backslashes as escapes)
         run: |
           T="$GITHUB_WORKSPACE/../exact-tools"
           if [ "$RUNNER_OS" = "Windows" ]; then T=$(cygpath -m "$T"); fi
