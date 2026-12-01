@@ -68,6 +68,17 @@ DER 0
     }
 
     [Fact]
+    public void EquivalentNegatedObjectiveIsAcceptedOnlyWhenExactlyNegated()
+    {
+        var text=Good.Replace("CON 3 0\nR0 G 1 2 0 1 1 1\nB0 G 0 1 0 1\nB1 L 1 1 1 1\nB2 G 0 1 1 1","CON 4 0\nR0 G 1 2 0 1 1 1\nB0 G 0 1 0 1\nB1 L 1 1 1 1\nB2 G 0 1 1 1");
+        // min x0+2x1 stated as max -x0-2x1 with range [-1,-1] -> proves min = 1
+        var neg=X(text.Replace("OBJ min\n2 0 1 1 2","OBJ max\n2 0 -1 1 -2").Replace("RTP range 1 1","RTP range -1 -1"));
+        Assert.True(neg.Matches,neg.Detail);Assert.Equal(Q.One,neg.ProvenLower);Assert.Equal(Q.One,neg.ProvenUpper);
+        var half=X(text.Replace("OBJ min\n2 0 1 1 2","OBJ max\n2 0 -1 1 2"));                      // only one coefficient negated
+        Assert.False(half.Matches);
+    }
+
+    [Fact]
     public void ForgedSolutionInsideAValidCertificateIsNotAccepted()
     {
         var text=Good.Replace("CON 3 0\nR0 G 1 2 0 1 1 1\nB0 G 0 1 0 1\nB1 L 1 1 1 1\nB2 G 0 1 1 1","CON 4 0\nR0 G 1 2 0 1 1 1\nB0 G 0 1 0 1\nB1 L 1 1 1 1\nB2 G 0 1 1 1");

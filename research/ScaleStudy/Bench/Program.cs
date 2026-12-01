@@ -29,6 +29,7 @@ var res=mode switch
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "bigm"=>Bench.BigMStudy(int.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args[3]),
+    "testmodels"=>Bench.TestModels(args[1]),
     "plantcuts"=>Bench.PlantCutsRun(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
@@ -252,12 +253,22 @@ static class Bench
     static string Tools=>Environment.GetEnvironmentVariable("WOWDI_TOOLS")??"/root/wow-di-tools";
     static (int Code,string Out,double Secs,long RssKb) Exec(string exe,string arguments,string cwd,double limitSeconds)
     {
-        var psi=new ProcessStartInfo("/usr/bin/time",$"-f __RSS__%M {exe} {arguments}"){WorkingDirectory=cwd,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
-        psi.Environment["LD_LIBRARY_PATH"]=Path.Combine(Tools,"install/lib");
+        // Linux: /usr/bin/time reports the child's peak RSS. Elsewhere (Windows): run directly and sample the peak working set.
+        bool linux=OperatingSystem.IsLinux();
+        var psi=linux?new ProcessStartInfo("/usr/bin/time",$"-f __RSS__%M {exe} {arguments}"):new ProcessStartInfo(exe,arguments);
+        psi.WorkingDirectory=cwd;psi.RedirectStandardOutput=true;psi.RedirectStandardError=true;psi.UseShellExecute=false;
+        var lib=Path.Combine(Tools,"install/lib");
+        if(linux)psi.Environment["LD_LIBRARY_PATH"]=lib;
+        else psi.Environment["PATH"]=Path.Combine(Tools,"install","bin")+Path.PathSeparator+lib+Path.PathSeparator+Environment.GetEnvironmentVariable("PATH");
         var sw=Stopwatch.StartNew();using var pr=Process.Start(psi)!;
-        var o=pr.StandardOutput.ReadToEndAsync();var e=pr.StandardError.ReadToEndAsync();
-        if(!pr.WaitForExit(TimeSpan.FromSeconds(limitSeconds))){pr.Kill(entireProcessTree:true);pr.WaitForExit();}
-        var all=o.Result+e.Result;long rss=0;
+        var o=pr.StandardOutput.ReadToEndAsync();var e=pr.StandardError.ReadToEndAsync();long peak=0;
+        while(!pr.WaitForExit(200))
+        {
+            try{pr.Refresh();peak=Math.Max(peak,pr.PeakWorkingSet64);}catch(InvalidOperationException){}
+            if(sw.Elapsed.TotalSeconds>limitSeconds){pr.Kill(entireProcessTree:true);pr.WaitForExit();break;}
+        }
+        pr.WaitForExit();
+        var all=o.Result+e.Result;long rss=peak/1024;
         var ix=all.LastIndexOf("__RSS__",StringComparison.Ordinal);if(ix>=0)long.TryParse(all[(ix+7)..].Trim().Split('\n')[0],out rss);
         return (pr.ExitCode,all,sw.Elapsed.TotalSeconds,rss);
     }
@@ -493,6 +504,20 @@ static class Bench
         double? Gap(double? obj,Q? bd)=>obj is {} o&&bd is {} q?(o-q.ToDouble())/Math.Abs(o):null;
         d["A_gapOwn"]=Gap(a.obj,la);d["B_gapOwn"]=Gap(b.obj,lb);
         return Mem(d);
+    }
+
+    /// <summary>Small exact test models (our own data) for cross-platform exact-tool checks: a 0-1 knapsack whose optimum is
+    /// found by brute force, and a small lot-sizing MIP. Written with exact rational tokens.</summary>
+    public static Dictionary<string,object?> TestModels(string dir)
+    {
+        Directory.CreateDirectory(dir);var d=new Dictionary<string,object?>{["mode"]="testmodels"};
+        var r=new Random(20261201);int n=14;var w=Enumerable.Range(0,n).Select(_=>r.Next(3,40)).ToArray();var v=Enumerable.Range(0,n).Select(_=>r.Next(5,60)).ToArray();int cap=w.Sum()/3;
+        var b=new SparseBuilder("knapsack14",true);for(int j=0;j<n;j++)b.AddColumn(0,1,true,v[j]);b.AddRow(Enumerable.Range(0,n).ToArray(),w.Select(x=>(long)x).ToArray(),null,cap);
+        long best=0;for(int mask=0;mask<1<<n;mask++){long ww=0,vv=0;for(int j=0;j<n;j++)if((mask>>j&1)==1){ww+=w[j];vv+=v[j];}if(ww<=cap)best=Math.Max(best,vv);}
+        File.WriteAllText(Path.Combine(dir,"knapsack14.mps"),ExactLp.WriteMps(b.Build(),rational:true)!);d["knapsack14"]=best;
+        var ls=WowDi.Research.Decomposition.LotSizingData.Generate(4,5,2,3).BuildModel();
+        File.WriteAllText(Path.Combine(dir,"lotsizing4x5.mps"),ExactLp.WriteMps(ls,rational:true)!);d["lotsizing4x5"]="unknown (compared across platforms)";
+        return d;
     }
 
     /// <summary>Rolling-horizon replanning: a plan made on base data is executed for k=T/3 periods; then the disruption

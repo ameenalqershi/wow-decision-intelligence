@@ -1,0 +1,72 @@
+name: Exact proof tools on Linux and Windows (SoPlex, SCIP exact, VIPR)
+# Builds SoPlex 8.1.0 (Apache-2.0), SCIP 10.1.0 with EXACTSOLVE (Apache-2.0) and the VIPR checker (MIT) from their
+# official sources on both platforms, then runs our proof path (SCIP exact -> VIPR completion -> viprchk -> certificate
+# vs. model cross-check -> exact primal) on our own test models. Research only; nothing is packaged or redistributed.
+# Expensive: runs on demand or when this file changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [algorithm-1]
+    paths:
+      - .github/workflows/exact-tools.yml
+permissions:
+  contents: read
+jobs:
+  exact-tools:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      TOOLS: ${{ github.workspace }}/../exact-tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev libmpfr-dev libboost-dev libboost-program-options-dev zlib1g-dev zstd ninja-build
+      - name: Dependencies (Windows, vcpkg)
+        if: runner.os == 'Windows'
+        run: |
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install gmp mpfr boost-multiprecision boost-program-options boost-serialization zlib --triplet x64-windows
+          echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> $GITHUB_ENV
+          echo "$VCPKG_INSTALLATION_ROOT/installed/x64-windows/bin" >> $GITHUB_PATH
+      - name: Sources (pinned tags; VIPR commit recorded)
+        run: |
+          mkdir -p "$TOOLS" && cd "$TOOLS"
+          git clone -q --depth 1 --branch v8.1.0 https://github.com/scipopt/soplex.git
+          git clone -q --depth 1 --branch v10.1.0 https://github.com/scipopt/scip.git
+          git clone -q --depth 1 https://github.com/scipopt/vipr.git
+          for d in soplex scip vipr; do echo "$d $(git -C $d rev-parse HEAD)"; done | tee sources.txt
+      - name: Build SoPlex, SCIP (exact), VIPR
+        run: |
+          cd "$TOOLS"; P="$TOOLS/install"
+          cmake -S soplex -B soplex/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off $CMAKE_EXTRA
+          cmake --build soplex/build --config Release -j 4 && cmake --install soplex/build --config Release
+          cmake -S scip -B scip/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DSOPLEX_DIR="$P" -DLPS=spx -DEXACTSOLVE=on -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off -DZIMPL=off -DIPOPT=off -DTPI=none -DREADLINE=off -DAUTOBUILD=off $CMAKE_EXTRA
+          cmake --build scip/build --config Release -j 4 && cmake --install scip/build --config Release
+          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P" $CMAKE_EXTRA
+          cmake --build vipr/build --config Release -j 4
+          # multi-config generators (Visual Studio) put binaries under Release/: normalise to vipr/build/
+          for f in viprcomp viprchk; do src=$(find vipr/build -name "$f" -o -name "$f.exe" | head -1); [ -n "$src" ] && cp "$src" vipr/build/ || true; done
+          "$P/bin/scip" -v | head -3
+      - name: Prove our test models through the research proof path
+        env:
+          WOWDI_TOOLS: ${{ env.TOOLS }}
+        run: |
+          W="$RUNNER_TEMP/proof"; mkdir -p "$W"
+          dotnet run --project research/ScaleStudy/Bench -c Release -- testmodels "$W/models" | tee "$W/expected.txt"
+          for m in knapsack14 lotsizing4x5; do
+            WOWDI_WORK="$W/work" dotnet run --project research/ScaleStudy/Bench -c Release -- vipr "$W/models/$m.mps" x 300 | grep RESULT | tee -a "$W/results.txt"
+          done
+          grep -c "PROVEN OPTIMAL" "$W/results.txt" | grep -qx 2
+          grep knapsack14 "$W/results.txt" | grep -q '"provenObjective":"226"'
+          grep lotsizing4x5 "$W/results.txt" | grep -q '"provenObjective":"1836"'
+          echo "both models proven optimal with the same values as on the research server"

@@ -45,10 +45,11 @@ public static class ViprCrossCheck
         var ints=new HashSet<int>();for(int i=0;i<ni;i++)ints.Add(map[int.Parse(T(),CultureInfo.InvariantCulture)]);
         if(!ints.SetEquals(Enumerable.Range(0,m.Columns).Where(j=>m.Integer[j])))return Fail("integrality differs");
         if(T()!="OBJ")return Fail("no OBJ");var sense=T();
-        if((sense=="max")!=m.Maximize)return Fail("objective sense differs");
+        // A certificate may state the equivalent problem with the opposite sense and the objective negated (max c.x == -min -c.x).
+        bool negated=(sense=="max")!=m.Maximize;
         int no=int.Parse(T(),CultureInfo.InvariantCulture);var obj=new Q[m.Columns];for(int j=0;j<m.Columns;j++)obj[j]=Q.Zero;
         for(int i=0;i<no;i++){var j=map[int.Parse(T(),CultureInfo.InvariantCulture)];obj[j]+=Q.Parse(T());}
-        for(int j=0;j<m.Columns;j++){var mine=m.Objective[j]>=0?m.Pool[m.Objective[j]]:Q.Zero;if(mine!=obj[j])return Fail($"objective coefficient differs at {names[j]}");}
+        for(int j=0;j<m.Columns;j++){var mine=m.Objective[j]>=0?m.Pool[m.Objective[j]]:Q.Zero;if((negated?-mine:mine)!=obj[j])return Fail(negated?$"objective sense differs and coefficient at {names[j]} is not exactly negated":$"objective coefficient differs at {names[j]}");}
         if(T()!="CON")return Fail("no CON");int nc=int.Parse(T(),CultureInfo.InvariantCulture);T();
         var cert=new Dictionary<string,int>();
         for(int i=0;i<nc;i++)
@@ -91,6 +92,7 @@ public static class ViprCrossCheck
         // RTP and SOL
         if(T()!="RTP")return Fail("no RTP");var rtp=T();Q? lower=null,upper=null;
         if(rtp=="range"){var l=T();var u=T();lower=l=="-inf"?null:Q.Parse(l);upper=u=="inf"?null:Q.Parse(u);}
+        if(negated)(lower,upper)=(upper is {} uu?-uu:null,lower is {} ll?-ll:null);   // range of -c.x -> range of c.x
         if(T()!="SOL")return Fail("no SOL");int ns=int.Parse(T(),CultureInfo.InvariantCulture);
         bool allOk=true;Q? best=null;
         for(int s=0;s<ns;s++)
