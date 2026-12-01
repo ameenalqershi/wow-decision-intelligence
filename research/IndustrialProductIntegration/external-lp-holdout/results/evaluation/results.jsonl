@@ -1,0 +1,11 @@
+{"id":"sc50a","reference":"-6.4575077059E+01","status":"ProvenOptimal","objective":"-146650/2271","bound":"-146650/2271","pass":true}
+{"id":"sc50b","reference":"-7.0000000000E+01","status":"ProvenOptimal","objective":"-70","bound":"-70","pass":true}
+{"id":"sc105","reference":"-5.2202061212E+01","status":"ProvenOptimal","objective":"-5064062500/97008861","bound":"-5064062500/97008861","pass":true}
+{"id":"sc205","reference":"-5.2202061212E+01","status":"ProvenOptimal","objective":"-5064062500/97008861","bound":"-5064062500/97008861","pass":true}
+{"id":"scsd1","reference":"8.6666666743E+00","status":"VerifiedFeasible","objective":"73539105377361097/8485281382189270","bound":"","pass":false}
+{"id":"share1b","reference":"-7.6589318579E+04","status":"ProvenOptimal","objective":"-29048531519810615805309301827686483833451249000131897902912975961569469041538246594956901/379276536972676482155526390133483562849340238494898277280152037920634300000000000000","bound":"-29048531519810615805309301827686483833451249000131897902912975961569469041538246594956901/379276536972676482155526390133483562849340238494898277280152037920634300000000000000","pass":true}
+{"id":"share2b","reference":"-4.1573224074E+02","status":"ProvenOptimal","objective":"-96758211047861779771442703331/232741658129046183918108000","bound":"-96758211047861779771442703331/232741658129046183918108000","pass":true}
+{"id":"stocfor1","reference":"-4.1131976219E+04","status":"Rejected","objective":"","bound":"","pass":false}
+{"id":"recipe","reference":"-2.6661600000E+02","status":"ProvenOptimal","objective":"-33327/125","bound":"-33327/125","pass":true}
+{"id":"lotfi","reference":"-2.5264706062E+01","status":"ProvenOptimal","objective":"-631617651547/25000000000","bound":"-631617651547/25000000000","pass":true}
+{"id":"fit1d","reference":"-9.1463780924E+03","status":"ProvenOptimal","objective":"-3067162892993/335341800","bound":"-3067162892993/335341800","pass":true}

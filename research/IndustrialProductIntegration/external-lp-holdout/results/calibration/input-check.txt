@@ -1,0 +1,6 @@
+PROTOCOL.md: OK
+Check.cs: OK
+run.sh: OK
+sources.txt: OK
+manifest.tsv: OK
+assembly.sha256: OK
