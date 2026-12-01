@@ -17,7 +17,7 @@ public static class VrptwAlns
         public long Cost=>Dist+Unserved*1_000_000_000L;
     }
 
-    public static Result Solve(Vrptw p,TimeSpan budget,int seed,Action<List<List<int>>,long>? onImproved=null,CancellationToken ct=default)
+    public static Result Solve(Vrptw p,TimeSpan budget,int seed,Action<List<List<int>>,long>? onImproved=null,CancellationToken ct=default,int maxIterations=int.MaxValue)
     {
         var sw=System.Diagnostics.Stopwatch.StartNew();var rnd=new Random(seed);int n=p.Nodes-1;var D=p.D;
         var cur=new Sol();Insert(p,cur,Enumerable.Range(1,n).ToList(),2,rnd,0);
@@ -26,9 +26,9 @@ public static class VrptwAlns
         double[] wRem={1,1,1},wIns={1,1,1};double[] sRem=new double[3],sIns=new double[3];int[] cRem=new int[3],cIns=new int[3];
         double t0=Math.Max(1,0.05*cur.Dist/Math.Log(2)),tEnd=t0*0.002;int it=0;
         var accepted=new HashSet<long>();
-        while(sw.Elapsed<budget&&!ct.IsCancellationRequested)
+        while(sw.Elapsed<budget&&!ct.IsCancellationRequested&&it<maxIterations)
         {
-            it++;double frac=Math.Min(1,sw.Elapsed.TotalSeconds/budget.TotalSeconds);double temp=t0*Math.Pow(tEnd/t0,frac);
+            it++;double frac=maxIterations<int.MaxValue?(double)it/maxIterations:Math.Min(1,sw.Elapsed.TotalSeconds/budget.TotalSeconds);double temp=t0*Math.Pow(tEnd/t0,frac);   // iteration-capped runs are deterministic
             int ro=Roulette(wRem,rnd),io=Roulette(wIns,rnd);
             var s=cur.Clone();int q=Math.Max(4,Math.Min(n*4/10,(int)(n*(0.1+0.3*rnd.NextDouble()))));
             var removed=ro switch{0=>RemoveRandom(s,q,rnd),1=>RemoveWorst(p,s,q,rnd),_=>RemoveShaw(p,s,q,rnd)};

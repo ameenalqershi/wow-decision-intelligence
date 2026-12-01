@@ -163,7 +163,7 @@ public static class FlowShopSearch
 
     public sealed record Result(int[] Permutation,long Makespan,long NehMakespan,int Iterations,double Seconds,double SecondsToBest,List<(double T,long C)> Trace);
 
-    public static Result IteratedGreedy(FlowShop f,TimeSpan budget,int seed,int d=4,double tempFactor=0.4,Action<int[],long>? onImproved=null,CancellationToken ct=default)
+    public static Result IteratedGreedy(FlowShop f,TimeSpan budget,int seed,int d=4,double tempFactor=0.4,Action<int[],long>? onImproved=null,CancellationToken ct=default,int maxIterations=int.MaxValue)
     {
         var sw=System.Diagnostics.Stopwatch.StartNew();var rnd=new Random(seed);var w=new Work(f);
         long total=0;for(int i=0;i<f.Machines;i++)for(int j=0;j<f.Jobs;j++)total+=f.P[i][j];
@@ -172,7 +172,7 @@ public static class FlowShopSearch
         cur=LocalSearch(f,cur,ref curC,rnd,w);
         var best=cur.ToArray();long bestC=curC;double tBest=sw.Elapsed.TotalSeconds;var trace=new List<(double,long)>{(tBest,bestC)};
         onImproved?.Invoke(best,bestC);int it=0;
-        while(sw.Elapsed<budget&&!ct.IsCancellationRequested)
+        while(sw.Elapsed<budget&&!ct.IsCancellationRequested&&it<maxIterations)
         {
             it++;var s=new List<int>(cur);var removed=new List<int>();
             for(int r=0;r<Math.Min(d,s.Count-1);r++){int k=rnd.Next(s.Count);removed.Add(s[k]);s.RemoveAt(k);}
