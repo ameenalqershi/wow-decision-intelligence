@@ -45,7 +45,9 @@ public sealed class Vrptw
         return d;
     }
     /// <summary>floor(sqrt(v)) exactly.</summary>
-    public static long ISqrt(long v){if(v<0)throw new ArgumentOutOfRangeException(nameof(v));long r=(long)Math.Sqrt(v);while(r*r>v)r--;while((r+1)*(r+1)<=v)r++;return r;}
+    /// <summary>floor(sqrt(v)) exactly for every non-negative long (squares compared in 128-bit arithmetic: (r+1)^2 can
+    /// exceed long.MaxValue near the top of the range).</summary>
+    public static long ISqrt(long v){if(v<0)throw new ArgumentOutOfRangeException(nameof(v));long r=(long)Math.Sqrt(v);while((Int128)r*r>v)r--;while((Int128)(r+1)*(r+1)<=v)r++;return r;}
 }
 
 /// <summary>Independent exact verifier: every customer exactly once, capacity, time windows with waiting, return to the
