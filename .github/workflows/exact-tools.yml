@@ -22,10 +22,13 @@ jobs:
     defaults:
       run:
         shell: bash
-    env:
-      TOOLS: ${{ github.workspace }}/../exact-tools
     steps:
       - uses: actions/checkout@v4
+      - name: Tool directory (forward slashes: CMake treats Windows backslashes as escapes)
+        run: |
+          T="$GITHUB_WORKSPACE/../exact-tools"
+          if [ "$RUNNER_OS" = "Windows" ]; then T=$(cygpath -m "$T"); fi
+          echo "TOOLS=$T" >> $GITHUB_ENV
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -57,9 +60,16 @@ jobs:
           # multi-config generators (Visual Studio) put binaries under Release/: normalise to vipr/build/
           for f in viprcomp viprchk; do src=$(find vipr/build -name "$f" -o -name "$f.exe" | head -1); [ -n "$src" ] && cp "$src" vipr/build/ || true; done
           "$P/bin/scip" -v | head -3
+      - name: Tool check
+        run: |
+          ls -la "$TOOLS/install/bin" "$TOOLS/vipr/build" | grep -iE "scip|soplex|vipr" || true
+          "$TOOLS/vipr/build/viprchk" 2>&1 | head -3 || true
+          cat "$TOOLS/sources.txt"
       - name: Prove our test models through the research proof path
+        timeout-minutes: 30
         env:
           WOWDI_TOOLS: ${{ env.TOOLS }}
+          WOWDI_VIPR_STREAM: "1"
         run: |
           W="$RUNNER_TEMP/proof"; mkdir -p "$W"
           dotnet run --project research/ScaleStudy/Bench -c Release -- testmodels "$W/models" | tee "$W/expected.txt"

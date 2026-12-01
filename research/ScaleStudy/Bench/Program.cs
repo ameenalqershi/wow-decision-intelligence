@@ -270,6 +270,8 @@ static class Bench
             if(sw.Elapsed.TotalSeconds>limitSeconds){pr.Kill(entireProcessTree:true);pr.WaitForExit();break;}
         }
         pr.WaitForExit();
+        // a detached grandchild can keep our pipes open after the kill: never wait for its output without a limit
+        if(!Task.WaitAll([o,e],TimeSpan.FromSeconds(15)))return (-9,(o.IsCompleted?o.Result:"")+(e.IsCompleted?e.Result:"")+"\n[output pipes held open after exit/kill: abandoned]",sw.Elapsed.TotalSeconds,peak/1024);
         var all=o.Result+e.Result;long rss=peak/1024;
         var ix=all.LastIndexOf("__RSS__",StringComparison.Ordinal);if(ix>=0)long.TryParse(all[(ix+7)..].Trim().Split('\n')[0],out rss);
         return (pr.ExitCode,all,sw.Elapsed.TotalSeconds,rss);
@@ -346,7 +348,7 @@ static class Bench
         if(stream)
         {
             Exec("/usr/bin/mkfifo",cert,dir,10);
-            zip=Process.Start(new ProcessStartInfo("/bin/bash",["-c",$"zstd -q -T1 -3 < '{cert}' > '{raw}'"]){UseShellExecute=false});
+            zip=Process.Start(new ProcessStartInfo("/bin/bash",["-c",$"timeout {(int)(limit+180)} zstd -q -T1 -3 < '{cert}' > '{raw}' 2>/dev/null"]){UseShellExecute=false});
         }
         var scip=Exec(Path.Combine(Tools,"install/bin/scip"),
             $"-c \"set exact enable TRUE set certificate filename {cert} set certificate maxfilesize {capMb} set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input} optimize quit\"",dir,limit+120);
@@ -371,7 +373,7 @@ static class Bench
         var done=Path.Combine(dir,name+"_complete.vipr");var doneZ=done+".zst";
         var viprcomp=Path.Combine(Tools,"vipr/build/viprcomp");var viprchk=Path.Combine(Tools,"vipr/build/viprchk");
         var comp=stream
-            ?Exec("/bin/bash",$"-c \"mkfifo '{cert}' '{done}' && (zstd -dcq '{raw}' > '{cert}' &) && (zstd -q -T1 -3 < '{done}' > '{doneZ}' &) && {viprcomp} '{cert}'; sleep 1\"",dir,limit*4+120)
+            ?Exec("/bin/bash",$"-c \"mkfifo '{cert}' '{done}' && (timeout {(int)(limit*4+60)} bash -c \\\"zstd -dcq '{raw}' > '{cert}'\\\" >/dev/null 2>&1 </dev/null &) && (timeout {(int)(limit*4+60)} bash -c \\\"zstd -q -T1 -3 < '{done}' > '{doneZ}'\\\" >/dev/null 2>&1 </dev/null &) && timeout {(int)(limit*4+30)} {viprcomp} '{cert}'; rc=$?; exec 5<>'{cert}' 6<>'{done}'; exec 5>&- 6>&-; sleep 1; exit $rc\"",dir,limit*4+120)
             :Exec(viprcomp,cert,dir,limit*4+120);
         if(stream){File.Delete(cert);File.Delete(done);}
         var doneStored=stream?doneZ:done;
