@@ -65,6 +65,10 @@ jobs:
               'inline int gettimeofday(struct timeval* tv, void*) { auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count(); tv->tv_sec = (long)(us / 1000000); tv->tv_usec = (long)(us % 1000000); return 0; }' \
               > "$TOOLS/winshim/sys/time.h"
             VARGS=("-DCMAKE_CXX_FLAGS=-I$TOOLS/winshim -EHsc -DNOMINMAX")   # dash form: Git Bash rewrites /X switches as paths
+            # MSVC has no variable-length arrays: same-semantics rewrite of viprcomp's idxShift (size lpSize, zero-filled,
+            # passed to SoPlex as int*, loop bound sizeof(idxShift)/sizeof(int) == lpSize). Linux builds the original.
+            sed -i 's/int idxShift\[lpSize\];/std::vector<int> idxShift(lpSize, 0);/; s/removeRowsRational( idxShift );/removeRowsRational( idxShift.data() );/; s/i < sizeof(idxShift)\/sizeof(int)/i < lpSize/' vipr/code/viprcomp.cpp
+            grep -n "idxShift(lpSize, 0)\|idxShift.data()\|i < lpSize" vipr/code/viprcomp.cpp
           fi
           cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P/lib/cmake/soplex" $CMAKE_EXTRA "${VARGS[@]}"   # viprcomp is only built when SoPlex is found
           # only the two tools the proof path uses (viprttn/vipr2html/viprchk_parallel use POSIX-only APIs, not needed)
