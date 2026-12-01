@@ -209,7 +209,8 @@
       "wowdi.research.families": {
         "type": "Project",
         "dependencies": {
-          "Google.OrTools": "[9.15.6755, )"
+          "Google.OrTools": "[9.15.6755, )",
+          "WowDi.Research.Certificates": "[1.0.0, )"
         }
       },
       "wowdi.research.sparse": {

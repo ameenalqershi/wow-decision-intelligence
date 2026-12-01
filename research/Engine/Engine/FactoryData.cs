@@ -12,7 +12,8 @@ public sealed record FactoryData(
     IReadOnlyList<ProductRow> Products,IReadOnlyList<MaterialRow> Materials,IReadOnlyList<SupplierOfferRow> Offers,
     IReadOnlyList<CustomerRow> Customers,IReadOnlyList<DemandRow> Demand,
     IReadOnlyList<long> RegularHours,OvertimeRow Overtime,IReadOnlyList<long> TruckCapacity,
-    IReadOnlyList<long> EnergyPrice,IReadOnlyList<long> EnergyCap,MaintenanceRow Maintenance,BudgetRow? Budgets);
+    IReadOnlyList<long> EnergyPrice,IReadOnlyList<long> EnergyCap,MaintenanceRow Maintenance,BudgetRow? Budgets,
+    IReadOnlyDictionary<string,string> Sources);
 
 public sealed record FactoryUnits(string Quantity,string Time,string Energy);
 public sealed record ProductRow(string Id,long UnitCost,long SetupCost,long Holding,long Goodwill,long Hours,long SetupHours,long Revenue,long Kwh,IReadOnlyDictionary<string,long> Bom);
@@ -27,6 +28,7 @@ public sealed record BudgetRow(long Procurement,long Distribution,long Overtime)
 public static class FactoryIntake
 {
     public static readonly string[] Provenances=["actual","forecast","assumption"];
+    public static readonly string[] RequiredSources=["products","materials","offers","customers","capacities","energy","maintenance"];
     const long Max=1_000_000_000;
 
     /// <summary>Parse strictly and validate; on success map onto the solver model (PlantV2) exactly.</summary>
@@ -40,6 +42,9 @@ public static class FactoryIntake
         Need(f.Currency is {Length:3}&&f.Currency.All(char.IsAsciiLetterUpper),"currency must be one ISO 4217 code (single currency per request)");
         Need(f.Units is not null&&f.Units.Quantity=="unit"&&f.Units.Time=="hour"&&f.Units.Energy=="kWh","units must be declared as quantity=unit, time=hour, energy=kWh");
         Need(f.Periods is >=1 and <=520,"periods must be 1..520");
+        // provenance of every table that affects the decision (e.g. "ERP item master export 2026-11-30"); never assumed
+        foreach(var table in RequiredSources.Concat(f.Budgets is null?[]:["budgets"]))
+            Need(f.Sources is not null&&f.Sources.TryGetValue(table,out var src)&&!string.IsNullOrWhiteSpace(src),$"sources.{table}: the origin of this table is required");
         if(errors.Count>0)return (null,null,errors,null);
         int T=f.Periods;
         bool Len(IReadOnlyList<long>? a,string name){if(a is null||a.Count!=T){errors.Add($"{name} must have one value per period ({T})");return false;}if(a.Any(v=>v<0||v>Max)){errors.Add($"{name} values must be 0..{Max}");return false;}return true;}
@@ -128,6 +133,7 @@ public static class FactoryIntake
             demand.Add(new(P(p),Cu(c),t,g.Dem[p,c,t],t<g.T/2?"actual":"forecast",t<g.T/2?"order-book (synthetic)":"forecast model (synthetic)"));
         return new(currency,new("unit","hour","kWh"),g.T,products,materials,offers,Enumerable.Range(0,g.C).Select(c=>new CustomerRow(Cu(c),g.Transport[c])).ToList(),
             demand,g.RegHours.ToList(),new(g.OtHours,g.OtCost,g.OtMax),g.TruckCap.ToList(),g.EPrice.ToList(),g.ECap.ToList(),new(g.MaintWindow,g.MaintHours,g.MaintCost),
-            g.BudProc is {} bp?new(bp,g.BudDist!.Value,g.BudHr!.Value):null);
+            g.BudProc is {} bp?new(bp,g.BudDist!.Value,g.BudHr!.Value):null,
+            RequiredSources.Concat(g.BudProc is null?[]:["budgets"]).ToDictionary(k=>k,k=>$"synthetic test data ({k})"));
     }
 }

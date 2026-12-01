@@ -59,6 +59,7 @@ static class SelfTest
         yield return ("factory: unknown provenance kind",Req("bad-prov","factory",fd with{Demand=[fd.Demand[0] with{Provenance="guess"},..fd.Demand.Skip(1)]}),Rejected);
         yield return ("factory: two currencies",Req("bad-cur","factory",fd with{Currency="SAR/USD"}),Rejected);
         yield return ("factory: per-period array too short",Req("bad-len","factory",fd with{RegularHours=fd.RegularHours.Skip(1).ToList()}),Rejected);
+        yield return ("factory: missing source of the cost tables",Req("bad-sources","factory",fd with{Sources=fd.Sources.Where(kv=>kv.Key!="offers").ToDictionary(kv=>kv.Key,kv=>kv.Value)}),Rejected);
         yield return ("factory: zero hours per unit",Req("bad-hours","factory",fd with{Products=[fd.Products[0] with{Hours=0},..fd.Products.Skip(1)]}),Rejected);
         var ta=FlowShop.Taillard("ta001",20,5,873654221);
         yield return ("flowshop: ta001, proof required",Req("fs-ta001","flowshop",new{jobs=20,machines=5,p=ta.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},RequiredEvidence.ProvenOptimal,20),r=>r.Verdict==Verdict.ProvenOptimal&&r.Objective==1278);
