@@ -20,6 +20,16 @@ public sealed class PlantV2
     public string Scenario="base";
     /// <summary>Columns fixed to executed values (rolling-horizon replanning: the past cannot change).</summary>
     public Dictionary<int,long>? Fixed;
+    /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
+    /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
+    /// and any bound of the tightened model is a bound of the original.</summary>
+    public bool ImpliedBigM=false;   // measured: ~4% of the gap closed, and the safe-bound cleaning lost tightness on multi-breakdown -> off by default
+    public long BigM(int p,int t)
+    {
+        if(!ImpliedBigM)return XMax;
+        long hours=(RegHours[t]+OtMax*OtHours-SetupHours[p])/Hours[p];long power=ECap[t]/Kwh[p];
+        return Math.Max(0,Math.Min(XMax,Math.Min(hours,power)));
+    }
     public static readonly string[] Scenarios=["base","multi-breakdown","raw-shortage","supplier-delay","price-rise","energy-peak",
         "labour-shortage","demand-surge","demand-drop","transport-outage","budget-cut"];
 
@@ -112,7 +122,7 @@ public sealed class PlantV2
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)
         {
             if(t>0)Add(F(p,t-1),1);Add(X(p,t),1);for(int c=0;c<C;c++)Add(Z(p,c,t),-1);Add(F(p,t),-1);Row(0,0);
-            Add(X(p,t),1);Add(Y(p,t),-XMax);Row(null,0);
+            Add(X(p,t),1);Add(Y(p,t),-BigM(p,t));Row(null,0);
             for(int c=0;c<C;c++){Add(Z(p,c,t),1);Add(U(p,c,t),1);Row(Dem[p,c,t],Dem[p,c,t]);}
         }
         for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)

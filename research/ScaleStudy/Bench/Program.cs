@@ -28,6 +28,7 @@ var res=mode switch
     "irq"=>Bench.Interrupt(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "bigm"=>Bench.BigMStudy(int.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args[3]),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
     "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
@@ -437,6 +438,21 @@ static class Bench
             d["solverDualBound"]=mip.DualBound;
         }
         return Mem(d);
+    }
+
+    /// <summary>LP bound of the plant with XMax big-M vs constraint-implied big-M (same integer feasible set).</summary>
+    public static Dictionary<string,object?> BigMStudy(int products,int seed,string scenario)
+    {
+        var d=new Dictionary<string,object?>{["mode"]="bigm",["scenario"]=scenario,["seed"]=seed,["products"]=products};
+        foreach(var implied in new[]{false,true})
+        {
+            var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);g.ImpliedBigM=implied;var m=g.BuildModel();
+            var lp=HighsBridge.Solve(m,true,60,2);var key=implied?"implied":"xmax";
+            if(lp.RowDual is {} y){var c=WowDi.Research.Certificates.SafeBound.Cleaned(m,y);d[key+"CertifiedBound"]=c.Bound?.ToDouble();}
+            d[key+"LpObjective"]=lp.Objective;
+            var silo=g.Baseline("siloed");d[key+"SiloedFeasible"]=SparseVerifier.Check(m,silo,2).ExactFeasible;   // same plans stay feasible
+        }
+        return d;
     }
 
     /// <summary>Rolling-horizon replanning: a plan made on base data is executed for k=T/3 periods; then the disruption
