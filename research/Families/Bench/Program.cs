@@ -98,6 +98,23 @@ switch(args[0])
             checkSeconds=checkSecs,stop=r.Stop,claimedMinRc=r.Cert?.MinReducedCostScaled,checkerMinRc=chk?.RecomputedMinRc,checkerValid=chk?.Valid,trace=r.Trace.Select(x=>new[]{x.T,(double)x.Lb}),seed});
         break;
     }
+    case "jobshop":   // jobshop <seconds> <seed>: Taillard ta01-ta10 (15x15), dispatch rule vs CP-SAT (1 worker), equal wall budget
+    {
+        double secs=double.Parse(args[1],inv);int seed=int.Parse(args[2],inv);
+        (string N,long Ts,long Ms,long Opt)[] ta=[("ta01",840612802,398197754,1231),("ta02",1314640371,386720536,1244),("ta03",1227221349,316176388,1218),
+            ("ta04",342269428,1806358582,1175),("ta05",1603221416,1501949241,1224),("ta06",1357584978,1734077082,1238),("ta07",44531661,1374316395,1227),
+            ("ta08",302545136,2092186050,1217),("ta09",1153780144,1393392374,1274),("ta10",73896786,1544979948,1241)];
+        foreach(var (n,ts,ms,opt) in ta)
+        {
+            var js=JobShop.Taillard(n,15,15,ts,ms);var lb=JobShopVerifier.LowerBound(js);
+            var d=JobShopSolvers.Dispatch(js);var vd=JobShopVerifier.Check(js,d.Start!,d.Makespan);if(!vd.Valid)invalid++;
+            Emit(new{o=Outcome.Classify("jobshop",n,"dispatch (MWKR, Giffler-Thompson)",true,vd.Valid,vd.Makespan,lb,d.Seconds,null,null,vd.Detail),publishedOptimum=opt,belowPublishedOptimum=vd.Makespan<opt,seed});
+            var c=JobShopSolvers.CpSat(js,secs,1,seed);var vc=c.Start is null?null:JobShopVerifier.Check(js,c.Start,c.Makespan);if(vc is {Valid:false})invalid++;
+            Emit(new{o=Outcome.Classify("jobshop",n,"cp-sat(1 worker)",c.Start is not null,vc?.Valid==true,vc?.Makespan??0,lb,c.Seconds,null,null,vc?.Detail??c.Status),
+                engineStatus=c.Status,engineBound=c.EngineBound,publishedOptimum=opt,belowPublishedOptimum=vc is not null&&vc.Makespan<opt,seed});
+        }
+        break;
+    }
     case "selector-eval":   // selector-eval <jsonl>...
         Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;

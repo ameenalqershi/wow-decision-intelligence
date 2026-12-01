@@ -238,3 +238,70 @@ public sealed class VrptwBoundTests
         Assert.False(VrptwBoundChecker.Check(p,c with{PiScaled=c.PiScaled[..^1]},TimeSpan.FromSeconds(30)).Valid);
     }
 }
+
+public sealed class JobShopTests
+{
+    private static JobShop Random(int seed,int n,int m)
+    {
+        var r=new Random(seed);
+        return new JobShop{Name="j",Jobs=n,Machines=m,Route=Enumerable.Range(0,n).Select(_=>Enumerable.Range(0,m).OrderBy(_=>r.Next()).ToArray()).ToArray(),
+            Dur=Enumerable.Range(0,n).Select(_=>Enumerable.Range(0,m).Select(_=>r.Next(1,10)).ToArray()).ToArray()};
+    }
+    /// <summary>Exact optimum by enumerating every job order on every machine (semi-active schedules; cyclic orders skipped).</summary>
+    private static long Brute(JobShop s)
+    {
+        var perms=Perms(s.Jobs).ToList();long best=long.MaxValue;var choice=new int[s.Machines];
+        void Rec(int m)
+        {
+            if(m==s.Machines){var mk=Evaluate(s,choice.Select(c=>perms[c]).ToArray());if(mk<best)best=mk;return;}
+            for(int c=0;c<perms.Count;c++){choice[m]=c;Rec(m+1);}
+        }
+        Rec(0);return best;
+    }
+    private static long Evaluate(JobShop s,int[][] order)
+    {
+        var start=s.Dur.Select(r=>new long[r.Length]).ToArray();var done=new bool[s.Jobs,s.Machines];var pos=new int[s.Machines];var nextOp=new int[s.Jobs];
+        var jobEnd=new long[s.Jobs];var macEnd=new long[s.Machines];int left=s.Jobs*s.Machines;
+        while(left>0)
+        {
+            bool progress=false;
+            for(int m=0;m<s.Machines;m++)
+            {
+                if(pos[m]>=s.Jobs)continue;int j=order[m][pos[m]];
+                if(nextOp[j]<s.Machines&&s.Route[j][nextOp[j]]==m)
+                {var t=Math.Max(jobEnd[j],macEnd[m]);start[j][nextOp[j]]=t;jobEnd[j]=macEnd[m]=t+s.Dur[j][nextOp[j]];nextOp[j]++;pos[m]++;left--;progress=true;}
+            }
+            if(!progress)return long.MaxValue;   // cyclic orders: infeasible combination
+        }
+        var v=JobShopVerifier.Check(s,start);Assert.True(v.Valid,v.Detail);return v.Makespan;
+    }
+    private static IEnumerable<int[]> Perms(int n){var a=Enumerable.Range(0,n).ToArray();IEnumerable<int[]> R(int k){if(k==n){yield return (int[])a.Clone();yield break;}for(int i=k;i<n;i++){(a[k],a[i])=(a[i],a[k]);foreach(var p in R(k+1))yield return p;(a[k],a[i])=(a[i],a[k]);}}return R(0);}
+
+    [Fact]
+    public void LowerBoundNeverExceedsTheBruteForceOptimumAndSolversAreVerified()
+    {
+        for(int s=0;s<150;s++)
+        {
+            var r=new Random(s);var js=Random(s,r.Next(1,4),r.Next(1,4));var opt=Brute(js);
+            Assert.True(JobShopVerifier.LowerBound(js)<=opt,$"instance {s}");
+            var d=JobShopSolvers.Dispatch(js);var vd=JobShopVerifier.Check(js,d.Start!,d.Makespan);Assert.True(vd.Valid,vd.Detail);Assert.True(vd.Makespan>=opt);
+            var c=JobShopSolvers.CpSat(js,5,1);var vc=JobShopVerifier.Check(js,c.Start!,c.Makespan);Assert.True(vc.Valid);Assert.Equal(opt,vc.Makespan);
+        }
+    }
+
+    [Fact]
+    public void VerifierRejectsTamperedSchedules()
+    {
+        var js=Random(4,4,3);var d=JobShopSolvers.Dispatch(js);var st=d.Start!;
+        Assert.True(JobShopVerifier.Check(js,st).Valid);
+        long[][] Copy()=>st.Select(x=>(long[])x.Clone()).ToArray();
+        var a=Copy();a[0][1]=a[0][0];Assert.False(JobShopVerifier.Check(js,a).Valid);                 // precedence
+        var b=Copy();b[0][0]=-1;Assert.False(JobShopVerifier.Check(js,b).Valid);                      // negative start
+        Assert.False(JobShopVerifier.Check(js,st,d.Makespan!.Value-1).Valid);                          // understated makespan
+        Assert.False(JobShopVerifier.Check(js,st[..^1]).Valid);                                         // missing job
+        // overlap: move one operation onto another's start on the same machine
+        int mch=js.Route[0][0];int j2=Enumerable.Range(1,js.Jobs-1).First(j=>js.Route[j].Contains(mch));
+        var c=Copy();int k2=Array.IndexOf(js.Route[j2],mch);var shift=c[0][0]-c[j2][k2];for(int k=0;k<js.Machines;k++)c[j2][k]+=shift<0?0:shift;
+        if(c[j2][k2]==c[0][0])Assert.False(JobShopVerifier.Check(js,c).Valid);
+    }
+}
