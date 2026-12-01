@@ -34,7 +34,7 @@ var res=mode switch
     "hardkill"=>Bench.HardKill(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),double.Parse(args[3],CultureInfo.InvariantCulture),args.Length>4?double.Parse(args[4],CultureInfo.InvariantCulture):-1),
     "childsolve"=>Bench.ChildSolve(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),args[3],double.Parse(args[4],CultureInfo.InvariantCulture)),
     "vipr"=>Bench.ViprRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
-    "lagrange"=>Bench.Lagrange(long.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):20),
+    "lagrange"=>Bench.Lagrange(long.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):20,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):42),
     _=>throw new ArgumentException("mode")
 };
 Console.WriteLine("RESULT "+JsonSerializer.Serialize(res,new JsonSerializerOptions{NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals}));
@@ -188,12 +188,12 @@ static class Bench
     }
 
     // ------------------------------------------------------------------ Lagrangian decomposition (solve at scale, certified bound)
-    public static Dictionary<string,object?> Lagrange(long nnz,int iterations,int periods)
+    public static Dictionary<string,object?> Lagrange(long nnz,int iterations,int periods,int seed=42)
     {
         var (P,_)=LotSizing.ForNonzeros(nnz);P=(int)Math.Max(1,nnz/9/periods);
-        var d=new Dictionary<string,object?>{["mode"]="lagrange",["targetNnz"]=nnz,["products"]=P,["periods"]=periods,["resources"]=2};
+        var d=new Dictionary<string,object?>{["mode"]="lagrange",["targetNnz"]=nnz,["products"]=P,["periods"]=periods,["resources"]=2,["seed"]=seed};
         WowDi.Research.Decomposition.LotSizingData data=null!;SparseModel m=null!;
-        d["generateMs"]=T(()=>data=WowDi.Research.Decomposition.LotSizingData.Generate(P,periods,2,42));
+        d["generateMs"]=T(()=>data=WowDi.Research.Decomposition.LotSizingData.Generate(P,periods,2,seed));
         d["buildMs"]=T(()=>m=data.BuildModel());
         d["columns"]=m.Columns;d["rows"]=m.Rows;d["nonzeros"]=m.Nonzeros;
         WowDi.Research.Decomposition.LagrangianLotSizing.Result r=null!;
