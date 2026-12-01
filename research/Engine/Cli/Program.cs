@@ -1,0 +1,70 @@
+using System.Text.Json;
+using WowDi.Research.Decomposition;
+using WowDi.Research.Engine;
+using WowDi.Research.Families;
+
+// wowdi-engine run <request.json> [store]   |   wowdi-engine selftest <store> [solomonFile]
+var store=args.Length>2?args[2]:Path.Combine(Path.GetTempPath(),"wowdi-engine-runs");
+switch(args.ElementAtOrDefault(0))
+{
+    case "run":
+    {
+        var r=new StandaloneEngine(store).Decide(File.ReadAllBytes(args[1]));
+        Console.WriteLine(JsonSerializer.Serialize(r,Json.Options));return r.Verdict is Verdict.Invalid?3:0;
+    }
+    case "selftest":
+    {
+        var engine=new StandaloneEngine(args[1]);var rows=new List<object>();int surprises=0;
+        foreach(var (name,req,expect) in SelfTest.Requests(args.ElementAtOrDefault(2)))
+        {
+            var bytes=JsonSerializer.SerializeToUtf8Bytes(req,Json.Options);
+            var r=engine.Decide(bytes);var ok=expect(r);if(!ok)surprises++;
+            rows.Add(new{name,ok,verdict=r.Verdict.ToString(),r.InputAccepted,rejections=r.Rejections.Take(2),r.Strategy,r.Objective,r.Bound,r.GapPercent,r.MeetsRequiredEvidence,totalMs=Math.Round(r.Times.TotalMs),
+                validateMs=Math.Round(r.Times.ValidateMs,1),solveMs=Math.Round(r.Times.SolveMs),verifyMs=Math.Round(r.Times.VerifyMs,1),boundMs=Math.Round(r.Times.BoundMs)});
+            Console.WriteLine("RESULT "+JsonSerializer.Serialize(rows[^1]));
+        }
+        Console.WriteLine($"SELFTEST {rows.Count} requests, {surprises} unexpected outcomes");return surprises==0?0:1;
+    }
+    default: Console.Error.WriteLine("usage: run <request.json> [store] | selftest <store> [solomonFile]");return 2;
+}
+
+static class SelfTest
+{
+    static DecisionRequest Req(string id,string family,object data,RequiredEvidence ev=RequiredEvidence.ExactFeasible,double budget=20)=>
+        new("wowdi.engine.request/1",id,family,new(ev,budget,1,1024),JsonSerializer.SerializeToElement(data,Json.Options));
+
+    public static IEnumerable<(string,DecisionRequest,Func<DecisionResult,bool>)> Requests(string? solomon)
+    {
+        static bool Good(DecisionResult r)=>r.InputAccepted&&r.Verdict is Verdict.ExactFeasible or Verdict.CertifiedGap or Verdict.ProvenOptimal;
+        static bool Rejected(DecisionResult r)=>!r.InputAccepted&&r.Rejections.Count>0&&r.Objective is null;
+        var g=PlantV2.Generate(20,12,1,"base",true);var fd=FactoryIntake.FromPlant(g);
+        yield return ("factory: base, budgets",Req("factory-base","factory",fd),Good);
+        yield return ("factory: multi-breakdown",Req("factory-mb","factory",FactoryIntake.FromPlant(PlantV2.Generate(20,12,2,"multi-breakdown",true))),Good);
+        // corrupted / incomplete / contradictory data must be rejected with a reason, never repaired by guessing
+        yield return ("factory: BOM references unknown material",Req("bad-bom","factory",fd with{Products=[fd.Products[0] with{Bom=new Dictionary<string,long>{["M999"]=1}},..fd.Products.Skip(1)]}),Rejected);
+        yield return ("factory: duplicate (contradictory) demand row",Req("bad-dup","factory",fd with{Demand=[..fd.Demand,fd.Demand[0] with{Quantity=fd.Demand[0].Quantity+5}]}),Rejected);
+        yield return ("factory: negative demand",Req("bad-neg","factory",fd with{Demand=[fd.Demand[0] with{Quantity=-3},..fd.Demand.Skip(1)]}),Rejected);
+        yield return ("factory: missing provenance source",Req("bad-src","factory",fd with{Demand=[fd.Demand[0] with{Source=""},..fd.Demand.Skip(1)]}),Rejected);
+        yield return ("factory: unknown provenance kind",Req("bad-prov","factory",fd with{Demand=[fd.Demand[0] with{Provenance="guess"},..fd.Demand.Skip(1)]}),Rejected);
+        yield return ("factory: two currencies",Req("bad-cur","factory",fd with{Currency="SAR/USD"}),Rejected);
+        yield return ("factory: per-period array too short",Req("bad-len","factory",fd with{RegularHours=fd.RegularHours.Skip(1).ToList()}),Rejected);
+        yield return ("factory: zero hours per unit",Req("bad-hours","factory",fd with{Products=[fd.Products[0] with{Hours=0},..fd.Products.Skip(1)]}),Rejected);
+        var ta=FlowShop.Taillard("ta001",20,5,873654221);
+        yield return ("flowshop: ta001, proof required",Req("fs-ta001","flowshop",new{jobs=20,machines=5,p=ta.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},RequiredEvidence.ProvenOptimal,20),r=>r.Verdict==Verdict.ProvenOptimal&&r.Objective==1278);
+        var ta3=FlowShop.Taillard("ta003",20,5,1866992158);
+        yield return ("flowshop: ta003, proof required",Req("fs-ta003","flowshop",new{jobs=20,machines=5,p=ta3.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},RequiredEvidence.ProvenOptimal,30),r=>r.Verdict==Verdict.ProvenOptimal&&r.Objective==1081);
+        yield return ("flowshop: ragged matrix",Req("fs-bad","flowshop",new{jobs=3,machines=2,p=new[]{new long[]{1,2,3},new long[]{1,2}}}),Rejected);
+        if(solomon is not null)
+        {
+            var p=Vrptw.ParseSolomon(solomon);
+            var nodes=Enumerable.Range(0,p.Nodes).Select(i=>new{id=i,x=p.X[i],y=p.Y[i],demand=p.Demand[i],ready=p.Ready[i]/10,due=p.Due[i]/10,service=p.Service[i]/10}).ToList();
+            yield return ("vrptw: Solomon "+p.Name,Req("vrp-"+p.Name.ToLowerInvariant(),"vrptw",new{vehicles=p.Vehicles,capacity=p.Capacity,nodes},RequiredEvidence.CertifiedGap,60),r=>Good(r)&&r.Bound is not null);
+            yield return ("vrptw: demand above capacity",Req("vrp-bad","vrptw",new{vehicles=p.Vehicles,capacity=5,nodes}),Rejected);
+        }
+        var ls=LotSizingData.Generate(2000,20,2,7);
+        long[][] J(long[,] a){var r=new long[a.GetLength(0)][];for(int i=0;i<r.Length;i++){r[i]=new long[a.GetLength(1)];for(int j=0;j<r[i].Length;j++)r[i][j]=a[i,j];}return r;}
+        yield return ("lot-sizing: 2000 products × 20 periods",Req("ls-2000","lot-sizing",new{products=ls.P,periods=ls.T,resources=ls.R,demand=J(ls.D),unitCost=J(ls.Unit),holding=J(ls.Hold),setupCost=J(ls.Setup),usage=J(ls.A),setupUsage=J(ls.B),capacity=J(ls.Cap)},RequiredEvidence.CertifiedGap,30),r=>Good(r)&&r.Bound is not null);
+        yield return ("out of scope: nurse rostering",Req("roster","nurse-rostering",new{nurses=10}),r=>r.Verdict==Verdict.OutOfScope&&r.Objective is null);
+        yield return ("out of scope: unknown contract",new DecisionRequest("other/9","x","factory",new(),JsonSerializer.SerializeToElement(new{})),r=>!r.InputAccepted);
+    }
+}
