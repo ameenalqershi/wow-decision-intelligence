@@ -92,7 +92,10 @@ public static class VrptwBound
         while(DateTime.UtcNow<deadline)
         {
             it++;
-            var (val,pi,mu)=Master(p,cols);lp=val;
+            (double Value,double[] Pi,double Mu) mres;
+            try{mres=Master(p,cols,false);}
+            catch(InvalidOperationException){try{mres=Master(p,cols,true);}catch(InvalidOperationException ex){stop="master LP failed ("+ex.Message+"); best certified bound kept";break;}}
+            var (val,pi,mu)=mres;lp=val;
             var piScaled=pi.Select(v=>(long)Math.Floor(v*Scale)).ToArray();piScaled[0]=0;long muScaled=(long)Math.Floor(Math.Min(0,mu)*Scale);
             var h=heur.Price(piScaled,60,400_000,deadline,muScaled);
             int before=cols.Count;foreach(var r in h.Routes)AddCol(r);
@@ -116,9 +119,11 @@ public static class VrptwBound
         return new(piScaled,K,minRc,ceil,true,ng);
     }
 
-    private static (double Value,double[] Pi,double Mu) Master(Vrptw p,List<int[]> cols)
+    private static (double Value,double[] Pi,double Mu) Master(Vrptw p,List<int[]> cols,bool alternative)
     {
-        using var s=Solver.CreateSolver("GLOP")!;var D=p.D;int n=p.Nodes;
+        using var s=Solver.CreateSolver("GLOP")!;
+        if(alternative)s.SetSolverSpecificParametersAsString("use_dual_simplex:true use_scaling:false");   // retry after numerical trouble
+        var D=p.D;int n=p.Nodes;
         var lam=cols.Select((_,k)=>s.MakeNumVar(0,double.PositiveInfinity,"l"+k)).ToArray();
         var cover=new Constraint[n];for(int i=1;i<n;i++)cover[i]=s.MakeConstraint(1,1);
         // artificial cover variables (cost far above any route) keep the master feasible; the bound stays valid for any π

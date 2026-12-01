@@ -100,3 +100,17 @@ public sealed class VerifierMutationTests
         Assert.Equal(Evidence.ProvenOptimal,o.Evidence);Assert.Equal(0.0,o.GapPercent);
     }
 }
+
+public sealed class VrptwBoundRobustnessTests
+{
+    [Fact]
+    public void SolomonC105DoesNotCrashAndAnyBoundIsChecked()
+    {
+        var f="/root/wow-di-bench/dl-solomon/x/In/c105.txt";
+        if(!File.Exists(f))return;   // data not committed; runs where the SINTEF set is present
+        var p=Vrptw.ParseSolomon(f);
+        var r=VrptwBound.Solve(p,[],TimeSpan.FromSeconds(60));
+        if(r.Cert is {} c)Assert.True(VrptwBoundChecker.Check(p,c,TimeSpan.FromSeconds(120)).Valid);
+        Assert.False(string.IsNullOrEmpty(r.Stop));
+    }
+}
