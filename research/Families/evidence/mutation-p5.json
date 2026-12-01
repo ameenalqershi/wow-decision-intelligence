@@ -1,0 +1,138 @@
+{
+ "stryker": "5.1.0",
+ "commit": "d6c7e07344a279afb699138d035114ae8d0b2add",
+ "phase4": {
+  "portfolio": 71.33,
+  "sparse": 75.7,
+  "certificates": 69.2
+ },
+ "phase5": {
+  "certificates": {
+   "SafeBound.cs": {
+    "Ignored": 18,
+    "Killed": 172,
+    "CompileError": 106,
+    "Survived": 48,
+    "Timeout": 4
+   }
+  },
+  "sparse": {
+   "Q.cs": {
+    "Survived": 47,
+    "Ignored": 7,
+    "Killed": 120,
+    "CompileError": 11,
+    "NoCoverage": 9
+   },
+   "SparseCodec.cs": {
+    "Ignored": 20,
+    "Survived": 53,
+    "Killed": 149,
+    "CompileError": 11,
+    "NoCoverage": 4
+   },
+   "SparseModel.cs": {
+    "Ignored": 14,
+    "Killed": 146,
+    "Survived": 44,
+    "CompileError": 45,
+    "NoCoverage": 1,
+    "Timeout": 3
+   },
+   "SparseVerifier.cs": {
+    "Ignored": 26,
+    "Killed": 153,
+    "Survived": 20,
+    "CompileError": 19
+   },
+   "UdirBridge.cs": {
+    "Ignored": 24,
+    "CompileError": 1
+   }
+  },
+  "portfolio": {
+   "Allocation.cs": {
+    "Ignored": 8,
+    "Killed": 75,
+    "Survived": 13,
+    "CompileError": 2,
+    "Timeout": 3
+   },
+   "CoreLedger.cs": {
+    "Ignored": 10,
+    "Killed": 75,
+    "Survived": 11,
+    "NoCoverage": 4
+   },
+   "GovernedMember.cs": {
+    "Ignored": 50,
+    "CompileError": 7
+   },
+   "PortfolioContracts.cs": {
+    "Killed": 3,
+    "CompileError": 5,
+    "Survived": 1
+   },
+   "PortfolioRunner.cs": {
+    "Ignored": 33,
+    "Killed": 270,
+    "Survived": 116,
+    "CompileError": 53,
+    "NoCoverage": 21,
+    "Timeout": 1
+   }
+  },
+  "families": {
+   "Evidence.cs": {
+    "Ignored": 1,
+    "Killed": 13,
+    "CompileError": 2,
+    "Survived": 2
+   },
+   "FlowShop.cs": {
+    "Ignored": 37,
+    "Killed": 198,
+    "Survived": 108,
+    "CompileError": 10,
+    "Timeout": 6
+   },
+   "FlowShopBnB.cs": {
+    "Ignored": 17,
+    "Survived": 49,
+    "Killed": 86,
+    "NoCoverage": 6
+   },
+   "FlowShopCpSat.cs": {
+    "Ignored": 89,
+    "CompileError": 3
+   },
+   "Selector.cs": {
+    "Ignored": 7,
+    "Survived": 37,
+    "Killed": 40,
+    "NoCoverage": 32,
+    "CompileError": 10
+   },
+   "Vrptw.cs": {
+    "Survived": 20,
+    "Ignored": 9,
+    "NoCoverage": 38,
+    "CompileError": 18,
+    "Killed": 66,
+    "Timeout": 6
+   },
+   "VrptwAlns.cs": {
+    "CompileError": 57,
+    "Survived": 214,
+    "Ignored": 33,
+    "Killed": 94,
+    "Timeout": 2,
+    "NoCoverage": 1
+   },
+   "VrptwOrTools.cs": {
+    "Ignored": 39,
+    "CompileError": 2
+   }
+  }
+ }
+}
