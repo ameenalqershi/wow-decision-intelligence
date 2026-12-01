@@ -68,6 +68,20 @@ switch(args[0])
         }
         break;
     }
+    case "flowshop-bnb":   // flowshop-bnb <name|class> <igSeconds> <bnbSeconds>
+    {
+        double ig=double.Parse(args[2],inv),lim=double.Parse(args[3],inv);
+        foreach(var t in Taillard.All.Where(t=>t.Name==args[1]||t.Class==args[1]))
+        {
+            var f=t.Instance();var lb=FlowShopVerifier.LowerBound(f);var g=FlowShopSearch.IteratedGreedy(f,TimeSpan.FromSeconds(ig),1);
+            var r=FlowShopBnB.Solve(f,g.Permutation,g.Makespan,TimeSpan.FromSeconds(lim));
+            var v=FlowShopVerifier.Check(f,r.Permutation,r.Best);if(!v.Valid)invalid++;
+            var o=Outcome.Classify("flowshop",t.Name,"IG+branch-and-bound",true,v.Valid,v.Makespan,r.Proven?r.Best:Math.Max(lb,r.RootBound),ig+r.Seconds,null,null,
+                r.Proven?"tree exhausted":"limit reached");
+            Emit(new{o,t.Bks,igMakespan=g.Makespan,proven=r.Proven,r.Nodes,bnbSeconds=r.Seconds,rootBound=r.RootBound});
+        }
+        break;
+    }
     case "selector-eval":   // selector-eval <jsonl>...
         Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;

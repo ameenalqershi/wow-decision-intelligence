@@ -30,6 +30,20 @@ public sealed class FlowShopTests
     }
 
     [Fact]
+    public void BranchAndBoundProvesTheBruteForceOptimumFromAPoorIncumbent()
+    {
+        for(int s=0;s<300;s++)
+        {
+            var r=new Random(1000+s);int n=r.Next(1,8),m=r.Next(1,6);var f=FlowShop.Random($"b{s}",n,m,1000+s,r.Next(2)==0?5:99);
+            long opt=Permutations(n).Min(p=>FlowShopVerifier.Check(f,p).Makespan);
+            var start=Enumerable.Range(0,n).ToArray();var c0=FlowShopVerifier.Check(f,start).Makespan;
+            var res=FlowShopBnB.Solve(f,start,c0,TimeSpan.FromSeconds(10));
+            Assert.True(res.Proven);Assert.Equal(opt,res.Best);Assert.True(res.RootBound<=opt);
+            Assert.Equal(opt,FlowShopVerifier.Check(f,res.Permutation).Makespan);
+        }
+    }
+
+    [Fact]
     public void AcceleratedInsertionAgreesWithFullEvaluation()
     {
         for(int s=0;s<200;s++)
