@@ -1,0 +1,3 @@
+dataset=https://raw.githubusercontent.com/coin-or-tools/Data-Netlib/f1cc423067407d55d579c9c35fb01edf860dbc24
+reference=https://raw.githubusercontent.com/ralna/netlib-lp/1a17a6aa3ad2223f0e36c0d3dc4c5c8b73e4b97e/README
+reference_sha256=20c346a503c2ef934c883d582d109e5195fc5c94d751ce9d31ea5117466c57e1
