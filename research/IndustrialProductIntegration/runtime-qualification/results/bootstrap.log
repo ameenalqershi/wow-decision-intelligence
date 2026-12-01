@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/src/Runtime.WorkerBootstrap/WowDi.Runtime.WorkerBootstrap.csproj (in 146 ms).
+  WowDi.Runtime.WorkerBootstrap -> /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/src/Runtime.WorkerBootstrap/bin/Release/net10.0/WowDi.Runtime.WorkerBootstrap.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.87

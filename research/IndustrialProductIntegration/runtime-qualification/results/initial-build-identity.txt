@@ -1,0 +1,3 @@
+ea093fee02d373b30c3d4146895b7f9429ea7462eca8050f864379257360bff6  research/IndustrialProductIntegration/runtime-qualification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+10d317fd907ae45ff817bb33312244c90a46059bb67ac921b920aa4463cf6110  apps/Uadie.Worker/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+92013374c68e4e6e945235b08d3b0b71c931f7c7
