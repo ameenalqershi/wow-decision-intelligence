@@ -55,6 +55,12 @@
           "WowDi.Runtime.Governance": "[1.0.0, )"
         }
       },
+      "wowdi.uadie.factory.verification": {
+        "type": "Project",
+        "dependencies": {
+          "WowDi.Verification.Independent": "[1.0.0, )"
+        }
+      },
       "wowdi.udir": {
         "type": "Project",
         "dependencies": {
@@ -64,6 +70,7 @@
       "wowdi.verification.bounds": {
         "type": "Project",
         "dependencies": {
+          "WowDi.Uadie.Factory.Verification": "[1.0.0, )",
           "WowDi.Verification.Independent": "[1.0.0, )"
         }
       },
