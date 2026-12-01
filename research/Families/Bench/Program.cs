@@ -126,6 +126,27 @@ switch(args[0])
         Emit(new{o=Outcome.Classify("roster",r.Name,"cp-sat(1 worker)",c.Assign is not null,vc?.Valid==true,vc?.Cost??0,lb,c.Seconds,null,null,vc?.Detail??c.Status),shortage=vc?.Shortage,engineStatus=c.Status,engineBound=c.EngineBound});
         break;
     }
+    case "selector-plant":   // selector-plant <plantselect.jsonl>: train sizes 10/20, test unseen size 40; feature = budget
+    {
+        var rows=File.ReadLines(args[1]).Select(l=>JsonDocument.Parse(l).RootElement).ToList();
+        string[] strategies=["rule","mip","cutsMip","portfolio"];
+        long? V(JsonElement e,string k)=>e.TryGetProperty(k,out var x)&&x.ValueKind==JsonValueKind.Number?(long)x.GetDouble():null;
+        var train=rows.Where(r=>r.GetProperty("products").GetInt32()!=40).ToList();var test=rows.Where(r=>r.GetProperty("products").GetInt32()==40).ToList();
+        // a strategy with no verified plan is scored with the departmental rule plan's objective + |rule| (a clear loss)
+        long Obj(JsonElement r,string s){var rule=V(r,"rule")!.Value;return V(r,s)??rule+Math.Abs(rule);}
+        var sel=new Selector{MinObservations=3};
+        sel.Train(train.SelectMany(r=>strategies.Select(s=>new Selector.Observation("factory","b"+r.GetProperty("budget").GetDouble(),r.GetProperty("scenario").GetString()+r.GetProperty("products").GetInt32(),s,r.GetProperty("seed").GetInt32(),Obj(r,s)))));
+        // single best on train (by mean regret)
+        double Reg(JsonElement r,string s){var best=strategies.Min(x=>Obj(r,x));return (Obj(r,s)-best)/(double)Math.Max(1,Math.Abs(best));}
+        var sbs=strategies.OrderBy(s=>train.Average(r=>Reg(r,s))).First();
+        var sw=System.Diagnostics.Stopwatch.StartNew();var picks=test.Select(r=>sel.Decide(new ProblemFeatures("factory","b"+r.GetProperty("budget").GetDouble(),0,0,0,1,false,r.GetProperty("budget").GetDouble(),1,RequiredEvidence.ExactFeasible)).Steps[0].Strategy).ToList();
+        var decideMicros=sw.Elapsed.TotalMicroseconds/test.Count;
+        Emit(new{trainCases=train.Count,testCases=test.Count,testSize=40,singleBestOnTrain=sbs,decisionMicrosecondsPerCase=decideMicros,
+            selectorMeanRegretPercent=100*test.Select((r,i)=>Reg(r,picks[i])).Average(),
+            perStrategyMeanRegretPercent=strategies.ToDictionary(s=>s,s=>100*test.Average(r=>Reg(r,s))),
+            picksByBudget=test.Select((r,i)=>(b:r.GetProperty("budget").GetDouble(),p:picks[i])).GroupBy(x=>x.b).ToDictionary(g=>g.Key.ToString(inv),g=>g.Select(x=>x.p).Distinct().ToArray())});
+        break;
+    }
     case "selector-eval":   // selector-eval <jsonl>...
         Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;
