@@ -28,6 +28,7 @@ var res=mode switch
     "irq"=>Bench.Interrupt(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
     "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
     "xcheck"=>Bench.XCheck(args[1],args[2]),
     "hardkill"=>Bench.HardKill(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),double.Parse(args[3],CultureInfo.InvariantCulture),args.Length>4?double.Parse(args[4],CultureInfo.InvariantCulture):-1),
@@ -433,6 +434,48 @@ static class Bench
                 if(cert.Bound is {} bd)d["certifiedGap"]=Math.Round((ic.Objective-bd).ToDouble()/Math.Max(1,ic.Objective.ToDouble()),5);
             }
             d["solverDualBound"]=mip.DualBound;
+        }
+        return Mem(d);
+    }
+
+    public static Dictionary<string,object?> Plant2(string scenario,double limit,int products,int seed,bool budgets)
+    {
+        var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,budgets);
+        var m=g.BuildModel();
+        var d=new Dictionary<string,object?>{["mode"]="plant2",["scenario"]=scenario,["seed"]=seed,["products"]=products,["budgets"]=g.BudProc is not null,
+            ["columns"]=m.Columns,["rows"]=m.Rows,["nonzeros"]=m.Nonzeros};
+        foreach(var kind in new[]{"siloed","mrp"})
+        {
+            var v=g.Baseline(kind);var c=SparseVerifier.Check(m,v,2);
+            d[kind+"ExactFeasible"]=c.ExactFeasible;d[kind+"Objective"]=c.Objective.ToDouble();d[kind+"Breakdown"]=g.Breakdown(v);
+            if(!c.ExactFeasible)d[kind+"Violation"]=$"rows {c.ViolatedRows} first {c.FirstViolatedRow}, cols {c.ViolatedColumns}";
+        }
+        var sw=Stopwatch.StartNew();
+        var mip=HighsBridge.Solve(m,false,limit,2,interruptAt:limit);
+        d["mipStatus"]=mip.Status;d["mipSeconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);
+        if(mip.X is {} x)
+        {
+            var xi=x.Select(v=>(long)Math.Round(v)).ToArray();var ic=SparseVerifier.Check(m,xi,2);
+            d["integratedExactFeasible"]=ic.ExactFeasible;d["integratedObjective"]=ic.Objective.ToDouble();d["integratedBreakdown"]=g.Breakdown(xi);
+            var lp=HighsBridge.Solve(m,true,limit,2);
+            if(lp.RowDual is {} y&&ic.ExactFeasible)
+            {
+                var cert=WowDi.Research.Certificates.SafeBound.Cleaned(m,y);
+                d["certifiedBound"]=cert.Bound?.ToDouble();
+                if(cert.Bound is {} bd)d["certifiedGapAbs"]=(ic.Objective-bd).ToDouble();
+            }
+            if(budgets&&ic.ExactFeasible)
+            {   // would integration WITHOUT departmental budgets have broken them? (same scenario, same data)
+                var g0=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,false);var m0=g0.BuildModel();
+                var free=HighsBridge.Solve(m0,false,limit,2,interruptAt:limit);
+                if(free.X is {} fx)
+                {
+                    var fi=fx.Select(v=>(long)Math.Round(v)).ToArray();var fc=SparseVerifier.Check(m0,fi,2);
+                    d["unbudgetedExactFeasible"]=fc.ExactFeasible;d["unbudgetedObjective"]=fc.Objective.ToDouble();d["unbudgetedBreakdown"]=g0.Breakdown(fi);
+                    var underBudgets=SparseVerifier.Check(m,fi,2);   // same columns: only the budget rows differ
+                    d["unbudgetedRespectsBudgets"]=underBudgets.ExactFeasible;d["unbudgetedBudgetRowsViolated"]=underBudgets.ViolatedRows;
+                }
+            }
         }
         return Mem(d);
     }

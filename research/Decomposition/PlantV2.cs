@@ -1,0 +1,198 @@
+using WowDi.Research.Sparse;
+
+namespace WowDi.Research.Decomposition;
+
+/// <summary>Phase-5 plant model: v1 (procurement, raw stock with lead time, production with setups and overtime, finished
+/// goods, transport capacity, lost sales) plus energy (time-of-use price, peak-power cap), preventive maintenance
+/// (one maintenance per window, consuming machine hours), revenue (profit objective) and optional per-department budgets
+/// (procurement, distribution, overtime) as hard policy constraints. All data integral; every plan is scored and verified
+/// exactly on the SAME model. Objective: minimise cost - revenue (= maximise profit).</summary>
+public sealed class PlantV2
+{
+    public int P,T,Mat,V,C;
+    public long[,] Bom=null!;public long[,,] Dem=null!;
+    public long[] UnitCost=null!,SetupCost=null!,HoldFg=null!,Goodwill=null!,Hours=null!,SetupHours=null!,Revenue=null!,Kwh=null!;
+    public long[] HoldRaw=null!,InitRaw=null!;public long[,] Price=null!;public long[,,] SupCap=null!,PriceT=null!;
+    public long[] RegHours=null!,TruckCap=null!,EPrice=null!,ECap=null!;public long OtHours,OtCost,OtMax,XMax;
+    public long[] Transport=null!;
+    public int MaintWindow;public long MaintHours,MaintCost;
+    public long? BudProc,BudDist,BudHr;
+    public string Scenario="base";
+    public static readonly string[] Scenarios=["base","multi-breakdown","raw-shortage","supplier-delay","price-rise","energy-peak",
+        "labour-shortage","demand-surge","demand-drop","transport-outage","budget-cut"];
+
+    public static PlantV2 Generate(int products,int periods,int seed,string scenario,bool budgets)
+    {
+        int materials=Math.Max(3,products/3),suppliers=3,customers=4;
+        var r=new Random(seed);var g=new PlantV2{P=products,T=periods,Mat=materials,V=suppliers,C=customers,Scenario=scenario};
+        g.Bom=new long[products,materials];g.Dem=new long[products,customers,periods];
+        g.UnitCost=new long[products];g.SetupCost=new long[products];g.HoldFg=new long[products];g.Goodwill=new long[products];
+        g.Hours=new long[products];g.SetupHours=new long[products];g.Revenue=new long[products];g.Kwh=new long[products];
+        for(int p=0;p<products;p++)
+        {
+            for(int m=0;m<materials;m++)g.Bom[p,m]=r.Next(3)==0?0:r.Next(1,4);
+            if(Enumerable.Range(0,materials).All(m=>g.Bom[p,m]==0))g.Bom[p,r.Next(materials)]=1;
+            g.UnitCost[p]=r.Next(2,8);g.SetupCost[p]=r.Next(50,200);g.HoldFg[p]=r.Next(1,3);g.Goodwill[p]=r.Next(10,30);
+            g.Hours[p]=r.Next(1,4);g.SetupHours[p]=r.Next(5,20);g.Kwh[p]=r.Next(1,5);
+            long matCost=0;for(int m=0;m<materials;m++)matCost+=g.Bom[p,m]*6;
+            g.Revenue[p]=matCost+g.UnitCost[p]+r.Next(20,60);                    // positive but product-dependent margin
+            for(int c=0;c<customers;c++)for(int t=0;t<periods;t++)g.Dem[p,c,t]=r.Next(3)==0?0:r.Next(1,15);
+        }
+        g.HoldRaw=new long[materials];g.InitRaw=new long[materials];
+        for(int m=0;m<materials;m++){g.HoldRaw[m]=1;g.InitRaw[m]=r.Next(50,150);}
+        g.Price=new long[suppliers,materials];g.SupCap=new long[suppliers,materials,periods];g.PriceT=new long[suppliers,materials,periods];
+        for(int v=0;v<suppliers;v++)for(int m=0;m<materials;m++){g.Price[v,m]=r.Next(2,10);long cap=r.Next(100,400);
+            for(int t=0;t<periods;t++){g.SupCap[v,m,t]=cap;g.PriceT[v,m,t]=g.Price[v,m];}}
+        g.Transport=Enumerable.Range(0,customers).Select(_=>(long)r.Next(1,6)).ToArray();
+        long avgLoad=0,units=0;
+        for(int p=0;p<products;p++){long d=0;for(int c=0;c<customers;c++)for(int t=0;t<periods;t++)d+=g.Dem[p,c,t];units+=d;avgLoad+=g.Hours[p]*d/periods+g.SetupHours[p];}
+        g.RegHours=Enumerable.Repeat(avgLoad*95/100,periods).ToArray();
+        g.OtHours=Math.Max(1,avgLoad/10);g.OtCost=g.OtHours*2;g.OtMax=3;g.XMax=100_000;
+        g.TruckCap=Enumerable.Repeat(units/periods*11/10,periods).ToArray();
+        g.EPrice=Enumerable.Range(0,periods).Select(t=>(long)(t%4==1?3:t%4==2?2:1)).ToArray();          // time-of-use tariff
+        long avgKwh=0;for(int p=0;p<products;p++){long d=0;for(int c=0;c<customers;c++)for(int t=0;t<periods;t++)d+=g.Dem[p,c,t];avgKwh+=g.Kwh[p]*d/periods;}
+        g.ECap=Enumerable.Repeat(avgKwh*13/10,periods).ToArray();                                          // contracted peak power
+        g.MaintWindow=Math.Max(2,periods/3);g.MaintHours=Math.Max(1,avgLoad/8);g.MaintCost=200;
+        // ---- disruptions (several are compound, as requested)
+        int a=periods/3,b=Math.Min(periods,a+2);
+        switch(scenario)
+        {
+            case "multi-breakdown": for(int t=a;t<b;t++)g.RegHours[t]=g.RegHours[t]*3/10;for(int t=2*periods/3;t<Math.Min(periods,2*periods/3+1);t++)g.RegHours[t]=g.RegHours[t]/2;break;
+            case "raw-shortage": for(int m=0;m<materials;m++){g.InitRaw[m]/=4;for(int v=0;v<suppliers;v++)for(int t=0;t<periods;t++)g.SupCap[v,m,t]/=2;}break;
+            case "supplier-delay": for(int m=0;m<materials;m++)foreach(var v in Enumerable.Range(0,suppliers).OrderBy(v=>g.Price[v,m]).Take(2))for(int t=1;t<Math.Min(periods,4);t++)g.SupCap[v,m,t]=0;break;
+            case "price-rise": for(int v=0;v<suppliers;v++)for(int m=0;m<materials;m++)for(int t=periods/2;t<periods;t++)g.PriceT[v,m,t]=g.Price[v,m]*13/10+1;break;
+            case "energy-peak": for(int t=0;t<periods;t++)if(t%4==1){g.EPrice[t]*=3;g.ECap[t]=g.ECap[t]*6/10;}break;
+            case "labour-shortage": g.OtMax=0;for(int t=0;t<periods;t++)g.RegHours[t]=g.RegHours[t]*85/100;break;
+            case "demand-surge": for(int t=periods/2;t<Math.Min(periods,periods/2+3);t++)for(int p=0;p<products;p++)for(int c=0;c<customers;c++)g.Dem[p,c,t]=g.Dem[p,c,t]*15/10;break;
+            case "demand-drop": for(int t=periods/2;t<periods;t++)for(int p=0;p<products;p++)for(int c=0;c<customers;c++)g.Dem[p,c,t]=g.Dem[p,c,t]*6/10;break;
+            case "transport-outage": for(int t=a;t<b;t++)g.TruckCap[t]/=2;break;
+        }
+        if(budgets||scenario=="budget-cut")
+        {   // policy budgets = what a reasonable plan needs, minus a cut in the budget-cut scenario
+            long proc=0;for(int m=0;m<materials;m++){long need=0;for(int p=0;p<products;p++){long d=0;for(int c=0;c<customers;c++)for(int t=0;t<periods;t++)d+=g.Dem[p,c,t];need+=g.Bom[p,m]*d;}
+                proc+=need*Enumerable.Range(0,suppliers).Min(v=>g.Price[v,m]);}
+            long dist=0;for(int p=0;p<products;p++)for(int c=0;c<customers;c++)for(int t=0;t<periods;t++)dist+=g.Dem[p,c,t]*g.Transport[c];
+            var cut=scenario=="budget-cut"?80:100;
+            g.BudProc=proc*cut/100;g.BudDist=dist*cut/100;g.BudHr=g.OtCost*g.OtMax*periods/3*cut/100;
+        }
+        return g;
+    }
+
+    // ---- columns: x y f r b o z u w
+    int Pt=>P*T;int Mt=>Mat*T;int Vmt=>V*Mat*T;int Pct=>P*C*T;
+    public int X(int p,int t)=>p*T+t;
+    public int Y(int p,int t)=>Pt+p*T+t;
+    public int F(int p,int t)=>2*Pt+p*T+t;
+    public int Rw(int m,int t)=>3*Pt+m*T+t;
+    public int B(int v,int m,int t)=>3*Pt+Mt+(v*Mat+m)*T+t;
+    public int O(int t)=>3*Pt+Mt+Vmt+t;
+    public int Z(int p,int c,int t)=>3*Pt+Mt+Vmt+T+(p*C+c)*T+t;
+    public int U(int p,int c,int t)=>3*Pt+Mt+Vmt+T+Pct+(p*C+c)*T+t;
+    public int W(int t)=>3*Pt+Mt+Vmt+T+2*Pct+t;
+    public int Columns=>3*Pt+Mt+Vmt+2*T+2*Pct;
+
+    public SparseModel BuildModel()
+    {
+        var b=new SparseBuilder($"plant2-{Scenario}-p{P}-t{T}",false);
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,XMax,true,UnitCost[p]+Kwh[p]*EPrice[t]);
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,1,true,SetupCost[p]);
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]);
+        for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldRaw[m]);
+        for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,SupCap[v,m,t],true,PriceT[v,m,t]);
+        for(int t=0;t<T;t++)b.AddColumn(0,OtMax,true,OtCost);
+        for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Transport[c]-Revenue[p]);
+        for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Goodwill[p]);
+        for(int t=0;t<T;t++)b.AddColumn(0,1,true,MaintCost);
+        var cols=new List<int>();var vals=new List<long>();
+        void Row(Q? lo,Q? hi){b.AddRow(cols.ToArray(),vals.ToArray(),lo,hi);cols.Clear();vals.Clear();}
+        void Add(int col,long v){cols.Add(col);vals.Add(v);}
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)
+        {
+            if(t>0)Add(F(p,t-1),1);Add(X(p,t),1);for(int c=0;c<C;c++)Add(Z(p,c,t),-1);Add(F(p,t),-1);Row(0,0);
+            Add(X(p,t),1);Add(Y(p,t),-XMax);Row(null,0);
+            for(int c=0;c<C;c++){Add(Z(p,c,t),1);Add(U(p,c,t),1);Row(Dem[p,c,t],Dem[p,c,t]);}
+        }
+        for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)
+        {
+            if(t>0){Add(Rw(m,t-1),1);for(int v=0;v<V;v++)Add(B(v,m,t-1),1);}
+            for(int p=0;p<P;p++)if(Bom[p,m]>0)Add(X(p,t),-Bom[p,m]);
+            Add(Rw(m,t),-1);long rhs=t==0?-InitRaw[m]:0;Row(rhs,rhs);
+        }
+        for(int t=0;t<T;t++)
+        {
+            for(int p=0;p<P;p++){Add(X(p,t),Hours[p]);Add(Y(p,t),SetupHours[p]);}Add(O(t),-OtHours);Add(W(t),MaintHours);Row(null,RegHours[t]);
+            for(int p=0;p<P;p++)for(int c=0;c<C;c++)Add(Z(p,c,t),1);Row(null,TruckCap[t]);
+            for(int p=0;p<P;p++)Add(X(p,t),Kwh[p]);Row(null,ECap[t]);                                   // peak power
+        }
+        for(int s=0;s+MaintWindow<=T;s+=MaintWindow){for(int t=s;t<s+MaintWindow;t++)Add(W(t),1);Row(1,null);}   // maintenance per window
+        if(BudProc is {} bp){for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)Add(B(v,m,t),PriceT[v,m,t]);Row(null,bp);}
+        if(BudDist is {} bd){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(Z(p,c,t),Transport[c]);Row(null,bd);}
+        if(BudHr is {} bh){for(int t=0;t<T;t++)Add(O(t),OtCost);Row(null,bh);}
+        return b.Build();
+    }
+
+    /// <summary>Baselines. "siloed": each department plans alone in sequence (maintenance first at the start of each window,
+    /// production lot-for-lot on regular hours in goodwill order, procurement cheapest-first within its budget, distribution
+    /// cheapest customers first within capacity and budget). "mrp": the same with overtime used when capacity is short
+    /// (within the HR budget), maintenance in the least-loaded period of each window, and two-period procurement lookahead.</summary>
+    public long[] Baseline(string kind)
+    {
+        bool mrp=kind=="mrp";var v=new long[Columns];
+        var raw=new long[Mat];for(int m=0;m<Mat;m++)raw[m]=InitRaw[m];var fg=new long[P];
+        long procLeft=BudProc??long.MaxValue,distLeft=BudDist??long.MaxValue,hrLeft=BudHr??long.MaxValue;
+        var load=new long[T];for(int t=0;t<T;t++)for(int p=0;p<P;p++){long d=0;for(int c=0;c<C;c++)d+=Dem[p,c,t];load[t]+=Hours[p]*d;}
+        for(int s=0;s+MaintWindow<=T;s+=MaintWindow)
+            v[W(mrp?Enumerable.Range(s,MaintWindow).OrderBy(t=>load[t]-RegHours[t]).ThenBy(t=>t).First():s)]=1;
+        // procurement for period 0 production arrives from InitRaw only (lead time); the first orders are placed in t=0
+        var order=Enumerable.Range(0,P).OrderByDescending(p=>Revenue[p]+Goodwill[p]).ToArray();
+        for(int t=0;t<T;t++)
+        {
+            long hours=RegHours[t]-MaintHours*v[W(t)];long energy=ECap[t];
+            if(mrp)
+            {   // overtime when the period's demand needs it, within OtMax and the HR budget
+                long need=0;foreach(var p in order){long d=0;for(int c=0;c<C;c++)d+=Dem[p,c,t];d=Math.Max(0,d-fg[p]);if(d>0)need+=SetupHours[p]+Hours[p]*d;}
+                long ot=0;while(ot<OtMax&&hours+ot*OtHours<need&&hrLeft>=OtCost*(ot+1))ot++;
+                v[O(t)]=ot;hours+=ot*OtHours;hrLeft-=OtCost*ot;
+            }
+            foreach(var p in order)
+            {
+                long need=0;for(int c=0;c<C;c++)need+=Dem[p,c,t];need=Math.Max(0,need-fg[p]);if(need==0)continue;
+                long byHours=(hours-SetupHours[p])/Hours[p];if(byHours<=0)continue;
+                long byMat=long.MaxValue;for(int m=0;m<Mat;m++)if(Bom[p,m]>0)byMat=Math.Min(byMat,raw[m]/Bom[p,m]);
+                long q=Math.Min(need,Math.Min(Math.Min(byHours,byMat),energy/Kwh[p]));if(q<=0)continue;
+                v[X(p,t)]=q;v[Y(p,t)]=1;hours-=SetupHours[p]+Hours[p]*q;energy-=Kwh[p]*q;fg[p]+=q;for(int m=0;m<Mat;m++)raw[m]-=Bom[p,m]*q;
+            }
+            long truck=TruckCap[t];
+            foreach(var c in Enumerable.Range(0,C).OrderBy(c=>Transport[c]))for(int p=0;p<P;p++)
+            {
+                long q=Math.Min(Dem[p,c,t],Math.Min(fg[p],truck));if(Transport[c]>0)q=Math.Min(q,distLeft/Transport[c]);
+                v[Z(p,c,t)]=q;fg[p]-=q;truck-=q;distLeft-=q*Transport[c];v[U(p,c,t)]=Dem[p,c,t]-q;
+            }
+            for(int p=0;p<P;p++)v[F(p,t)]=fg[p];
+            for(int m=0;m<Mat;m++)v[Rw(m,t)]=raw[m];
+            if(t+1<T)for(int m=0;m<Mat;m++)
+            {
+                long need=0;int look=mrp?2:1;
+                for(int k=t+1;k<Math.Min(T,t+1+look);k++)for(int p=0;p<P;p++){long d=0;for(int c=0;c<C;c++)d+=Dem[p,c,k];need+=Bom[p,m]*d;}
+                need=Math.Max(0,need-raw[m]);
+                foreach(var s in Enumerable.Range(0,V).OrderBy(s=>PriceT[s,m,t]))
+                {long q=Math.Min(need,SupCap[s,m,t]);if(PriceT[s,m,t]>0)q=Math.Min(q,procLeft/PriceT[s,m,t]);v[B(s,m,t)]=q;need-=q;raw[m]+=q;procLeft-=q*PriceT[s,m,t];}
+            }
+        }
+        return v;
+    }
+
+    public Dictionary<string,double> Breakdown(long[] v)
+    {
+        double proc=0,prod=0,energy=0,maint=0,inv=0,dist=0,goodwill=0,rev=0,hr=0,served=0,demand=0;
+        for(int s=0;s<V;s++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)proc+=PriceT[s,m,t]*v[B(s,m,t)];
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++){prod+=UnitCost[p]*v[X(p,t)]+SetupCost[p]*v[Y(p,t)];energy+=Kwh[p]*EPrice[t]*v[X(p,t)];inv+=HoldFg[p]*v[F(p,t)];}
+        for(int t=0;t<T;t++){hr+=OtCost*v[O(t)];maint+=MaintCost*v[W(t)];}
+        for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)inv+=HoldRaw[m]*v[Rw(m,t)];
+        for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)
+        {dist+=Transport[c]*v[Z(p,c,t)];goodwill+=Goodwill[p]*v[U(p,c,t)];rev+=Revenue[p]*v[Z(p,c,t)];served+=v[Z(p,c,t)];demand+=Dem[p,c,t];}
+        return new(){["procurement"]=proc,["production"]=prod,["energy"]=energy,["maintenance"]=maint,["overtime"]=hr,["inventory"]=inv,
+            ["distribution"]=dist,["goodwill"]=goodwill,["revenue"]=rev,["profit"]=rev-(proc+prod+energy+maint+hr+inv+dist+goodwill),
+            ["serviceLevel"]=Math.Round(served/Math.Max(1,demand),4)};
+    }
+}
