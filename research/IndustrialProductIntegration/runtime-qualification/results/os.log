@@ -1,0 +1,14 @@
+Running as unit: run-u24168.service
+Test run for /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/tests/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 6 s - WowDi.Runtime.Governance.Tests.dll (net10.0)
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.805s
+CPU time consumed: 12.592s
+Memory peak: 1.4M
+Memory swap peak: 0B

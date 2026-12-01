@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/tests/Runtime.Governance.Fixture/WowDi.Runtime.Governance.Fixture.csproj (in 163 ms).
+  WowDi.Runtime.Governance.Fixture -> /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/tests/Runtime.Governance.Fixture/bin/Release/net10.0/WowDi.Runtime.Governance.Fixture.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.56
