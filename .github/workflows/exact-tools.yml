@@ -2,7 +2,7 @@ name: Exact proof tools on Linux and Windows (SoPlex, SCIP exact, VIPR)
 # Builds SoPlex 8.1.0 (Apache-2.0), SCIP 10.1.0 with EXACTSOLVE (Apache-2.0) and the VIPR checker (MIT) from their
 # official sources on both platforms, then runs our proof path (SCIP exact -> VIPR completion -> viprchk -> certificate
 # vs. model cross-check -> exact primal) on our own test models. Research only; nothing is packaged or redistributed.
-# Expensive: runs on demand or when this file changes.
+# Expensive: runs when this file changes on algorithm-1 (manual dispatch needs the file on the default branch, which we do not touch).
 on:
   workflow_dispatch:
   push:
