@@ -37,6 +37,10 @@ switch(args.ElementAtOrDefault(0))
 
 static class SelfTest
 {
+    static RosterHandler.Data RosterData(Roster r)=>new(r.E,r.D,r.S,
+        Enumerable.Range(0,r.D).Select(d=>Enumerable.Range(0,r.S).Select(s=>r.Need[d,s]).ToArray()).ToArray(),
+        Enumerable.Range(0,r.E).Select(e=>Enumerable.Range(0,r.D).Select(d=>Enumerable.Range(0,r.S).Select(s=>r.Cost[e,d,s]).ToArray()).ToArray()).ToArray(),
+        Enumerable.Range(0,r.E).Select(e=>Enumerable.Range(0,r.D).Select(d=>r.Unavailable[e,d]).ToArray()).ToArray(),r.MaxDays,r.ShortagePenalty);
     static DecisionRequest Req(string id,string family,object data,RequiredEvidence ev=RequiredEvidence.ExactFeasible,double budget=20)=>
         new("wowdi.engine.request/1",id,family,new(ev,budget,1,1024),JsonSerializer.SerializeToElement(data,Json.Options));
 
@@ -71,7 +75,13 @@ static class SelfTest
         var ls=LotSizingData.Generate(2000,20,2,7);
         long[][] J(long[,] a){var r=new long[a.GetLength(0)][];for(int i=0;i<r.Length;i++){r[i]=new long[a.GetLength(1)];for(int j=0;j<r[i].Length;j++)r[i][j]=a[i,j];}return r;}
         yield return ("lot-sizing: 2000 products × 20 periods",Req("ls-2000","lot-sizing",new{products=ls.P,periods=ls.T,resources=ls.R,demand=J(ls.D),unitCost=J(ls.Unit),holding=J(ls.Hold),setupCost=J(ls.Setup),usage=J(ls.A),setupUsage=J(ls.B),capacity=J(ls.Cap)},RequiredEvidence.CertifiedGap,30),r=>Good(r)&&r.Bound is not null);
-        yield return ("out of scope: nurse rostering",Req("roster","nurse-rostering",new{nurses=10}),r=>r.Verdict==Verdict.OutOfScope&&r.Objective is null);
+        var js=JobShop.Taillard("ta01",15,15,840612802,398197754);
+        yield return ("jobshop: Taillard ta01",Req("js-ta01","jobshop",new{jobs=15,machines=15,route=js.Route,duration=js.Dur},RequiredEvidence.CertifiedGap,20),r=>Good(r)&&r.Objective>=1231);
+        yield return ("jobshop: route repeats a machine",Req("js-bad","jobshop",new{jobs=1,machines=2,route=new[]{new[]{0,0}},duration=new[]{new[]{1,2}}}),Rejected);
+        var ro=Roster.Generate("r",50,28,1);
+        yield return ("roster: 50 employees x 28 days, proof required",Req("roster-50","roster",RosterData(ro),RequiredEvidence.ProvenOptimal,30),r=>r.Verdict==Verdict.ProvenOptimal);
+        yield return ("roster: negative need",Req("roster-bad","roster",RosterData(ro) with{Need=[[-1,1,1],..RosterData(ro).Need.Skip(1)]}),Rejected);
+        yield return ("out of scope: unsupported family (multi-objective portfolio)",Req("unsupported","pareto-portfolio",new{assets=10}),r=>r.Verdict==Verdict.OutOfScope&&r.Objective is null);
         yield return ("out of scope: unknown contract",new DecisionRequest("other/9","x","factory",new(),JsonSerializer.SerializeToElement(new{})),r=>!r.InputAccepted);
     }
 }

@@ -1,0 +1,23 @@
+OK factory: base, budgets                         CertifiedGap   obj -153858 lb -160886 gap 4.568 s 20.9
+OK factory: multi-breakdown                       CertifiedGap   obj -164756 lb -169162 gap 2.674 s 20.7
+OK factory: BOM references unknown material       InputRejected  obj None lb None gap None s 0.0
+OK factory: duplicate (contradictory) demand row  InputRejected  obj None lb None gap None s 0.0
+OK factory: negative demand                       InputRejected  obj None lb None gap None s 0.0
+OK factory: missing provenance source             InputRejected  obj None lb None gap None s 0.0
+OK factory: unknown provenance kind               InputRejected  obj None lb None gap None s 0.0
+OK factory: two currencies                        InputRejected  obj None lb None gap None s 0.0
+OK factory: per-period array too short            InputRejected  obj None lb None gap None s 0.0
+OK factory: zero hours per unit                   InputRejected  obj None lb None gap None s 0.0
+OK flowshop: ta001, proof required                ProvenOptimal  obj 1278 lb 1278 gap 0 s 6.0
+OK flowshop: ta003, proof required                ProvenOptimal  obj 1081 lb 1081 gap 0 s 9.9
+OK flowshop: ragged matrix                        InputRejected  obj None lb None gap None s 0.0
+OK vrptw: Solomon R101                            CertifiedGap   obj 16377 lb 16312 gap 0.397 s 31.7
+OK vrptw: demand above capacity                   InputRejected  obj None lb None gap None s 0.0
+OK lot-sizing: 2000 products × 20 periods         CertifiedGap   obj 2671915 lb 2671880 gap 0.001 s 4.9
+OK jobshop: Taillard ta01                         CertifiedGap   obj 1251 lb 1168 gap 6.635 s 20.0
+OK jobshop: route repeats a machine               InputRejected  obj None lb None gap None s 0.0
+OK roster: 50 employees x 28 days, proof required ProvenOptimal  obj 76398 lb 76398 gap 0 s 1.6
+OK roster: negative need                          InputRejected  obj None lb None gap None s 0.0
+OK out of scope: nurse rostering                  OutOfScope     obj None lb None gap None s 0.0
+OK out of scope: unknown contract                 InputRejected  obj None lb None gap None s 0.0
+SELFTEST 22 requests, 0 unexpected outcomes

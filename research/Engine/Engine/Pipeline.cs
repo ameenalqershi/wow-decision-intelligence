@@ -33,6 +33,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
     private readonly Dictionary<string,IFamilyHandler> _handlers=new(StringComparer.Ordinal)
     {
         ["factory"]=new FactoryHandler(),["flowshop"]=new FlowShopHandler(),["vrptw"]=new VrptwHandler(),["lot-sizing"]=new LotSizingHandler(),
+        ["jobshop"]=new JobShopHandler(),["roster"]=new RosterHandler(),
     };
     public Selector Selector{get;}=new();
     private bool _init;
@@ -246,5 +247,67 @@ sealed class LotSizingHandler:IFamilyHandler
         long? lb=r.CertificateValid?(long)Q.Of(r.CertifiedBoundNumerator,r.Denominator).Ceiling():null;t.Bound=t.Lap();
         return new(true,[],false,"lagrangian (Wagner-Whitin, certified potentials)",true,c.ExactFeasible,(long)c.Objective.Floor(),lb,lb is null?null:"Lagrangian bound with checked shortest-path potentials",
             $"{m.P} products × {m.T} periods × {m.R} resources",null,c.ExactFeasible?"ok":"plan failed exact verification");
+    }
+}
+
+public sealed class JobShopHandler:IFamilyHandler
+{
+    public sealed record Data(int Jobs,int Machines,int[][] Route,int[][] Duration);
+    public string Family=>"jobshop";
+    public FamilyRun Run(JsonElement data,EnginePolicy pol,Selector sel,Action<string,string> artifact,ref Timer t)
+    {
+        Data? d;try{d=data.Deserialize<Data>(Json.Options);}catch(JsonException ex){return new(false,[ex.Message],false,null,false,false,0,null,null,null,null,"");}
+        var err=new List<string>();
+        if(d is null||d.Jobs is <1 or >200||d.Machines is <1 or >100)err.Add("jobs 1..200 and machines 1..100");
+        else if(d.Route is null||d.Duration is null||d.Route.Length!=d.Jobs||d.Duration.Length!=d.Jobs)err.Add("route and duration need one row per job");
+        else for(int j=0;j<d.Jobs;j++)
+        {
+            if(d.Route[j] is null||d.Duration[j] is null||d.Route[j].Length!=d.Machines||d.Duration[j].Length!=d.Machines){err.Add($"job {j}: one operation per machine");continue;}
+            if(d.Route[j].OrderBy(x=>x).Where((x,i)=>x!=i).Any())err.Add($"job {j}: route must visit every machine exactly once");
+            if(d.Duration[j].Any(x=>x is <0 or >100_000))err.Add($"job {j}: durations must be 0..100000");
+        }
+        t.Validate=t.Lap();if(err.Count>0)return new(false,err,false,null,false,false,0,null,null,null,null,"");
+        var js=new JobShop{Name="request",Jobs=d!.Jobs,Machines=d.Machines,Route=d.Route!,Dur=d.Duration!};
+        var plan=sel.Decide(new ProblemFeatures("jobshop",$"{js.Jobs}x{js.Machines}",js.Jobs*js.Machines,0,js.Jobs*js.Machines,1,false,pol.BudgetSeconds,pol.Cores,pol.RequiredEvidence));
+        t.Select=t.Lap();t.Build=t.Lap();
+        if(plan.Abstain)return new(true,[],true,null,false,false,0,null,null,null,null,plan.Reason);
+        var c=JobShopSolvers.CpSat(js,pol.BudgetSeconds,Math.Min(pol.Cores,8));t.Solve=t.Lap();
+        if(c.Start is null)return new(true,[],false,"cp-sat",false,false,0,null,null,null,null,c.Status);
+        var v=JobShopVerifier.Check(js,c.Start,c.Makespan);t.Verify=t.Lap();var lb=JobShopVerifier.LowerBound(js);t.Bound=t.Lap();
+        artifact("plan.json",JsonSerializer.Serialize(new{start=c.Start,makespan=v.Makespan,engineClaim=c.Status},Json.Options));
+        return new(true,[],false,"cp-sat",true,v.Valid,v.Makespan,lb,"one-machine preemptive bound",$"{js.Jobs} jobs x {js.Machines} machines",null,v.Detail);
+    }
+}
+
+public sealed class RosterHandler:IFamilyHandler
+{
+    public sealed record Data(int Employees,int Days,int Shifts,int[][] Need,long[][][] Cost,bool[][] Unavailable,int MaxDays,long ShortagePenalty);
+    public string Family=>"roster";
+    public FamilyRun Run(JsonElement data,EnginePolicy pol,Selector sel,Action<string,string> artifact,ref Timer t)
+    {
+        Data? d;try{d=data.Deserialize<Data>(Json.Options);}catch(JsonException ex){return new(false,[ex.Message],false,null,false,false,0,null,null,null,null,"");}
+        var err=new List<string>();
+        if(d is null||d.Employees is <1 or >2000||d.Days is <1 or >366||d.Shifts is <1 or >6)err.Add("employees 1..2000, days 1..366, shifts 1..6");
+        else
+        {
+            if(d.Need is null||d.Need.Length!=d.Days||d.Need.Any(r=>r is null||r.Length!=d.Shifts||r.Any(x=>x<0)))err.Add("need must be days x shifts, >= 0");
+            if(d.Cost is null||d.Cost.Length!=d.Employees||d.Cost.Any(e=>e is null||e.Length!=d.Days||e.Any(r=>r is null||r.Length!=d.Shifts||r.Any(x=>x is <0 or >1_000_000))))err.Add("cost must be employees x days x shifts, 0..1e6");
+            if(d.Unavailable is null||d.Unavailable.Length!=d.Employees||d.Unavailable.Any(r=>r is null||r.Length!=d.Days))err.Add("unavailable must be employees x days");
+            if(d.MaxDays<0||d.ShortagePenalty is <0 or >100_000_000)err.Add("maxDays >= 0 and shortagePenalty 0..1e8 (explicit: no default is assumed)");
+        }
+        t.Validate=t.Lap();if(err.Count>0)return new(false,err,false,null,false,false,0,null,null,null,null,"");
+        var r=new Roster{Name="request",E=d!.Employees,D=d.Days,S=d.Shifts,Need=To2(d.Need!),Cost=To3(d.Cost!),Unavailable=To2b(d.Unavailable!),MaxDays=d.MaxDays,ShortagePenalty=d.ShortagePenalty};
+        t.Select=t.Lap();t.Build=t.Lap();
+        var c=RosterSolvers.CpSat(r,pol.BudgetSeconds,Math.Min(pol.Cores,8));t.Solve=t.Lap();
+        int[][]? a=c.Assign;string strat="cp-sat";
+        var g=RosterSolvers.Greedy(r);
+        if(a is null||RosterVerifier.Check(r,g.Assign!).Cost<RosterVerifier.Check(r,a).Cost){a=g.Assign;strat="greedy (better verified candidate)";}
+        var v=RosterVerifier.Check(r,a!);t.Verify=t.Lap();
+        var lp=RosterBound.Certify(r);long lb=Math.Max(RosterVerifier.LowerBound(r),lp.Bound??long.MinValue);t.Bound=t.Lap();
+        artifact("plan.json",JsonSerializer.Serialize(new{assignment=a,cost=v.Cost,shortage=v.Shortage},Json.Options));
+        return new(true,[],false,strat,true,v.Valid,v.Cost,lb,lp.Bound is null?"coverage relaxation":"exact LP safe bound",$"{r.E} employees x {r.D} days",null,v.Detail);
+        static int[,] To2(int[][] a){var m=new int[a.Length,a[0].Length];for(int i=0;i<a.Length;i++)for(int j=0;j<a[0].Length;j++)m[i,j]=a[i][j];return m;}
+        static bool[,] To2b(bool[][] a){var m=new bool[a.Length,a[0].Length];for(int i=0;i<a.Length;i++)for(int j=0;j<a[0].Length;j++)m[i,j]=a[i][j];return m;}
+        static long[,,] To3(long[][][] a){var m=new long[a.Length,a[0].Length,a[0][0].Length];for(int i=0;i<a.Length;i++)for(int j=0;j<a[0].Length;j++)for(int k=0;k<a[0][0].Length;k++)m[i,j,k]=a[i][j][k];return m;}
     }
 }

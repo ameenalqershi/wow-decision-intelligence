@@ -10,6 +10,8 @@ recommendation that always requires human review`.
 | `flowshop` | jobs × machines matrix | NEH + Iterated Greedy; branch and bound when a proof is required | permutation + makespan recursion | two-machine bound / exhaustive B&B |
 | `vrptw` | Solomon-like nodes | ALNS | coverage, capacity, windows, recomputed distances | ng-route Lasdon bound, independently re-priced |
 | `lot-sizing` | CLST matrices | Lagrangian + Wagner-Whitin | exact sparse verifier | Lagrangian bound with checked potentials |
+| `jobshop` | routes × durations | CP-SAT (state of the art); abstains on proofs above ~400 operations | precedence + machine non-overlap | one-machine preemptive bound |
+| `roster` | need, costs, availability, day limit, explicit shortage penalty | CP-SAT; greedy as verified fallback candidate | every rule + cost | exact LP safe bound (proves optimality when tight) |
 
 Verdicts: Invalid, ToleranceFeasible, ExactFeasible, CertifiedGap, ProvenOptimal, ProvenInfeasible,
 NoSolutionWithinResources, OutOfScope, plus the request-level InputRejected. Unsupported families or data outside a
