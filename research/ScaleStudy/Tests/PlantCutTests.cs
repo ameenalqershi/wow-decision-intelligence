@@ -9,7 +9,7 @@ public sealed class PlantCutTests
     /// f_-1 = 0, 0 &lt;= z_t &lt;= dem_t, 0 &lt;= x_t &lt;= M y_t, y binary, f &gt;= 0) satisfies EVERY (l,S) inequality for every
     /// subset S. Any integer-feasible plant plan lies in this relaxation, so the cuts never remove a feasible plan.</summary>
     [Fact]
-    public void LSInequalitiesHoldForEveryIntegerPointOfTheRelaxation()
+    public void LSInequalitiesHoldForEveryIntegerPointOfTheRelaxationWithOrWithoutOpeningStock()
     {
         var r=new Random(5);int checkedPoints=0;
         for(int inst=0;inst<40;inst++)
@@ -17,13 +17,14 @@ public sealed class PlantCutTests
             int T=r.Next(1,4),M=r.Next(1,6);var dem=Enumerable.Range(0,T).Select(_=>r.Next(0,4)).ToArray();
             long D(int t,int l){long s=0;for(int k=t;k<=l;k++)s+=dem[k];return s;}
             var x=new int[T];var z=new int[T];var y=new int[T];
+            long s0=inst%2==0?0:r.Next(0,4);   // opening finished-goods stock (rolling horizon)
             void Rec(int t,long stock)
             {
                 if(t==T)
                 {
                     checkedPoints++;
                     // recompute f_l
-                    var f=new long[T];long st=0;for(int k=0;k<T;k++){st+=x[k]-z[k];f[k]=st;}
+                    var f=new long[T];long st=s0;for(int k=0;k<T;k++){st+=x[k]-z[k];f[k]=st;}
                     for(int l=0;l<T;l++)for(int mask=1;mask<(1<<(l+1));mask++)
                     {
                         long lhs=0,rhs=f[l];
@@ -38,7 +39,7 @@ public sealed class PlantCutTests
                     x[t]=xx;y[t]=yy;z[t]=zz;Rec(t+1,ns);
                 }
             }
-            Rec(0,0);
+            Rec(0,s0);
         }
         Assert.True(checkedPoints>1000);
     }

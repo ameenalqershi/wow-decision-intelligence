@@ -22,6 +22,8 @@ public sealed class PlantV2
     public Dictionary<int,long>? Fixed;
     /// <summary>Valid inequalities appended after the model rows (e.g. separated (l,S) cuts): (columns, coefficients, upper).</summary>
     public List<(int[] Cols,long[] Vals,long Upper)> Cuts=[];
+    /// <summary>Opening finished-goods stock per product (rolling horizon); null = 0.</summary>
+    public long[]? InitFg;
     /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
     /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
     /// and any bound of the tightened model is a bound of the original.</summary>
@@ -123,7 +125,7 @@ public sealed class PlantV2
         void Add(int col,long v){cols.Add(col);vals.Add(v);}
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)
         {
-            if(t>0)Add(F(p,t-1),1);Add(X(p,t),1);for(int c=0;c<C;c++)Add(Z(p,c,t),-1);Add(F(p,t),-1);Row(0,0);
+            if(t>0)Add(F(p,t-1),1);Add(X(p,t),1);for(int c=0;c<C;c++)Add(Z(p,c,t),-1);Add(F(p,t),-1);{long rhs=t==0&&InitFg is not null?-InitFg[p]:0;Row(rhs,rhs);}
             Add(X(p,t),1);Add(Y(p,t),-BigM(p,t));Row(null,0);
             for(int c=0;c<C;c++){Add(Z(p,c,t),1);Add(U(p,c,t),1);Row(Dem[p,c,t],Dem[p,c,t]);}
         }
@@ -177,11 +179,12 @@ public sealed class PlantV2
     public long[] Baseline(string kind)
     {
         bool mrp=kind=="mrp";var v=new long[Columns];
-        var raw=new long[Mat];for(int m=0;m<Mat;m++)raw[m]=InitRaw[m];var fg=new long[P];
+        var raw=new long[Mat];for(int m=0;m<Mat;m++)raw[m]=InitRaw[m];var fg=InitFg is null?new long[P]:(long[])InitFg.Clone();
         long procLeft=BudProc??long.MaxValue,distLeft=BudDist??long.MaxValue,hrLeft=BudHr??long.MaxValue;
         var load=new long[T];for(int t=0;t<T;t++)for(int p=0;p<P;p++){long d=0;for(int c=0;c<C;c++)d+=Dem[p,c,t];load[t]+=Hours[p]*d;}
         for(int s=0;s+MaintWindow<=T;s+=MaintWindow)
             v[W(mrp?Enumerable.Range(s,MaintWindow).OrderBy(t=>load[t]-RegHours[t]).ThenBy(t=>t).First():s)]=1;
+        if(Fixed is not null)for(int t=0;t<T;t++)if(Fixed.TryGetValue(W(t),out var fw))v[W(t)]=fw;   // a fixed maintenance calendar overrides the rule
         // procurement for period 0 production arrives from InitRaw only (lead time); the first orders are placed in t=0
         var order=Enumerable.Range(0,P).OrderByDescending(p=>Revenue[p]+Goodwill[p]).ToArray();
         for(int t=0;t<T;t++)

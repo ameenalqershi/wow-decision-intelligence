@@ -25,6 +25,13 @@ switch(args.ElementAtOrDefault(0))
         }
         Console.WriteLine($"SELFTEST {rows.Count} requests, {surprises} unexpected outcomes");return surprises==0?0:1;
     }
+    case "shadow":   // shadow <products> <weeks> <seed> <secondsPerWeek>
+    {
+        var (e,r)=Shadow.Run(int.Parse(args[1]),int.Parse(args[2]),int.Parse(args[3]),double.Parse(args[4],System.Globalization.CultureInfo.InvariantCulture));
+        foreach(var rep in new[]{e,r})Console.WriteLine("RESULT "+JsonSerializer.Serialize(rep with{Trace=[]},Json.Options).Replace("\n","").Replace("\r",""));
+        Console.WriteLine("TRACE "+JsonSerializer.Serialize(new{engine=e.Trace,rule=r.Trace}));
+        return 0;
+    }
     default: Console.Error.WriteLine("usage: run <request.json> [store] | selftest <store> [solomonFile]");return 2;
 }
 
