@@ -351,7 +351,7 @@ static class Bench
             zip=Process.Start(new ProcessStartInfo("/bin/bash",["-c",$"timeout {(int)(limit+180)} zstd -q -T1 -3 < '{cert}' > '{raw}' 2>/dev/null"]){UseShellExecute=false});
         }
         var scip=Exec(Path.Combine(Tools,"install/bin/scip"),
-            $"-c \"set exact enable TRUE set certificate filename {cert} set certificate maxfilesize {capMb} set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input} optimize quit\"",dir,limit+120);
+            $"-c \"set exact enable TRUE set certificate filename {cert.Replace('\\','/')} set certificate maxfilesize {capMb} set limits time {limit.ToString(CultureInfo.InvariantCulture)} set limits memory 1500 read {input.Replace('\\','/')} optimize quit\"",dir,limit+120);   // SCIP's shell treats backslashes as escapes
         if(zip is not null){if(!zip.WaitForExit(TimeSpan.FromSeconds(120)))zip.Kill(true);zip.WaitForExit();zip.Dispose();File.Delete(cert);}
         string? Grab(string key){var l=scip.Out.Split('\n').FirstOrDefault(x=>x.TrimStart().StartsWith(key,StringComparison.Ordinal));return l?[(l.IndexOf(':')+1)..].Trim();}
         d["scipStatus"]=Grab("SCIP Status");d["scipPrimal"]=Grab("Primal Bound");d["scipDual"]=Grab("Dual Bound");d["scipGap"]=Grab("Gap");
