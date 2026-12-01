@@ -52,7 +52,10 @@ public static class FlowShopVerifier
     /// smallest head (work on machines before i) of the first job, process all of machine i, then the smallest tail
     /// of the last job; and every job needs its total processing time. Heads/tails use distinct-job refinement only
     /// when n &gt; 1 (first and last job differ).</summary>
-    public static long LowerBound(FlowShop f)
+    /// <summary>Strongest valid bound available: max of Taillard's bound and the two-machine bound.</summary>
+    public static long LowerBound(FlowShop f)=>Math.Max(TaillardBound(f),TwoMachineBound(f));
+
+    public static long TaillardBound(FlowShop f)
     {
         long best=0;
         for(int j=0;j<f.Jobs;j++){long s=0;for(int i=0;i<f.Machines;i++)s+=f.P[i][j];best=Math.Max(best,s);}
@@ -79,6 +82,33 @@ public static class FlowShopVerifier
                 lb=ht+load;
             }
             best=Math.Max(best,lb);
+        }
+        return best;
+    }
+
+    /// <summary>Two-machine relaxation bound (Lageweg, Lenstra &amp; Rinnooy Kan 1978): for machines u &lt; v, give every
+    /// other machine infinite capacity. What remains is a permutation two-machine flow shop with processing a_j=p(u,j),
+    /// b_j=p(v,j) and time lag l_j = work of job j strictly between u and v, solved exactly by Johnson's rule on
+    /// (a_j+l_j, b_j+l_j) (Mitten 1959). Add the smallest head before u and the smallest tail after v.</summary>
+    public static long TwoMachineBound(FlowShop f)
+    {
+        int n=f.Jobs,m=f.Machines;long best=0;
+        for(int u=0;u<m;u++)for(int v=u+1;v<m;v++)
+        {
+            var lag=new long[n];long minHead=long.MaxValue,minTail=long.MaxValue;
+            for(int j=0;j<n;j++)
+            {
+                long l=0;for(int k=u+1;k<v;k++)l+=f.P[k][j];lag[j]=l;
+                long h=0;for(int k=0;k<u;k++)h+=f.P[k][j];minHead=Math.Min(minHead,h);
+                long t=0;for(int k=v+1;k<m;k++)t+=f.P[k][j];minTail=Math.Min(minTail,t);
+            }
+            // Johnson: jobs with a'<=b' first by increasing a', then the rest by decreasing b'
+            var order=Enumerable.Range(0,n).Select(j=>(j,A:f.P[u][j]+lag[j],B:f.P[v][j]+lag[j])).ToArray();
+            var first=order.Where(x=>x.A<=x.B).OrderBy(x=>x.A).ThenBy(x=>x.j);
+            var second=order.Where(x=>x.A>x.B).OrderByDescending(x=>x.B).ThenBy(x=>x.j);
+            long c1=0,c2=0;
+            foreach(var x in first.Concat(second)){c1+=f.P[u][x.j];c2=Math.Max(c2,c1+lag[x.j])+f.P[v][x.j];}
+            best=Math.Max(best,minHead+c2+minTail);
         }
         return best;
     }

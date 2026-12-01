@@ -11,8 +11,8 @@ int invalid=0;   // any result rejected by an exact verifier makes the run fail 
 switch(args[0])
 {
     case "taillard-validate":
-        foreach(var t in Taillard.All){var f=t.Instance();var lb=FlowShopVerifier.LowerBound(f);var neh=FlowShopVerifier.Check(f,FlowShopSearch.Neh(f)).Makespan;
-            Emit(new{t.Name,t.Jobs,t.Machines,computedLb=lb,publishedLb=t.PublishedLb,lbMatches=lb==t.PublishedLb,neh,t.Bks,nehAboveBks=neh>=t.Bks});}
+        foreach(var t in Taillard.All){var f=t.Instance();var lb=FlowShopVerifier.TaillardBound(f);var lb2=FlowShopVerifier.TwoMachineBound(f);var neh=FlowShopVerifier.Check(f,FlowShopSearch.Neh(f)).Makespan;
+            Emit(new{t.Name,t.Jobs,t.Machines,computedLb=lb,twoMachineLb=lb2,bestLb=Math.Max(lb,lb2),publishedLb=t.PublishedLb,lbMatches=lb==t.PublishedLb,neh,t.Bks,nehAboveBks=neh>=t.Bks});}
         break;
     case "flowshop":
     {   // flowshop <name|all> <seconds> <seed>
@@ -46,10 +46,27 @@ switch(args[0])
             routes=vr?.Routes,engineStatus=r.Status,reference,gapToReferencePercent=vr?.Valid==true&&reference>0?100.0*(vr.Distance-reference)/reference:(double?)null,seed});
         break;
     }
+    case "cpsat-limit":   // cpsat-limit <instance> <limit> <workers>: in-process overrun
+    {
+        var f=Inst(args[1]);double lim=double.Parse(args[2],inv);int w=int.Parse(args[3],inv);
+        var sw=System.Diagnostics.Stopwatch.StartNew();var r=CpSatLimits.Run(f,lim,w,null);var total=sw.Elapsed.TotalSeconds;
+        Emit(new{instance=args[1],jobs=f.Jobs,machines=f.Machines,limit=lim,workers=w,r.BuildSeconds,r.SolveSeconds,totalSeconds=total,
+            solveOverrunSeconds=r.SolveSeconds-lim,totalOverrunSeconds=total-lim,r.Status,r.Makespan,r.Solutions,peakWorkingSetMB=Environment.WorkingSet/1048576.0});
+        break;
+    }
+    case "cpsat-child": CpSatLimits.Run(Inst(args[1]),double.Parse(args[2],inv),int.Parse(args[3],inv),args[4]);break;
+    case "cpsat-kill":    // cpsat-kill <instance> <limit> <grace> <workers>
+        Emit(CpSatLimits.Kill(Inst(args[1]),args[1],double.Parse(args[2],inv),double.Parse(args[3],inv),int.Parse(args[4],inv),typeof(Taillard).Assembly.Location));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;
 }
 if(invalid>0)Console.Error.WriteLine($"{invalid} result(s) rejected by the exact verifier");
 return invalid>0?1:0;
+
+static FlowShop Inst(string name)
+{
+    if(name.StartsWith("rand-",StringComparison.Ordinal)){var d=name[5..].Split('x');return FlowShop.Random(name,int.Parse(d[0],System.Globalization.CultureInfo.InvariantCulture),int.Parse(d[1],System.Globalization.CultureInfo.InvariantCulture),7);}
+    return Taillard.All.Single(t=>t.Name==name).Instance();
+}
 
 static Outcome Score(FlowShop f,Taillard t,FlowShopCpSat.Result r,string name,long lb)
 {
