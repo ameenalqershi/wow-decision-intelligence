@@ -18,6 +18,8 @@ public sealed class PlantV2
     public int MaintWindow;public long MaintHours,MaintCost;
     public long? BudProc,BudDist,BudHr;
     public string Scenario="base";
+    /// <summary>Columns fixed to executed values (rolling-horizon replanning: the past cannot change).</summary>
+    public Dictionary<int,long>? Fixed;
     public static readonly string[] Scenarios=["base","multi-breakdown","raw-shortage","supplier-delay","price-rise","energy-peak",
         "labour-shortage","demand-surge","demand-drop","transport-outage","budget-cut"];
 
@@ -93,7 +95,8 @@ public sealed class PlantV2
 
     public SparseModel BuildModel()
     {
-        var b=new SparseBuilder($"plant2-{Scenario}-p{P}-t{T}",false);
+        var b0=new SparseBuilder($"plant2-{Scenario}-p{P}-t{T}",false);
+        var b=new ColumnFixer(b0,Fixed);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,XMax,true,UnitCost[p]+Kwh[p]*EPrice[t]);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,1,true,SetupCost[p]);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]);
@@ -128,7 +131,30 @@ public sealed class PlantV2
         if(BudProc is {} bp){for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)Add(B(v,m,t),PriceT[v,m,t]);Row(null,bp);}
         if(BudDist is {} bd){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(Z(p,c,t),Transport[c]);Row(null,bd);}
         if(BudHr is {} bh){for(int t=0;t<T;t++)Add(O(t),OtCost);Row(null,bh);}
-        return b.Build();
+        return b0.Build();
+    }
+
+    /// <summary>Executed columns of periods before k (every per-period column family).</summary>
+    public IEnumerable<int> ColumnsBefore(int k)
+    {
+        for(int t=0;t<Math.Min(k,T);t++)
+        {
+            for(int p=0;p<P;p++){yield return X(p,t);yield return Y(p,t);yield return F(p,t);for(int c=0;c<C;c++){yield return Z(p,c,t);yield return U(p,c,t);}}
+            for(int m=0;m<Mat;m++){yield return Rw(m,t);for(int v=0;v<V;v++)yield return B(v,m,t);}
+            yield return O(t);yield return W(t);
+        }
+    }
+
+    private sealed class ColumnFixer(SparseBuilder b,Dictionary<int,long>? fixedCols)
+    {
+        private int _next;
+        public int AddColumn(Q? lo,Q? hi,bool integer,Q cost)
+        {
+            var j=_next++;
+            if(fixedCols is not null&&fixedCols.TryGetValue(j,out var v))return b.AddColumn(Q.Of(v),Q.Of(v),integer,cost);
+            return b.AddColumn(lo,hi,integer,cost);
+        }
+        public int AddRow(int[] cols,long[] vals,Q? lo,Q? hi)=>b.AddRow(cols,vals,lo,hi);
     }
 
     /// <summary>Baselines. "siloed": each department plans alone in sequence (maintenance first at the start of each window,

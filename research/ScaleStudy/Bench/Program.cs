@@ -28,6 +28,7 @@ var res=mode switch
     "irq"=>Bench.Interrupt(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
     "exactlp"=>Bench.ExactLpRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
+    "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
     "plant"=>Bench.Plant(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),args.Length>3?int.Parse(args[3],CultureInfo.InvariantCulture):30,args.Length>4?int.Parse(args[4],CultureInfo.InvariantCulture):1),
     "xcheck"=>Bench.XCheck(args[1],args[2]),
@@ -435,6 +436,41 @@ static class Bench
             }
             d["solverDualBound"]=mip.DualBound;
         }
+        return Mem(d);
+    }
+
+    /// <summary>Rolling-horizon replanning: a plan made on base data is executed for k=T/3 periods; then the disruption
+    /// (affecting only periods >= k) becomes known. Compared on the disrupted model: (a) keep the old plan, (b) replan the
+    /// future with the past frozen, (c) hindsight plan with the disruption known from period 0 (reference, not attainable).</summary>
+    public static Dictionary<string,object?> Replan(string scenario,double limit,int products,int seed)
+    {
+        const int T=12;int k=T/3;
+        var base0=WowDi.Research.Decomposition.PlantV2.Generate(products,T,seed,"base",false);var mb=base0.BuildModel();
+        var d=new Dictionary<string,object?>{["mode"]="replan",["scenario"]=scenario,["seed"]=seed,["products"]=products,["revealedAtPeriod"]=k};
+        var sw=Stopwatch.StartNew();var p0=HighsBridge.Solve(mb,false,limit,2,interruptAt:limit);d["initialPlanSeconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);
+        if(p0.X is not {} x0){d["verdict"]="no initial plan";return Mem(d);}
+        var plan0=x0.Select(v=>(long)Math.Round(v)).ToArray();var c0=SparseVerifier.Check(mb,plan0,2);
+        d["initialExactFeasible"]=c0.ExactFeasible;if(!c0.ExactFeasible){d["verdict"]="initial plan not exactly feasible";return Mem(d);}
+        var shocked=WowDi.Research.Decomposition.PlantV2.Generate(products,T,seed,scenario,false);var ms=shocked.BuildModel();
+        // (a) keep the old plan
+        var keep=SparseVerifier.Check(ms,plan0,2);
+        d["keepPlanExactFeasible"]=keep.ExactFeasible;d["keepPlanViolatedRows"]=keep.ViolatedRows;d["keepPlanViolatedColumns"]=keep.ViolatedColumns;
+        if(keep.ExactFeasible)d["keepPlanProfit"]=-keep.Objective.ToDouble();
+        // (b) replan with the executed past frozen
+        shocked.Fixed=shocked.ColumnsBefore(k).ToDictionary(j=>j,j=>plan0[j]);var mf=shocked.BuildModel();
+        sw.Restart();double? firstInc=null;var rp=HighsBridge.Solve(mf,false,limit,2,limit,(_,_)=>firstInc??=sw.Elapsed.TotalSeconds);d["replanFirstIncumbentSeconds"]=firstInc is {} fi?Math.Round(fi,2):null;d["replanSeconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);d["replanStatus"]=rp.Status;
+        if(rp.X is {} xr)
+        {
+            var plan1=xr.Select(v=>(long)Math.Round(v)).ToArray();
+            var cf=SparseVerifier.Check(mf,plan1,2);var cs=SparseVerifier.Check(ms,plan1,2);   // also feasible on the unfrozen disrupted model
+            d["replanExactFeasible"]=cf.ExactFeasible&&cs.ExactFeasible;d["replanProfit"]=-cf.Objective.ToDouble();
+            d["pastUnchanged"]=shocked.ColumnsBefore(k).All(j=>plan1[j]==plan0[j]);d["replanBreakdown"]=shocked.Breakdown(plan1);
+        }
+        // (c) hindsight
+        sw.Restart();var hs=HighsBridge.Solve(ms,false,limit,2,interruptAt:limit);d["hindsightSeconds"]=Math.Round(sw.Elapsed.TotalSeconds,2);d["hindsightStatus"]=hs.Status;
+        if(hs.X is {} xh){var ph=xh.Select(v=>(long)Math.Round(v)).ToArray();var ch=SparseVerifier.Check(ms,ph,2);d["hindsightExactFeasible"]=ch.ExactFeasible;d["hindsightProfit"]=-ch.Objective.ToDouble();}
+        // rule baseline facing the disruption (no optimisation)
+        var bl=shocked.Baseline("siloed");shocked.Fixed=null;var cb=SparseVerifier.Check(ms,bl,2);d["siloedOnDisruptedExactFeasible"]=cb.ExactFeasible;d["siloedOnDisruptedProfit"]=-cb.Objective.ToDouble();
         return Mem(d);
     }
 
