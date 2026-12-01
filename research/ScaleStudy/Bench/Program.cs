@@ -31,6 +31,7 @@ var res=mode switch
     "bigm"=>Bench.BigMStudy(int.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args[3]),
     "testmodels"=>Bench.TestModels(args[1]),
     "plant-select"=>Bench.PlantSelect(int.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),args[3],int.Parse(args[4],CultureInfo.InvariantCulture)),
+    "incremental"=>Bench.IncrementalRun(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
     "plantcuts"=>Bench.PlantCutsRun(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
@@ -531,6 +532,27 @@ static class Bench
         var pf=new[]{pa.Obj,pc.Obj,(double?)d["rule"]}.Where(v=>v is not null).Select(v=>v!.Value).DefaultIfEmpty(double.NaN).Min();
         d["portfolio"]=double.IsNaN(pf)?null:pf;d["portfolioSeconds"]=Math.Round(pa.Secs+pc.Secs,2);
         return d;
+    }
+
+    /// <summary>Incremental re-verification after a data change: CLST model A with a verified lot-for-lot plan; model B =
+    /// A with demand changed for a fraction of products. Full exact check of B vs diff + incremental recheck (same verdict
+    /// and objective required).</summary>
+    public static Dictionary<string,object?> IncrementalRun(long nnz,double changeFraction)
+    {
+        var (P,_)=LotSizing.ForNonzeros(nnz);P=(int)Math.Max(1,nnz/9/20);
+        var da=WowDi.Research.Decomposition.LotSizingData.Generate(P,20,2,42);var a=da.BuildModel();
+        var db=WowDi.Research.Decomposition.LotSizingData.Generate(P,20,2,42);var r=new Random(7);int changed=0;
+        for(int p=0;p<P;p++)if(r.NextDouble()<changeFraction){changed++;int t=r.Next(20);db.D[p,t]=db.D[p,t]+1+r.Next(5);}
+        var b=db.BuildModel();
+        var lfl=WowDi.Research.Decomposition.LagrangianLotSizing.LotForLot(da,out var plan);var x=da.Assignment(plan);
+        var d=new Dictionary<string,object?>{["mode"]="incremental",["nonzeros"]=a.Nonzeros,["rows"]=a.Rows,["productsChanged"]=changed};
+        SparseCheck ca=null!;d["fullCheckAms"]=T(()=>ca=SparseVerifier.Check(a,x,2));d["planFeasibleOnA"]=ca.ExactFeasible;
+        SparseCheck cb=null!;d["fullCheckBms"]=T(()=>cb=SparseVerifier.Check(b,x,2));
+        SparseDiff.Changes ch=null!;d["diffMs"]=T(()=>ch=SparseDiff.Diff(a,b));
+        SparseDiff.Incremental inc=null!;d["incrementalMs"]=T(()=>inc=SparseDiff.Recheck(b,x,ca.ExactFeasible,ch,2));
+        d["changedRows"]=ch.Rows.Length;d["changedColumns"]=ch.Columns.Length;d["fullVerdict"]=cb.ExactFeasible;d["incrementalVerdict"]=inc.ExactFeasible;
+        d["verdictsAgree"]=cb.ExactFeasible==inc.ExactFeasible&&cb.Objective==inc.Objective;d["violatedRowsFull"]=cb.ViolatedRows;d["violatedRowsIncremental"]=inc.ViolatedRows;
+        return Mem(d);
     }
 
     /// <summary>Small exact test models (our own data) for cross-platform exact-tool checks: a 0-1 knapsack whose optimum is
