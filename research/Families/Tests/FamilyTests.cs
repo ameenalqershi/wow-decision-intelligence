@@ -134,3 +134,39 @@ public sealed class EvidenceTests
         Assert.Null(Outcome.Classify("f","i","s",true,false,10,5,1,null,null,"").Objective);                            // invalid: no objective offered
     }
 }
+
+public sealed class SelectorTests
+{
+    private static ProblemFeatures F(string fam,RequiredEvidence req,string shape="s",long nnz=1000,bool dec=false,int cores=1)=>
+        new(fam,shape,100,100,nnz,1,dec,10,cores,req);
+
+    [Fact]
+    public void AbstainsWhenNoRouteCanDeliverTheRequiredEvidence()
+    {
+        var s=new Selector();
+        Assert.True(s.Decide(F("vrptw",RequiredEvidence.CertifiedGap)).Abstain);          // no VRPTW bound yet
+        Assert.False(s.Decide(F("vrptw",RequiredEvidence.ExactFeasible)).Abstain);
+        Assert.True(s.Decide(F("mip",RequiredEvidence.ProvenOptimal,nnz:50_000)).Abstain);  // no proof route at this size
+        var small=s.Decide(F("mip",RequiredEvidence.ProvenOptimal,nnz:1_000));
+        Assert.False(small.Abstain);Assert.Equal("vipr+model-crosscheck",small.ProofRoute);
+        Assert.Equal("soplex+safe-bound",s.Decide(F("lp",RequiredEvidence.ProvenOptimal)).ProofRoute);
+        Assert.Equal("ProofOnly",Plan.StopRule);
+        var par=s.Decide(F("mip",RequiredEvidence.ExactFeasible,cores:2));Assert.True(par.Parallel);Assert.Equal(1.0,par.Steps.Sum(x=>x.BudgetFraction),9);
+        Assert.False(s.Decide(F("mip",RequiredEvidence.ExactFeasible,cores:1)).Parallel);
+    }
+
+    [Fact]
+    public void LearnedLayerNeedsEnoughEvidenceAndFallsBackToFamilyLevel()
+    {
+        var s=new Selector{MinObservations=3};
+        var obs=new List<Selector.Observation>();
+        for(int i=0;i<2;i++){obs.Add(new("vrptw","R1",$"r{i}","ortools-routing-gls",1,100));obs.Add(new("vrptw","R1",$"r{i}","alns",1,110));}
+        s.Train(obs);
+        Assert.Null(s.Learned("vrptw","R1",["alns","ortools-routing-gls"]));                 // 2 < 3 observations
+        s.Train([new("vrptw","R1","r9","ortools-routing-gls",1,100),new("vrptw","R1","r9","alns",1,120)]);
+        Assert.Equal("ortools-routing-gls",s.Learned("vrptw","R1",["alns","ortools-routing-gls"]));
+        Assert.Equal("ortools-routing-gls",s.Learned("vrptw","RC2",["alns","ortools-routing-gls"]));   // unseen group: family level
+        Assert.Equal("ortools-routing-gls",s.Decide(F("vrptw",RequiredEvidence.ExactFeasible,"RC2")).Steps[0].Strategy);
+        Assert.Null(s.Learned("flowshop","20x5",["neh+iterated-greedy"]));
+    }
+}

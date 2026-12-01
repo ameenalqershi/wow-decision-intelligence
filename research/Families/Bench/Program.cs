@@ -27,8 +27,7 @@ switch(args[0])
             Emit(new{o,t.Bks,gapToBksPercent=100.0*(v.Makespan-t.Bks)/t.Bks,ig.NehMakespan,ig.Iterations,seed});
             var cp=FlowShopCpSat.Solve(f,secs,1,null,seed);var oc=Score(f,t,cp,"cp-sat(1 worker)",lb);if(oc.Evidence==Evidence.Invalid)invalid++;
             Emit(new{o=oc,t.Bks,engineStatus=cp.Status,engineBound=cp.EngineBound,seed});
-            var hy=FlowShopCpSat.Solve(f,secs,1,ig.Permutation,seed);var oh=Score(f,t,hy,"cp-sat+IG hint",lb);if(oh.Evidence==Evidence.Invalid)invalid++;
-            Emit(new{o=oh,t.Bks,engineStatus=hy.Status,engineBound=hy.EngineBound,seed});
+            invalid+=Hybrid(f,t,secs,seed,lb);
         }
         break;
     }
@@ -57,10 +56,39 @@ switch(args[0])
     case "cpsat-child": CpSatLimits.Run(Inst(args[1]),double.Parse(args[2],inv),int.Parse(args[3],inv),args[4]);break;
     case "cpsat-kill":    // cpsat-kill <instance> <limit> <grace> <workers>
         Emit(CpSatLimits.Kill(Inst(args[1]),args[1],double.Parse(args[2],inv),double.Parse(args[3],inv),int.Parse(args[4],inv),typeof(Taillard).Assembly.Location));break;
+    case "flowshop-hybrid":   // equal-budget hybrid only: IG for half the budget, CP-SAT warm-started for the other half
+    {
+        double secs=double.Parse(args[2],inv);int seed=int.Parse(args[3],inv);
+        foreach(var t in Taillard.All.Where(t=>args[1]=="all"||t.Name==args[1]||t.Class==args[1]))
+        {
+            var f=t.Instance();var lb=FlowShopVerifier.LowerBound(f);
+            var cp=FlowShopCpSat.Solve(f,secs,1,null,seed);var oc=Score(f,t,cp,"cp-sat equal wall",lb);if(oc.Evidence==Evidence.Invalid)invalid++;
+            Emit(new{o=oc,t.Bks,engineStatus=cp.Status,engineBound=cp.EngineBound,seed});
+            invalid+=Hybrid(f,t,secs,seed,lb);
+        }
+        break;
+    }
+    case "selector-eval":   // selector-eval <jsonl>...
+        Emit(SelectorEval.Run(args[1..],inst=>Taillard.All.FirstOrDefault(t=>t.Name==inst)?.Class??"?"));break;
     default: Console.Error.WriteLine("modes: taillard-validate | flowshop <name|class|all> <s> <seed> | solomon <file> <s> <seed> [customers]");return 2;
 }
 if(invalid>0)Console.Error.WriteLine($"{invalid} result(s) rejected by the exact verifier");
 return invalid>0?1:0;
+
+int Hybrid(FlowShop f,Taillard t,double secs,int seed,long lb)
+{
+    // EQUAL budget: IG gets secs/2, CP-SAT warm-started from IG's permutation gets the remaining secs/2
+    var sw=System.Diagnostics.Stopwatch.StartNew();
+    var ig=FlowShopSearch.IteratedGreedy(f,TimeSpan.FromSeconds(secs/2),seed);
+    var hy=FlowShopCpSat.Solve(f,Math.Max(0.1,secs-sw.Elapsed.TotalSeconds),1,ig.Permutation,seed);
+    var total=sw.Elapsed.TotalSeconds;
+    var o=Score(f,t,hy with{Seconds=total},"hybrid IG/2+CP-SAT/2",lb);
+    // the hybrid's answer is the better of the two verified results (IG's permutation is always available)
+    var vi=FlowShopVerifier.Check(f,ig.Permutation,ig.Makespan);
+    if(vi.Valid&&(o.Objective is null||vi.Makespan<o.Objective))o=Outcome.Classify("flowshop",t.Name,"hybrid IG/2+CP-SAT/2",true,true,vi.Makespan,lb,total,null,ig.SecondsToBest,"ig");
+    Emit(new{o,t.Bks,engineStatus=hy.Status,engineBound=hy.EngineBound,igHalf=ig.Makespan,seed});
+    return o.Evidence==Evidence.Invalid?1:0;
+}
 
 static FlowShop Inst(string name)
 {

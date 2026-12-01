@@ -37,7 +37,9 @@ public static class FlowShopCpSat
             var c=new long[m];
             foreach(var j in hint){long t=0;for(int i=0;i<m;i++){var st=Math.Max(c[i],t);model.AddHint(s[i,j],st);c[i]=st+f.P[i][j];t=c[i];}}
         }
-        var solver=new CpSolver{StringParameters=$"max_time_in_seconds:{seconds.ToString(System.Globalization.CultureInfo.InvariantCulture)} num_workers:{workers} random_seed:{seed} log_search_progress:false"};
+        // wall budget includes model construction: CP-SAT only gets what is left (equal-budget comparisons)
+        var left=Math.Max(0.05,seconds-sw.Elapsed.TotalSeconds);
+        var solver=new CpSolver{StringParameters=$"max_time_in_seconds:{left.ToString(System.Globalization.CultureInfo.InvariantCulture)} num_workers:{workers} random_seed:{seed} log_search_progress:false"};
         double? first=null;var cb=new FirstSolution(()=>first??=sw.Elapsed.TotalSeconds);
         var st2=solver.Solve(model,cb);
         int[]? perm=null;long? mk=null;
