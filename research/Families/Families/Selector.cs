@@ -31,11 +31,11 @@ public sealed class Selector
     {
         foreach(var g in obs.GroupBy(o=>(o.Family,o.Shape,o.Instance,o.Seed)))
         {
-            var best=g.Min(o=>o.VerifiedObjective);if(best<=0)continue;
+            var best=g.Min(o=>o.VerifiedObjective);var scale=Math.Max(1,Math.Abs(best));   // profit models have negative objectives
             foreach(var key in new[]{(g.Key.Family,g.Key.Shape),(g.Key.Family,"*")})   // shape-specific and family-level
             {
                 if(!_table.TryGetValue(key,out var row))_table[key]=row=new();
-                foreach(var o in g){var r=(o.VerifiedObjective-best)/(double)best;row[o.Strategy]=row.TryGetValue(o.Strategy,out var a)?(a.Sum+r,a.N+1):(r,1);}
+                foreach(var o in g){var r=(o.VerifiedObjective-best)/(double)scale;row[o.Strategy]=row.TryGetValue(o.Strategy,out var a)?(a.Sum+r,a.N+1):(r,1);}
             }
         }
     }
@@ -69,9 +69,19 @@ public sealed class Selector
                 return new([new(first,1.0)],false,"two-machine-bound",false,learned is null?"rule: IG best at equal budget":"history: lowest mean regret");
             }
             case "vrptw":
-                if(f.Required>RequiredEvidence.ExactFeasible)
-                    return new([],false,"none",true,"no independent VRPTW bound available yet: cannot deliver a certified gap or proof -> abstain");
-                return new([new(Learned(f.Family,f.Shape,["alns","ortools-routing-gls"])??"alns",1.0)],false,"none",false,"ALNS best at equal budget (rule) unless history says otherwise");
+                // phase 6: an independently re-priced ng-route bound exists, so a certified gap (sometimes a proof) is deliverable
+                return new([new(Learned(f.Family,f.Shape,["alns","ortools-routing-gls"])??"alns",f.Required>RequiredEvidence.ExactFeasible?0.5:1.0),
+                    ..(f.Required>RequiredEvidence.ExactFeasible?new[]{new Step("ng-route-column-generation",0.5,"alns")}:[])],false,
+                    f.Required>RequiredEvidence.ExactFeasible?"ng-route-lasdon-bound":"none",false,"ALNS best at equal budget (rule) unless history says otherwise");
+            case "jobshop":
+                if(f.Required==RequiredEvidence.ProvenOptimal&&f.Variables>400)
+                    return new([],false,"none",true,"job-shop proofs beyond ~400 operations are not deliverable by our independent bound -> abstain");
+                return new([new("cp-sat",1.0)],false,"one-machine-preemptive-bound",false,"CP-SAT is state of the art for job shop (dispatch rules 21-32% worse at equal budget)");
+            case "factory":
+            {
+                var learnedF=Learned(f.Family,f.Shape,["rule","mip","cutsMip","portfolio"]);
+                return new([new(learnedF??"portfolio",1.0)],false,"lS-tightened-safe-bound",false,learnedF is null?"rule: portfolio of verified candidates (no history)":"history: lowest mean regret");
+            }
             case "lot-sizing":
                 return new([new("lagrangian",1.0)],false,"lagrangian-potentials",false,
                     "capacitated lot sizing: Lagrangian with exact certified bound, gap <= 0.081% up to 10M nonzeros (phase 4)");

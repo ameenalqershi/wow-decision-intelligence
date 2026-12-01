@@ -158,7 +158,8 @@ public sealed class SelectorTests
     public void AbstainsWhenNoRouteCanDeliverTheRequiredEvidence()
     {
         var s=new Selector();
-        Assert.True(s.Decide(F("vrptw",RequiredEvidence.CertifiedGap)).Abstain);          // no VRPTW bound yet
+        Assert.False(s.Decide(F("vrptw",RequiredEvidence.CertifiedGap)).Abstain);         // phase 6: certified ng-route bound exists
+        Assert.True(s.Decide(new ProblemFeatures("jobshop","s",900,100,1000,1,false,10,1,RequiredEvidence.ProvenOptimal)).Abstain);
         Assert.False(s.Decide(F("vrptw",RequiredEvidence.ExactFeasible)).Abstain);
         Assert.True(s.Decide(F("mip",RequiredEvidence.ProvenOptimal,nnz:50_000)).Abstain);  // no proof route at this size
         var small=s.Decide(F("mip",RequiredEvidence.ProvenOptimal,nnz:1_000));
