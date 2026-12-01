@@ -24,11 +24,11 @@ try
     byte[] prior=File.Exists(good)?File.ReadAllBytes(good):[];
     Record("real-solve",solved,solved.Status=="ProvenOptimal"&&solved.Result?.Objective?.ToString()=="129"&&solved.Result?.LowerBound?.ToString()=="129"&&solved.Saved&&solved.WorkersStarted==2&&solved.CleanupConfirmed&&prior.Length>0&&Empty());
     var verify=await engine.ExecuteAsync(source,good,"demo","audit-verify","min-cost",Budget(20),true);
-    Record("real-verify",verify,verify.Status=="ProvenOptimal"&&verify.Result?.Objective?.ToString()=="129"&&verify.WorkersStarted==1&&!verify.Saved&&verify.CleanupConfirmed&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
+    Record("real-verify",verify,verify.Status=="ProvenOptimal"&&verify.Result?.Objective?.ToString()=="129"&&verify.WorkersStarted==1&&!verify.Saved&&verify.CleanupConfirmed&&File.Exists(good)&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
     var overwrite=await engine.ExecuteAsync(source,good,"demo","audit-overwrite","min-cost",Budget(20),false);
-    Record("no-overwrite",overwrite,!overwrite.Saved&&overwrite.Status=="Unknown"&&overwrite.Termination==Termination.Failed&&overwrite.CleanupConfirmed&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
+    Record("no-overwrite",overwrite,!overwrite.Saved&&overwrite.Status=="Unknown"&&overwrite.Termination==Termination.Failed&&overwrite.CleanupConfirmed&&File.Exists(good)&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
     var denied=await engine.ExecuteAsync(source,good,"other","audit-denied","min-cost",Budget(20),false);
-    Record("tenant-fence",denied,denied.Status=="Rejected"&&!denied.Saved&&denied.WorkersStarted==0&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
+    Record("tenant-fence",denied,denied.Status=="Rejected"&&!denied.Saved&&denied.WorkersStarted==0&&File.Exists(good)&&prior.SequenceEqual(File.ReadAllBytes(good))&&Empty());
     for(int i=0;i<3;i++)
     {
         string target=Path.Combine(tmp.FullName,$"cancel-{i}.json");

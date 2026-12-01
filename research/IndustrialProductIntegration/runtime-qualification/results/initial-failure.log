@@ -1,0 +1,20 @@
+Running as unit: run-u24169.service
+{"name":"real-solve","pass":false,"outcome":{"status":"Rejected","termination":"Completed","diagnostic":"Worker source or verifier identity mismatch.","sourceSha256":"a04732fd9b7feb8b384924ed1f39663566288c008f5eb39109a885e57c9556a7","missing":[],"saved":false,"workersStarted":1,"cleanupConfirmed":true,"elapsedMs":898,"workerPeakBytes":25272320,"hostPeakBytes":62431232},"emptyScope":true}
+{"name":"real-verify","pass":false,"outcome":{"status":"Unknown","termination":"Failed","diagnostic":"industrial.worker.io","sourceSha256":"a04732fd9b7feb8b384924ed1f39663566288c008f5eb39109a885e57c9556a7","missing":[],"saved":false,"workersStarted":0,"cleanupConfirmed":true,"elapsedMs":4,"hostPeakBytes":63991808},"emptyScope":true}
+{"name":"no-overwrite","pass":false,"outcome":{"status":"Rejected","termination":"Completed","diagnostic":"Worker source or verifier identity mismatch.","sourceSha256":"a04732fd9b7feb8b384924ed1f39663566288c008f5eb39109a885e57c9556a7","missing":[],"saved":false,"workersStarted":1,"cleanupConfirmed":true,"elapsedMs":675,"workerPeakBytes":25600000,"hostPeakBytes":69656576},"emptyScope":true}
+Unhandled exception. System.IO.FileNotFoundException: Could not find file '/tmp/wowdi-runtime-audit-HVTZlf/good.json'.
+File name: '/tmp/wowdi-runtime-audit-HVTZlf/good.json'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at Program.<Main>$(String[] args) in /root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/research/IndustrialProductIntegration/runtime-qualification/Program.cs:line 31
+   at Program.<Main>(String[] args)
+/root/wowdi-resume-business.9DIEeGAK/wowdi-266-frozen-holdout/research/IndustrialProductIntegration/runtime-qualification/run.sh: line 13: 2143263 Aborted                 (core dumped) "$dotnet" "$p/bin/Release/net10.0/RuntimeAudit.dll" "$dotnet" "$PWD/src/Runtime.WorkerBootstrap/bin/Release/net10.0/WowDi.Runtime.WorkerBootstrap.dll" "$PWD/apps/Uadie.Worker/bin/Release/net10.0/WowDi.Uadie.Worker.dll" "$root" "$PWD/research/IndustrialProductIntegration/frozen-holdout-v7/frozen/evaluation-n6-0.json"
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=134
+Service runtime: 1.991s
+CPU time consumed: 2.372s
+Memory peak: 1.8M
+Memory swap peak: 0B
