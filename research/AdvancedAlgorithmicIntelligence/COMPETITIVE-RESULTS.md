@@ -21,3 +21,5 @@ AAI-R02-005 [BAREISS](benchmarks/BAREISS.md) internal paired A/B dense80 8.47x m
 AAI-R04-001 [BLOCK-ANGULAR](benchmarks/BLOCK-ANGULAR.md): synthetic 30k blocks/90k binary vars, 120k nnz, one linking row, objective=bound=30007, separate full replay 2.18s. No GCG timing or general industrial solve claim.
 
 AAI-R04-002 [LAGRANGIAN-SEARCH](benchmarks/LAGRANGIAN-SEARCH.md): internal quality A/B improved 705/1000 bounds, optimum count 242→339, feasible count 242→1000; synthetic weighted choice models. 60k vars uniform scale proven optimum -74993 (zero bound -149993); separate 2.85s. No competitor or equal-quality runtime speedup claim.
+
+AAI-R04-003 [MULTI-MASTER](benchmarks/MULTI-MASTER.md): 873/1000 stronger bounds, 90→257 optima, 90→1000 feasible; synthetic overlapping weighted choice models. Disjoint two-resource 40k vars certified -49993, full replay 1.25s. No external A/B or equal-quality speedup.

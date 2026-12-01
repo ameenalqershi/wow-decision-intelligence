@@ -1,0 +1,5 @@
+models=1000; improved_bounds=873; zero_optimal=90; search_optimal=257; zero_feasible=90; search_feasible=1000; targeted_checks=18; PASS
+blocks=100; vars=200; rows=102; nnz=300; zero_bound=-493; bound=-243; objective=-243; evaluations=5; sweeps=2; repairs=200; work=11920; baseline_ms=0.34; search_ms=1.72
+blocks=1000; vars=2000; rows=1002; nnz=3000; zero_bound=-4993; bound=-2493; objective=-2493; evaluations=5; sweeps=2; repairs=2000; work=119020; baseline_ms=37.90; search_ms=140.75
+blocks=10000; vars=20000; rows=10002; nnz=30000; zero_bound=-49993; bound=-24993; objective=-24993; evaluations=5; sweeps=2; repairs=20000; work=1190020; baseline_ms=82.90; search_ms=243.66
+blocks=20000; vars=40000; rows=20002; nnz=60000; zero_bound=-99993; bound=-49993; objective=-49993; evaluations=5; sweeps=2; repairs=40000; work=2380020; baseline_ms=60.39; search_ms=419.35

@@ -71,3 +71,12 @@ dotnet build research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier
 dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search/bin/Release/net10.0/LagrangianSearch.dll --export-scale /tmp/aai-search-30000 30000
 dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/bin/Release/net10.0/LagrangianSearchVerifier.dll /tmp/aai-search-30000/model.json /tmp/aai-search-30000/proof.json "$(cat /tmp/aai-search-30000/source.sha256)"
 Next: multiple-master bounded search and repair, linked columns, verified mathematical memory, actual Netlib/MIPLIB and external A/B. Disk 11GB free/97% used; no deletion.
+
+## AAI-R04-003
+استئناف من 1a4bb032d0b8e33320359258f3c0855be7606083، main remote 58d53a9cf8ae2d60e32c60db2e8b475230bc8ec8، frozen baseline unchanged. Multi-master coordinate breakpoint search, full activity vector dominance, repair, reusable prior independent SearchProof. 3×1000 oracle checks, 873 improved/257 optimal/1000 feasible vs 90/90, 18 targeted/run, 7 wire negatives. 40k vars/20k blocks/2 masters, optimum -49993 vs zero -99993, full replay 1.25s/129216KiB under 768MiB/1CPU. Synthetic only. 40000 switches across all repair attempts, not unique final changes. Evidence multi-master. Disk ~9.9GB free, no deletion.
+dotnet build research/AdvancedAlgorithmicIntelligence/multi-master/MultiMaster.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/multi-master/bin/Release/net10.0/MultiMaster.dll
+dotnet build research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/LagrangianSearchVerifier.csproj -c Release
+dotnet research/AdvancedAlgorithmicIntelligence/multi-master/bin/Release/net10.0/MultiMaster.dll --export-scale /tmp/aai-multi-20000 20000
+dotnet research/AdvancedAlgorithmicIntelligence/lagrangian-search-verifier/bin/Release/net10.0/LagrangianSearchVerifier.dll /tmp/aai-multi-20000/model.json /tmp/aai-multi-20000/proof.json "$(cat /tmp/aai-multi-20000/source.sha256)"
+Next: linking-column profile, verified local proof reuse, actual Netlib/MIPLIB replay, external A/B. No merge.

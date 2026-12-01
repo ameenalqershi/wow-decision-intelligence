@@ -17,3 +17,5 @@ AAI-R02-005 bounded Bareiss implemented, paired internal synthetic A/B. Next str
 AAI-R04-001 row-border prototype implemented with finite integer exact bound. Remaining real corpus, linked-column support, adaptive partitioning and multiplier search/repair, verified mathematical memory, production authority and qualification.
 
 AAI-R04-002 completed scoped one-master candidate search/repair; next linked-column support, multiple-master bounds, certified persistent reuse, real corpus replay. Preserve old paths and qualify before integration.
+
+AAI-R04-003 scoped multi-master completed. Next linking-column support, verified persistent reuse with invalidation, real corpus replay and comparison. Maintain research isolation.

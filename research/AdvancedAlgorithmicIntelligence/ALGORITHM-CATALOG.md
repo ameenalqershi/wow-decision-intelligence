@@ -12,3 +12,5 @@ AAI-R02-005: [Sparse bounded Bareiss](algorithms/AAI-R02-005.md) — fraction-fr
 AAI-R04-001: [Certified row-bordered block angular](algorithms/AAI-R04-001.md) + finite integer Lagrangian evaluation. [برهان](mathematical-proofs/block-angular.md).
 
 AAI-R04-002: [Single-master multiplier search and repair](algorithms/AAI-R04-002.md) — exact candidate generation and independent bound/primal certificate. [برهان](mathematical-proofs/lagrangian-search.md).
+
+AAI-R04-003: [Multi-master coordinate search](algorithms/AAI-R04-003.md) — 2–8 linking rows, exact vector activity and bounded coordinate candidate search, multi-row repair. [برهان](mathematical-proofs/multi-master.md).

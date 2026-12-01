@@ -1,0 +1,1 @@
+CPU=0; MemoryMax=768M; CPUQuota=100%; timeout=30s

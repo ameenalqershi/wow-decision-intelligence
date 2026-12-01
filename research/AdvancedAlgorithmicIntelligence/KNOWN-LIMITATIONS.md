@@ -20,3 +20,5 @@ AAI-R02-005 fraction-free producer limited to connected equality support blocks 
 AAI-R04-001 greedy row-border only, no shared linking columns or automatic multiplier search; finite integer enumeration restricted by work and assignment budgets. BoundOnly does not prove infeasibility. Large structured fixture has trivial zero-multiplier optimality. Real corpus and external comparisons pending.
 
 AAI-R04-002 one master row only, finite integer domains and small blocks; pairwise candidates capped, no assertion of globally optimal multiplier, repair greedy and may fail; no local infeasibility or general MILP claim. Actual runtime search slower than zero-only baseline on synthetic scale. No verified persistent mathematical memory or linking-column support.
+
+AAI-R04-003 capped coordinate search (not global dual optimum), aggregate violation greedy repair (not complete), 2–8 master rows, finite integer blocks. Scale disjoint groups, overlap only small oracle corpus. No shared linking columns, persistent verified memory, general continuous/MILP, real corpus comparison or production integration.

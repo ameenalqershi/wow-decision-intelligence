@@ -33,3 +33,7 @@ CLST synthetic scoped baseline: fresh 100k/1M/10M + separate verification PASS. 
 | القدرة | الحالة | الدليل | المانع |
 |---|---|---|---|
 | AAI-R04-002 | Implemented research prototype; scoped theorem | 3×1000 exact oracle models; 705 improved bounds, 339 optimal, 1000 feasible per run; 16 targeted/run; independent full replay 60k vars | one master, finite tiny blocks, heuristic repair, no persistence/UDIR, real corpus and external A/B |
+
+| القدرة | الحالة | الدليل | المانع |
+|---|---|---|---|
+| AAI-R04-003 | Implemented research prototype; scoped theorem | 3×1000 oracle checks, 873 stronger, 257 exact, 1000 feasible per run; 18 targeted; full separate replay 40k vars | 2–8 row borders, heuristic coordinate/repair, finite integer tiny blocks, linking columns/persistent memory/external real corpus/production pending |

@@ -7,3 +7,4 @@
 - AAI-R02-005: [Bareiss مع التتبع والقسمة الصحيحة](mathematical-proofs/bareiss.md)، قبول الشهادة عبر R02-004.
 - AAI-R04-001: [تفكيك مع قيود رابطة وحد لاغرانجي مثبت](mathematical-proofs/block-angular.md).
 - AAI-R04-002: [تحسين مضاعفات Lagrangian وإصلاح الحل](mathematical-proofs/lagrangian-search.md).
+- AAI-R04-003: [متجه المضاعفات وإصلاح القيود الرابطة](mathematical-proofs/multi-master.md).
