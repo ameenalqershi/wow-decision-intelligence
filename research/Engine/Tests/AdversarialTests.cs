@@ -19,7 +19,9 @@ public sealed class AdversarialTests
         var b=new SparseBuilder("adv",false);b.AddColumn(0,null,true,1);b.AddColumn(0,1,true,2);b.AddRow([0,1],[Q.One,Q.One],1,null);
         return (b.Build(),["C0","C1"]);
     }
-    private const string Good="""
+    // normalised: a Windows checkout turns the literal's line endings into CRLF
+    private static readonly string Good=GoodRaw.Replace("\r\n","\n");
+    private const string GoodRaw="""
 VER 1.0
 VAR 2
 C0
