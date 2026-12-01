@@ -1,0 +1,22 @@
+  WowDi.Contracts -> /root/uadie-private.rmfhn6/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-private.rmfhn6/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-private.rmfhn6/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Dml.Syntax -> /root/uadie-private.rmfhn6/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Dml.Binding -> /root/uadie-private.rmfhn6/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Dml.Semantics -> /root/uadie-private.rmfhn6/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Dml.Lowering -> /root/uadie-private.rmfhn6/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Manufacturing.Data -> /root/uadie-private.rmfhn6/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Verification.Independent -> /root/uadie-private.rmfhn6/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Runtime.Governance -> /root/uadie-private.rmfhn6/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Solver.Planning -> /root/uadie-private.rmfhn6/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+  WowDi.Uadie.Factory.Adapter -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Adapter/bin/Release/net10.0/WowDi.Uadie.Factory.Adapter.dll
+  WowDi.Uadie.Factory.Runtime -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Runtime/bin/Release/net10.0/WowDi.Uadie.Factory.Runtime.dll
+  WowDi.Cli -> /root/uadie-private.rmfhn6/apps/Cli/bin/Release/net10.0/wowdi.dll
+  WowDi.Cli.Tests -> /root/uadie-private.rmfhn6/tests/Cli/bin/Release/net10.0/WowDi.Cli.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.98

@@ -1,0 +1,29 @@
+  WowDi.DecisionGraph -> /root/uadie-publish-review.2agiUp/repo/src/DecisionGraph/bin/Release/net10.0/WowDi.DecisionGraph.dll
+  WowDi.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-publish-review.2agiUp/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Dml.Syntax -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Solver.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Manufacturing.Data -> /root/uadie-publish-review.2agiUp/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Runtime.Governance -> /root/uadie-publish-review.2agiUp/repo/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.ModelRegistry -> /root/uadie-publish-review.2agiUp/repo/src/ModelRegistry/bin/Release/net10.0/WowDi.ModelRegistry.dll
+  WowDi.Verification.Independent -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Dml.Binding -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Verification.Bounds -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Uadie.Industrial -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/bin/Release/net10.0/WowDi.Uadie.Industrial.dll
+  WowDi.Verification.Evidence -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Evidence/bin/Release/net10.0/WowDi.Verification.Evidence.dll
+  WowDi.Dml.Semantics -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Dml.Lowering -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Solver.Planning -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+  WowDi.Uadie.Factory.Adapter -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Adapter/bin/Release/net10.0/WowDi.Uadie.Factory.Adapter.dll
+  WowDi.Uadie.Factory.Runtime -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Runtime/bin/Release/net10.0/WowDi.Uadie.Factory.Runtime.dll
+  WowDi.Cli -> /root/uadie-publish-review.2agiUp/repo/apps/Cli/bin/Release/net10.0/wowdi.dll
+/root/uadie-publish-review.2agiUp/repo/tests/Cli/IndustrialJointTests.cs(25,9): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/root/uadie-publish-review.2agiUp/repo/tests/Cli/WowDi.Cli.Tests.csproj]
+  WowDi.Cli.Tests -> /root/uadie-publish-review.2agiUp/repo/tests/Cli/bin/Release/net10.0/WowDi.Cli.Tests.dll
+Test run for /root/uadie-publish-review.2agiUp/repo/tests/Cli/bin/Release/net10.0/WowDi.Cli.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   139, Skipped:     0, Total:   139, Duration: 5 s - WowDi.Cli.Tests.dll (net10.0)

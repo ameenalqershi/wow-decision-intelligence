@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"8faf0cd7e38bdf78e47b69efdd5a887835b2255f03fdfb30d961a7119cbdf06d","tenantId":"demo","modelId":"integer-gap","revisionId":"r1","goal":"min-cost","witness":"plan","decisions":{"activity|pack":"1","activity|each":"1"},"multipliers":{"material|default|part|ea|2026-11-02":"1/2"}}

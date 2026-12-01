@@ -1,0 +1,157 @@
+{
+  "planning-csv": {
+    "sourceSha256": "969b05cf97ec05367e625ff2bbd8936f88d00df3bea865401e8dba65a2905153",
+    "files": 9,
+    "objective": "-234",
+    "bound": "-234",
+    "method": "sparse-lp",
+    "proofBytes": 478,
+    "normalizedBytes": 4205,
+    "import": {
+      "wallSeconds": 0.6,
+      "userSeconds": 0.5,
+      "systemSeconds": 0.08,
+      "peakKiB": 61508
+    },
+    "solve": {
+      "wallSeconds": 0.67,
+      "userSeconds": 0.56,
+      "systemSeconds": 0.09,
+      "peakKiB": 70576
+    },
+    "replay": {
+      "wallSeconds": 0.57,
+      "userSeconds": 0.48,
+      "systemSeconds": 0.08,
+      "peakKiB": 64808
+    }
+  },
+  "planning-xlsx": {
+    "sourceSha256": "3760edde90ca15bad29dffee7ec7c15f83a72a5fa335d3f80607c5bcfbac619b",
+    "files": 1,
+    "objective": "-234",
+    "bound": "-234",
+    "method": "sparse-lp",
+    "proofBytes": 478,
+    "normalizedBytes": 3419,
+    "import": {
+      "wallSeconds": 0.87,
+      "userSeconds": 0.74,
+      "systemSeconds": 0.12,
+      "peakKiB": 84056
+    },
+    "solve": {
+      "wallSeconds": 1.04,
+      "userSeconds": 0.89,
+      "systemSeconds": 0.13,
+      "peakKiB": 91632
+    },
+    "replay": {
+      "wallSeconds": 0.92,
+      "userSeconds": 0.8,
+      "systemSeconds": 0.11,
+      "peakKiB": 86372
+    }
+  },
+  "schedule-csv": {
+    "sourceSha256": "a00bf3e1053a16dd96473c1d61f10810f698865a7b40b481167c610b982067bf",
+    "files": 12,
+    "objective": [
+      0,
+      13,
+      4,
+      1
+    ],
+    "bound": [
+      0,
+      13,
+      4,
+      1
+    ],
+    "method": "exact finite-grid scheduling",
+    "proofBytes": 547,
+    "normalizedBytes": 3437,
+    "import": {
+      "wallSeconds": 0.5,
+      "userSeconds": 0.4,
+      "systemSeconds": 0.08,
+      "peakKiB": 57912
+    },
+    "solve": {
+      "wallSeconds": 0.58,
+      "userSeconds": 0.48,
+      "systemSeconds": 0.08,
+      "peakKiB": 59836
+    },
+    "replay": {
+      "wallSeconds": 0.66,
+      "userSeconds": 0.57,
+      "systemSeconds": 0.08,
+      "peakKiB": 59780
+    }
+  },
+  "schedule-xlsx": {
+    "sourceSha256": "613fc4df2e1581a308251394c8ccb17c220b06c487fd822f2372e3263af655d0",
+    "files": 1,
+    "objective": [
+      0,
+      13,
+      4,
+      1
+    ],
+    "bound": [
+      0,
+      13,
+      4,
+      1
+    ],
+    "method": "exact finite-grid scheduling",
+    "proofBytes": 547,
+    "normalizedBytes": 2183,
+    "import": {
+      "wallSeconds": 0.85,
+      "userSeconds": 0.72,
+      "systemSeconds": 0.11,
+      "peakKiB": 80732
+    },
+    "solve": {
+      "wallSeconds": 0.95,
+      "userSeconds": 0.83,
+      "systemSeconds": 0.11,
+      "peakKiB": 81740
+    },
+    "replay": {
+      "wallSeconds": 0.91,
+      "userSeconds": 0.78,
+      "systemSeconds": 0.11,
+      "peakKiB": 81600
+    }
+  },
+  "annual": {
+    "sourceSha256": "c03285b29b3b76f479ddcab168256cff535172894539a86043ad9bfbe6cae173",
+    "files": 7,
+    "objective": "-99280000",
+    "bound": "-99280000",
+    "method": "independent-offers",
+    "proofBytes": 598258,
+    "normalizedBytes": 9348908,
+    "import": {
+      "wallSeconds": 3.3,
+      "userSeconds": 3.6,
+      "systemSeconds": 0.29,
+      "peakKiB": 184960
+    },
+    "solve": {
+      "wallSeconds": 3.52,
+      "userSeconds": 3.79,
+      "systemSeconds": 0.27,
+      "peakKiB": 184520
+    },
+    "replay": {
+      "wallSeconds": 3.24,
+      "userSeconds": 3.54,
+      "systemSeconds": 0.27,
+      "peakKiB": 184732
+    }
+  }
+}

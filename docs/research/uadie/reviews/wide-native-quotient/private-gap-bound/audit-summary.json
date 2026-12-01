@@ -1,0 +1,8 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 24576,
+  "reject": 384,
+  "improved": 60,
+  "valid": true
+}

@@ -1,0 +1,160 @@
+{
+  "optimal": 8,
+  "verifiedFeasible": 1,
+  "exactMatch": 8,
+  "results": [
+    {
+      "instance": "afiro",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/afiro.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.27",
+        "Maximum resident set size (kbytes): 55868",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.23",
+        "Maximum resident set size (kbytes): 49836",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "adlittle",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/adlittle.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.25",
+        "Maximum resident set size (kbytes): 56384",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.25",
+        "Maximum resident set size (kbytes): 50708",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "israel",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/israel.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.30",
+        "Maximum resident set size (kbytes): 59904",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.26",
+        "Maximum resident set size (kbytes): 53308",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "25fv47",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/25fv47.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.52",
+        "Maximum resident set size (kbytes): 86400",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.36",
+        "Maximum resident set size (kbytes): 79416",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "80bau3b",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt3/80bau3b-default.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.10",
+        "Maximum resident set size (kbytes): 97564",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.88",
+        "Maximum resident set size (kbytes): 92032",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "bandm",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/bandm.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.44",
+        "Maximum resident set size (kbytes): 75308",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.45",
+        "Maximum resident set size (kbytes): 57860",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "e226",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt2/e226.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.53",
+        "Maximum resident set size (kbytes): 70660",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.45",
+        "Maximum resident set size (kbytes): 55708",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "etamacro",
+      "status": "VerifiedFeasible",
+      "exactMatch": false,
+      "reason": "invalid or nonfinite bound witness",
+      "proof": "attempt3/etamacro-0.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.35",
+        "Maximum resident set size (kbytes): 69760",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.27",
+        "Maximum resident set size (kbytes): 54912",
+        "Exit status: 0"
+      ]
+    },
+    {
+      "instance": "greenbea",
+      "status": "ProvenOptimal",
+      "exactMatch": true,
+      "reason": null,
+      "proof": "attempt3/greenbea-default.proof.json",
+      "proposalResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.00",
+        "Maximum resident set size (kbytes): 101596",
+        "Exit status: 0"
+      ],
+      "verifyResources": [
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.71",
+        "Maximum resident set size (kbytes): 95688",
+        "Exit status: 0"
+      ]
+    }
+  ]
+}

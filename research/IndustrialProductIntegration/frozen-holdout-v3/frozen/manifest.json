@@ -1,0 +1,140 @@
+[
+  {
+    "id": "calibration-coupled-0",
+    "split": "calibration",
+    "family": "coupled",
+    "seed": 31100,
+    "file": "calibration-coupled-0.mps",
+    "expected": "ProvenOptimal",
+    "objective": "153/2",
+    "witness": null
+  },
+  {
+    "id": "calibration-infeasible-0",
+    "split": "calibration",
+    "family": "infeasible",
+    "seed": 31200,
+    "file": "calibration-infeasible-0.mps",
+    "expected": "ProvenInfeasible",
+    "objective": null,
+    "witness": {
+      "kind": "infeasible",
+      "dual": {
+        "R1": "1",
+        "R2": "-1"
+      }
+    }
+  },
+  {
+    "id": "calibration-unbounded-0",
+    "split": "calibration",
+    "family": "unbounded",
+    "seed": 31300,
+    "file": "calibration-unbounded-0.mps",
+    "expected": "ProvenUnbounded",
+    "objective": null,
+    "witness": {
+      "kind": "unbounded",
+      "primal": {
+        "X": "0",
+        "Y": "0"
+      },
+      "ray": {
+        "X": "5",
+        "Y": "1"
+      }
+    }
+  },
+  {
+    "id": "evaluation-coupled-0",
+    "split": "evaluation",
+    "family": "coupled",
+    "seed": 93100,
+    "file": "evaluation-coupled-0.mps",
+    "expected": "ProvenOptimal",
+    "objective": "79",
+    "witness": null
+  },
+  {
+    "id": "evaluation-coupled-1",
+    "split": "evaluation",
+    "family": "coupled",
+    "seed": 93101,
+    "file": "evaluation-coupled-1.mps",
+    "expected": "ProvenOptimal",
+    "objective": "117/2",
+    "witness": null
+  },
+  {
+    "id": "evaluation-infeasible-0",
+    "split": "evaluation",
+    "family": "infeasible",
+    "seed": 93200,
+    "file": "evaluation-infeasible-0.mps",
+    "expected": "ProvenInfeasible",
+    "objective": null,
+    "witness": {
+      "kind": "infeasible",
+      "dual": {
+        "R1": "1",
+        "R2": "-1"
+      }
+    }
+  },
+  {
+    "id": "evaluation-infeasible-1",
+    "split": "evaluation",
+    "family": "infeasible",
+    "seed": 93201,
+    "file": "evaluation-infeasible-1.mps",
+    "expected": "ProvenInfeasible",
+    "objective": null,
+    "witness": {
+      "kind": "infeasible",
+      "dual": {
+        "R1": "1",
+        "R2": "-1"
+      }
+    }
+  },
+  {
+    "id": "evaluation-unbounded-0",
+    "split": "evaluation",
+    "family": "unbounded",
+    "seed": 93300,
+    "file": "evaluation-unbounded-0.mps",
+    "expected": "ProvenUnbounded",
+    "objective": null,
+    "witness": {
+      "kind": "unbounded",
+      "primal": {
+        "X": "0",
+        "Y": "0"
+      },
+      "ray": {
+        "X": "2",
+        "Y": "1"
+      }
+    }
+  },
+  {
+    "id": "evaluation-unbounded-1",
+    "split": "evaluation",
+    "family": "unbounded",
+    "seed": 93301,
+    "file": "evaluation-unbounded-1.mps",
+    "expected": "ProvenUnbounded",
+    "objective": null,
+    "witness": {
+      "kind": "unbounded",
+      "primal": {
+        "X": "0",
+        "Y": "0"
+      },
+      "ray": {
+        "X": "5",
+        "Y": "1"
+      }
+    }
+  }
+]

@@ -1,0 +1,23 @@
+	Command being timed: "node docs/research/uadie/reviews/wide-native-quotient/private-early-dp/compare.mjs /root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/bin/Release/net10.0/WideNativeQuotient.dll /root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/private-early-dp/fresh-histories /root/uadie-private.rmfhn6/docs/research/uadie/reviews/wide-native-quotient/private-early-dp/fresh fresh 1"
+	User time (seconds): 12.75
+	System time (seconds): 2.31
+	Percent of CPU this job got: 58%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:25.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 63244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 187267
+	Voluntary context switches: 3411
+	Involuntary context switches: 2276
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 968
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

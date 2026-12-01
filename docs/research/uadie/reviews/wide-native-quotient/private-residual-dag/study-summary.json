@@ -1,0 +1,70 @@
+[
+  {
+    "budget": 128,
+    "cases": 24,
+    "tree": {
+      "formal": 9,
+      "medianMs": 2.199545,
+      "medianBytes": 679.5,
+      "totalNodes": 2183,
+      "shared": 0,
+      "direct": 0,
+      "maxMs": 31.057906,
+      "maxBytes": 887
+    },
+    "dag": {
+      "formal": 7,
+      "medianMs": 4.190601,
+      "medianBytes": 7875.5,
+      "totalNodes": 2794,
+      "shared": 868,
+      "direct": 154,
+      "maxMs": 42.291631,
+      "maxBytes": 8116
+    },
+    "dagUpperBetter": 3,
+    "dagUpperEqual": 17,
+    "dagUpperWorse": 4,
+    "dagLowerBetter": 1,
+    "dagLowerWorse": 6,
+    "dagOnlyClosure": 0,
+    "treeOnlyClosure": 2,
+    "pairedMedianSpeed": 0.6405212965929635,
+    "dagWins": 0,
+    "nativeOptimal": 24
+  },
+  {
+    "budget": 1024,
+    "cases": 24,
+    "tree": {
+      "formal": 16,
+      "medianMs": 4.387996,
+      "medianBytes": 879,
+      "totalNodes": 11963,
+      "shared": 0,
+      "direct": 0,
+      "maxMs": 23.072053,
+      "maxBytes": 2050
+    },
+    "dag": {
+      "formal": 13,
+      "medianMs": 26.0443415,
+      "medianBytes": 60707,
+      "totalNodes": 18892,
+      "shared": 10861,
+      "direct": 1583,
+      "maxMs": 70.402413,
+      "maxBytes": 66195
+    },
+    "dagUpperBetter": 2,
+    "dagUpperEqual": 17,
+    "dagUpperWorse": 5,
+    "dagLowerBetter": 0,
+    "dagLowerWorse": 7,
+    "dagOnlyClosure": 0,
+    "treeOnlyClosure": 3,
+    "pairedMedianSpeed": 0.48427451954355627,
+    "dagWins": 1,
+    "nativeOptimal": 24
+  }
+]

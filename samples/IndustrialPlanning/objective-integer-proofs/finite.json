@@ -1,0 +1,69 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "objective-tree",
+  "revisionId": "finite",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "order",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "integer": true,
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "id": "emissions",
+        "unit": "kg",
+        "source": "synthetic",
+        "rates": {
+          "pack": "1",
+          "each": "3"
+        },
+        "limit": "5"
+      }
+    ]
+  }
+}

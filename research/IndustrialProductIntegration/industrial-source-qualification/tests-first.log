@@ -1,0 +1,94 @@
+  WowDi.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-publish-review.2agiUp/repo/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Solver.Contracts -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Manufacturing.Data -> /root/uadie-publish-review.2agiUp/repo/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Dml.Syntax -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Syntax/bin/Release/net10.0/WowDi.Dml.Syntax.dll
+  WowDi.Runtime.Governance -> /root/uadie-publish-review.2agiUp/repo/src/Runtime.Governance/bin/Release/net10.0/WowDi.Runtime.Governance.dll
+  WowDi.Verification.Independent -> /root/uadie-publish-review.2agiUp/repo/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Uadie.Industrial -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/bin/Release/net10.0/WowDi.Uadie.Industrial.dll
+  WowDi.Dml.Binding -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Binding/bin/Release/net10.0/WowDi.Dml.Binding.dll
+  WowDi.Dml.Semantics -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Semantics/bin/Release/net10.0/WowDi.Dml.Semantics.dll
+  WowDi.Dml.Lowering -> /root/uadie-publish-review.2agiUp/repo/src/Dml.Lowering/bin/Release/net10.0/WowDi.Dml.Lowering.dll
+  WowDi.Solver.Planning -> /root/uadie-publish-review.2agiUp/repo/src/Solver.Planning/bin/Release/net10.0/WowDi.Solver.Planning.dll
+  WowDi.Uadie.Factory.Adapter -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Adapter/bin/Release/net10.0/WowDi.Uadie.Factory.Adapter.dll
+  WowDi.Uadie.Factory.Runtime -> /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Runtime/bin/Release/net10.0/WowDi.Uadie.Factory.Runtime.dll
+  WowDi.Cli -> /root/uadie-publish-review.2agiUp/repo/apps/Cli/bin/Release/net10.0/wowdi.dll
+  WowDi.Cli.Tests -> /root/uadie-publish-review.2agiUp/repo/tests/Cli/bin/Release/net10.0/WowDi.Cli.Tests.dll
+Test run for /root/uadie-publish-review.2agiUp/repo/tests/Cli/bin/Release/net10.0/WowDi.Cli.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.81]     WowDi.Cli.Tests.IndustrialSourceBindingTests.KilogramConversionDuplicateAndMissingKeys [FAIL]
+  Failed WowDi.Cli.Tests.IndustrialSourceBindingTests.KilogramConversionDuplicateAndMissingKeys [20 ms]
+  Error Message:
+   System.Text.Json.JsonException : JSON deserialization for type 'WowDi.IndustrialPlanning.UnitConversion' was missing required properties including: 'effectiveThrough'.
+  Stack Trace:
+     at System.Text.Json.ThrowHelper.ThrowJsonException_JsonRequiredPropertyMissing(JsonTypeInfo parent, BitArray assignedOrNotRequiredPropertiesSet)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.TryReadAsObject(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, Object& value)
+   at System.Text.Json.Serialization.Converters.LargeObjectWithParameterizedConstructorConverter`1.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Utf8JsonReader& reader, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at WowDi.IndustrialPlanning.StudyWire.Decode[T](Byte[] bytes) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/IndustrialPlanning/StudyData.cs:line 63
+   at WowDi.IndustrialPlanning.ErpImport.Import(String manifestPath, CancellationToken token) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/Data/ErpImport.cs:line 35
+   at WowDi.Cli.Tests.IndustrialSourceBindingTests.KilogramConversionDuplicateAndMissingKeys() in /root/uadie-publish-review.2agiUp/repo/tests/Cli/IndustrialSourceBindingTests.cs:line 89
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.84]     WowDi.Cli.Tests.IndustrialSourceBindingTests.RefuseMissingExpiredAmbiguousConversionsAndReportMissingPrices [FAIL]
+[xUnit.net 00:00:00.85]     WowDi.Cli.Tests.IndustrialSourceBindingTests.ErpToActualCliAndIndependentReplayRejectsEvenUnmappedSourceChange [FAIL]
+  Failed WowDi.Cli.Tests.IndustrialSourceBindingTests.RefuseMissingExpiredAmbiguousConversionsAndReportMissingPrices [11 ms]
+  Error Message:
+   Assert.Throws() Failure: Exception type was not an exact match
+Expected: typeof(WowDi.IndustrialPlanning.StudyException)
+Actual:   typeof(System.Text.Json.JsonException)
+---- System.Text.Json.JsonException : JSON deserialization for type 'WowDi.IndustrialPlanning.UnitConversion' was missing required properties including: 'effectiveThrough'.
+  Stack Trace:
+     at WowDi.Cli.Tests.IndustrialSourceBindingTests.RefuseMissingExpiredAmbiguousConversionsAndReportMissingPrices() in /root/uadie-publish-review.2agiUp/repo/tests/Cli/IndustrialSourceBindingTests.cs:line 72
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowJsonException_JsonRequiredPropertyMissing(JsonTypeInfo parent, BitArray assignedOrNotRequiredPropertiesSet)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.TryReadAsObject(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, Object& value)
+   at System.Text.Json.Serialization.Converters.LargeObjectWithParameterizedConstructorConverter`1.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Utf8JsonReader& reader, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at WowDi.IndustrialPlanning.StudyWire.Decode[T](Byte[] bytes) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/IndustrialPlanning/StudyData.cs:line 63
+   at WowDi.IndustrialPlanning.ErpImport.Import(String manifestPath, CancellationToken token) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/Data/ErpImport.cs:line 35
+   at WowDi.Cli.Tests.IndustrialSourceBindingTests.<RefuseMissingExpiredAmbiguousConversionsAndReportMissingPrices>b__10_1() in /root/uadie-publish-review.2agiUp/repo/tests/Cli/IndustrialSourceBindingTests.cs:line 72
+  Failed WowDi.Cli.Tests.IndustrialSourceBindingTests.ErpToActualCliAndIndependentReplayRejectsEvenUnmappedSourceChange [3 ms]
+  Error Message:
+   System.Text.Json.JsonException : JSON deserialization for type 'WowDi.IndustrialPlanning.UnitConversion' was missing required properties including: 'effectiveThrough'.
+  Stack Trace:
+     at System.Text.Json.ThrowHelper.ThrowJsonException_JsonRequiredPropertyMissing(JsonTypeInfo parent, BitArray assignedOrNotRequiredPropertiesSet)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.TryReadAsObject(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, Object& value)
+   at System.Text.Json.Serialization.Converters.LargeObjectWithParameterizedConstructorConverter`1.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, T& value, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.Serialization.Metadata.JsonTypeInfo`1.Deserialize(Utf8JsonReader& reader, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at WowDi.IndustrialPlanning.StudyWire.Decode[T](Byte[] bytes) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Factory.Verification/IndustrialPlanning/StudyData.cs:line 63
+   at WowDi.IndustrialPlanning.ErpImport.Import(String manifestPath, CancellationToken token) in /root/uadie-publish-review.2agiUp/repo/src/Uadie.Industrial/Data/ErpImport.cs:line 35
+   at WowDi.Cli.Tests.IndustrialSourceBindingTests.ErpToActualCliAndIndependentReplayRejectsEvenUnmappedSourceChange() in /root/uadie-publish-review.2agiUp/repo/tests/Cli/IndustrialSourceBindingTests.cs:line 44
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     3, Passed:    60, Skipped:     0, Total:    63, Duration: 4 s - WowDi.Cli.Tests.dll (net10.0)

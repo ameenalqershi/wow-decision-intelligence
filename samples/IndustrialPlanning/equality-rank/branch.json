@@ -1,0 +1,75 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "rank",
+  "revisionId": "branch",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "p",
+      "item": "p",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3"
+    },
+    {
+      "id": "q",
+      "item": "q",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "6"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "pack",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": true,
+        "flows": [
+          {
+            "item": "p",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          },
+          {
+            "item": "q",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "4"
+          }
+        ],
+        "costs": {
+          "process": "1"
+        }
+      },
+      {
+        "id": "each",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "1000",
+        "integer": false,
+        "flows": [
+          {
+            "item": "p",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          },
+          {
+            "item": "q",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "2"
+          }
+        ],
+        "costs": {
+          "process": "3"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "wowdi.industrial-scenario/1",
+  "baseSha256": "6c90e9058e8ac54f85d7ff2183fb75dd1de264f02e3a0f36908b90abd6548f0e",
+  "revisionId": "combined-outage",
+  "changes": [
+    {
+      "op": "set-capacity",
+      "resource": "mill-a",
+      "day": "2026-11-05",
+      "limit": 45
+    },
+    {
+      "op": "set-capacity",
+      "resource": "crew",
+      "day": "2026-11-05",
+      "limit": 25
+    },
+    {
+      "op": "reschedule-receipt",
+      "activity": "contract-steel",
+      "arrival": "2026-11-06"
+    },
+    {
+      "op": "set-demand",
+      "order": "priority",
+      "quantity": 60
+    }
+  ]
+}

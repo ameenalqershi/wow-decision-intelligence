@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="../Verification.Independent/WowDi.Verification.Independent.csproj"/>
+<Compile Include="../../research/IndustrialFactory/FactoryModel.cs" Link="FactoryModel.cs"/>
+<Compile Include="../../research/IndustrialFactory/FactoryVerifier.cs" Link="FactoryVerifier.cs"/>
+<Compile Include="../../research/IndustrialGeneralMath/StrictMps.cs" Link="StrictMps.cs"/>
+<Compile Include="../../research/IndustrialGeneralMath/ExactLinear.cs" Link="ExactLinear.cs"/>
+<Compile Include="../../research/IndustrialGeneralMath/ExactToken.cs" Link="ExactToken.cs"/>
+<Compile Include="../../research/IndustrialConvergenceAudit/candidate/Q.cs" Link="Q.cs"/>
+</ItemGroup>
+</Project>

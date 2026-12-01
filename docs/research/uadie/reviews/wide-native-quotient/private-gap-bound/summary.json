@@ -1,0 +1,146 @@
+{
+  "selected": 24,
+  "admitted": 17,
+  "rejected": 7,
+  "improved": 10,
+  "priorWitness": 14,
+  "priorValueEqualsBound": 3,
+  "byCase": [
+    {
+      "name": "r10_t100_c25_d_GEN1",
+      "baseline": 53304561,
+      "upper": 53304561,
+      "improvement": 0,
+      "bestPrior": 53304561,
+      "ms": 33.365852
+    },
+    {
+      "name": "r10_t500_c50_s_GEN1",
+      "baseline": 274684260,
+      "upper": 220108833,
+      "improvement": 54575427,
+      "bestPrior": 212966513,
+      "ms": 62.572652
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN1",
+      "baseline": 540952236,
+      "upper": 540952236,
+      "improvement": 0,
+      "bestPrior": 537419542,
+      "ms": 59.891659
+    },
+    {
+      "name": "r10_t100_c75_s_GEN1",
+      "baseline": 59384189,
+      "upper": 56652168,
+      "improvement": 2732021,
+      "bestPrior": 55302404,
+      "ms": 5.791998
+    },
+    {
+      "name": "r50_t500_c75_s_GEN1",
+      "baseline": 273296510,
+      "upper": 260669757,
+      "improvement": 12626753,
+      "bestPrior": 1438661,
+      "ms": 112.519671
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN1",
+      "baseline": 555213734,
+      "upper": 555213734,
+      "improvement": 0,
+      "bestPrior": null,
+      "ms": 233.605183
+    },
+    {
+      "name": "r50_t100_c25_s_GEN1",
+      "baseline": 59591642,
+      "upper": 30283789,
+      "improvement": 29307853,
+      "bestPrior": 11512091,
+      "ms": 31.789495
+    },
+    {
+      "name": "r100_t100_c75_d_GEN1",
+      "baseline": 56638511,
+      "upper": 56638511,
+      "improvement": 0,
+      "bestPrior": 56638511,
+      "ms": 41.446045
+    },
+    {
+      "name": "r100_t1000_c75_s_GEN1",
+      "baseline": 547605367,
+      "upper": 518861373,
+      "improvement": 28743994,
+      "bestPrior": null,
+      "ms": 442.784537
+    },
+    {
+      "name": "r10_t100_c25_d_GEN11",
+      "baseline": 55725853,
+      "upper": 55725853,
+      "improvement": 0,
+      "bestPrior": 55725853,
+      "ms": 31.885195
+    },
+    {
+      "name": "r10_t500_c50_s_GEN11",
+      "baseline": 269931253,
+      "upper": 218900603,
+      "improvement": 51030650,
+      "bestPrior": 210754025,
+      "ms": 62.575523
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN11",
+      "baseline": 556322469,
+      "upper": 556322469,
+      "improvement": 0,
+      "bestPrior": 552786728,
+      "ms": 59.074369
+    },
+    {
+      "name": "r10_t100_c75_s_GEN11",
+      "baseline": 54707954,
+      "upper": 51620760,
+      "improvement": 3087194,
+      "bestPrior": 50567788,
+      "ms": 5.654518
+    },
+    {
+      "name": "r50_t500_c75_s_GEN11",
+      "baseline": 279801821,
+      "upper": 266374736,
+      "improvement": 13427085,
+      "bestPrior": 1388701,
+      "ms": 110.984993
+    },
+    {
+      "name": "r50_t100_c25_s_GEN11",
+      "baseline": 52620586,
+      "upper": 30308089,
+      "improvement": 22312497,
+      "bestPrior": 14395267,
+      "ms": 23.419272
+    },
+    {
+      "name": "r100_t100_c75_d_GEN11",
+      "baseline": 53820487,
+      "upper": 53820487,
+      "improvement": 0,
+      "bestPrior": 44099777,
+      "ms": 43.96804
+    },
+    {
+      "name": "r100_t500_c25_s_GEN11",
+      "baseline": 277663886,
+      "upper": 156421725,
+      "improvement": 121242161,
+      "bestPrior": null,
+      "ms": 220.60503
+    }
+  ]
+}

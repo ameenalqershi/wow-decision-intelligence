@@ -1,0 +1,171 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "trace",
+  "revisionId": "insufficient",
+  "currency": "USD",
+  "traceLots": true,
+  "orders": [
+    {
+      "id": "order",
+      "item": "finished",
+      "unit": "ea",
+      "day": "2026-12-02",
+      "quantity": "3",
+      "site": "warehouse",
+      "lot": "F"
+    }
+  ],
+  "lots": [
+    {
+      "id": "R",
+      "item": "raw",
+      "unit": "kg",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-02"
+    },
+    {
+      "id": "M",
+      "item": "middle",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-02"
+    },
+    {
+      "id": "F",
+      "item": "finished",
+      "unit": "ea",
+      "availableFrom": "2026-12-02",
+      "expiresOn": "2026-12-02"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "receipt",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "R",
+            "site": "default"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "mix",
+        "kind": "production",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "flows": [
+          {
+            "item": "raw",
+            "unit": "kg",
+            "day": "2026-12-01",
+            "amount": "-2",
+            "lot": "R",
+            "site": "default"
+          },
+          {
+            "item": "middle",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "M",
+            "site": "default"
+          }
+        ],
+        "costs": {
+          "process": "2"
+        }
+      },
+      {
+        "id": "carry",
+        "kind": "carry",
+        "day": "2026-12-01",
+        "maximum": "3",
+        "flows": [
+          {
+            "item": "middle",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "-1",
+            "lot": "M",
+            "site": "default"
+          },
+          {
+            "item": "middle",
+            "unit": "ea",
+            "day": "2026-12-02",
+            "amount": "1",
+            "lot": "M",
+            "site": "default"
+          }
+        ],
+        "costs": {}
+      },
+      {
+        "id": "finish",
+        "kind": "production",
+        "day": "2026-12-02",
+        "maximum": "3",
+        "flows": [
+          {
+            "item": "middle",
+            "unit": "ea",
+            "day": "2026-12-02",
+            "amount": "-1",
+            "lot": "M",
+            "site": "default"
+          },
+          {
+            "item": "finished",
+            "unit": "ea",
+            "day": "2026-12-02",
+            "amount": "1",
+            "lot": "F",
+            "site": "default"
+          }
+        ],
+        "costs": {
+          "process": "1"
+        }
+      },
+      {
+        "id": "ship",
+        "kind": "transfer",
+        "day": "2026-12-02",
+        "maximum": "3",
+        "flows": [
+          {
+            "item": "finished",
+            "unit": "ea",
+            "day": "2026-12-02",
+            "amount": "-1",
+            "lot": "F",
+            "site": "default"
+          },
+          {
+            "item": "finished",
+            "unit": "ea",
+            "day": "2026-12-02",
+            "amount": "1",
+            "lot": "F",
+            "site": "warehouse"
+          }
+        ],
+        "costs": {
+          "transport": "1"
+        }
+      }
+    ]
+  }
+}

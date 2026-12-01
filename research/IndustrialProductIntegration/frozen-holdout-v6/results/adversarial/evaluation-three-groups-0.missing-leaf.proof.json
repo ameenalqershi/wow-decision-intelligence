@@ -1,0 +1,102 @@
+{
+  "schema": "wowdi.industrial-evidence/1",
+  "sourceSha256": "66b81cb15e98944a9eb9bcee2ecbc8765ae190e80a8964d03f43e671e78924c9",
+  "tenantId": "demo",
+  "modelId": "evaluation-three-groups-0",
+  "revisionId": "r1",
+  "goal": "min-cost",
+  "witness": "branch-plan",
+  "decisions": {
+    "activity|pack0": "1",
+    "activity|each0": "1",
+    "activity|each1": "3",
+    "activity|pack2": "2",
+    "activity|each2": "1"
+  },
+  "multipliers": {},
+  "branches": [
+    {
+      "kind": "split",
+      "activity": "pack2",
+      "cut": "2"
+    },
+    {
+      "kind": "split",
+      "activity": "pack0",
+      "cut": "1"
+    },
+    {
+      "kind": "split",
+      "activity": "pack1",
+      "cut": "0"
+    },
+    {
+      "kind": "bound",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "5",
+        "material|default|p1|ea|2026-12-01": "6",
+        "material|default|p2|ea|2026-12-01": "9"
+      }
+    },
+    {
+      "kind": "split",
+      "activity": "pack0",
+      "cut": "0"
+    },
+    {
+      "kind": "split",
+      "activity": "pack1",
+      "cut": "1"
+    },
+    {
+      "kind": "bound",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "5",
+        "material|default|p1|ea|2026-12-01": "6",
+        "material|default|p2|ea|2026-12-01": "9"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "material|default|p1|ea|2026-12-01": "-1"
+      }
+    },
+    {
+      "kind": "split",
+      "activity": "pack2",
+      "cut": "1"
+    },
+    {
+      "kind": "split",
+      "activity": "pack1",
+      "cut": "1"
+    },
+    {
+      "kind": "bound",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "5",
+        "material|default|p1|ea|2026-12-01": "6",
+        "material|default|p2|ea|2026-12-01": "9"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "material|default|p1|ea|2026-12-01": "-1"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "resource|shared|2026-12-01": "-1"
+      }
+    },
+    {
+      "kind": "infeasible",
+      "multipliers": {
+        "material|default|p0|ea|2026-12-01": "-1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+  WowDi.Contracts -> /root/uadie-private.rmfhn6/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-private.rmfhn6/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Manufacturing.Data -> /root/uadie-private.rmfhn6/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Manufacturing.Dispatch -> /root/uadie-private.rmfhn6/src/Manufacturing.Dispatch/bin/Release/net10.0/WowDi.Manufacturing.Dispatch.dll
+  WowDi.Manufacturing.Dispatch.Tests -> /root/uadie-private.rmfhn6/tests/Manufacturing.Dispatch/bin/Release/net10.0/WowDi.Manufacturing.Dispatch.Tests.dll
+Test run for /root/uadie-private.rmfhn6/tests/Manufacturing.Dispatch/bin/Release/net10.0/WowDi.Manufacturing.Dispatch.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 305 ms - WowDi.Manufacturing.Dispatch.Tests.dll (net10.0)

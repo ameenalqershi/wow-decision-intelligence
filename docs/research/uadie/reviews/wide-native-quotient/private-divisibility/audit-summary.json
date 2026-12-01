@@ -1,0 +1,12 @@
+{
+  "kind": "summary",
+  "cases": 1024,
+  "feasible": 264,
+  "inf": 760,
+  "oldCount": 172,
+  "newCount": 559,
+  "missed": 201,
+  "rejected": 2236,
+  "vectors": 378884,
+  "valid": true
+}

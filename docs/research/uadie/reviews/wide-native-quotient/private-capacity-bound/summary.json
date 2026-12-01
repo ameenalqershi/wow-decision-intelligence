@@ -1,0 +1,97 @@
+{
+  "selected": 12,
+  "admitted": 7,
+  "rejected": 5,
+  "tighter": 2,
+  "oldClosed": 3,
+  "closed": 4,
+  "additionalClosed": 1,
+  "impossible": 21485,
+  "largestRelativeTightening": 0.41161382314099415,
+  "byCase": [
+    {
+      "name": "r10_t100_c25_d_GEN15",
+      "admitted": true,
+      "variables": 1000,
+      "prior": 52618467,
+      "upper": 52618467,
+      "value": 52618467,
+      "impossible": 0,
+      "oldClosed": true,
+      "closed": true,
+      "ms": 16.859812
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN15",
+      "admitted": true,
+      "variables": 10000,
+      "prior": 546467672,
+      "upper": 546467672,
+      "value": 546467672,
+      "impossible": 0,
+      "oldClosed": true,
+      "closed": true,
+      "ms": 67.266536
+    },
+    {
+      "name": "r10_t100_c75_s_GEN15",
+      "admitted": true,
+      "variables": 1000,
+      "prior": 48200148,
+      "upper": 48200148,
+      "value": 47312064,
+      "impossible": 0,
+      "oldClosed": false,
+      "closed": false,
+      "ms": 4.819541
+    },
+    {
+      "name": "r50_t500_c75_s_GEN15",
+      "admitted": true,
+      "variables": 25000,
+      "prior": 254707093,
+      "upper": 254707093,
+      "value": 251688367,
+      "impossible": 0,
+      "oldClosed": false,
+      "closed": false,
+      "ms": 126.462305
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN15",
+      "admitted": true,
+      "variables": 50000,
+      "prior": 554071748,
+      "upper": 554071748,
+      "value": 554071748,
+      "impossible": 0,
+      "oldClosed": true,
+      "closed": true,
+      "ms": 187.289713
+    },
+    {
+      "name": "r50_t100_c25_s_GEN15",
+      "admitted": true,
+      "variables": 5000,
+      "prior": 33017069,
+      "upper": 19426787,
+      "value": 19426787,
+      "impossible": 3520,
+      "oldClosed": false,
+      "closed": true,
+      "ms": 18.905408
+    },
+    {
+      "name": "r100_t500_c25_s_GEN15",
+      "admitted": true,
+      "variables": 50000,
+      "prior": 158026732,
+      "upper": 156534682,
+      "value": 145663502,
+      "impossible": 17965,
+      "oldClosed": false,
+      "closed": false,
+      "ms": 74.817303
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"case":"independent","status":"ProvenOptimal","objective":"-3380","bound":"-3380","components":130,"elapsedMs":2040,"verifyMs":995,"workerPeakBytes":31121408,"proofBytes":49785}
+{"case":"coupled","status":"ProvenOptimal","objective":"525","bound":"525","components":128,"elapsedMs":2248,"verifyMs":968,"workerPeakBytes":32202752,"proofBytes":48125}
+{"case":"impact","status":"ProvenOptimal","objective":"4","bound":"4","components":128,"elapsedMs":2199,"verifyMs":1053,"workerPeakBytes":32124928,"proofBytes":43694}
+{"case":"infeasible","status":"ProvenInfeasible","components":1,"elapsedMs":2057,"verifyMs":986,"workerPeakBytes":30900224,"proofBytes":586}
+{"case":"mixed","status":"ProvenOptimal","objective":"520","bound":"520","components":130,"elapsedMs":2879,"verifyMs":1047,"workerPeakBytes":34435072,"proofBytes":76355}

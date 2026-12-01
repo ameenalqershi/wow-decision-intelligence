@@ -1,0 +1,122 @@
+{
+  "models": 36,
+  "outcomes": 180,
+  "nativeOptimal": 36,
+  "arms": [
+    {
+      "arm": "tree",
+      "cases": 36,
+      "formal": 21,
+      "nodes": 17761,
+      "direct": 0,
+      "hits": 0,
+      "scans": 17761,
+      "medianMs": 6.427766,
+      "medianBytes": 1008.5,
+      "pairedMedian": 1,
+      "ci": [
+        1,
+        1
+      ],
+      "wins": 0,
+      "lowerBetter": 0,
+      "lowerWorse": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0
+    },
+    {
+      "arm": "dense",
+      "cases": 36,
+      "formal": 21,
+      "nodes": 17761,
+      "direct": 0,
+      "hits": 0,
+      "scans": 17761,
+      "medianMs": 5.285902500000001,
+      "medianBytes": 1063.5,
+      "pairedMedian": 1.0982354506021246,
+      "ci": [
+        1.0573932842753493,
+        1.1385489891116716
+      ],
+      "wins": 26,
+      "lowerBetter": 0,
+      "lowerWorse": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0
+    },
+    {
+      "arm": "direct",
+      "cases": 36,
+      "formal": 21,
+      "nodes": 17490,
+      "direct": 26,
+      "hits": 0,
+      "scans": 17490,
+      "medianMs": 4.797324,
+      "medianBytes": 1057.5,
+      "pairedMedian": 1.0319107828688092,
+      "ci": [
+        0.9992889400885271,
+        1.120085245336866
+      ],
+      "wins": 23,
+      "lowerBetter": 0,
+      "lowerWorse": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0
+    },
+    {
+      "arm": "clamp",
+      "cases": 36,
+      "formal": 21,
+      "nodes": 17743,
+      "direct": 0,
+      "hits": 0,
+      "scans": 17743,
+      "medianMs": 4.7299885,
+      "medianBytes": 1062.5,
+      "pairedMedian": 1.0801434516005557,
+      "ci": [
+        1.026179608686804,
+        1.1219487271006077
+      ],
+      "wins": 27,
+      "lowerBetter": 0,
+      "lowerWorse": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0
+    },
+    {
+      "arm": "combined",
+      "cases": 36,
+      "formal": 21,
+      "nodes": 17472,
+      "direct": 26,
+      "hits": 6098,
+      "scans": 11374,
+      "medianMs": 5.3678325000000005,
+      "medianBytes": 1057,
+      "pairedMedian": 1.1097197056520307,
+      "ci": [
+        1.0440200255552154,
+        1.1313429460705524
+      ],
+      "wins": 28,
+      "lowerBetter": 0,
+      "lowerWorse": 0,
+      "upperBetter": 0,
+      "upperWorse": 0,
+      "onlyClosure": 0,
+      "lostClosure": 0
+    }
+  ]
+}

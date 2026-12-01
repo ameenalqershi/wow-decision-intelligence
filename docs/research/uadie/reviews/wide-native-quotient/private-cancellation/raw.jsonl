@@ -1,0 +1,7 @@
+{"seed":3570101,"cancel":false,"status":"Feasible","value":23,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2076.523551,"valid":true}
+{"seed":3570101,"cancel":true,"status":"Feasible","value":0,"active":true,"requestMs":35.6262,"stopReturnMs":35.97348,"finishMs":37.308187,"valid":true}
+{"seed":3570102,"cancel":false,"status":"Feasible","value":25,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2027.351447,"valid":true}
+{"seed":3570102,"cancel":true,"status":"Feasible","value":0,"active":true,"requestMs":40.64749,"stopReturnMs":40.65,"finishMs":42.053258,"valid":true}
+{"seed":3570103,"cancel":false,"status":"Feasible","value":22,"active":false,"requestMs":0,"stopReturnMs":0,"finishMs":2032.700737,"valid":true}
+{"seed":3570103,"cancel":true,"status":"Feasible","value":0,"active":true,"requestMs":27.562156,"stopReturnMs":27.565286,"finishMs":33.409095,"valid":true}
+{"kind":"summary","attempts":3,"passed":3,"valid":true}

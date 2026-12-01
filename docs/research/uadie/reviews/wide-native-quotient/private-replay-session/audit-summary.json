@@ -1,0 +1,10 @@
+{
+  "kind": "summary",
+  "cases": 288,
+  "closed": 256,
+  "rejected": 1152,
+  "mutations": 36,
+  "abstain": 36,
+  "masks": 393216,
+  "valid": true
+}

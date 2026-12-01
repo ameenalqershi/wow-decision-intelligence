@@ -1,0 +1,13 @@
+{
+  "kind": "summary",
+  "cases": 192,
+  "masks": 49152,
+  "improved": 1,
+  "closed": 87,
+  "excludedCases": 153,
+  "excluded": 497,
+  "optimalVectors": 290,
+  "rejected": 757,
+  "tieRejected": true,
+  "valid": true
+}

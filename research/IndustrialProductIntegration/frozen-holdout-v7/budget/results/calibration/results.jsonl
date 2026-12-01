@@ -1,0 +1,3 @@
+{"id":"calibration-n32-0","groups":32,"oracleOptimum":"705","status":"ProvenOptimal","verified":"ProvenOptimal","objective":"705","bound":"705","exit":0,"pass":true}
+{"id":"calibration-n64-0","groups":64,"oracleOptimum":"1373","status":"CertifiedGap","verified":"CertifiedGap","objective":"1373","bound":"5489/4","exit":0,"pass":true}
+{"id":"calibration-n96-0","groups":96,"oracleOptimum":"2052","status":"CertifiedGap","verified":"CertifiedGap","objective":"2052","bound":"63563/31","exit":0,"pass":true}

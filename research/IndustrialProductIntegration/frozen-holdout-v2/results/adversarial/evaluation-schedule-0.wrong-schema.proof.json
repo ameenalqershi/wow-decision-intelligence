@@ -1,0 +1,50 @@
+{
+  "schema": "invalid-proof-schema",
+  "sourceSha256": "5468d80afd343b4130972bfa2bc8887b37314f66dfdb8cb23252177ce69d5c27",
+  "tenantId": "demo",
+  "modelId": "cells",
+  "revisionId": "evaluation-schedule-0",
+  "status": "ProvenOptimal",
+  "placements": [
+    {
+      "job": "a0",
+      "machine": "M0",
+      "worker": "W0",
+      "start": 1
+    },
+    {
+      "job": "a1",
+      "machine": "M1",
+      "worker": "W1",
+      "start": 0
+    },
+    {
+      "job": "a2",
+      "machine": "M2",
+      "worker": "W2",
+      "start": 0
+    },
+    {
+      "job": "b0",
+      "machine": "M0",
+      "worker": "W0",
+      "start": 2
+    },
+    {
+      "job": "b1",
+      "machine": "M1",
+      "worker": "W1",
+      "start": 1
+    },
+    {
+      "job": "b2",
+      "machine": "M2",
+      "worker": "W2",
+      "start": 1
+    }
+  ],
+  "objective": [
+    4,
+    63
+  ]
+}

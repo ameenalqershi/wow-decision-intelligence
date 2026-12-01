@@ -1,0 +1,8 @@
+{"case":"/tmp/industrial-governed.UBPumG/solve.json","status":"ProvenOptimal","termination":"Completed","elapsedMs":1475,"peak":20516864,"proofBytes":820,"workers":2,"result":"1615/2"}
+{"case":"/tmp/industrial-governed.UBPumG/verify.json","status":"ProvenOptimal","termination":"Completed","elapsedMs":767,"peak":19963904,"proofBytes":820,"workers":1,"result":"1615/2"}
+{"case":"/tmp/industrial-governed.UBPumG/infeasible.json","status":"ProvenInfeasible","termination":"Completed","elapsedMs":1571,"peak":19783680,"proofBytes":393,"workers":2,"margin":"13"}
+{"case":"/tmp/industrial-governed.UBPumG/wrong-source.json","status":"Rejected","termination":"Completed","elapsedMs":755,"peak":19488768,"proofBytes":820,"workers":1}
+{"case":"/tmp/industrial-governed.UBPumG/timeout.json","status":"Unknown","termination":"Timeout","elapsedMs":1053,"peak":21532672,"proofBytes":820,"workers":2}
+{"case":"/tmp/industrial-governed.UBPumG/wrong-tenant.json","status":"Rejected","termination":"Completed","elapsedMs":199,"workers":0}
+{"case":"/tmp/industrial-governed.UBPumG/disabled.json","status":"Unsupported","termination":"Completed","elapsedMs":1,"workers":0}
+{"case":"/tmp/industrial-governed.UBPumG/missing-data.json","status":"NeedsData","termination":"Completed","elapsedMs":534,"peak":19017728,"workers":1}

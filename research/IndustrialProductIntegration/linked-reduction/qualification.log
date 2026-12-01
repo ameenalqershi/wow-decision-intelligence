@@ -1,0 +1,3 @@
+{"case":"reference","objective":"576","bound":"576","checked":111248,"elapsedMs":2266,"verifyMs":964,"workerPeakBytes":35782656,"proofBytes":3114,"resources":{"resource|shared0|2026-12-01":"8","resource|shared1|2026-12-01":"8","resource|shared2|2026-12-01":"8","resource|shared3|2026-12-01":"8"}}
+{"case":"scaled","objective":"576","bound":"576","checked":111248,"elapsedMs":3299,"verifyMs":1208,"workerPeakBytes":36831232,"proofBytes":3105,"resources":{"resource|shared0|2026-12-01":"800000","resource|shared1|2026-12-01":"1600000","resource|shared2|2026-12-01":"2400000","resource|shared3|2026-12-01":"3200000"}}
+{"originalCapacities":["899999","1799999","2699999","3599999"],"unreducedStates":"15746400000000000000000000","reducedStates":6561,"unreducedRejected":true}

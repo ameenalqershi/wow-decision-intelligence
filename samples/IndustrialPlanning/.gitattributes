@@ -1,0 +1,3 @@
+factory.json text eol=lf
+erp/mapping.json text eol=lf
+erp/orders.csv text eol=lf

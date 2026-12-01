@@ -1,0 +1,1 @@
+{"schema":"wowdi.industrial-evidence/1","sourceSha256":"85b7fb9ecf3b9f5fe73a285a54d7daab8d07483c1eb1f60827debcab7d3a75bc","tenantId":"demo","modelId":"singleton","revisionId":"r1","goal":"min-net-cost","witness":"plan","decisions":{"activity|buy":"9/2","activity|make":"3"},"multipliers":{"material|default|finished|ea|2026-12-01":"2","material|default|raw|kg|2026-12-01":"1"}}

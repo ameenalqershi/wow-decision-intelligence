@@ -1,0 +1,6 @@
+PASS rational arithmetic vs cross-multiplied independent oracle (20000 cases)
+PASS bounds vs independent exhaustive integer oracle (2000 models)
+PASS valid mixed rational MPS (sense, offset, ranges, explicit bounds)
+PASS valid implied box accepted
+PASS fractional objective not rounded
+groups=5; failures=0

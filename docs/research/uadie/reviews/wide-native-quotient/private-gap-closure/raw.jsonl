@@ -1,0 +1,6 @@
+{"name":"r10_t100_c25_d_GEN1","arm":"CP-SAT","status":"Optimal","assurance":"ProvenOptimal","value":53304561,"upper":53304561,"bytes":35737,"ms":552.163915}
+{"name":"r10_t100_c25_d_GEN1","arm":"HiGHS","status":"Feasible","assurance":"Feasible","value":52230261,"upper":53304561,"bytes":35732,"ms":555.567199}
+{"name":"r100_t100_c75_d_GEN1","arm":"CP-SAT","status":"Unknown","assurance":"Unknown","value":null,"upper":56638511,"bytes":321895,"ms":748.684718}
+{"name":"r100_t100_c75_d_GEN1","arm":"HiGHS","status":"Feasible","assurance":"Feasible","value":48126562,"upper":56638511,"bytes":341904,"ms":676.267563}
+{"name":"r10_t100_c25_d_GEN11","arm":"CP-SAT","status":"Feasible","assurance":"Feasible","value":55276104,"upper":55725853,"bytes":35372,"ms":538.103399}
+{"name":"r10_t100_c25_d_GEN11","arm":"HiGHS","status":"Optimal","assurance":"ProvenOptimal","value":55725853,"upper":55725853,"bytes":35375,"ms":315.428399}

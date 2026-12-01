@@ -1,0 +1,3 @@
+{"stage":"before-first","accepted":[],"exit":{"code":null,"signal":"SIGKILL"},"files":[]}
+{"stage":"after-first","accepted":[{"name":"initial.json","ms":255.56792900000005}],"exit":{"code":null,"signal":"SIGKILL"},"files":["initial.json"]}
+{"stage":"before-receipt","accepted":[{"name":"initial.json","ms":265.9205420000003}],"exit":{"code":null,"signal":"SIGKILL"},"files":["final.json","initial.json"]}

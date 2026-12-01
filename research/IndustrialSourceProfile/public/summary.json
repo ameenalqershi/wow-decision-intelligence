@@ -1,0 +1,149 @@
+{
+  "results": [
+    {
+      "name": "bell5",
+      "status": "Unavailable"
+    },
+    {
+      "name": "egout",
+      "status": "Unavailable"
+    },
+    {
+      "name": "dcmulti",
+      "status": "CertifiedGap",
+      "objective": "188182",
+      "bound": "636187416259/3458000",
+      "referenceExact": "188182",
+      "exactObjectiveMatch": true,
+      "extended": 75,
+      "replayed": true
+    },
+    {
+      "name": "gesa2",
+      "status": "Unavailable"
+    },
+    {
+      "name": "50v-10",
+      "status": "CertifiedGap",
+      "objective": "187028999522328383/50000000000000",
+      "bound": "6218781883603472323/2160000000000000",
+      "referenceExact": "172149499519914333/50000000000000",
+      "exactObjectiveMatch": false,
+      "extended": 1647,
+      "replayed": true
+    },
+    {
+      "name": "eil33-2",
+      "status": "RefusedByDeclaredProfile"
+    },
+    {
+      "name": "enlight_hard",
+      "status": "RefusedByDeclaredProfile"
+    },
+    {
+      "name": "flugpl",
+      "status": "CertifiedGap",
+      "objective": "1201500",
+      "bound": "11429082625/9792",
+      "referenceExact": "1201500",
+      "exactObjectiveMatch": true,
+      "extended": 6,
+      "replayed": true
+    },
+    {
+      "name": "gen-ip002",
+      "status": "RefusedByDeclaredProfile"
+    },
+    {
+      "name": "gen-ip054",
+      "status": "RefusedByDeclaredProfile"
+    },
+    {
+      "name": "gr4x6",
+      "status": "CertifiedGap",
+      "objective": "4047/20",
+      "bound": "3711/20",
+      "referenceExact": "4047/20",
+      "exactObjectiveMatch": true,
+      "extended": 0,
+      "replayed": true
+    },
+    {
+      "name": "markshare_4_0",
+      "status": "CertifiedGap",
+      "objective": "12",
+      "bound": "0",
+      "referenceExact": "4",
+      "exactObjectiveMatch": false,
+      "extended": 30,
+      "replayed": true
+    },
+    {
+      "name": "mas76",
+      "status": "CertifiedGap",
+      "objective": "20002527071/500000",
+      "bound": "1257993686678108007573463284427382354545128106623228759724665133528105009/32344238272021472910776649803918453922677153818722415100833200000000",
+      "referenceExact": "20002527071/500000",
+      "exactObjectiveMatch": true,
+      "extended": 150,
+      "replayed": true
+    },
+    {
+      "name": "neos-3046615-murg",
+      "status": "RefusedByDeclaredProfile"
+    },
+    {
+      "name": "neos5",
+      "status": "CertifiedGap",
+      "objective": "15",
+      "bound": "13",
+      "referenceExact": "15",
+      "exactObjectiveMatch": true,
+      "extended": 53,
+      "replayed": true
+    },
+    {
+      "name": "p2m2p1m1p0n100",
+      "status": "Unsupported",
+      "objective": null,
+      "bound": null,
+      "referenceExact": null,
+      "exactObjectiveMatch": false,
+      "extended": 100,
+      "replayed": false
+    },
+    {
+      "name": "pk1",
+      "status": "CertifiedGap",
+      "objective": "15",
+      "bound": "0",
+      "referenceExact": "16",
+      "exactObjectiveMatch": false,
+      "extended": 55,
+      "replayed": true
+    },
+    {
+      "name": "qiu",
+      "status": "CertifiedGap",
+      "objective": "-119654476947/1000000000",
+      "bound": "-1804584443099539/1937000000000",
+      "referenceExact": "-128466916947/1000000000",
+      "exactObjectiveMatch": false,
+      "extended": 48,
+      "replayed": true
+    },
+    {
+      "name": "ran14x18-disj-8",
+      "status": "Unsupported",
+      "objective": null,
+      "bound": null,
+      "referenceExact": null,
+      "exactObjectiveMatch": false,
+      "extended": 252,
+      "replayed": false
+    }
+  ],
+  "certified": 9,
+  "admitted": 11,
+  "exactObjectiveMatches": 5
+}

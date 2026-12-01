@@ -1,0 +1,1 @@
+{"p":555,"variables":33300,"nonzeros":99345,"initial":"CertifiedGap","Objective":"738040","Bound":"738009","revision":"CertifiedGap","revisionObjective":"738040","revisionBound":"738004","coldSeconds":3.0611649,"warmRecheckSeconds":0.0232358,"staleRejected":true,"negativeRejected":true}

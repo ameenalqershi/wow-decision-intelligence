@@ -1,0 +1,20 @@
+{
+  "details": {
+    "bound": [
+      3,
+      74
+    ],
+    "checkedAssignments": 18,
+    "componentCount": 3,
+    "objective": [
+      3,
+      74
+    ],
+    "objectives": [
+      "tardiness",
+      "cash"
+    ],
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}

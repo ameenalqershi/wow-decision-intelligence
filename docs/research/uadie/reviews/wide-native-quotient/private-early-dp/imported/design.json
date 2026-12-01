@@ -1,0 +1,32 @@
+{
+  "candidateGrantMaxMs": 500,
+  "candidateSlotsPerMs": 50000,
+  "comparison": "paired sessions, same verified initial incumbent and tree fallback, cold worker per revision, fixed source models and interleaved runs; no warm-worker or production claim",
+  "conditions": {
+    "delayed": 350,
+    "normal": 0
+  },
+  "externalMs": 1000,
+  "families": [
+    "3x20",
+    "4x20-tight"
+  ],
+  "generatorSeedFirst": 6515921,
+  "histories": [
+    8,
+    9,
+    10,
+    11,
+    20,
+    21,
+    22,
+    23
+  ],
+  "lateDpOriginalSlotsPerMs": 25000,
+  "pin": "0441021bf31a0cf5a995f0be1fa83d4701b0b050",
+  "repetitions": 2,
+  "revisions": [
+    0,
+    1
+  ]
+}

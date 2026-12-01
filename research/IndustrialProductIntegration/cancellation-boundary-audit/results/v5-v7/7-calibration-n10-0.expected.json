@@ -1,0 +1,30 @@
+{
+  "details": {
+    "absoluteGap": "0",
+    "cashSpend": "207",
+    "delivered": {
+      "o0": "3",
+      "o1": "3",
+      "o2": "3",
+      "o3": "3",
+      "o4": "3",
+      "o5": "3",
+      "o6": "3",
+      "o7": "3",
+      "o8": "3",
+      "o9": "3"
+    },
+    "lowerBound": "207",
+    "objective": "207",
+    "resourceUse": {
+      "resource|A|2026-12-01": "21",
+      "resource|B|2026-12-01": "16"
+    },
+    "shortfallPenalty": "0",
+    "spendByCategory": {
+      "raw": "207"
+    },
+    "status": "ProvenOptimal"
+  },
+  "status": "ProvenOptimal"
+}

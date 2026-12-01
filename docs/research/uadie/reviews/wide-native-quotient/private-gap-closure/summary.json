@@ -1,0 +1,20 @@
+{
+  "outcomes": 6,
+  "models": 3,
+  "formal": 2,
+  "formalModels": 2,
+  "statuses": [
+    {
+      "status": "Feasible",
+      "n": 3
+    },
+    {
+      "status": "Optimal",
+      "n": 2
+    },
+    {
+      "status": "Unknown",
+      "n": 1
+    }
+  ]
+}

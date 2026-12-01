@@ -1,0 +1,1 @@
+{"p":5555,"t":20,"r":2,"Columns":333300,"Rows":222240,"Nonzeros":994345,"incumbent":"7465915","independentFeasible":true,"agree":true,"referenceBound":"7465897","referenceCertificateFlag":true,"boundIndependentReplay":false,"gapReported":2.4109569958940063E-06,"iterations":200,"wallSeconds":11.616404,"peakRss":111853568}

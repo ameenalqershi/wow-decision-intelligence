@@ -1,0 +1,146 @@
+[
+  {
+    "id": "calibration-lp-0",
+    "split": "calibration",
+    "family": "lp",
+    "seed": 21100,
+    "file": "calibration-lp-0.json",
+    "revised": null
+  },
+  {
+    "id": "calibration-mixed-0",
+    "split": "calibration",
+    "family": "mixed",
+    "seed": 21200,
+    "file": "calibration-mixed-0.json",
+    "revised": null
+  },
+  {
+    "id": "calibration-components-0",
+    "split": "calibration",
+    "family": "components",
+    "seed": 21300,
+    "file": "calibration-components-0.json",
+    "revised": null
+  },
+  {
+    "id": "calibration-schedule-0",
+    "split": "calibration",
+    "family": "schedule",
+    "seed": 21400,
+    "file": "calibration-schedule-0.json",
+    "revised": null
+  },
+  {
+    "id": "calibration-policy-0",
+    "split": "calibration",
+    "family": "policy",
+    "seed": 21500,
+    "file": "calibration-policy-0.json",
+    "revised": null
+  },
+  {
+    "id": "calibration-memory-0",
+    "split": "calibration",
+    "family": "memory",
+    "seed": 21600,
+    "file": "calibration-memory-0.json",
+    "revised": "calibration-memory-0.revised.json"
+  },
+  {
+    "id": "evaluation-lp-0",
+    "split": "evaluation",
+    "family": "lp",
+    "seed": 92100,
+    "file": "evaluation-lp-0.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-lp-1",
+    "split": "evaluation",
+    "family": "lp",
+    "seed": 92101,
+    "file": "evaluation-lp-1.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-mixed-0",
+    "split": "evaluation",
+    "family": "mixed",
+    "seed": 92200,
+    "file": "evaluation-mixed-0.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-mixed-1",
+    "split": "evaluation",
+    "family": "mixed",
+    "seed": 92201,
+    "file": "evaluation-mixed-1.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-components-0",
+    "split": "evaluation",
+    "family": "components",
+    "seed": 92300,
+    "file": "evaluation-components-0.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-components-1",
+    "split": "evaluation",
+    "family": "components",
+    "seed": 92301,
+    "file": "evaluation-components-1.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-schedule-0",
+    "split": "evaluation",
+    "family": "schedule",
+    "seed": 92400,
+    "file": "evaluation-schedule-0.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-schedule-1",
+    "split": "evaluation",
+    "family": "schedule",
+    "seed": 92401,
+    "file": "evaluation-schedule-1.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-policy-0",
+    "split": "evaluation",
+    "family": "policy",
+    "seed": 92500,
+    "file": "evaluation-policy-0.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-policy-1",
+    "split": "evaluation",
+    "family": "policy",
+    "seed": 92501,
+    "file": "evaluation-policy-1.json",
+    "revised": null
+  },
+  {
+    "id": "evaluation-memory-0",
+    "split": "evaluation",
+    "family": "memory",
+    "seed": 92600,
+    "file": "evaluation-memory-0.json",
+    "revised": "evaluation-memory-0.revised.json"
+  },
+  {
+    "id": "evaluation-memory-1",
+    "split": "evaluation",
+    "family": "memory",
+    "seed": 92601,
+    "file": "evaluation-memory-1.json",
+    "revised": "evaluation-memory-1.revised.json"
+  }
+]

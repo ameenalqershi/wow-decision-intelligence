@@ -1,0 +1,299 @@
+{
+  "scenarios": [
+    {
+      "name": "base",
+      "status": "ProvenOptimal",
+      "objective": "1615/2",
+      "lowerBound": "1615/2",
+      "cashSpend": "1615/2",
+      "shortfallPenalty": "0",
+      "proofBytes": 820,
+      "solve": {
+        "seconds": 0.46,
+        "peakKiB": 62708
+      },
+      "verify": {
+        "seconds": 0.38,
+        "peakKiB": 56768
+      }
+    },
+    {
+      "name": "budget-cut",
+      "status": "ProvenOptimal",
+      "objective": "948",
+      "lowerBound": "948",
+      "cashSpend": "780",
+      "shortfallPenalty": "168",
+      "proofBytes": 771,
+      "solve": {
+        "seconds": 0.49,
+        "peakKiB": 62400
+      },
+      "verify": {
+        "seconds": 0.37,
+        "peakKiB": 56608
+      }
+    },
+    {
+      "name": "combined-outage",
+      "status": "ProvenInfeasible",
+      "contradictionMargin": "13",
+      "proofBytes": 393,
+      "solve": {
+        "seconds": 0.43,
+        "peakKiB": 62380
+      },
+      "verify": {
+        "seconds": 0.4,
+        "peakKiB": 57024
+      }
+    },
+    {
+      "name": "demand-surge",
+      "status": "ProvenOptimal",
+      "objective": "2621/2",
+      "lowerBound": "2621/2",
+      "cashSpend": "2159/2",
+      "shortfallPenalty": "231",
+      "proofBytes": 848,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62368
+      },
+      "verify": {
+        "seconds": 0.39,
+        "peakKiB": 56836
+      }
+    },
+    {
+      "name": "freight-price",
+      "status": "ProvenOptimal",
+      "objective": "1145",
+      "lowerBound": "1145",
+      "cashSpend": "1145",
+      "shortfallPenalty": "0",
+      "proofBytes": 764,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62512
+      },
+      "verify": {
+        "seconds": 0.39,
+        "peakKiB": 56836
+      }
+    },
+    {
+      "name": "line-and-shift",
+      "status": "ProvenOptimal",
+      "objective": "1114",
+      "lowerBound": "1114",
+      "cashSpend": "526",
+      "shortfallPenalty": "588",
+      "proofBytes": 777,
+      "solve": {
+        "seconds": 0.45,
+        "peakKiB": 62316
+      },
+      "verify": {
+        "seconds": 0.38,
+        "peakKiB": 56860
+      }
+    },
+    {
+      "name": "machine-down",
+      "status": "ProvenOptimal",
+      "objective": "10723/10",
+      "lowerBound": "10723/10",
+      "cashSpend": "6733/10",
+      "shortfallPenalty": "399",
+      "proofBytes": 777,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62272
+      },
+      "verify": {
+        "seconds": 0.39,
+        "peakKiB": 56916
+      }
+    },
+    {
+      "name": "new-line",
+      "status": "ProvenOptimal",
+      "objective": "740",
+      "lowerBound": "740",
+      "cashSpend": "740",
+      "shortfallPenalty": "0",
+      "proofBytes": 783,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62496
+      },
+      "verify": {
+        "seconds": 0.36,
+        "peakKiB": 56748
+      }
+    },
+    {
+      "name": "raw-price",
+      "status": "ProvenOptimal",
+      "objective": "5047/5",
+      "lowerBound": "5047/5",
+      "cashSpend": "5047/5",
+      "shortfallPenalty": "0",
+      "proofBytes": 775,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62528
+      },
+      "verify": {
+        "seconds": 0.39,
+        "peakKiB": 56988
+      }
+    },
+    {
+      "name": "redistribute-stock",
+      "status": "ProvenOptimal",
+      "objective": "728",
+      "lowerBound": "728",
+      "cashSpend": "728",
+      "shortfallPenalty": "0",
+      "proofBytes": 741,
+      "solve": {
+        "seconds": 0.45,
+        "peakKiB": 62520
+      },
+      "verify": {
+        "seconds": 0.4,
+        "peakKiB": 56808
+      }
+    },
+    {
+      "name": "short-shift",
+      "status": "ProvenOptimal",
+      "objective": "1174",
+      "lowerBound": "1174",
+      "cashSpend": "586",
+      "shortfallPenalty": "588",
+      "proofBytes": 774,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62376
+      },
+      "verify": {
+        "seconds": 0.37,
+        "peakKiB": 57016
+      }
+    },
+    {
+      "name": "supplier-capacity",
+      "status": "ProvenOptimal",
+      "objective": "1843/2",
+      "lowerBound": "1843/2",
+      "cashSpend": "1843/2",
+      "shortfallPenalty": "0",
+      "proofBytes": 827,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62556
+      },
+      "verify": {
+        "seconds": 0.39,
+        "peakKiB": 56992
+      }
+    },
+    {
+      "name": "supplier-delay",
+      "status": "ProvenOptimal",
+      "objective": "1010",
+      "lowerBound": "1010",
+      "cashSpend": "1010",
+      "shortfallPenalty": "0",
+      "proofBytes": 720,
+      "solve": {
+        "seconds": 0.47,
+        "peakKiB": 62668
+      },
+      "verify": {
+        "seconds": 0.41,
+        "peakKiB": 56988
+      }
+    }
+  ],
+  "scale": [
+    {
+      "name": "independent",
+      "status": "ProvenOptimal",
+      "objective": "759200",
+      "lowerBound": "759200",
+      "cashSpend": "759200",
+      "shortfallPenalty": "0",
+      "method": "independent-offers",
+      "sourceBytes": 4227757,
+      "proofBytes": 574894,
+      "import": {
+        "seconds": 1.92,
+        "peakKiB": 140864
+      },
+      "solve": {
+        "seconds": 1.21,
+        "peakKiB": 114504
+      },
+      "verify": {
+        "seconds": 0.99,
+        "peakKiB": 100972
+      }
+    },
+    {
+      "name": "coupled",
+      "status": "ProvenOptimal",
+      "objective": "1022000",
+      "lowerBound": "1022000",
+      "cashSpend": "1022000",
+      "shortfallPenalty": "0",
+      "method": "sparse-lp",
+      "sourceBytes": 1041406,
+      "proofBytes": 208150,
+      "import": {
+        "seconds": 0.84,
+        "peakKiB": 88420
+      },
+      "solve": {
+        "seconds": 0.66,
+        "peakKiB": 84624
+      },
+      "verify": {
+        "seconds": 0.57,
+        "peakKiB": 74648
+      }
+    },
+    {
+      "name": "integer",
+      "status": "CertifiedGap",
+      "objective": "4",
+      "lowerBound": "3/2",
+      "cashSpend": "4",
+      "shortfallPenalty": "0",
+      "method": "sparse-mip",
+      "sourceBytes": 553,
+      "proofBytes": 331,
+      "import": null,
+      "solve": {
+        "seconds": 0.44,
+        "peakKiB": 62532
+      },
+      "verify": {
+        "seconds": 0.35,
+        "peakKiB": 56616
+      }
+    }
+  ],
+  "archive": {
+    "seconds": 1.29,
+    "peakKiB": 111680
+  },
+  "replay": {
+    "seconds": 1.15,
+    "peakKiB": 106416
+  },
+  "evidenceId": "6e0242393602a400569f6f03dbea0dc99ec6acc0f51cc9aefc346c72f136dad4"
+}

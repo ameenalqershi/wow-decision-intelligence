@@ -1,0 +1,232 @@
+{
+  "schema": "wowdi.schedule-erp/1",
+  "tenantId": "demo",
+  "modelId": "mapped-shift",
+  "revisionId": "r1",
+  "origin": "2026-12-01T06:00:00+03:00",
+  "horizonSeconds": 43200,
+  "tickSeconds": 1800,
+  "currency": "USD",
+  "objectives": [
+    "tardiness",
+    "cash",
+    "emissions",
+    "qualityLoss"
+  ],
+  "currencyConversions": [
+    {
+      "fromCurrency": "EUR",
+      "toCurrency": "USD",
+      "factor": "3/2",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic treasury register"
+    }
+  ],
+  "tables": [
+    {
+      "kind": "machines",
+      "file": "machines.csv",
+      "columns": {
+        "id": "Asset",
+        "initialFamily": "InitialSetup"
+      }
+    },
+    {
+      "kind": "machineWindows",
+      "file": "machineWindows.csv",
+      "columns": {
+        "machine": "Asset",
+        "start": "AvailableFrom",
+        "end": "AvailableTo"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "workers",
+      "file": "workers.csv",
+      "columns": {
+        "id": "Employee"
+      }
+    },
+    {
+      "kind": "workerSkills",
+      "file": "workerSkills.csv",
+      "columns": {
+        "worker": "Employee",
+        "skill": "Qualification"
+      }
+    },
+    {
+      "kind": "workerWindows",
+      "file": "workerWindows.csv",
+      "columns": {
+        "worker": "Employee",
+        "start": "ShiftFrom",
+        "end": "ShiftTo"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "jobs",
+      "file": "jobs.csv",
+      "columns": {
+        "id": "WorkOrder",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "release": "Release",
+        "due": "Promise",
+        "deadline": "Latest"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "alternatives",
+      "file": "alternatives.csv",
+      "columns": {
+        "job": "WorkOrder",
+        "machine": "Asset",
+        "seconds": "RunSeconds",
+        "cost": "RunCost",
+        "currency": "CCY",
+        "rateDate": "FXDate",
+        "emissions": "CO2e",
+        "qualityLoss": "DefectEq"
+      }
+    },
+    {
+      "kind": "predecessors",
+      "file": "predecessors.csv",
+      "columns": {
+        "job": "WorkOrder",
+        "predecessor": "AfterOrder"
+      }
+    },
+    {
+      "kind": "setups",
+      "file": "setups.csv",
+      "columns": {
+        "machine": "Asset",
+        "from": "OldFamily",
+        "to": "NewFamily",
+        "seconds": "SetupSeconds",
+        "cost": "SetupCost"
+      }
+    },
+    {
+      "kind": "maintenance",
+      "file": "maintenance.csv",
+      "columns": {
+        "id": "PM",
+        "machine": "Asset",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "firstDue": "FirstDue",
+        "intervalSeconds": "CycleSec",
+        "durationSeconds": "ServiceSec",
+        "leadSeconds": "LeadSec",
+        "cost": "Cost",
+        "source": "Manual",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      },
+      "clockFormat": "iso-offset"
+    },
+    {
+      "kind": "conditionPolicies",
+      "file": "conditionPolicies.csv",
+      "columns": {
+        "id": "Rule",
+        "machine": "Asset",
+        "family": "SetupFamily",
+        "skill": "Qualification",
+        "metric": "Measure",
+        "unit": "UOM",
+        "threshold": "Alarm",
+        "maximumAgeSeconds": "MaxAge",
+        "maximumGapSeconds": "MaxGap",
+        "forecastSeconds": "LookAhead",
+        "durationSeconds": "ServiceSec",
+        "leadSeconds": "LeadSec",
+        "readingSource": "Historian",
+        "policySource": "Standard",
+        "cost": "Cost",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      }
+    },
+    {
+      "kind": "readings",
+      "file": "readings.csv",
+      "columns": {
+        "policy": "Rule",
+        "time": "ObservedAt",
+        "value": "Reading",
+        "unit": "UOM"
+      },
+      "clockFormat": "iso-offset"
+    }
+  ],
+  "expectedFiles": [
+    {
+      "path": "alternatives.csv",
+      "sha256": "0674bfe6765fdbba7cdf37e9ae3a9a9fcda2137a2e29c023cff0ee0d259f6ce4",
+      "bytes": 135
+    },
+    {
+      "path": "conditionPolicies.csv",
+      "sha256": "8c885e5935572b93570854fabf3305f93498c66ddfe5cca154dbcb7b1910d586",
+      "bytes": 260
+    },
+    {
+      "path": "jobs.csv",
+      "sha256": "4ddf04ef30f53b4dc90da61831ccda7d40538e754118218fd279bc6755a10b74",
+      "bytes": 245
+    },
+    {
+      "path": "machineWindows.csv",
+      "sha256": "253be80ce133ed91fe4598971e818cb889fffce815a4e06df95740b397927582",
+      "bytes": 90
+    },
+    {
+      "path": "machines.csv",
+      "sha256": "f5225983ee154d17fff6f334c231cdefd02b236f95f9a78e869e35330780eadd",
+      "bytes": 27
+    },
+    {
+      "path": "maintenance.csv",
+      "sha256": "17f500ed796c5f03d621d7691ded6e78252c13bf711cbe5209f5d353938a92a6",
+      "bytes": 203
+    },
+    {
+      "path": "predecessors.csv",
+      "sha256": "08970420e3f8f5c7e0629edcf58958da87ef4588d114d7b0b747ae260422c8ab",
+      "bytes": 31
+    },
+    {
+      "path": "readings.csv",
+      "sha256": "6c924365a5b4dfd7c34c82ecb5fbd4d8ffc92bfd67dbf7726c76c674e7cd0ed3",
+      "bytes": 142
+    },
+    {
+      "path": "setups.csv",
+      "sha256": "906a7d20abf75dc59da148648531a997f706c13cecdd5ae7a958d9f31322f571",
+      "bytes": 83
+    },
+    {
+      "path": "workerSkills.csv",
+      "sha256": "f3ad146666281f21a5ea63d2b638dc92259f51eb987309905320defed1865eec",
+      "bytes": 61
+    },
+    {
+      "path": "workerWindows.csv",
+      "sha256": "8b2f938ea44228e326f959b468734c3dad149dc4ebaa218a825fb62330307949",
+      "bytes": 153
+    },
+    {
+      "path": "workers.csv",
+      "sha256": "ab85deea487d3ef3d42ed55a48fda53273a5cf636590b4fdba95c099607906a8",
+      "bytes": 20
+    }
+  ]
+}

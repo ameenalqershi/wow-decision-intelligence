@@ -1,0 +1,2 @@
+Rule,Asset,SetupFamily,Qualification,Measure,UOM,Alarm,MaxAge,MaxGap,LookAhead,ServiceSec,LeadSec,Historian,Standard,Cost,From,Through
+VIB,press,F,service,vibration,mm/s,20,0,7200,43200,3600,7200,synthetic historian,synthetic threshold,1,2026-12-01,2026-12-31

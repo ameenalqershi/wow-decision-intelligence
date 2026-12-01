@@ -867,5 +867,42 @@
   ],
   "Owner-directed research supplement #236 (2026-11-28)": [
     "REQ-X11"
+  ],
+  "Owner-directed UADIE research completion supplement (2026-11-30)": [
+    "REQ-UADIER01",
+    "REQ-UADIER02",
+    "REQ-UADIER03",
+    "REQ-UADIER04",
+    "REQ-UADIER05",
+    "REQ-UADIER06",
+    "REQ-UADIER07",
+    "REQ-UADIER08",
+    "REQ-UADIER09",
+    "REQ-UADIER10",
+    "REQ-UADIER11",
+    "REQ-UADIER12",
+    "REQ-UADIER13",
+    "REQ-UADIER14",
+    "REQ-UADIER15",
+    "REQ-UADIER16",
+    "REQ-UADIER17",
+    "REQ-UADIER18",
+    "REQ-UADIER19",
+    "REQ-UADIER20",
+    "REQ-UADIER21",
+    "REQ-UADIER22",
+    "REQ-UADIER23",
+    "REQ-UADIER24",
+    "REQ-UADIER25",
+    "REQ-UADIER26",
+    "REQ-UADIER27",
+    "REQ-UADIER28",
+    "REQ-UADIER29",
+    "REQ-UADIER30",
+    "REQ-UADIER31",
+    "REQ-UADIER32"
+  ],
+  "Independent research initiative #283 (2026-11-30)": [
+    "REQ-AAI01"
   ]
 }

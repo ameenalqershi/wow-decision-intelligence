@@ -1,0 +1,3 @@
+{"id":"calibration-n6-0","family":"two-resource","status":"ProvenOptimal","expected":"ProvenOptimal","objective":"149","bound":"149","expectedObjective":"149","lpRelaxation":"","proofKind":"exact-integer-branch-tree","nodes":5,"proofBytes":1512,"pass":true}
+{"id":"calibration-n10-0","family":"two-resource","status":"ProvenOptimal","expected":"ProvenOptimal","objective":"207","bound":"207","expectedObjective":"207","lpRelaxation":"","proofKind":"other","nodes":0,"proofBytes":1040,"pass":true}
+{"id":"calibration-n14-0","family":"two-resource","status":"ProvenOptimal","expected":"ProvenOptimal","objective":"272","bound":"272","expectedObjective":"272","lpRelaxation":"","proofKind":"exact-integer-branch-tree","nodes":7,"proofBytes":3584,"pass":true}

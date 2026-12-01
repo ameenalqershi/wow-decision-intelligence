@@ -1,0 +1,2 @@
+{"resources":2,"orders":128,"binaryVariables":256,"objective":"512","bound":"512","checked":7392,"elapsedMs":1937,"verifyMs":982,"workerPeakBytes":31604736,"proofBytes":3115}
+{"resources":4,"orders":128,"binaryVariables":256,"objective":"576","bound":"576","checked":111248,"elapsedMs":2210,"verifyMs":1019,"workerPeakBytes":35504128,"proofBytes":3114}

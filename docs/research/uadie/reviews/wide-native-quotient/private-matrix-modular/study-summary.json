@@ -1,0 +1,184 @@
+{
+  "records": 384,
+  "mismatch": 0,
+  "all": {
+    "cases": 192,
+    "conflicts": 72,
+    "formal": 192,
+    "priorMedianMs": 1.6394,
+    "modularMedianMs": 1.52615,
+    "priorBytes": 2430570,
+    "modularBytes": 1670527,
+    "pairedMedian": 0.9414330883692572,
+    "ci": [
+      0.9017367458866545,
+      0.9884641901370285
+    ],
+    "wins": 81
+  },
+  "conflicts": {
+    "cases": 72,
+    "conflicts": 72,
+    "formal": 72,
+    "priorMedianMs": 1.45475,
+    "modularMedianMs": 0.3599,
+    "priorBytes": 912876,
+    "modularBytes": 152833,
+    "pairedMedian": 4.169935534226596,
+    "ci": [
+      3.947988749613355,
+      4.685665242287339
+    ],
+    "wins": 72
+  },
+  "others": {
+    "cases": 120,
+    "conflicts": 0,
+    "formal": 120,
+    "priorMedianMs": 1.7837999999999998,
+    "modularMedianMs": 1.95665,
+    "priorBytes": 1517694,
+    "modularBytes": 1517694,
+    "pairedMedian": 0.8671704819568883,
+    "ci": [
+      0.8495318403329136,
+      0.8789876087529659
+    ],
+    "wins": 9
+  },
+  "families": [
+    {
+      "family": 0,
+      "cases": 24,
+      "conflicts": 24,
+      "formal": 24,
+      "priorMedianMs": 1.22845,
+      "modularMedianMs": 0.31145,
+      "priorBytes": 67476,
+      "modularBytes": 31526,
+      "pairedMedian": 3.947988749613355,
+      "ci": [
+        3.469590643274854,
+        4.312192296553722
+      ],
+      "wins": 24
+    },
+    {
+      "family": 1,
+      "cases": 24,
+      "conflicts": 0,
+      "formal": 24,
+      "priorMedianMs": 1.4691999999999998,
+      "modularMedianMs": 1.6619000000000002,
+      "priorBytes": 68881,
+      "modularBytes": 68881,
+      "pairedMedian": 0.856976819590471,
+      "ci": [
+        0.7442542033009409,
+        0.9009090909090909
+      ],
+      "wins": 2
+    },
+    {
+      "family": 2,
+      "cases": 24,
+      "conflicts": 24,
+      "formal": 24,
+      "priorMedianMs": 1.19185,
+      "modularMedianMs": 0.30735,
+      "priorBytes": 67906,
+      "modularBytes": 31701,
+      "pairedMedian": 3.6676900278330944,
+      "ci": [
+        3.0894,
+        4.058588548601865
+      ],
+      "wins": 24
+    },
+    {
+      "family": 3,
+      "cases": 24,
+      "conflicts": 0,
+      "formal": 24,
+      "priorMedianMs": 1.2180499999999999,
+      "modularMedianMs": 1.31485,
+      "priorBytes": 69431,
+      "modularBytes": 69431,
+      "pairedMedian": 0.890257586142594,
+      "ci": [
+        0.8665274736466874,
+        0.9243616389109799
+      ],
+      "wins": 2
+    },
+    {
+      "family": 4,
+      "cases": 24,
+      "conflicts": 24,
+      "formal": 24,
+      "priorMedianMs": 9.1278,
+      "modularMedianMs": 0.788,
+      "priorBytes": 777494,
+      "modularBytes": 89606,
+      "pairedMedian": 7.587593651749281,
+      "ci": [
+        5.479448350459708,
+        9.579328933915791
+      ],
+      "wins": 24
+    },
+    {
+      "family": 5,
+      "cases": 24,
+      "conflicts": 0,
+      "formal": 24,
+      "priorMedianMs": 4.4794,
+      "modularMedianMs": 5.2528500000000005,
+      "priorBytes": 334891,
+      "modularBytes": 334891,
+      "pairedMedian": 0.8890644927437159,
+      "ci": [
+        0.8661032648984917,
+        0.9430575181870519
+      ],
+      "wins": 3
+    },
+    {
+      "family": 6,
+      "cases": 24,
+      "conflicts": 0,
+      "formal": 24,
+      "priorMedianMs": 2.69415,
+      "modularMedianMs": 4.25225,
+      "priorBytes": 269050,
+      "modularBytes": 269050,
+      "pairedMedian": 0.8558467042467963,
+      "ci": [
+        0.8373799981358935,
+        0.8949292452830189
+      ],
+      "wins": 1
+    },
+    {
+      "family": 7,
+      "cases": 24,
+      "conflicts": 0,
+      "formal": 24,
+      "priorMedianMs": 9.17845,
+      "modularMedianMs": 10.563849999999999,
+      "priorBytes": 775441,
+      "modularBytes": 775441,
+      "pairedMedian": 0.801444261794332,
+      "ci": [
+        0.7630457740067733,
+        0.8583029864827926
+      ],
+      "wins": 1
+    }
+  ],
+  "tinyModuli": {
+    "3": 128,
+    "7": 128,
+    "13": 128
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "cases": 192,
+  "transported": 192,
+  "closed": 167,
+  "tighter": 96,
+  "rejected": 768,
+  "unsupported": 48,
+  "masks": 786432,
+  "valid": true
+}

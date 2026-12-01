@@ -1,0 +1,64 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "fixed",
+  "revisionId": "infeasible",
+  "currency": "USD",
+  "orders": [
+    {
+      "id": "order",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "2",
+      "revenuePerUnit": "10"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "fixed",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "2",
+        "minimum": "2",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1"
+          }
+        ],
+        "costs": {
+          "raw": "2"
+        },
+        "uses": [
+          {
+            "resource": "line",
+            "unit": "hour",
+            "day": "2026-12-01",
+            "amount": "1/2"
+          }
+        ]
+      }
+    ],
+    "capacities": [
+      {
+        "resource": "line",
+        "unit": "hour",
+        "day": "2026-12-01",
+        "limit": "0"
+      }
+    ],
+    "budgets": [
+      {
+        "id": "budget",
+        "categories": [
+          "raw"
+        ],
+        "limit": "8"
+      }
+    ]
+  }
+}

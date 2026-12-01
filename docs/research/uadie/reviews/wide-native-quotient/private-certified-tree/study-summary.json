@@ -1,0 +1,35 @@
+[
+  {
+    "budget": 128,
+    "cases": 36,
+    "formal": 16,
+    "tighter": 9,
+    "improved": 9,
+    "nativeOptimal": 36,
+    "maxNodes": 128,
+    "medianMs": 2.2745379999999997,
+    "maxMs": 26.099302
+  },
+  {
+    "budget": 1024,
+    "cases": 36,
+    "formal": 23,
+    "tighter": 16,
+    "improved": 14,
+    "nativeOptimal": 36,
+    "maxNodes": 1024,
+    "medianMs": 3.1936655,
+    "maxMs": 46.82094
+  },
+  {
+    "budget": 8192,
+    "cases": 36,
+    "formal": 28,
+    "tighter": 19,
+    "improved": 21,
+    "nativeOptimal": 36,
+    "maxNodes": 8192,
+    "medianMs": 2.511938,
+    "maxMs": 304.506529
+  }
+]

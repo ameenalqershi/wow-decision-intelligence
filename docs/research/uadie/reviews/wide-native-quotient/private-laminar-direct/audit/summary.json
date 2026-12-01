@@ -1,0 +1,8 @@
+{
+  "kind": "summary",
+  "cases": 96,
+  "masks": 24576,
+  "optimal": 72,
+  "infeasible": 24,
+  "valid": true
+}

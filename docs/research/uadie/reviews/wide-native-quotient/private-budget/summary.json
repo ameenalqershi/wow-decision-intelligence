@@ -1,0 +1,382 @@
+{
+  "selected": 12,
+  "outcomes": 36,
+  "arms": [
+    {
+      "arm": "CP-SAT",
+      "selected": 12,
+      "accepted": 7,
+      "witness": 5,
+      "formal": 0,
+      "excluded": 0,
+      "statuses": {
+        "Optimal": 3,
+        "Feasible": 2,
+        "Unknown": 2,
+        "Timeout": 1,
+        "Rejected": 4
+      },
+      "medianAllMs": 1712.78845,
+      "medianAcceptedMs": 2154.767
+    },
+    {
+      "arm": "HiGHS",
+      "selected": 12,
+      "accepted": 7,
+      "witness": 7,
+      "formal": 0,
+      "excluded": 0,
+      "statuses": {
+        "Optimal": 2,
+        "Feasible": 5,
+        "Timeout": 1,
+        "Rejected": 4
+      },
+      "medianAllMs": 1818.10035,
+      "medianAcceptedMs": 2079.834
+    },
+    {
+      "arm": "adaptive",
+      "selected": 12,
+      "accepted": 8,
+      "witness": 8,
+      "formal": 5,
+      "excluded": 0,
+      "statuses": {
+        "Feasible": 8,
+        "Rejected": 4
+      },
+      "medianAllMs": 870.5593,
+      "medianAcceptedMs": 1430.2692000000002
+    }
+  ],
+  "accepted": 22,
+  "byCase": [
+    {
+      "name": "r10_t100_c25_d_GEN14",
+      "CP-SAT": {
+        "status": "Optimal",
+        "value": 55100627,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1897.9886,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Optimal",
+        "value": 55100627,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1439.8875,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 55100627,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 563.2674,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r10_t500_c50_s_GEN14",
+      "HiGHS": {
+        "status": "Feasible",
+        "value": 210480612,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2093.6777,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 212066558,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2107.7559,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Feasible",
+        "value": 212744417,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2196.7878,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r10_t1000_c75_d_GEN14",
+      "adaptive": {
+        "status": "Feasible",
+        "value": 554435750,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 902.0244,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Unknown",
+        "value": null,
+        "assurance": "Unknown",
+        "accepted": true,
+        "ms": 2271.3098,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Feasible",
+        "value": 549582073,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2192.7196,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r10_t100_c75_s_GEN14",
+      "CP-SAT": {
+        "status": "Feasible",
+        "value": 51996242,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2154.767,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Feasible",
+        "value": 52673005,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2013.9394,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 52132156,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2016.3517,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r50_t100_c50_d_GEN14",
+      "HiGHS": {
+        "status": "Feasible",
+        "value": 43059603,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2079.834,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 54073640,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 839.0942,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Optimal",
+        "value": 54073640,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1181.867,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r50_t500_c75_s_GEN14",
+      "adaptive": {
+        "status": "Feasible",
+        "value": 249431325,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2476.7963,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Unknown",
+        "value": null,
+        "assurance": "Unknown",
+        "accepted": true,
+        "ms": 2434.6529,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Feasible",
+        "value": 238052742,
+        "assurance": "Feasible",
+        "accepted": true,
+        "ms": 2363.7547,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r50_t1000_c25_d_GEN14",
+      "CP-SAT": {
+        "status": "Timeout",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2528.0324,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Timeout",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 2520.4677,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Feasible",
+        "value": 563736553,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 1912.9743,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r50_t100_c25_s_GEN14",
+      "HiGHS": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 348.5743,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 357.983,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 322.9218,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r100_t100_c75_d_GEN14",
+      "adaptive": {
+        "status": "Feasible",
+        "value": 53601321,
+        "assurance": "ProvenOptimal",
+        "accepted": true,
+        "ms": 947.5641,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Optimal",
+        "value": 53601321,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1527.5883,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Optimal",
+        "value": 53601321,
+        "assurance": "SolverOptimal",
+        "accepted": true,
+        "ms": 1622.2613,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r100_t500_c25_s_GEN14",
+      "CP-SAT": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 352.8403,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 338.9094,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 369.7581,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r100_t1000_c50_d_GEN14",
+      "HiGHS": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 312.959,
+        "excluded": 0
+      },
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 367.4356,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 348.5294,
+        "excluded": 0
+      }
+    },
+    {
+      "name": "r100_t1000_c75_s_GEN14",
+      "adaptive": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 330.3463,
+        "excluded": 0
+      },
+      "CP-SAT": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 346.3963,
+        "excluded": 0
+      },
+      "HiGHS": {
+        "status": "Rejected",
+        "value": null,
+        "assurance": null,
+        "accepted": false,
+        "ms": 820.9769,
+        "excluded": 0
+      }
+    }
+  ],
+  "acceptedWithinBudget": 22,
+  "formalModels": 5
+}

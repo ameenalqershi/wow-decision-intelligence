@@ -1,0 +1,8 @@
+Highs.HighsBasis getBasis()
+Highs.HighsBasisStatus[] colbasisstatus
+Highs.HighsBasisStatus[] rowbasisstatus
+kLower 0
+kBasic 1
+kUpper 2
+kZero 3
+kNonbasic 4

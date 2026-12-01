@@ -1,0 +1,3 @@
+{"case":"mixed","status":"ProvenOptimal","objective":"4","bound":"4","nodes":3,"solveMs":1605,"replayMs":781,"peak":22233088,"proofBytes":509,"archived":true}
+{"case":"integer","status":"ProvenOptimal","objective":"4","bound":"4","nodes":3,"solveMs":1680,"replayMs":767,"peak":21688320,"proofBytes":514,"archived":true}
+{"case":"infeasible","status":"ProvenInfeasible","nodes":3,"solveMs":1624,"replayMs":765,"peak":21684224,"proofBytes":492,"archived":true}

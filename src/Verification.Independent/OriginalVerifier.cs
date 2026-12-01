@@ -37,7 +37,7 @@ public static class OriginalVerifier
     // Scope/digest are trusted from the frozen registry; factsBytes is the exact registered
     // flat JSON string-valued binding snapshot for non-variable symbols. It must be a frozen input digest.
     public static VerificationReport Check(UdirDocument document,MeasurementSemantics measurements,
-        VerificationScope scope,SolverResult candidate,ReadOnlyMemory<byte>? factsBytes=null,CancellationToken ct=default)
+        VerificationScope scope,SolverResult candidate,ReadOnlyMemory<byte>? factsBytes=null,CancellationToken ct=default,bool allowRationalLinear=false)
     {
         ArgumentNullException.ThrowIfNull(document);ArgumentNullException.ThrowIfNull(measurements);
         ArgumentNullException.ThrowIfNull(scope);ArgumentNullException.ThrowIfNull(candidate);
@@ -59,7 +59,7 @@ public static class OriginalVerifier
             if(!Enum.IsDefined(candidate.MathematicalStatus)||!Enum.IsDefined(candidate.Termination))return Reject("verify.outcome");
             if(candidate.Incumbent is null)return Report(VerificationStatus.NoCandidate);
             if(candidate.MathematicalStatus==MathematicalStatus.Infeasible)return Reject("verify.inconsistentStatus");
-            if(!model.Scenarios.IsEmpty||model.Requires.Any(x=>x!="integer.linear"))
+            if(!model.Scenarios.IsEmpty||model.Requires.Any(x=>x!="integer.linear"&&!(allowRationalLinear&&x=="rational.linear")))
                 return Reject("verify.unsupportedProfile",VerificationStatus.Unsupported);
             document.ValidateMeasurements(measurements);
             var types=model.Types.ToDictionary(x=>x.Id,StringComparer.Ordinal);

@@ -8,14 +8,14 @@ using WowDi.Contracts;
 
 namespace WowDi.Solver.Planning;
 
-public enum SolverFamily { CpSat, Highs }
+public enum SolverFamily { CpSat, Highs, UadieFactory }
 public enum NumericRequirement { ExactInput, IntegerArithmetic }
 /// <summary>Trusted deployment registration, not an untrusted model field or a qualification certificate.
 /// R07 and adapter owners must establish the actual artifact/evidence identity and limits before registration.</summary>
 public sealed record AdapterProfile(SolverCapabilities Manifest,SolverFamily Family,NumericEncoding Encoding,
     string QualificationSha256,int MinimumThreads,long MinimumMemoryBytes,TimeSpan MinimumDeadline);
 public sealed record PlanningRequest(string RuntimeId,WorkerBudget Budget,NumericRequirement NumericRequirement,
-    bool RequireInterruption=true,bool RequireBounds=false);
+    bool RequireInterruption=true,bool RequireBounds=false,bool EnableUadieFactory=false);
 public sealed record ModelFeatures(int Variables,int IntegralVariables,int Constraints,int Objectives,int ScenarioNodes);
 public sealed record CandidateAssessment(SolverIdentity Solver,bool Eligible,string Code,SourceSpan? Span);
 public sealed record PlannedExecution(AdapterProfile Profile,WorkerBudget Budget,LoweredModel Lowered);
@@ -50,7 +50,7 @@ public static class SolverPlanner
                 p.QualificationSha256 is not {Length:64}||!p.QualificationSha256.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f')||
                 p.MinimumThreads<1||p.MinimumThreads>p.Manifest.MaxThreads||p.MinimumMemoryBytes<1||p.MinimumDeadline<=TimeSpan.Zero||
                 p.Family==SolverFamily.CpSat&&p.Encoding!=NumericEncoding.Int64||
-                p.Family==SolverFamily.Highs&&p.Encoding!=NumericEncoding.Binary64ExactInput)
+                (p.Family is SolverFamily.Highs or SolverFamily.UadieFactory)&&p.Encoding!=NumericEncoding.Binary64ExactInput)
                 throw new ContractException("plan.catalog","Invalid deployment profile.");
         }
         var original=model.Original.Model;
@@ -62,13 +62,14 @@ public static class SolverPlanner
         var eligible=new List<PlannedExecution>();
         // Copy once; each lowerer validates the actual frozen digest independently.
         if(frozenFacts is {Length:>1048576})throw new ContractException("plan.factsSize","Frozen facts exceed the supported limit.");
-        ReadOnlyMemory<byte>? snapshot=frozenFacts.HasValue?new ReadOnlyMemory<byte>(frozenFacts.Value.ToArray()):null;
+        ReadOnlyMemory<byte>? snapshot=frozenFacts.HasValue?new ReadOnlyMemory<byte>(frozenFacts.Value.ToArray()):(ReadOnlyMemory<byte>?)null;
         foreach(var p in profiles.OrderBy(p=>p.Manifest.Solver.SolverId,StringComparer.Ordinal)
             .ThenBy(p=>p.Manifest.Solver.Version,StringComparer.Ordinal).ThenBy(p=>p.Manifest.Solver.RuntimeId,StringComparer.Ordinal))
         {
             ct.ThrowIfCancellationRequested();
             string? code=null;SourceSpan? span=null;
-            if(p.Manifest.Solver.RuntimeId!=request.RuntimeId)code="plan.runtime";
+            if(p.Family==SolverFamily.UadieFactory&&!request.EnableUadieFactory)code="plan.optIn";
+            else if(p.Manifest.Solver.RuntimeId!=request.RuntimeId)code="plan.runtime";
             else if(p.Manifest.MissingFeatures(model.Original).Length!=0)code="plan.capability";
             else if(request.NumericRequirement==NumericRequirement.IntegerArithmetic&&p.Encoding!=NumericEncoding.Int64)code="plan.numeric";
             else if(request.RequireInterruption&&!p.Manifest.SupportsInterruption)code="plan.interruption";
@@ -90,7 +91,7 @@ public static class SolverPlanner
         // Initial deterministic preference, not a measured ranking: all-integral affine -> CP-SAT,
         // any continuous variable -> HiGHS. Equal family preference uses ordinal identity, not catalog order.
         var preferred=features.IntegralVariables==features.Variables?SolverFamily.CpSat:SolverFamily.Highs;
-        var selected=eligible.OrderBy(e=>e.Profile.Family==preferred?0:1)
+        var selected=eligible.OrderBy(e=>request.EnableUadieFactory&&e.Profile.Family==SolverFamily.UadieFactory?-1:e.Profile.Family==preferred?0:1)
             .ThenBy(e=>e.Profile.Manifest.Solver.SolverId,StringComparer.Ordinal)
             .ThenBy(e=>e.Profile.Manifest.Solver.Version,StringComparer.Ordinal)
             .ThenBy(e=>e.Profile.Manifest.Solver.RuntimeId,StringComparer.Ordinal).FirstOrDefault();

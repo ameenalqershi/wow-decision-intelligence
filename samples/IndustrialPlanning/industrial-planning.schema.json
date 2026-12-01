@@ -1,0 +1,833 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WOW DI industrial planning study v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tenantId",
+    "modelId",
+    "revisionId",
+    "orders"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wowdi.industrial-planning/1"
+    },
+    "tenantId": {
+      "$ref": "#/$defs/id"
+    },
+    "modelId": {
+      "$ref": "#/$defs/id"
+    },
+    "revisionId": {
+      "$ref": "#/$defs/id"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/order"
+      },
+      "minItems": 1
+    },
+    "planning": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/plan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "erpOrigin": {
+      "$ref": "#/$defs/erpOrigin"
+    },
+    "scenarioOrigin": {
+      "$ref": "#/$defs/scenarioOrigin"
+    },
+    "lots": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/lot"
+      }
+    },
+    "traceLots": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^|\\u0000-\\u001f\\u007f]+$"
+    },
+    "number": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 2500,
+          "pattern": "^[+-]?(?:[0-9]+/[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+        }
+      ]
+    },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "item",
+        "unit",
+        "day",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "quantity": {
+          "$ref": "#/$defs/number"
+        },
+        "site": {
+          "$ref": "#/$defs/id",
+          "default": "default"
+        },
+        "minimumDelivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shortfallPenalty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revenuePerUnit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligibleLots": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2048,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "unit",
+        "day",
+        "amount"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "amount": {
+          "$ref": "#/$defs/number"
+        },
+        "site": {
+          "$ref": "#/$defs/id",
+          "default": "default"
+        },
+        "lot": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "unit",
+        "day",
+        "amount"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "amount": {
+          "$ref": "#/$defs/number"
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "unit",
+        "day",
+        "limit"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "limit": {
+          "$ref": "#/$defs/number"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "categories",
+        "limit"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "limit": {
+          "$ref": "#/$defs/number"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "through": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "day",
+        "maximum",
+        "flows"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "purchase",
+            "opening",
+            "closing",
+            "disposal",
+            "production",
+            "maintenance",
+            "carry",
+            "transfer",
+            "release-lot"
+          ]
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "minimum": {
+          "$ref": "#/$defs/number",
+          "default": 0
+        },
+        "maximum": {
+          "$ref": "#/$defs/number"
+        },
+        "integer": {
+          "type": "boolean",
+          "default": false
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flow"
+          }
+        },
+        "uses": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/use"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costs": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/id"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activities"
+      ],
+      "properties": {
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
+        },
+        "capacities": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/capacity"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budgets": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/budget"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/metric"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linkedCapacityProof": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reduceLinkedCapacity": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "unitConversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "fromUnit",
+        "toUnit",
+        "factor",
+        "effectiveFrom",
+        "effectiveThrough",
+        "source"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "fromUnit": {
+          "$ref": "#/$defs/id"
+        },
+        "toUnit": {
+          "$ref": "#/$defs/id"
+        },
+        "factor": {
+          "$ref": "#/$defs/number"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveThrough": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "currencyConversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromCurrency",
+        "toCurrency",
+        "factor",
+        "effectiveFrom",
+        "effectiveThrough",
+        "source"
+      ],
+      "properties": {
+        "fromCurrency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "toCurrency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "factor": {
+          "$ref": "#/$defs/number"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveThrough": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "erpFileIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 134217728
+        }
+      }
+    },
+    "erpOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "importer",
+        "manifestSha256",
+        "files"
+      ],
+      "properties": {
+        "importer": {
+          "enum": [
+            "wowdi.industrial-erp/import-2",
+            "wowdi.industrial-erp/import-3"
+          ]
+        },
+        "manifestSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/erpFileIdentity"
+          }
+        },
+        "unitConversions": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/unitConversion"
+          }
+        },
+        "currencyConversions": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/currencyConversion"
+          }
+        },
+        "rateSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/erpRateSource"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "rateSources"
+            ]
+          },
+          "then": {
+            "properties": {
+              "importer": {
+                "const": "wowdi.industrial-erp/import-3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scenarioOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseSha256",
+        "patchSemanticSha256"
+      ],
+      "properties": {
+        "baseSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "patchSemanticSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "lot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "item",
+        "unit",
+        "availableFrom",
+        "expiresOn"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "availableFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiresOn": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "unit",
+        "source",
+        "rates"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "rates": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/number"
+          }
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "erpRateSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "owner",
+        "cell",
+        "effectiveFrom",
+        "source"
+      ],
+      "properties": {
+        "table": {
+          "enum": [
+            "orderPrices",
+            "metricRates"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "activity": {
+          "$ref": "#/$defs/id"
+        },
+        "cell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "record"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "record": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "sheet": {
+              "type": "string",
+              "minLength": 1
+            },
+            "column": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveThrough": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "table": {
+                "const": "metricRates"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "activity"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "activity"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "not": {
+    "required": [
+      "erpOrigin",
+      "scenarioOrigin"
+    ]
+  }
+}

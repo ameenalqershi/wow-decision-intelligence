@@ -1,0 +1,7 @@
+Test run for /root/uadie-private.rmfhn6/tests/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 481 ms - WowDi.Verification.Bounds.Tests.dll (net10.0)

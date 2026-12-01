@@ -1,0 +1,14 @@
+  WowDi.Contracts -> /root/uadie-private.rmfhn6/src/Contracts/bin/Release/net10.0/WowDi.Contracts.dll
+  WowDi.Udir -> /root/uadie-private.rmfhn6/src/Udir/bin/Release/net10.0/WowDi.Udir.dll
+  WowDi.Manufacturing.Data -> /root/uadie-private.rmfhn6/src/Manufacturing.Data/bin/Release/net10.0/WowDi.Manufacturing.Data.dll
+  WowDi.Solver.Contracts -> /root/uadie-private.rmfhn6/src/Solver.Contracts/bin/Release/net10.0/WowDi.Solver.Contracts.dll
+  WowDi.Verification.Independent -> /root/uadie-private.rmfhn6/src/Verification.Independent/bin/Release/net10.0/WowDi.Verification.Independent.dll
+  WowDi.Uadie.Factory.Verification -> /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/bin/Release/net10.0/WowDi.Uadie.Factory.Verification.dll
+  WowDi.Verification.Bounds -> /root/uadie-private.rmfhn6/src/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.dll
+  WowDi.Verification.Bounds.Tests -> /root/uadie-private.rmfhn6/tests/Verification.Bounds/bin/Release/net10.0/WowDi.Verification.Bounds.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.27

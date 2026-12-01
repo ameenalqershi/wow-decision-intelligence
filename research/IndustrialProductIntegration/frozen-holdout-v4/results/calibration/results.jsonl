@@ -1,0 +1,3 @@
+{"id":"calibration-coupled-0","family":"coupled","expected":"ProvenOptimal","status":"ProvenOptimal","objective":"31","bound":"31","pass":true}
+{"id":"calibration-infeasible-0","family":"infeasible","expected":"ProvenInfeasible","status":"ProvenInfeasible","objective":"-","bound":"-","pass":true}
+{"id":"calibration-unbounded-0","family":"unbounded","expected":"ProvenUnbounded","status":"ProvenUnbounded","objective":"-","bound":"-","pass":true}

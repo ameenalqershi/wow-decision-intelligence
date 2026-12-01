@@ -1,0 +1,19 @@
+{
+  "schema": "wowdi.industrial-evidence/1",
+  "sourceSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "tenantId": "demo",
+  "modelId": "evaluation-mixed-1",
+  "revisionId": "r1",
+  "goal": "min-cost",
+  "witness": "plan",
+  "decisions": {
+    "activity|each0": "7",
+    "activity|pack1": "1",
+    "activity|pack2": "1"
+  },
+  "multipliers": {
+    "material|default|p0|ea|2026-12-01": "2",
+    "material|default|p1|ea|2026-12-01": "9/2",
+    "material|default|p2|ea|2026-12-01": "2"
+  }
+}

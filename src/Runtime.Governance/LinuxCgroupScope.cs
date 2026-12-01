@@ -32,7 +32,7 @@ public sealed class LinuxCgroupScopeFactory(string delegatedRoot,int maximumProc
             Write(path,"memory.swap.max","0");
             Write(path,"memory.oom.group","1");
             Write(path,"pids.max",maximumProcesses.ToString(CultureInfo.InvariantCulture));
-            foreach(var name in new[]{"cgroup.procs","cgroup.kill","cgroup.events","cpu.stat","memory.peak"})
+            foreach(var name in new[]{"cgroup.procs","cgroup.kill","cgroup.events","cpu.stat","memory.peak","memory.events"})
                 if(!File.Exists(Path.Combine(path,name)))throw new InvalidOperationException("Required cgroup accounting is unavailable.");
             return ValueTask.FromResult<IWorkerProcessScope>(new Scope(path));
         }
@@ -77,7 +77,7 @@ public sealed class LinuxCgroupScopeFactory(string delegatedRoot,int maximumProc
             _empty=true;
             var cpu=ReadStat("cpu.stat","usage_usec")/1000;
             var peak=long.Parse(File.ReadAllText(Path.Combine(path,"memory.peak")).Trim(),CultureInfo.InvariantCulture);
-            return new(true,residual,cpu,peak,"cgroup-v2-charged-memory");
+            return new(true,residual,cpu,peak,"cgroup-v2-charged-memory",ReadStat("memory.events","oom_kill")>0);
         }
         private bool Populated()=>ReadStat("cgroup.events","populated")!=0;
         private long ReadStat(string name,string key)

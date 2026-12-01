@@ -1,0 +1,143 @@
+{
+  "schema": "wowdi.industrial-erp/1",
+  "tenantId": "demo",
+  "modelId": "mapped-plant",
+  "revisionId": "r1",
+  "currency": "USD",
+  "traceLots": true,
+  "unitConversions": [
+    {
+      "item": "part",
+      "fromUnit": "carton",
+      "toUnit": "ea",
+      "factor": "12",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic packaging specification"
+    }
+  ],
+  "currencyConversions": [
+    {
+      "fromCurrency": "EUR",
+      "toCurrency": "USD",
+      "factor": "3/2",
+      "effectiveFrom": "2026-12-01",
+      "effectiveThrough": "2026-12-31",
+      "source": "synthetic treasury register"
+    }
+  ],
+  "tables": [
+    {
+      "kind": "orders",
+      "file": "plant.xlsx",
+      "sheet": "orders",
+      "columns": {
+        "id": "طلب",
+        "item": "صنف",
+        "unit": "وحدة البيع",
+        "day": "DueDate",
+        "quantity": "Cases",
+        "lot": "FixedBatch"
+      }
+    },
+    {
+      "kind": "orderLots",
+      "file": "plant.xlsx",
+      "sheet": "orderLots",
+      "columns": {
+        "order": "Doc",
+        "lot": "ApprovedBatch"
+      }
+    },
+    {
+      "kind": "orderPrices",
+      "file": "plant.xlsx",
+      "sheet": "orderPrices",
+      "columns": {
+        "order": "Doc",
+        "unit": "PriceUnit",
+        "rate": "SellingPrice",
+        "currency": "CCY",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through",
+        "source": "Tariff"
+      }
+    },
+    {
+      "kind": "lots",
+      "file": "plant.xlsx",
+      "sheet": "lots",
+      "columns": {
+        "id": "Batch",
+        "item": "SKU",
+        "unit": "BaseUnit",
+        "availableFrom": "Cleared",
+        "expiresOn": "Expires"
+      }
+    },
+    {
+      "kind": "activities",
+      "file": "plant.xlsx",
+      "sheet": "activities",
+      "columns": {
+        "id": "Operation",
+        "kind": "Type",
+        "day": "PlannedDate",
+        "maximum": "MaxUnits"
+      }
+    },
+    {
+      "kind": "flows",
+      "file": "plant.xlsx",
+      "sheet": "flows",
+      "columns": {
+        "activity": "Operation",
+        "item": "SKU",
+        "unit": "BaseUnit",
+        "amount": "Receipt",
+        "day": "PostingDate",
+        "lot": "Batch"
+      }
+    },
+    {
+      "kind": "costs",
+      "file": "plant.xlsx",
+      "sheet": "costs",
+      "columns": {
+        "activity": "Operation",
+        "category": "Account",
+        "rate": "UnitCostUSD"
+      }
+    },
+    {
+      "kind": "metrics",
+      "file": "plant.xlsx",
+      "sheet": "metrics",
+      "columns": {
+        "id": "Measure",
+        "unit": "UOM",
+        "source": "FactorRegister",
+        "limit": "Limit"
+      }
+    },
+    {
+      "kind": "metricRates",
+      "file": "plant.xlsx",
+      "sheet": "metricRates",
+      "columns": {
+        "metric": "Measure",
+        "activity": "Operation",
+        "rate": "Factor",
+        "effectiveFrom": "From",
+        "effectiveThrough": "Through"
+      }
+    }
+  ],
+  "expectedFiles": [
+    {
+      "path": "plant.xlsx",
+      "sha256": "679dd012554ae372b214636fa7d6ff77ebfd3f0cdc0b3b490886329ea5fb4554",
+      "bytes": 19692
+    }
+  ]
+}

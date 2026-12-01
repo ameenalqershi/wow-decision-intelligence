@@ -1,0 +1,2 @@
+{"file":"negative-default-min.mps.gz","Sense":"min","exact":0,"nativeValue":0,"examined":59049,"estimate":null,"proof":null}
+{"file":"positive-explicit-max.mps.gz","Sense":"max","exact":333,"nativeValue":333,"examined":59049,"estimate":{"States":9088,"Transitions":272640,"Bytes":236608},"proof":{"Digest":"E5887676819EBC3FE0E6898FBD395FC2262C17B04F2A2874E7B39A35F7D06881","Resources":2,"Tasks":10,"Value":333,"Witness":[1,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0]}}

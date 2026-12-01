@@ -1,0 +1,4 @@
+# Post-evaluation proof admission audit
+This is NOT a blind holdout. The 12 evaluation proofs are already known. Freeze their hashes and this script before executing the two mutations (wrong source hash and wrong schema) per proof. Expected for all 24 mutated cases: CLI exit 4 and explicit Rejected status. A crash, timeout, false success, or other status fails the predeclared gate. The test checks source binding and schema validation only; no general proof security or hard resource governance claim.
+
+Result: 24/24 rejected with exact expected exit 4 and Rejected status; zero failures. Twelve wrong-source and twelve wrong-schema mutations spanning six families. Protocol freeze 1411b6c59c52f622800e2b45c2dc839623c3a31a. Raw outputs, resource logs and mutated proofs retained under results/adversarial. This is not an independent blind test and does not certify every possible alteration or hard isolation.

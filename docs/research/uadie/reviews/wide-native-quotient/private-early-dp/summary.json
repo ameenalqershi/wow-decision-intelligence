@@ -1,0 +1,1120 @@
+{
+  "directed": {
+    "groups": [
+      {
+        "grant": 440,
+        "baseline": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 6,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 612.2340484999995,
+          "firstMax": 620.4738539999998,
+          "formalMedian": 806.205849500001,
+          "worstGap": 10,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 5,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 613.0315265000008,
+          "firstMax": 621.3651019999998,
+          "formalMedian": 674.258976000001,
+          "worstGap": 20,
+          "early": 5
+        }
+      },
+      {
+        "grant": 450,
+        "baseline": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 7,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 611.9721194999997,
+          "firstMax": 621.5569909999977,
+          "formalMedian": 807.0336779999998,
+          "worstGap": 20,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 7,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 616.7569100000014,
+          "firstMax": 626.9072109999997,
+          "formalMedian": 690.6945569999999,
+          "worstGap": 20,
+          "early": 6
+        }
+      }
+    ],
+    "all": {
+      "pairs": 20,
+      "baseline": {
+        "runs": 20,
+        "feasible": 20,
+        "formal": 13,
+        "done": 20,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 611.9721194999997,
+        "firstMax": 621.5569909999977,
+        "formalMedian": 807.0336779999998,
+        "worstGap": 20,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 20,
+        "feasible": 20,
+        "formal": 12,
+        "done": 20,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 614.9170485000013,
+        "firstMax": 626.9072109999997,
+        "formalMedian": 677.3457710000002,
+        "worstGap": 20,
+        "early": 11
+      },
+      "gained": 1,
+      "lost": 2,
+      "distinctGained": [
+        "21:1"
+      ],
+      "distinctLost": [
+        "21:1"
+      ]
+    },
+    "equal": {
+      "pairs": 20,
+      "baseline": {
+        "runs": 20,
+        "feasible": 20,
+        "formal": 13,
+        "done": 20,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 611.9721194999997,
+        "firstMax": 621.5569909999977,
+        "formalMedian": 807.0336779999998,
+        "worstGap": 20,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 20,
+        "feasible": 20,
+        "formal": 12,
+        "done": 20,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 614.9170485000013,
+        "firstMax": 626.9072109999997,
+        "formalMedian": 677.3457710000002,
+        "worstGap": 20,
+        "early": 11
+      },
+      "gained": 1,
+      "lost": 2,
+      "distinctGained": [
+        "21:1"
+      ],
+      "distinctLost": [
+        "21:1"
+      ]
+    },
+    "unequal": [],
+    "families": [
+      {
+        "family": "3x20",
+        "pairs": 10,
+        "baseline": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 10,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 611.5910995000004,
+          "firstMax": 621.5569909999977,
+          "formalMedian": 802.6816760000002,
+          "worstGap": 0,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 10,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 613.9721495000013,
+          "firstMax": 619.3100249999989,
+          "formalMedian": 675.9764534999995,
+          "worstGap": 0,
+          "early": 10
+        },
+        "gained": 0,
+        "lost": 0,
+        "distinctGained": [],
+        "distinctLost": []
+      },
+      {
+        "family": "4x20-tight",
+        "pairs": 10,
+        "baseline": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 3,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 612.4473484999994,
+          "firstMax": 619.7183839999998,
+          "formalMedian": 867.4810799999996,
+          "worstGap": 20,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 10,
+          "feasible": 10,
+          "formal": 2,
+          "done": 10,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 616.3452860000016,
+          "firstMax": 626.9072109999997,
+          "formalMedian": 781.4380140000003,
+          "worstGap": 20,
+          "early": 1
+        },
+        "gained": 1,
+        "lost": 2,
+        "distinctGained": [
+          "21:1"
+        ],
+        "distinctLost": [
+          "21:1"
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "h": 9,
+        "states": 57600,
+        "transitions": 4608000,
+        "remaining": [
+          355.043,
+          373.5819
+        ],
+        "searchRemaining": [
+          156,
+          174
+        ],
+        "chosen": 10,
+        "decisions": 10,
+        "produce": 18.2935,
+        "verify": 27.962699999999998,
+        "save": 11.43495,
+        "produceRange": [
+          16.6221,
+          38.6279
+        ],
+        "verifyRange": [
+          26.2006,
+          57.6957
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 21,
+        "states": 83232,
+        "transitions": 8323200,
+        "remaining": [
+          349.7507,
+          369.9121
+        ],
+        "searchRemaining": [
+          150,
+          170
+        ],
+        "chosen": 1,
+        "decisions": 10,
+        "produce": 23.9923,
+        "verify": 44.0645,
+        "save": 11.9451,
+        "produceRange": [
+          23.9923,
+          23.9923
+        ],
+        "verifyRange": [
+          44.0645,
+          44.0645
+        ],
+        "sessionProduce": 67.2134
+      }
+    ]
+  },
+  "fresh": {
+    "groups": [
+      {
+        "grant": 440,
+        "baseline": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 3,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 615.9412864999999,
+          "firstMax": 635.1259670000001,
+          "formalMedian": 729.9204669999999,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 5,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 612.1356380000007,
+          "firstMax": 689.622289,
+          "formalMedian": 669.988863999999,
+          "worstGap": 65,
+          "early": 5
+        }
+      },
+      {
+        "grant": 450,
+        "baseline": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 4,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 614.4765045000004,
+          "firstMax": 622.0403299999998,
+          "formalMedian": 733.0227554999999,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 6,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 613.1489719999986,
+          "firstMax": 666.9751790000003,
+          "formalMedian": 676.2230130000003,
+          "worstGap": 65,
+          "early": 6
+        }
+      }
+    ],
+    "all": {
+      "pairs": 16,
+      "baseline": {
+        "runs": 16,
+        "feasible": 16,
+        "formal": 7,
+        "done": 16,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 615.0328135000004,
+        "firstMax": 635.1259670000001,
+        "formalMedian": 729.9204669999999,
+        "worstGap": 65,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 16,
+        "feasible": 16,
+        "formal": 11,
+        "done": 16,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 613.1489719999986,
+        "firstMax": 689.622289,
+        "formalMedian": 674.8126050000001,
+        "worstGap": 65,
+        "early": 11
+      },
+      "gained": 4,
+      "lost": 0,
+      "distinctGained": [
+        "9:1",
+        "20:1",
+        "21:1"
+      ],
+      "distinctLost": []
+    },
+    "equal": {
+      "pairs": 14,
+      "baseline": {
+        "runs": 14,
+        "feasible": 14,
+        "formal": 5,
+        "done": 14,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 615.0328135000004,
+        "firstMax": 626.5207919999993,
+        "formalMedian": 729.9204669999999,
+        "worstGap": 65,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 14,
+        "feasible": 14,
+        "formal": 9,
+        "done": 14,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 611.8152790000008,
+        "firstMax": 622.3376299999982,
+        "formalMedian": 669.988863999999,
+        "worstGap": 65,
+        "early": 9
+      },
+      "gained": 4,
+      "lost": 0,
+      "distinctGained": [
+        "9:1",
+        "20:1",
+        "21:1"
+      ],
+      "distinctLost": []
+    },
+    "unequal": [
+      {
+        "h": 8,
+        "rep": 0,
+        "grant": 440,
+        "b": 440,
+        "c": 422
+      },
+      {
+        "h": 8,
+        "rep": 0,
+        "grant": 450,
+        "b": 450,
+        "c": 447
+      }
+    ],
+    "families": [
+      {
+        "family": "3x20",
+        "pairs": 6,
+        "baseline": {
+          "runs": 6,
+          "feasible": 6,
+          "formal": 5,
+          "done": 6,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 615.6120720000004,
+          "firstMax": 622.0403299999998,
+          "formalMedian": 729.9204669999999,
+          "worstGap": 29,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 6,
+          "feasible": 6,
+          "formal": 6,
+          "done": 6,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 610.1803424999996,
+          "firstMax": 621.8782300000003,
+          "formalMedian": 659.3798835000005,
+          "worstGap": 0,
+          "early": 6
+        },
+        "gained": 1,
+        "lost": 0,
+        "distinctGained": [
+          "9:1"
+        ],
+        "distinctLost": []
+      },
+      {
+        "family": "4x20-tight",
+        "pairs": 8,
+        "baseline": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 0,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 614.4765045000004,
+          "firstMax": 626.5207919999993,
+          "formalMedian": null,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 8,
+          "feasible": 8,
+          "formal": 3,
+          "done": 8,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 612.2452629999998,
+          "firstMax": 622.3376299999982,
+          "formalMedian": 676.4530919999997,
+          "worstGap": 65,
+          "early": 3
+        },
+        "gained": 3,
+        "lost": 0,
+        "distinctGained": [
+          "20:1",
+          "21:1"
+        ],
+        "distinctLost": []
+      }
+    ],
+    "diagnostics": [
+      {
+        "h": 8,
+        "states": 3751,
+        "transitions": 300080,
+        "remaining": [
+          299.9361,
+          325.6066
+        ],
+        "searchRemaining": [
+          100,
+          126
+        ],
+        "chosen": 2,
+        "decisions": 2,
+        "produce": 9.31995,
+        "verify": 25.265949999999997,
+        "save": 17.3628,
+        "produceRange": [
+          8.2758,
+          10.3641
+        ],
+        "verifyRange": [
+          23.6516,
+          26.8803
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 9,
+        "states": 21546,
+        "transitions": 1723680,
+        "remaining": [
+          365.9605,
+          372.6794
+        ],
+        "searchRemaining": [
+          166,
+          173
+        ],
+        "chosen": 2,
+        "decisions": 2,
+        "produce": 9.33005,
+        "verify": 20.964199999999998,
+        "save": 10.2973,
+        "produceRange": [
+          9.2556,
+          9.4045
+        ],
+        "verifyRange": [
+          19.9906,
+          21.9378
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 10,
+        "states": 49896,
+        "transitions": 3991680,
+        "remaining": [
+          348.9045,
+          367.1529
+        ],
+        "searchRemaining": [
+          149,
+          168
+        ],
+        "chosen": 2,
+        "decisions": 2,
+        "produce": 15.7325,
+        "verify": 26.9591,
+        "save": 11.1234,
+        "produceRange": [
+          15.0048,
+          16.4602
+        ],
+        "verifyRange": [
+          24.1173,
+          29.8009
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 11,
+        "states": 374,
+        "transitions": 29920,
+        "remaining": [
+          358.2146,
+          364.4739
+        ],
+        "searchRemaining": [
+          159,
+          165
+        ],
+        "chosen": 2,
+        "decisions": 2,
+        "produce": 4.82785,
+        "verify": 17.190350000000002,
+        "save": 14.718300000000001,
+        "produceRange": [
+          4.8127,
+          4.843
+        ],
+        "verifyRange": [
+          17.0682,
+          17.3125
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 20,
+        "states": 65280,
+        "transitions": 6528000,
+        "remaining": [
+          361.2903,
+          369.6443
+        ],
+        "searchRemaining": [
+          162,
+          170
+        ],
+        "chosen": 2,
+        "decisions": 2,
+        "produce": 20.2275,
+        "verify": 28.73275,
+        "save": 10.55545,
+        "produceRange": [
+          20.0807,
+          20.3743
+        ],
+        "verifyRange": [
+          28.4043,
+          29.0612
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 21,
+        "states": 78030,
+        "transitions": 7803000,
+        "remaining": [
+          353.4447,
+          368.6529
+        ],
+        "searchRemaining": [
+          154,
+          169
+        ],
+        "chosen": 1,
+        "decisions": 2,
+        "produce": 22.7687,
+        "verify": 34.365,
+        "save": 15.4022,
+        "produceRange": [
+          22.7687,
+          22.7687
+        ],
+        "verifyRange": [
+          34.365,
+          34.365
+        ],
+        "sessionProduce": 124.0015
+      },
+      {
+        "h": 22,
+        "states": 93024,
+        "transitions": 9302400,
+        "remaining": [
+          352.7992,
+          366.41200000000003
+        ],
+        "searchRemaining": [
+          153,
+          167
+        ],
+        "chosen": 0,
+        "decisions": 2,
+        "produce": null,
+        "verify": null,
+        "save": null,
+        "produceRange": null,
+        "verifyRange": null,
+        "sessionProduce": 64.21430000000001
+      },
+      {
+        "h": 23,
+        "states": 116280,
+        "transitions": 11628000,
+        "remaining": [
+          356.09180000000003,
+          362.631
+        ],
+        "searchRemaining": [
+          157,
+          163
+        ],
+        "chosen": 0,
+        "decisions": 2,
+        "produce": null,
+        "verify": null,
+        "save": null,
+        "produceRange": null,
+        "verifyRange": null,
+        "sessionProduce": 160.3385
+      }
+    ]
+  },
+  "fresh-equal": {
+    "groups": [
+      {
+        "grant": 440,
+        "baseline": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 7,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 516.2097060000024,
+          "firstMax": 527.669061,
+          "formalMedian": 628.8051180000002,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 12,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 513.5874050000011,
+          "firstMax": 532.3326319999978,
+          "formalMedian": 573.8999074999997,
+          "worstGap": 65,
+          "early": 12
+        }
+      },
+      {
+        "grant": 450,
+        "baseline": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 6,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 518.4676115000002,
+          "firstMax": 545.3502489999992,
+          "formalMedian": 635.1615614999981,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 12,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 519.5960094999982,
+          "firstMax": 527.4177410000011,
+          "formalMedian": 574.9013154999998,
+          "worstGap": 65,
+          "early": 12
+        }
+      }
+    ],
+    "all": {
+      "pairs": 32,
+      "baseline": {
+        "runs": 32,
+        "feasible": 32,
+        "formal": 13,
+        "done": 32,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 517.7469224999995,
+        "firstMax": 545.3502489999992,
+        "formalMedian": 629.3816559999996,
+        "worstGap": 65,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 32,
+        "feasible": 32,
+        "formal": 24,
+        "done": 32,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 515.0022079999999,
+        "firstMax": 532.3326319999978,
+        "formalMedian": 574.5952915000003,
+        "worstGap": 65,
+        "early": 24
+      },
+      "gained": 11,
+      "lost": 0,
+      "distinctGained": [
+        "9:1",
+        "20:1",
+        "21:1"
+      ],
+      "distinctLost": []
+    },
+    "equal": {
+      "pairs": 32,
+      "baseline": {
+        "runs": 32,
+        "feasible": 32,
+        "formal": 13,
+        "done": 32,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 517.7469224999995,
+        "firstMax": 545.3502489999992,
+        "formalMedian": 629.3816559999996,
+        "worstGap": 65,
+        "early": 0
+      },
+      "challenger": {
+        "runs": 32,
+        "feasible": 32,
+        "formal": 24,
+        "done": 32,
+        "timeout": 0,
+        "overruns": 0,
+        "firstMedian": 515.0022079999999,
+        "firstMax": 532.3326319999978,
+        "formalMedian": 574.5952915000003,
+        "worstGap": 65,
+        "early": 24
+      },
+      "gained": 11,
+      "lost": 0,
+      "distinctGained": [
+        "9:1",
+        "20:1",
+        "21:1"
+      ],
+      "distinctLost": []
+    },
+    "unequal": [],
+    "families": [
+      {
+        "family": "3x20",
+        "pairs": 16,
+        "baseline": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 13,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 514.8708634999994,
+          "firstMax": 537.5229919999992,
+          "formalMedian": 629.3816559999996,
+          "worstGap": 46,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 16,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 512.9932559999997,
+          "firstMax": 527.4177410000011,
+          "formalMedian": 560.7217199999998,
+          "worstGap": 0,
+          "early": 16
+        },
+        "gained": 3,
+        "lost": 0,
+        "distinctGained": [
+          "9:1"
+        ],
+        "distinctLost": []
+      },
+      {
+        "family": "4x20-tight",
+        "pairs": 16,
+        "baseline": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 0,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 518.1441570000025,
+          "firstMax": 545.3502489999992,
+          "formalMedian": null,
+          "worstGap": 65,
+          "early": 0
+        },
+        "challenger": {
+          "runs": 16,
+          "feasible": 16,
+          "formal": 8,
+          "done": 16,
+          "timeout": 0,
+          "overruns": 0,
+          "firstMedian": 518.219782000001,
+          "firstMax": 532.3326319999978,
+          "formalMedian": 581.9878065000003,
+          "worstGap": 65,
+          "early": 8
+        },
+        "gained": 8,
+        "lost": 0,
+        "distinctGained": [
+          "20:1",
+          "21:1"
+        ],
+        "distinctLost": []
+      }
+    ],
+    "diagnostics": [
+      {
+        "h": 8,
+        "states": 3751,
+        "transitions": 300080,
+        "remaining": [
+          357.0527,
+          368.049
+        ],
+        "searchRemaining": [
+          158,
+          169
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 5.46705,
+        "verify": 17.29455,
+        "save": 12.8528,
+        "produceRange": [
+          5.3208,
+          7.0428
+        ],
+        "verifyRange": [
+          16.8076,
+          19.8776
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 9,
+        "states": 21546,
+        "transitions": 1723680,
+        "remaining": [
+          348.5819,
+          360.9637
+        ],
+        "searchRemaining": [
+          149,
+          161
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 11.586549999999999,
+        "verify": 23.49845,
+        "save": 11.48575,
+        "produceRange": [
+          9.1071,
+          13.5497
+        ],
+        "verifyRange": [
+          20.1225,
+          26.0683
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 10,
+        "states": 49896,
+        "transitions": 3991680,
+        "remaining": [
+          349.6324,
+          369.5899
+        ],
+        "searchRemaining": [
+          150,
+          170
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 18.19775,
+        "verify": 29.023899999999998,
+        "save": 11.9509,
+        "produceRange": [
+          16.032,
+          18.8103
+        ],
+        "verifyRange": [
+          28.0859,
+          30.9704
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 11,
+        "states": 374,
+        "transitions": 29920,
+        "remaining": [
+          357.1044,
+          370.695
+        ],
+        "searchRemaining": [
+          158,
+          171
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 5.1069,
+        "verify": 19.439300000000003,
+        "save": 12.4492,
+        "produceRange": [
+          4.8629,
+          5.3453
+        ],
+        "verifyRange": [
+          18.1204,
+          20.2504
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 20,
+        "states": 65280,
+        "transitions": 6528000,
+        "remaining": [
+          350.5046,
+          368.9081
+        ],
+        "searchRemaining": [
+          151,
+          169
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 20.91055,
+        "verify": 29.068550000000002,
+        "save": 11.27675,
+        "produceRange": [
+          20.2238,
+          22.1091
+        ],
+        "verifyRange": [
+          27.5595,
+          30.0838
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 21,
+        "states": 78030,
+        "transitions": 7803000,
+        "remaining": [
+          359.5927,
+          362.88779999999997
+        ],
+        "searchRemaining": [
+          160,
+          163
+        ],
+        "chosen": 4,
+        "decisions": 4,
+        "produce": 22.31505,
+        "verify": 35.10335,
+        "save": 11.6884,
+        "produceRange": [
+          21.4595,
+          23.1595
+        ],
+        "verifyRange": [
+          33.8713,
+          35.2376
+        ],
+        "sessionProduce": null
+      },
+      {
+        "h": 22,
+        "states": 93024,
+        "transitions": 9302400,
+        "remaining": [
+          354.7346,
+          357.7715
+        ],
+        "searchRemaining": [
+          155,
+          158
+        ],
+        "chosen": 0,
+        "decisions": 4,
+        "produce": null,
+        "verify": null,
+        "save": null,
+        "produceRange": null,
+        "verifyRange": null,
+        "sessionProduce": 68.43785
+      },
+      {
+        "h": 23,
+        "states": 116280,
+        "transitions": 11628000,
+        "remaining": [
+          337.36469999999997,
+          359.5659
+        ],
+        "searchRemaining": [
+          138,
+          160
+        ],
+        "chosen": 0,
+        "decisions": 4,
+        "produce": null,
+        "verify": null,
+        "save": null,
+        "produceRange": null,
+        "verifyRange": null,
+        "sessionProduce": 145.48945
+      }
+    ]
+  }
+}

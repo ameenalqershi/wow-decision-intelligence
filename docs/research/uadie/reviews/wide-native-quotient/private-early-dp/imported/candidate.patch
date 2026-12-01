@@ -1,0 +1,32 @@
+diff --git a/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs b/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
+index f01e043..275812d 100644
+--- a/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
++++ b/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
+@@ -97,13 +97,26 @@ internal static class GapDpQualification
+             if(arm!="dp"&&priorValid&&oldValue>MatrixAdmission.Value(m,x))x=h.Prior.Witness.ToArray();
+             long l=MatrixAdmission.Value(m,x);
+             Save(new(digest,"initial",x,l,cap.Upper,cap));initialGap=cap.Upper-l;
++            bool earlyAttempted=false;
++            if(negotiated && j==startIndex && budget<=500 && arm=="auto" && best!=null &&
++                best.Lower<best.Upper && estimate!=null && !Stop()){
++                long available=Math.Max(0,searchLimit-20-sw.ElapsedMilliseconds);
++                if(estimate.Transitions<=available*50_000L){
++                    earlyAttempted=true;
++                    dpAttempt=true;
++                    var direct=GapCapacityDp.Solve(m,r,t,Stop);
++                    if(direct!=null)
++                        dpAccepted=Save(new(digest,"dp-early",direct.Witness,direct.Value,direct.Value,cap,Dp:direct));
++                }
++            }
++
+             if((best==null||best.Lower!=best.Upper)&&arm!="dp"&&!Stop()){
+                 transportAttempt=true;session??=new GapReplaySession(h.Old,h.Prior);
+                 var receipt=session.Produce(m,cap,x);
+                 if(receipt!=null){transportAccepted=Save(new(digest,"session",x,l,receipt.Upper,cap,Receipt:receipt));sessionGap=receipt.Upper-l;}
+             }
+             if((best==null||best.Lower!=best.Upper)&&!Stop()){
+-                if(arm=="dp"||arm=="auto"&&estimate!=null){
++                if(!earlyAttempted&&(arm=="dp"||arm=="auto"&&estimate!=null)){
+                     // Budget both producer and independent replay. Conservative scheduling
+                     // estimate is not a time guarantee; both paths retain stop checks.
+                     long slots=estimate?.Transitions??long.MaxValue;

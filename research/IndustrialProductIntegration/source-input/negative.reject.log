@@ -1,0 +1,6 @@
+Unhandled exception. System.NotSupportedException: cost/resource scope
+   at FactoryModel.Admit(FactoryInput f) in /root/uadie-private.rmfhn6/research/IndustrialFactory/FactoryModel.cs:line 28
+   at WowDi.Uadie.Factory.Verification.FactorySourceAdmission.Read(ReadOnlyMemory`1 raw) in /root/uadie-private.rmfhn6/src/Uadie.Factory.Verification/FactorySourceAdmission.cs:line 20
+   at WowDi.Uadie.Factory.Adapter.FactorySourceImport.Compile(ReadOnlyMemory`1 raw, CancellationToken ct) in /root/uadie-private.rmfhn6/src/Uadie.Factory.Adapter/FactorySourceImport.cs:line 12
+   at Program.<Main>$(String[] args) in /root/uadie-private.rmfhn6/research/IndustrialProductIntegration/harness/Program.cs:line 84
+   at Program.<Main>(String[] args)

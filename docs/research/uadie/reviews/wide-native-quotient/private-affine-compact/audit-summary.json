@@ -1,0 +1,11 @@
+{
+  "kind": "summary",
+  "count": 512,
+  "accepted": 423,
+  "abstain": 89,
+  "optimal": 297,
+  "inf": 126,
+  "rejected": 2482,
+  "vectors": 138809,
+  "valid": true
+}

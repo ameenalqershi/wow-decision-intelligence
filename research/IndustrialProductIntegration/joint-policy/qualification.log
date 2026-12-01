@@ -1,0 +1,3 @@
+{"case":"policy","status":"ProvenOptimal","objective":"15","bound":"15","expected":"15","worst":"15","perfect":"12","information":"3","proofBytes":6473,"solve":"wallSeconds=0.59 peakRssKiB=65836","verify":"wallSeconds=0.53 peakRssKiB=59060"}
+{"case":"policy-worst","status":"ProvenOptimal","objective":"15","bound":"15","expected":"15","worst":"15","perfect":"12","information":"3","proofBytes":6473,"solve":"wallSeconds=0.61 peakRssKiB=65960","verify":"wallSeconds=0.52 peakRssKiB=59228"}
+{"case":"policy-infeasible","status":"ProvenInfeasible","perfect":"5","proofBytes":4457,"solve":"wallSeconds=0.59 peakRssKiB=65008","verify":"wallSeconds=0.52 peakRssKiB=58972"}

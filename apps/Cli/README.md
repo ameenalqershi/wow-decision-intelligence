@@ -19,3 +19,7 @@ Build with .NET 10. Use `dotnet run --project apps/Cli -- version --format json`
 The interactive human diagnostics use Spectre.Console 0.54.0 and the reference palette from docs/design/references/02-WOW-DI-CLI.svg. Window chrome and background are terminal-owned. Colors are capability-dependent. Narrow terminals wrap cells instead of clipping values. Redirected/noninteractive/quiet human results use plain text; machine formats remain the CLI11 contract. NO_COLOR suppresses styling. The renderer also exposes trees and measured stage progress for downstream CLI commands.
 
 Progress events in the real doctor command are emitted immediately before/after local configuration loading and directory enumeration (or on their failure). No solver, time, memory or savings data is inferred. Unknown totals are explicitly indeterminate. The measured progress unit fixture is synthetic; actual solver-stage wiring and comparison with the solve reference require CLI05 and its engine dependencies.
+
+## Industrial planning studies
+
+Use `wowdi study assess|import-erp|scenario|solve|verify|compare` for multi-site, dated industrial studies with optional ERP fields, resource and budget constraints, and independent evidence replay. The [industrial planning guide](../../samples/IndustrialPlanning/README.ar.md) includes the schema, Excel and CSV mapping, a small order-only export, a complete factory and ten operational changes.

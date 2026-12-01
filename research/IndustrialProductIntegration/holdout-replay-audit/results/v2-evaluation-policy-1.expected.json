@@ -1,0 +1,130 @@
+{
+  "details": {
+    "bound": "161/5",
+    "checkedMasks": 4,
+    "expectedCost": "161/5",
+    "informationValue": "9/5",
+    "objective": "161/5",
+    "perfectInformationCost": "152/5",
+    "recourse": [
+      {
+        "cost": "30",
+        "decision": {
+          "bound": "30",
+          "checkedSubsets": 4,
+          "objective": "30",
+          "plan": {
+            "decisions": {
+              "activity|batch-a": "1",
+              "activity|outside": "1",
+              "activity|raw": "1"
+            },
+            "goal": "min-cost",
+            "modelId": "joint-cell",
+            "multipliers": {
+              "material|default|part|ea|2026-12-01": "14",
+              "material|default|raw|ea|2026-12-01": "1"
+            },
+            "revisionId": "evaluation-policy-1-common",
+            "schema": "wowdi.industrial-evidence/1",
+            "sourceSha256": "fcc8ca868e44c38fa3067b68852e0f19b8d5bffcee96471307d6ba28d497b0ab",
+            "tenantId": "demo",
+            "witness": "plan"
+          },
+          "planningCost": "16",
+          "schedule": {
+            "modelId": "joint-cell",
+            "objective": [
+              14
+            ],
+            "placements": [
+              {
+                "job": "job-a",
+                "machine": "machine",
+                "start": 0,
+                "worker": "operator"
+              },
+              {
+                "job": "service",
+                "machine": "machine",
+                "start": 4,
+                "worker": "operator"
+              }
+            ],
+            "revisionId": "evaluation-policy-1-common",
+            "schema": "wowdi.precise-schedule-proof/1",
+            "sourceSha256": "e2507f26d28a0a9ad24dac05c75f0e0208b80eb836ef06f5141e0b299271dd66",
+            "status": "ProvenOptimal",
+            "tenantId": "demo"
+          },
+          "schedulingCost": "14",
+          "selectedMask": 1,
+          "status": "ProvenOptimal"
+        },
+        "probability": "9/10",
+        "scenario": "common"
+      },
+      {
+        "cost": "52",
+        "decision": {
+          "bound": "52",
+          "checkedSubsets": 4,
+          "objective": "52",
+          "plan": {
+            "decisions": {
+              "activity|batch-a": "1",
+              "activity|outside": "1",
+              "activity|raw": "1"
+            },
+            "goal": "min-cost",
+            "modelId": "joint-cell",
+            "multipliers": {
+              "material|default|part|ea|2026-12-01": "8",
+              "material|default|raw|ea|2026-12-01": "1"
+            },
+            "revisionId": "evaluation-policy-1-rare",
+            "schema": "wowdi.industrial-evidence/1",
+            "sourceSha256": "b9a70c1eaff8289be67eb7141fe82d6b640ea0edbd56960f4c3de8e0f8f01066",
+            "tenantId": "demo",
+            "witness": "plan"
+          },
+          "planningCost": "10",
+          "schedule": {
+            "modelId": "joint-cell",
+            "objective": [
+              42
+            ],
+            "placements": [
+              {
+                "job": "job-a",
+                "machine": "machine",
+                "start": 0,
+                "worker": "operator"
+              },
+              {
+                "job": "service",
+                "machine": "machine",
+                "start": 4,
+                "worker": "operator"
+              }
+            ],
+            "revisionId": "evaluation-policy-1-rare",
+            "schema": "wowdi.precise-schedule-proof/1",
+            "sourceSha256": "6e66948731652240647ead592b48bcf618b2e5890ea0ae11257003cae46fa799",
+            "status": "ProvenOptimal",
+            "tenantId": "demo"
+          },
+          "schedulingCost": "42",
+          "selectedMask": 1,
+          "status": "ProvenOptimal"
+        },
+        "probability": "1/10",
+        "scenario": "rare"
+      }
+    ],
+    "sharedMask": 1,
+    "status": "ProvenOptimal",
+    "worstCost": "52"
+  },
+  "status": "ProvenOptimal"
+}

@@ -1,0 +1,4 @@
+{"case":"factory","status":"ProvenOptimal","objective":[0,11,4,0,1],"assignments":968,"proofBytes":460,"solve":"wallSeconds=0.37 peakRssKiB=52524","verify":"wallSeconds=0.37 peakRssKiB=51764"}
+{"case":"preventive","status":"ProvenOptimal","objective":[0,11,4,0,1],"assignments":968,"proofBytes":492,"solve":"wallSeconds=0.33 peakRssKiB=52608","verify":"wallSeconds=0.33 peakRssKiB=52308"}
+{"case":"maintenance-infeasible","status":"ProvenInfeasible","assignments":0,"proofBytes":257,"solve":"wallSeconds=0.31 peakRssKiB=49868","verify":"wallSeconds=0.28 peakRssKiB=49212"}
+{"case":"risk","expected":{"lower":"32923/40","upper":"32923/40"},"worst":{"lower":"10723/10","upper":"10723/10"},"tail":{"lower":"10723/10","upper":"10723/10"},"infeasibleProbability":"1/10"}

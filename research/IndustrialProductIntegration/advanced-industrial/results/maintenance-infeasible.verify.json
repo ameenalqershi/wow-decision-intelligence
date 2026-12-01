@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"study schedule-verify","fields":{"status":"ProvenInfeasible","details":"{\u0022status\u0022:\u0022ProvenInfeasible\u0022,\u0022objectives\u0022:[\u0022tardiness\u0022,\u0022cash\u0022,\u0022emissions\u0022,\u0022qualityLoss\u0022,\u0022setupSeconds\u0022],\u0022checkedAssignments\u0022:0}"}}}

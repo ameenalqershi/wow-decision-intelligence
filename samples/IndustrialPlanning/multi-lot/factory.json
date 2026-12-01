@@ -1,0 +1,87 @@
+{
+  "schema": "wowdi.industrial-planning/1",
+  "tenantId": "demo",
+  "modelId": "multi-lot",
+  "revisionId": "r1",
+  "currency": "USD",
+  "traceLots": true,
+  "orders": [
+    {
+      "id": "O1",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "5",
+      "eligibleLots": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "O2",
+      "item": "part",
+      "unit": "ea",
+      "day": "2026-12-01",
+      "quantity": "3",
+      "eligibleLots": [
+        "A"
+      ]
+    }
+  ],
+  "lots": [
+    {
+      "id": "A",
+      "item": "part",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-01"
+    },
+    {
+      "id": "B",
+      "item": "part",
+      "unit": "ea",
+      "availableFrom": "2026-12-01",
+      "expiresOn": "2026-12-01"
+    }
+  ],
+  "planning": {
+    "activities": [
+      {
+        "id": "buy-A",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "4",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "A"
+          }
+        ],
+        "costs": {
+          "raw": "1"
+        }
+      },
+      {
+        "id": "buy-B",
+        "kind": "purchase",
+        "day": "2026-12-01",
+        "maximum": "5",
+        "flows": [
+          {
+            "item": "part",
+            "unit": "ea",
+            "day": "2026-12-01",
+            "amount": "1",
+            "lot": "B"
+          }
+        ],
+        "costs": {
+          "raw": "3"
+        }
+      }
+    ]
+  }
+}

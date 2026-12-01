@@ -1,0 +1,14 @@
+diff --git a/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs b/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
+index 2a7b07b..a113dcd 100644
+--- a/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
++++ b/docs/research/uadie/reviews/wide-native-quotient/GapDpQualification.cs
+@@ -104,7 +104,8 @@ internal static class GapDpQualification
+             if(negotiated&&j==startIndex&&budget<=500&&arm=="auto"&&best!=null&&best.Lower<best.Upper){
+                 double remaining=budget-sw.Elapsed.TotalMilliseconds;
+                 long available=Math.Max(0,searchLimit-20-sw.ElapsedMilliseconds);
+-                bool choose=experimentalEarly&&estimate!=null&&!Stop()&&estimate.Transitions<=available*50_000L;
++                bool diagnostic=Environment.GetEnvironmentVariable("UADIE_REVIEW_REJECTED_ROOT")=="1";
++                bool choose=experimentalEarly&&estimate!=null&&!Stop()&&(estimate.Transitions<=available*50_000L||diagnostic&&available>0);
+                 decisions.Add(new{stage="early",states=estimate?.States,transitions=estimate?.Transitions,remaining,searchRemaining=available,choose,experimentalEarly,gap=best.Upper-best.Lower});
+                 if(choose){
+                     earlyAttempted=true;dpAttempt=true;long started=Stopwatch.GetTimestamp();

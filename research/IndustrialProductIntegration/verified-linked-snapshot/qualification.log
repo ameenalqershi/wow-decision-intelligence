@@ -1,0 +1,4 @@
+{"capture":{"snapshotBytes":13919,"sourceSha256":"c814e0767a2cc659b3f99363b666c382a034b14f09a3cf85a4eacc835f9586af","prefixGroups":120},"resources":"wallSeconds=0.56 peakRssKiB=66180"}
+{"case":"revised","objective":"576","bound":"576","groups":120,"revalidated":103424,"executed":7824,"totalWork":111248,"cold":"wallSeconds=0.51 peakRssKiB=67856","restore":"wallSeconds=0.72 peakRssKiB=67144"}
+{"case":"fallback","objective":"576","bound":"576","groups":0,"revalidated":103424,"executed":111248,"totalWork":214672,"cold":"wallSeconds=0.52 peakRssKiB=68304","restore":"wallSeconds=0.70 peakRssKiB=68764"}
+Five separate-process tamper/scope refusals: exit 4.

@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"study solve","fields":{"status":"Rejected","details":"{\u0022reason\u0022:\u0022Linked capacity exceeds admitted integer range.\u0022}"}}}

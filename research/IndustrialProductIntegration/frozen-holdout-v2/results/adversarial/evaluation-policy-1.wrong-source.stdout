@@ -1,0 +1,1 @@
+{"contract":"wowdi.cli.result","version":"1.0","payload":{"command":"study policy-verify","fields":{"status":"Rejected","details":"{\u0022reason\u0022:\u0022Policy proof scope.\u0022}"}}}

@@ -1,0 +1,2 @@
+{"orders":512,"lots":512,"activities":512,"allocationArcs":1024,"objective":"2048","status":"ProvenOptimal","proofBytes":59425,"solve":"wallSeconds=0.57 peakRssKiB=74832","verify":"wallSeconds=0.47 peakRssKiB=64112","report":"wallSeconds=0.53 peakRssKiB=74488"}
+{"orders":2048,"lots":2048,"activities":2048,"allocationArcs":4096,"objective":"8192","status":"ProvenOptimal","proofBytes":239698,"solve":"wallSeconds=0.80 peakRssKiB=89444","verify":"wallSeconds=0.56 peakRssKiB=75540","report":"wallSeconds=0.70 peakRssKiB=98952"}

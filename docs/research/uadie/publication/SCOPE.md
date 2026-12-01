@@ -1,0 +1,12 @@
+# Publication scope and provenance
+
+- Original repository: ameenalqershi/wow-decision-intelligence.
+- Publication base: main at 7a5ed1f136b6d4f933629665abee61ce7a1f4a12.
+- Research source snapshot: 0e24eea3b789291b548c6a877521ccfceecd75b4 (private research history is not published).
+- Previously published research base: dc65788ad2b05320068adb37de3f09d479734323.
+- All accumulated algorithm C# sources and tests in docs/research/uadie and research/AlgorithmDiscoveryLab are carried into this branch; the existing ComponentStudy dependency is retained from main. Historical papers, diagrams, reports, synthetic input and generated evidence are retained. Original private source manifest verified 6179 entries before export.
+- Exclusions: four upstream P01 text copies (p01_c/p/w/s.txt) whose redistribution terms were not confirmed; derived numeric MPS controls and original URLs/hashes remain for reproducibility. Two local baseline runtime locator files are omitted (before-runtime-location.txt and before-runtime.txt). No upstream ZIP or MIPLIB archives, credentials, server backups, compiled binaries or .git metadata are distributed. Historical source scripts using local paths, old unpublished commit IDs or upstream inputs are kept as archival protocols, not portable entrypoints. Historical evidence files retain original paths and measurements as provenance, not live resources. See VALIDATION for current portable entrypoint.
+- P01 source: John Burkardt multiple knapsack dataset, https://people.sc.fsu.edu/~jburkardt/datasets/knapsack_multiple/ ; exact source URLs/hash metadata in private-calibrated-dp/imported/mps-control/sources.json. MPS controls are derived numeric test fixtures, not a claim of industrial operation.
+- GAP data: El Yafrani, Sung, Nielsen, DOI 10.17632/njyxh337cc.1 (CC BY 4.0); original paper DOI 10.1080/0305215X.2021.1940991. Source grammar (optional vs mandatory assignment) remains unresolved against full original mathematical formulation; external proof claims are conditional. No GEN20 use.
+- Prior-art references document known methods; novelty, patentability, production security and industrial superiority have not been established. Historical negative results are deliberately retained.
+- Main and other branches are not modified. No production adapter or application wiring is changed in this publication. The independent private research worktree and backups remain intact.

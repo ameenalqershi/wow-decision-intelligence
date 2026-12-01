@@ -1,0 +1,4 @@
+# Interrupted batch recovery
+Linux isolated six-record test with one existing trusted revision, batch of five, interrupt second batch publication at six existing per-record checkpoints. Verify actual child exit137, exact visible committed prefix (2 records before revision rename,3 after revision sync), stale expected head rejected, resume remaining records from recovered head and full exact replay. Each revision separately atomic; no all-or-nothing batch claim. Target object write checkpoints require a new content object at targeted index; if source deduplicates all objects, preserve failed run and select deterministic distinct objects before rerun. No shared processes affected. CPU5 768MiB 120s. Local only.
+
+Build correction: unique CLI pattern variable names; first build failed CS0128 before any experiment.
