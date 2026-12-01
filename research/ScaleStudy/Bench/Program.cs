@@ -30,6 +30,7 @@ var res=mode switch
     "repair"=>Bench.RepairRun(args[1],args[2],double.Parse(args[3],CultureInfo.InvariantCulture)),
     "bigm"=>Bench.BigMStudy(int.Parse(args[1],CultureInfo.InvariantCulture),int.Parse(args[2],CultureInfo.InvariantCulture),args[3]),
     "testmodels"=>Bench.TestModels(args[1]),
+    "plant-select"=>Bench.PlantSelect(int.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),args[3],int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plantcuts"=>Bench.PlantCutsRun(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
@@ -504,6 +505,32 @@ static class Bench
         double? Gap(double? obj,Q? bd)=>obj is {} o&&bd is {} q?(o-q.ToDouble())/Math.Abs(o):null;
         d["A_gapOwn"]=Gap(a.obj,la);d["B_gapOwn"]=Gap(b.obj,lb);
         return Mem(d);
+    }
+
+    /// <summary>Selection study (equal wall budget B per strategy): rule plan; HiGHS MIP on the original model; (l,S) cut rounds
+    /// then MIP; portfolio = MIP for B/2 and cuts+MIP for B/2, best verified result. Every objective is exactly verified on
+    /// the original model; features (size, budget, scenario) are recorded for the selector study.</summary>
+    public static Dictionary<string,object?> PlantSelect(int products,double budget,string scenario,int seed)
+    {
+        var d=new Dictionary<string,object?>{["mode"]="plant-select",["products"]=products,["budget"]=budget,["scenario"]=scenario,["seed"]=seed};
+        WowDi.Research.Decomposition.PlantV2 G(){return WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);}
+        var g0=G();var m0=g0.BuildModel();d["columns"]=m0.Columns;d["rows"]=m0.Rows;d["nonzeros"]=m0.Nonzeros;
+        double? Obj(long[]? plan){if(plan is null)return null;var c=SparseVerifier.Check(m0,plan,1);return c.ExactFeasible?c.Objective.ToDouble():null;}
+        long[]? Round(double[]? x)=>x?.Select(v=>(long)Math.Round(v)).ToArray();
+        var sw=Stopwatch.StartNew();d["rule"]=Obj(g0.Baseline("siloed"));d["ruleSeconds"]=Math.Round(sw.Elapsed.TotalSeconds,3);
+        (double? Obj,double Secs) Mip(double b){var s2=Stopwatch.StartNew();var r=HighsBridge.Solve(G().BuildModel(),false,b,1,interruptAt:b);return (Obj(Round(r.X)),s2.Elapsed.TotalSeconds);}
+        (double? Obj,double Secs) Cuts(double b)
+        {
+            var s2=Stopwatch.StartNew();var g=G();
+            while(s2.Elapsed.TotalSeconds<0.3*b){var lp=HighsBridge.Solve(g.BuildModel(),true,b,1);if(lp.X is not {} x)break;var cuts=WowDi.Research.Decomposition.PlantCuts.Separate(g,x);if(cuts.Count==0)break;g.Cuts.AddRange(cuts);}
+            var left=Math.Max(0.2,b-s2.Elapsed.TotalSeconds);var r=HighsBridge.Solve(g.BuildModel(),false,left,1,interruptAt:left);return (Obj(Round(r.X)),s2.Elapsed.TotalSeconds);
+        }
+        var a=Mip(budget);d["mip"]=a.Obj;d["mipSeconds"]=Math.Round(a.Secs,2);
+        var c=Cuts(budget);d["cutsMip"]=c.Obj;d["cutsMipSeconds"]=Math.Round(c.Secs,2);
+        var pa=Mip(budget/2);var pc=Cuts(budget/2);
+        var pf=new[]{pa.Obj,pc.Obj,(double?)d["rule"]}.Where(v=>v is not null).Select(v=>v!.Value).DefaultIfEmpty(double.NaN).Min();
+        d["portfolio"]=double.IsNaN(pf)?null:pf;d["portfolioSeconds"]=Math.Round(pa.Secs+pc.Secs,2);
+        return d;
     }
 
     /// <summary>Small exact test models (our own data) for cross-platform exact-tool checks: a 0-1 knapsack whose optimum is
