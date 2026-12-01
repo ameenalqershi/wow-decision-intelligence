@@ -20,7 +20,8 @@ switch(args.ElementAtOrDefault(0))
             var bytes=JsonSerializer.SerializeToUtf8Bytes(req,Json.Options);
             var r=engine.Decide(bytes);var ok=expect(r);if(!ok)surprises++;
             rows.Add(new{name,ok,verdict=r.Verdict.ToString(),r.InputAccepted,rejections=r.Rejections.Take(2),r.Strategy,r.Objective,r.Bound,r.GapPercent,r.MeetsRequiredEvidence,totalMs=Math.Round(r.Times.TotalMs),
-                validateMs=Math.Round(r.Times.ValidateMs,1),solveMs=Math.Round(r.Times.SolveMs),verifyMs=Math.Round(r.Times.VerifyMs,1),boundMs=Math.Round(r.Times.BoundMs)});
+                validateMs=Math.Round(r.Times.ValidateMs,1),solveMs=Math.Round(r.Times.SolveMs),verifyMs=Math.Round(r.Times.VerifyMs,1),boundMs=Math.Round(r.Times.BoundMs),
+                detail=ok?null:r.Recommendation});
             Console.WriteLine("RESULT "+JsonSerializer.Serialize(rows[^1]));
         }
         Console.WriteLine($"SELFTEST {rows.Count} requests, {surprises} unexpected outcomes");return surprises==0?0:1;
