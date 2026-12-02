@@ -1,0 +1,2 @@
+FINANCE 3000 scenarios, 0 with violations; verdicts ProvenInfeasible=993, NoSolution=700, Plan=1307; rule plan illiquid in 1969 (a liquid plan found instead in 276)
+DONE rc=0

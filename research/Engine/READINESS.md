@@ -1,4 +1,55 @@
-# Standalone engine readiness (phase 7, 2026-12-02; phase-6 matrix kept below for comparison)
+# Standalone engine readiness (phase 8, 2026-12-02; phases 7 and 6 kept below for comparison)
+
+Definitions and weights unchanged. Met = 1, Partial = 0.5, Not met = 0; "Met" needs a reproducible test or evidence file.
+Criteria that depend on team approvals or the postponed integration are marked (D) and are never scored Met from a
+simulation or a test contract.
+
+## Phase 8 — the 18 original criteria
+| # | Criterion | Phase 7 | Phase 8 | Evidence (phase 8) | Remaining gap |
+|---|---|---|---|---|---|
+| 1 | Sound data intake | Met | Met | + finance section, sector attributes, multisite/uncertainty manifests | — |
+| 2 | Correct model building | Met | Met | + cash rows = independent cash verifier on hundreds of plans; multisite model = verifier on 40 seeds | — |
+| 3 | Strong algorithms | Met | Met | gaps re-measured (mean 3.74 %), FJSP subset bound (Mk03 proven independently) | 3 % target not met |
+| 4 | Target families supported | Partial | **Met** | + multi-site, uncertainty (5 methods), factory multi-objective, sector rules (shelf life, batches) | sector gaps large for setup-heavy plants |
+| 5 | Adaptive selection | Partial | Partial | escalation inside the request budget, abstention rules | no cross-family/size selection study this phase |
+| 6 | Independent verification | Met | Met | + liquidity, KPI limits, sector rules, multisite verifier | — |
+| 7 | Rejection of forged results | Met | Met | + forged/edited/incomplete bound certificates, foreign journals | — |
+| 8 | Sound certificates | Met | Met | + journaled certificates re-checked on recovery | mutation < 90 % |
+| 9 | Large models | Met | Met | 10M incremental (phase 7) | — |
+| 10 | Stability under data change | Met | Met | fingerprint: no reuse after any data change | — |
+| 11 | Replanning | Met | Met | + firm orders never cancelled | — |
+| 12 | Resource management | Met | Met | systemd/cgroup v2 sandbox (hard memory/tasks/CPU), one budget per request | sandbox needs root + systemd |
+| 13 | Safe failure handling | Met | Met | + stall detection, fork bomb, OOM by kernel | — |
+| 14 | No result loss | Met | Met | + bounds and certificates recovered, torn writes distinguished | lot-sizing bounds not journaled |
+| 15 | Reproducibility | Met | Met | + HMAC-signed evidence | key is local |
+| 16 | Target platforms | Met | Met | CI 1601bec: 209 tests/OS, sandbox stress on Linux | — |
+| 17 | Integration interfaces ready (D) | Partial | Partial | contracts + manifest | adapter postponed by decision |
+| 18 | Industrial simulation success | Partial | Partial | 13 + 8 horizon policies, 6 sectors, liquidity sweeps | stability/profit trade-off; setup-heavy sectors |
+
+**Phase-8 completion, original 18 criteria: (15 × 1 + 3 × 0.5) / 18 = 16.5 / 18 = 91.7 %** (phase 7: 88.9 %).
+
+## Phase 8 — the 5 additional criteria (separate)
+| # | Criterion | Phase 7 | Phase 8 | Evidence | Gap |
+|---|---|---|---|---|---|
+| N1 | Liquidity / financial limits | Partial | **Met** | in the engine's factory handler; independent per-period cash verifier; certificate; minimum-shortfall plan; 3,000 + 3,000 scenarios | — |
+| N2 | Plan stability control | Met | Met | penalty-weight trade-off measured; firm orders | — |
+| N3 | Management multi-objective | Partial | Partial | FJSP and factory (weights in currency/unit, hard limits), CVaR for risk | not generalised to all families |
+| N4 | Isolation stress on both OS | Met | Met | CI both OS + Linux sandbox | — |
+| N5 | Mutation ≥ 90 % on critical code | Not met | Not met | 40.9–86.7 % (`evidence/p8/mutation-p8.json`) | all measured components below 90 % |
+
+**Additional criteria: (3 × 1 + 1 × 0.5 + 0) / 5 = 3.5 / 5 = 70 %** (phase 7: 60 %).
+
+**Overall (23 criteria, equal weight, stated method): (16.5 + 3.5) / 23 = 87.0 %.** Criteria completable in the standalone
+environment: 22; dependent on team decisions (D): 1 (#17).
+
+**Readiness for a real-data pilot: NOT READY.** Open critical items: mutation scores of decision-critical code below
+90 %; the worker sandbox is only active as root on systemd hosts (process mode has no filesystem/network isolation);
+the evidence key is a local secret; the liquidity fallback changed late in this phase (re-validated by the second
+3,000-scenario sweep and the horizon re-run, see report 09).
+
+---
+
+## Phase 7 (kept for comparison)
 
 Production integration remains **deliberately postponed** (owner's decision). Definitions and weights of the 18
 phase-6 criteria are unchanged; criteria found missing in phase 7 are reported in a separate matrix so the two
