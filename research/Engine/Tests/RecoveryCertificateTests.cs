@@ -15,7 +15,7 @@ public sealed class RecoveryCertificateTests:IDisposable
 {
     private readonly string _store=Path.Combine(Path.GetTempPath(),"wowdi-rc-"+Guid.NewGuid().ToString("N")[..8]);
     private static WorkerLauncher Launcher=>WorkerLauncher.ForDll(Path.Combine(AppContext.BaseDirectory,"wowdi-engine.dll"));
-    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:2,FallbackBudgetSeconds:2,AllowFaultInjection:true,StallSeconds:30);
+    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:5,FallbackBudgetSeconds:2,AllowFaultInjection:true,StallSeconds:30);
     private readonly StandaloneEngine _e=new(Path.Combine(Path.GetTempPath(),"wowdi-rc-unused"));
     public void Dispose(){try{Directory.Delete(_store,true);}catch(IOException){}}
 

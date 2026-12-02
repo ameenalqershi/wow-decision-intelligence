@@ -32,6 +32,8 @@ public static class Manifests
             ["rules"]=new(["day"],true,_=>1),["shortagePenalty"]=new([Money],true,_=>1)},
         ["flexible-jobshop"]=new(){["operations"]=new(TimeUnits,true,d=>Len(d,"operations")),["orders"]=new(TimeUnits,true,d=>Len(d,"due")),
             ["machines"]=new(["machine"],true,d=>d.ValueKind==JsonValueKind.Object&&d.TryGetProperty("machines",out var m)&&m.TryGetInt32(out var mv)?mv:null)},
+        ["multisite"]=new(){["sites"]=new([Money],true,d=>Len(d,"sites")),["warehouses"]=new(["unit"],true,d=>Len(d,"warehouses")),["products"]=new([Money],true,d=>Len(d,"products")),
+            ["lanes"]=new([Money],true,d=>Len(d,"lanes")),["demand"]=new(["unit"],true,d=>Len(d,"demand")),["fleet"]=new(["unit"],true,d=>Len(d,"fleet"))},
         ["factory"]=new(){["demand"]=new(["unit"],true,d=>Len(d,"demand")),["products"]=new([Money],true,d=>Len(d,"products")),["materials"]=new(["unit"],true,d=>Len(d,"materials")),
             ["offers"]=new([Money],true,d=>Len(d,"offers")),["customers"]=new([Money],true,d=>Len(d,"customers")),["capacities"]=new(["hour"],true,d=>Len(d,"regularHours")),
             ["energy"]=new(["kWh"],true,d=>Len(d,"energyPrice"))},

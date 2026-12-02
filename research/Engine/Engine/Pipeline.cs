@@ -56,7 +56,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
     private readonly Dictionary<string,IFamilyHandler> _handlers=new(StringComparer.Ordinal)
     {
         ["factory"]=new FactoryHandler(),["flowshop"]=new FlowShopHandler(),["vrptw"]=new VrptwHandler(),["lot-sizing"]=new LotSizingHandler(),
-        ["jobshop"]=new JobShopHandler(),["roster"]=new RosterHandler(),["flexible-jobshop"]=new FlexibleJobShopHandler(),
+        ["jobshop"]=new JobShopHandler(),["roster"]=new RosterHandler(),["flexible-jobshop"]=new FlexibleJobShopHandler(),["multisite"]=new MultiSiteHandler(),
     };
     public Selector Selector{get;}=new();
     private bool _init;
