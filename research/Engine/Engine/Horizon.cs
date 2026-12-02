@@ -23,7 +23,9 @@ public static class Horizon
 
     /// <summary>FreezeGuard: a frozen solve whose certified gap exceeds 20 % (or that finds nothing) is re-solved without the
     /// freeze (counted as a broken freeze): poor frozen incumbents must not be propagated week after week.</summary>
-    public sealed record Policy(string Name,bool Engine,int Window=12,double TerminalAlpha=0,double CapitalRatePerWeek=0,bool Cash=false,long ChangeWeight=0,int Freeze=0,bool FreezeGuard=false);
+    /// <summary>FirmOrders (phase 8): purchase orders for next week are confirmed to suppliers when planned and can no longer be
+    /// changed or cancelled — not by re-planning, not by a released (guarded) freeze, not by a fallback.</summary>
+    public sealed record Policy(string Name,bool Engine,int Window=12,double TerminalAlpha=0,double CapitalRatePerWeek=0,bool Cash=false,long ChangeWeight=0,int Freeze=0,bool FreezeGuard=false,bool FirmOrders=false);
 
     public static readonly Policy[] Policies=
     [
@@ -41,7 +43,16 @@ public static class Horizon
         new("engine-4+cc+cash",true,Window:4,CapitalRatePerWeek:0.004,Cash:true),
         new("engine-4+mpc",true,Window:4,CapitalRatePerWeek:0.004,Cash:true,ChangeWeight:4),
         new("engine-12+freeze1g",true,Freeze:1,FreezeGuard:true),
+        // phase 8: windows 2/4/8 with change penalties, penalty weights 16/64 (value of a new decision vs cost of change),
+        // liquidity with a do-minimum fallback, firm purchase orders, guarded freeze with firm orders
+        new("engine-2+stab",true,Window:2,ChangeWeight:4),
+        new("engine-8+stab",true,Window:8,ChangeWeight:4),
+        new("engine-4+stab16",true,Window:4,ChangeWeight:16),
+        new("engine-4+stab64",true,Window:4,ChangeWeight:64),
+        new("engine-4+stab+cash+firm",true,Window:4,ChangeWeight:4,CapitalRatePerWeek:0.004,Cash:true,FirmOrders:true),
+        new("engine-12+freeze1g+firm",true,Freeze:1,FreezeGuard:true,FirmOrders:true),
     ];
+    public static readonly string[] PhaseEight=["rule","engine-4+stab","engine-2+stab","engine-8+stab","engine-4+stab16","engine-4+stab64","engine-4+stab+cash+firm","engine-12+freeze1g+firm"];
 
     public sealed record State(long[] Raw,long[] InTransit,long[] Fg,long Cash,long Receivable);
     public sealed record WeekRow(int W,double DecisionMs,string Source,bool Verified,long Revenue,long CashCost,long Goodwill,long Served,long Demand,
@@ -49,7 +60,7 @@ public static class Horizon
     public sealed record Eval(int L,long Profit,long ProfitAtCost,long ProfitWithContinuation,double ServiceLevel,long MinCash,int WeeksBelowReserve,
         double MeanNervousness,double MeanPurchaseChange,double SetupChangesPerWeek,long GoodwillCost,long EndFg,long EndRaw);
     public sealed record Run(string Policy,int Seed,int Products,double SecondsPerWeek,List<Eval> Evals,int Fallbacks,int Unverified,int FreezeBroken,
-        double DecisionMsMean,double DecisionMsMax,List<WeekRow> Trace);
+        double DecisionMsMean,double DecisionMsMax,List<WeekRow> Trace,int Escalations=0,long[][]? ExecutedPurchases=null,long[][]? PlannedNextPurchases=null);
 
     public const long OpeningCash=40_000,Reserve=10_000;
 
@@ -71,7 +82,7 @@ public static class Horizon
         int P=world.P,M=world.Mat,V=world.V,C=world.C;
         var st=new State((long[])world.InitRaw.Clone(),new long[M],new long[P],OpeningCash,0);
         var trace=new List<WeekRow>();var evals=new List<Eval>();
-        long[]? prev=null;PlantV2? prevG=null;int fallbacks=0,unverified=0,freezeBroken=0;
+        long[]? prev=null;PlantV2? prevG=null;int fallbacks=0,unverified=0,freezeBroken=0;var executed=new List<long[]>();var plannedNext=new List<long[]>();
         for(int w=0;w<weeks;w++)
         {
             var sw=Stopwatch.StartNew();
@@ -92,13 +103,16 @@ public static class Horizon
                 }
                 nerv=a==0?0:(double)d/a;purch=pa==0?0:(double)pd/pa;
             }
+            executed.Add(Enumerable.Range(0,V*M).Select(i=>plan[g.B(i/M,i%M,0)]).ToArray());
+            plannedNext.Add(g.T>1?Enumerable.Range(0,V*M).Select(i=>plan[g.B(i/M,i%M,1)]).ToArray():new long[V*M]);
             var (next,row)=Execute(world,g,plan,st,w);
             trace.Add(row with{DecisionMs=ms,Source=src,Verified=verified,GapPercent=gap,Nervousness=nerv,PurchaseChange=purch,SetupChanges=setupChanges,FreezeBroken=broken,CashBinding=cashBinding});
             st=next;prev=plan;prevG=g;
             if(horizons.Contains(w+1))evals.Add(Evaluate(world,events,noise,trace,st,w+1));
         }
         var dm=trace.Select(t=>t.DecisionMs).ToArray();
-        return new(pol.Name,seed,P,secs,evals,fallbacks,unverified,freezeBroken,dm.Average(),dm.Max(),trace);
+        return new(pol.Name,seed,P,secs,evals,fallbacks,unverified,freezeBroken,dm.Average(),dm.Max(),trace,trace.Count(t=>t.Source.StartsWith("escalation",StringComparison.Ordinal)),
+            executed.ToArray(),plannedNext.ToArray());
     }
 
     static (long[] Plan,PlantV2 G,string Source,double? Gap,bool FreezeBroken,bool CashBinding) Decide(PlantV2 world,List<Shadow.Event> events,double[,,] noise,int w,State st,Policy pol,double secs,long[]? prev,PlantV2? prevG)
@@ -120,6 +134,8 @@ public static class Horizon
                 g.HoldRaw=Enumerable.Range(0,M).Select(m=>world.HoldRaw[m]+(long)Math.Ceiling(pol.CapitalRatePerWeek*RawValue(world,m,w))).ToArray();
             }
             if(pol.Cash)g.CashHeadroom=st.Cash-Reserve;
+            if(pol.FirmOrders&&prev is not null&&prevG is not null)
+            {g.Fixed??=new();for(int v=0;v<V;v++)for(int m=0;m<M;m++)g.Fixed[g.B(v,m,0)]=prev[prevG.B(v,m,1)];}   // irrevocable, whatever else changes
             if(prev is not null&&prevG is not null&&(pol.ChangeWeight>0||freeze))
             {
                 g.Fixed??=new();
@@ -147,10 +163,12 @@ public static class Horizon
         long[] plan;string src;
         if(r.Plan is {} p0&&SparseVerifier.Check(m0,g.WithDeviations(p0),1) is {ExactFeasible:true} cm&&(!cr.ExactFeasible||cm.Objective<=cr.Objective)){plan=p0;src="engine";}
         else if(cr.ExactFeasible){plan=g.Baseline("siloed");src=r.Plan is null?"engine:rule-fallback":"engine:rule-candidate-better";}
+        else if(Liquidity.DoMinimum(g) is var dm&&SparseVerifier.Check(m0,dm,1).ExactFeasible){plan=dm[..g.Columns];src="fallback:do-minimum";}   // respects every limit, incl. cash
         else
-        {   // the policy's own model admits neither (e.g. liquidity rows with an empty till): drop the policy extras for this week
-            var plain=Shadow.Window(world,events,noise,w,st.Raw,st.InTransit,st.Fg,pol.Window);var r2=Solve(plain,secs);
-            return (r2.Plan??plain.Baseline("siloed"),plain,"fallback:plain-window",r2.Gap,broken,false);
+        {   // NOTHING respects the limits (e.g. the till is empty even without new spending): a management escalation. The
+            // simulation executes the least harmful plan (do-minimum without the cash rows) and records the week as insolvent.
+            var plain=Build(false);plain.CashHeadroom=null;var dm2=Liquidity.DoMinimum(plain);
+            return (dm2[..plain.Columns],plain,"escalation:insolvent",null,broken,true);
         }
         bool binding=false;
         if(g.CashHeadroom is {} hr)

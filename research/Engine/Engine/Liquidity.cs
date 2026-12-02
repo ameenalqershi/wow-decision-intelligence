@@ -79,11 +79,31 @@ public static class Liquidity
     /// maintenance at the start of every window; credit columns filled with the smallest borrowing.</summary>
     public static long[] DoMinimum(PlantV2 g)
     {
+        // fixed columns (frozen production, firm purchase orders, maintenance calendar) are kept; everything else is the
+        // minimum: no new production or purchases, no sales; stocks follow the flow balances exactly
         var v=new long[g.Columns];
-        for(int m=0;m<g.Mat;m++)for(int t=0;t<g.T;t++)v[g.Rw(m,t)]=g.InitRaw[m];
-        for(int p=0;p<g.P;p++){long fg=g.InitFg?[p]??0;for(int t=0;t<g.T;t++){v[g.F(p,t)]=fg;for(int c=0;c<g.C;c++)v[g.U(p,c,t)]=g.Dem[p,c,t];}}
-        for(int s=0;s+g.MaintWindow<=g.T;s+=g.MaintWindow)v[g.W(s)]=1;
         if(g.Fixed is not null)foreach(var (col,val) in g.Fixed)if(col<g.Columns)v[col]=val;
+        bool fixedW=g.Fixed is not null&&Enumerable.Range(0,g.T).Any(t=>g.Fixed.ContainsKey(g.W(t)));
+        if(!fixedW)for(int s=0;s+g.MaintWindow<=g.T;s+=g.MaintWindow)v[g.W(s)]=1;
+        for(int p=0;p<g.P;p++)
+        {
+            long fg=g.InitFg?[p]??0;
+            for(int t=0;t<g.T;t++)
+            {
+                fg+=v[g.X(p,t)];if(v[g.X(p,t)]>0)v[g.Y(p,t)]=1;v[g.F(p,t)]=fg;
+                for(int c=0;c<g.C;c++){v[g.Z(p,c,t)]=0;v[g.U(p,c,t)]=g.Dem[p,c,t];}
+            }
+        }
+        for(int m=0;m<g.Mat;m++)
+        {
+            long raw=g.InitRaw[m];
+            for(int t=0;t<g.T;t++)
+            {
+                if(t>0)for(int s=0;s<g.V;s++)raw+=v[g.B(s,m,t-1)];
+                for(int p=0;p<g.P;p++)raw-=g.Bom[p,m]*v[g.X(p,t)];
+                v[g.Rw(m,t)]=raw;   // negative = infeasible: the exact check rejects it
+            }
+        }
         return g.WithDeviations(v);
     }
 
