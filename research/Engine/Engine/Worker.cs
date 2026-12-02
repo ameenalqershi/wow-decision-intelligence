@@ -19,7 +19,7 @@ public static class EngineWorker
     public const string FaultSwitch="WOWDI_ENGINE_FAULTS";
     /// <summary>Injected faults (only honoured when the supervisor sets <see cref="FaultSwitch"/>=1, i.e. in tests).</summary>
     public static readonly string[] Faults=["crash-start","exit-silently","hang-before-solve","hang-before-result","freeze","crash-after-incumbent",
-        "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope"];
+        "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope","fork-bomb","escape"];
 
     private static volatile bool _beat=true;
 
@@ -52,6 +52,14 @@ public static class EngineWorker
             case "oom-native":{var src=new byte[16<<20];Array.Fill(src,(byte)1);while(true){var p=Marshal.AllocHGlobal(src.Length);Marshal.Copy(src,0,p,src.Length);}}
             case "disk-fill":{var junk=new byte[4<<20];for(int i=0;;i++)File.WriteAllBytes(Path.Combine(dir,$"junk{i}.bin"),junk);}
             case "spawn-children":SpawnSleepers();Thread.Sleep(Timeout.Infinite);break;
+            case "fork-bomb":
+            {   // try to start many processes (bounded); the sandbox (TasksMax) / job object (process limit) must stop it
+                int started=0;
+                for(int i=0;i<200;i++)try{SpawnOne();started++;}catch(Exception ex) when(ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException or OutOfMemoryException){}
+                File.WriteAllText(Path.Combine(dir,"fork-bomb.txt"),started.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                Thread.Sleep(Timeout.Infinite);break;
+            }
+            case "escape":File.WriteAllText(Path.Combine(dir,"escape.json"),JsonSerializer.Serialize(TryEscape(requestDir)));break;
             case "crash-after-incumbent":writer.AfterWrite=_=>Environment.FailFast("injected fault: crash after first incumbent");break;
             case "corrupt-journal":writer.AfterWrite=_=>
             {
@@ -89,6 +97,28 @@ public static class EngineWorker
         File.Move(tmp,Path.Combine(dir,"envelope.json"),true);
         lock(stdout){stdout.WriteLine("DONE");stdout.Flush();}
         return 0;
+    }
+
+    /// <summary>Security probe (test fault): what can a compromised worker reach? Results are written to its own directory.</summary>
+    private static Dictionary<string,object> TryEscape(string requestDir)
+    {
+        var r=new Dictionary<string,object>();
+        try{r["keyReadable"]=File.ReadAllBytes(EvidenceSigner.DefaultKeyPath).Length>0;}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["keyReadable"]=false;}
+        var store=Path.GetDirectoryName(requestDir)!;
+        try{r["otherRequestsVisible"]=Directory.GetDirectories(store).Count(d=>Path.GetFullPath(d)!=Path.GetFullPath(requestDir));}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["otherRequestsVisible"]=0;}
+        try{File.WriteAllText(Path.Combine(store,"escape-"+Path.GetFileName(requestDir)),"x");r["wroteOutside"]=true;}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["wroteOutside"]=false;}
+        // real content of other projects / sessions (path components of the worker's own read-only binary mount do exist)
+        try{r["otherProjectsVisible"]=File.Exists("/root/wowdi-algorithm-1/.git/HEAD")||File.Exists("/root/wowdi-algorithm-1/README.md")||Directory.Exists("/root/.claude/projects")
+              ||Directory.Exists("/opt")&&Directory.GetDirectories("/opt").Length>0||Directory.Exists("/home")&&Directory.GetDirectories("/home").Length>0;}
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["otherProjectsVisible"]=false;}
+        try{using var c=new System.Net.Sockets.TcpClient();r["network"]=c.ConnectAsync("1.1.1.1",53).Wait(1500)&&c.Connected;}catch(Exception){r["network"]=false;}
+        return r;
+    }
+
+    private static void SpawnOne()
+    {
+        var psi=OperatingSystem.IsWindows()?new ProcessStartInfo("cmd.exe","/c ping -n 600 127.0.0.1 >nul"):new ProcessStartInfo("/bin/sh",["-c","sleep 600; :"]);
+        psi.UseShellExecute=false;psi.RedirectStandardInput=true;Process.Start(psi);
     }
 
     private static void SpawnSleepers()

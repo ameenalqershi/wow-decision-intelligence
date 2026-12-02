@@ -23,7 +23,7 @@ switch(args.ElementAtOrDefault(0))
         foreach(var row in IsolationStress.Run(sup,args[1],cycles,seed,par)){n++;if(row.Violations.Count>0)bad++;Console.WriteLine("ROW "+JsonSerializer.Serialize(row,Json.Options).Replace("\n","").Replace("\r",""));}
         GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
         var kinds=OperatingSystem.IsLinux()?string.Join(",",Directory.GetFiles("/proc/self/fd").Select(f=>{try{var t=File.ResolveLinkTarget(f,false)?.ToString()??"?";return t.Split(':')[0].Split('/').Take(3).Aggregate((a,b)=>a+"/"+b);}catch(IOException){return "?";}}).GroupBy(x=>x).Select(g=>g.Key+"="+g.Count())):"";
-        Console.WriteLine($"STRESS {n} requests, {bad} with invariant violations, live workers {sup.LiveWorkers}, fds {fd0}->{ProcTree.OpenFds()} after GC [{kinds}], os {System.Runtime.InteropServices.RuntimeInformation.OSDescription}");
+        Console.WriteLine($"STRESS {n} requests, {bad} with invariant violations, live workers {sup.LiveWorkers}, fds {fd0}->{ProcTree.OpenFds()} after GC [{kinds}], os {System.Runtime.InteropServices.RuntimeInformation.OSDescription}, isolation {sup.IsolationMode}");
         return bad==0&&sup.LiveWorkers==0?0:1;
     }
     case "horizon":   // horizon <products> <weeks> <seed> <secondsPerWeek> [policy,policy,...]: rolling-horizon / stability study
@@ -50,6 +50,11 @@ switch(args.ElementAtOrDefault(0))
         }
         Console.WriteLine($"FINANCE {n} scenarios, {bad} with violations; verdicts {string.Join(", ",counts.Select(kv=>kv.Key+"="+kv.Value))}; rule plan illiquid in {ruleIlliquid} (a liquid plan found instead in {ruleIlliquidButPlan})");
         return bad==0?0:1;
+    }
+    case "verify-evidence":   // verify-evidence <requestDir> [keyFile]: HMAC signature + every file hash
+    {
+        var bad=EvidenceSigner.Verify(args[1],EvidenceSigner.LoadOrCreateKey(args.ElementAtOrDefault(2)));
+        Console.WriteLine(bad.Count==0?"EVIDENCE OK":"EVIDENCE FAILED: "+string.Join("; ",bad));return bad.Count==0?0:1;
     }
     case "recover":   // recover <store>: finalise requests left incomplete by a crashed supervisor
     {

@@ -15,7 +15,7 @@ public sealed class IsolationTests:IDisposable
     private readonly string _store=Path.Combine(Path.GetTempPath(),"wowdi-iso-"+Guid.NewGuid().ToString("N")[..8]);
     private static readonly string Dll=Path.Combine(AppContext.BaseDirectory,"wowdi-engine.dll");
     private static WorkerLauncher Launcher=>WorkerLauncher.ForDll(Dll);
-    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:2,DiskQuotaBytes:32L<<20,MaxConcurrentWorkers:2,FallbackBudgetSeconds:2,AllowFaultInjection:true);
+    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:2,DiskQuotaBytes:32L<<20,MaxConcurrentWorkers:2,FallbackBudgetSeconds:2,AllowFaultInjection:true,StallSeconds:1.5);
     private readonly StandaloneEngine _check;
     public IsolationTests(){Directory.CreateDirectory(_store);_check=new StandaloneEngine(Path.Combine(_store,"_check"));}
     public void Dispose(){try{Directory.Delete(_store,true);}catch(IOException){}catch(UnauthorizedAccessException){}}
@@ -46,9 +46,9 @@ public sealed class IsolationTests:IDisposable
     public static TheoryData<string,string> FaultCases=>new()
     {
         // fault, expected outcome of the main worker
-        {"crash-start","crashed"},{"exit-silently","exited-without-result"},{"hang-before-solve","killed-deadline"},{"hang-before-result","killed-deadline"},
+        {"crash-start","crashed"},{"exit-silently","exited-without-result"},{"hang-before-solve","killed-stalled|killed-deadline"},{"hang-before-result","killed-stalled|killed-deadline"},
         {"freeze","killed-unresponsive"},{"crash-after-incumbent","crashed"},{"corrupt-journal","crashed"},{"oom-managed","crashed|killed-memory"},
-        {"oom-native","killed-memory|crashed"},{"disk-fill","killed-disk"},{"close-pipe","killed-connection-lost"},{"spawn-children","killed-deadline"},
+        {"oom-native","killed-memory|crashed"},{"disk-fill","killed-disk"},{"close-pipe","killed-connection-lost|killed-unresponsive"},{"spawn-children","killed-stalled|killed-deadline"},{"fork-bomb","killed-stalled|killed-deadline|crashed"},{"escape","completed"},
         {"forge-objective","completed"},{"forge-bound","completed"},{"forge-plan","completed"},{"wrong-id","completed"},{"garbage-envelope","rejected-envelope"},
     };
 
@@ -56,13 +56,13 @@ public sealed class IsolationTests:IDisposable
     public void A_failing_engine_never_takes_down_the_supervisor_and_never_yields_an_unverified_decision(string fault,string expected)
     {
         using var s=new Supervisor(_store,Launcher,Fast);
-        var req=Samples.Make("jobshop","f-"+fault,11,budget:2,memoryMb:fault.StartsWith("oom",StringComparison.Ordinal)?300:1024);
+        var req=Samples.Make("jobshop","f-"+fault,11,budget:4,memoryMb:fault.StartsWith("oom",StringComparison.Ordinal)?300:1024);
         var d=Run(s,req,fault);
         var main=d.Workers[0];
         Assert.Contains(main.Outcome,expected.Split('|'));
         Assert.True(Good(d.Result),fault+": "+d.Result.Recommendation);   // recovered incumbent or fallback, always re-verified
         Assert.Equal(0,main.LeftoverProcesses);
-        if(fault=="freeze")Assert.True(main.WallSeconds<2+2,"unresponsive worker must be detected before the deadline");
+        if(fault=="freeze")Assert.True(main.WallSeconds<4,"unresponsive worker must be detected before the deadline");
         if(fault=="corrupt-journal"){Assert.True(main.JournalCorrupt>=2);Assert.Equal("recovered journaled incumbent",d.Resolution);}
         if(fault is "crash-after-incumbent" or "hang-before-result")Assert.Equal("recovered journaled incumbent",d.Resolution);
         if(fault=="disk-fill")Assert.Empty(Directory.GetFiles(Path.Combine(_store,req.RequestId,"main"),"junk*"));
@@ -144,12 +144,14 @@ public sealed class IsolationTests:IDisposable
     [Fact]
     public void A_result_below_the_required_evidence_is_escalated_once_with_a_larger_budget()
     {
-        using var s=new Supervisor(_store,Launcher,Fast with{AllowFaultInjection=false,EscalationFactor=100});
-        // ta003 needs IG + B&B for a proof (about 10 s): 0.3 s is not enough, 30 s is
+        // escalation lives INSIDE the request budget: main gets 10 % of it, the escalation worker the rest (never more)
+        using var s=new Supervisor(_store,Launcher,Fast with{AllowFaultInjection=false,EscalationFactor=2,EscalationMainShare=0.1});
+        // ta003 needs IG + B&B for a proof (about 10 s): 2.4 s is not enough, the remaining ~22 s are
         var ta=FlowShop.Taillard("ta003",20,5,1866992158);
         var el=JsonSerializer.SerializeToElement(new{jobs=20,machines=5,p=ta.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},Json.Options);
-        var req=new DecisionRequest("wowdi.engine.request/1","escalate","flowshop",new(RequiredEvidence.ProvenOptimal,0.3,1,1024),el,Manifests.Synthetic("flowshop",el));
-        var d=Run(s,req);
+        var req=new DecisionRequest("wowdi.engine.request/1","escalate","flowshop",new(RequiredEvidence.ProvenOptimal,24,1,1024),el,Manifests.Synthetic("flowshop",el));
+        var sw=Stopwatch.StartNew();var d=Run(s,req);
+        Assert.True(sw.Elapsed.TotalSeconds<=24+2+3,$"request took {sw.Elapsed.TotalSeconds:0.0} s for a 24 s budget + 2 s grace");
         Assert.Equal(["main","escalation"],d.Workers.Select(w=>w.Mode));
         Assert.Equal(Verdict.ProvenOptimal,d.Result.Verdict);Assert.Equal(1081,d.Result.Objective);Assert.StartsWith("escalated",d.Result.Strategy);
         Assert.True(d.Result.MeetsRequiredEvidence);
@@ -180,10 +182,15 @@ public sealed class IsolationTests:IDisposable
         using var sup=Process.Start(psi)!;
         var pids=Path.Combine(store,"restart","main","pids.txt");var journal=Path.Combine(store,"restart","main","journal.jsonl");var sw=Stopwatch.StartNew();
         while(!(File.Exists(pids)&&File.Exists(journal)&&JournalWriter.Read(journal).Entries.Count>0)&&sw.Elapsed.TotalSeconds<60)Thread.Sleep(50);
-        var workerPid=int.Parse(File.ReadAllLines(pids)[0].Split(' ')[0]);
+        var first=File.ReadAllLines(pids)[0].Split(' ');
         sup.Kill(entireProcessTree:false);sup.WaitForExit();            // the supervisor dies; its worker is orphaned
         sw.Restart();bool gone=false;
-        while(sw.Elapsed.TotalSeconds<10&&!gone){try{gone=Process.GetProcessById(workerPid).HasExited;}catch(ArgumentException){gone=true;}Thread.Sleep(100);}
+        while(sw.Elapsed.TotalSeconds<10&&!gone)
+        {
+            if(first[0]=="unit")gone=!LinuxSandbox.Exists(first[1]);    // sandboxed worker: its whole cgroup must disappear
+            else try{gone=Process.GetProcessById(int.Parse(first[0])).HasExited;}catch(ArgumentException){gone=true;}
+            Thread.Sleep(100);
+        }
         Assert.True(gone,"an orphaned worker must stop by itself (stdin EOF / job object)");
         using var s2=new Supervisor(store,Launcher,Fast);
         var rec=Assert.Single(s2.RecoverIncomplete());
@@ -201,8 +208,59 @@ public sealed class IsolationTests:IDisposable
         using var s=new Supervisor(_store,Launcher,Fast with{AllowFaultInjection=false});
         s.WorkerStarted+=(id,mode,pid)=>{if(mode=="main")Task.Run(()=>{Thread.Sleep(400);Process.Start("kill",["-STOP",pid.ToString(System.Globalization.CultureInfo.InvariantCulture)])!.WaitForExit();});};
         var d=Run(s,Samples.Make("flowshop","sigstop",4,budget:30));
-        Assert.Equal("killed-unresponsive",d.Workers[0].Outcome);Assert.True(d.Workers[0].WallSeconds<10);
+        Assert.Contains(d.Workers[0].Outcome,new[]{"killed-unresponsive","killed-stalled"});Assert.True(d.Workers[0].WallSeconds<10);
         Assert.True(Good(d.Result));
+    }
+
+    [Fact]
+    public void A_compromised_worker_cannot_reach_the_key_other_requests_the_network_or_other_projects()
+    {
+        using var s=new Supervisor(_store,Launcher,Fast);
+        Run(s,Samples.Make("jobshop","neighbour",3,budget:1));   // another request's evidence in the same store
+        var d=Run(s,Samples.Make("jobshop","probe",4,budget:1),"escape");
+        var probe=JsonDocument.Parse(File.ReadAllText(Path.Combine(_store,"probe","main","escape.json"))).RootElement;
+        if(!s.SandboxActive)return;   // process mode (non-root, Windows): no filesystem/network isolation — documented limitation
+        Assert.False(probe.GetProperty("keyReadable").GetBoolean());
+        Assert.Equal(0,probe.GetProperty("otherRequestsVisible").GetInt32());
+        Assert.False(probe.GetProperty("wroteOutside").GetBoolean());
+        Assert.False(probe.GetProperty("otherProjectsVisible").GetBoolean());
+        Assert.False(probe.GetProperty("network").GetBoolean());
+        Assert.False(File.Exists(Path.Combine(_store,"escape-probe")));
+        Assert.True(Good(d.Result));
+    }
+
+    [Fact]
+    public void The_whole_request_including_fallback_stays_inside_its_budget()
+    {
+        using var s=new Supervisor(_store,Launcher,Fast);
+        foreach(var fault in new[]{"hang-before-result","freeze","both:hang-before-solve","crash-start"})
+        {
+            var sw=Stopwatch.StartNew();var d=Run(s,Samples.Make("roster","b-"+fault.Replace(":","-"),2,budget:3),fault);
+            Assert.True(sw.Elapsed.TotalSeconds<=3+2+2.5,$"{fault}: {sw.Elapsed.TotalSeconds:0.0} s for a 3 s budget + 2 s grace");
+            Assert.Contains("request budget",d.Result.Recommendation+string.Join(";",File.ReadAllText(Path.Combine(_store,"b-"+fault.Replace(":","-"),"worker-report.json"))));
+        }
+    }
+
+    [Fact]
+    public void Evidence_is_signed_and_any_edit_is_detected()
+    {
+        var key=Path.Combine(_store,"test.key");
+        using var s=new Supervisor(Path.Combine(_store,"ev"),Launcher,Fast with{EvidenceKeyPath=key});
+        var d=s.Decide(Samples.Bytes(Samples.Make("flowshop","sig",1,budget:1)));var dir=Path.Combine(_store,"ev","sig");
+        var k=EvidenceSigner.LoadOrCreateKey(key);
+        Assert.Empty(EvidenceSigner.Verify(dir,k));
+        var res=Path.Combine(dir,"result.json");var orig=File.ReadAllText(res);
+        // an attacker who edits the result AND recomputes the SHA-256 manifest is still caught by the signature
+        File.WriteAllText(res,orig.Replace("\"objective\":","\"objective\": 1+"));
+        var sums=string.Join("\n",Directory.GetFiles(dir,"*",SearchOption.AllDirectories).Select(f=>Path.GetRelativePath(dir,f).Replace('\\','/'))
+            .Where(r=>r is not ("SHA256SUMS" or "SHA256SUMS.sig")).OrderBy(r=>r,StringComparer.Ordinal)
+            .Select(r=>Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(dir,r))))+"  "+r))+"\n";
+        File.WriteAllText(Path.Combine(dir,"SHA256SUMS"),sums);
+        Assert.Contains(EvidenceSigner.Verify(dir,k),w=>w.Contains("signature invalid",StringComparison.Ordinal));
+        Assert.NotEmpty(EvidenceSigner.Verify(dir,System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));   // another key: rejected
+        File.WriteAllText(res,orig);File.WriteAllText(Path.Combine(dir,"extra.txt"),"planted");
+        Assert.Contains(EvidenceSigner.Verify(dir,k),w=>w.Contains("unlisted file",StringComparison.Ordinal));
+        _=d;
     }
 
     [Fact]

@@ -60,11 +60,12 @@ public static class ProcTree
 public sealed class WinJob:IDisposable
 {
     private nint _h;
-    public WinJob(long memoryLimitBytes)
+    public WinJob(long memoryLimitBytes,int maxProcesses=32)
     {
         _h=CreateJobObjectW(0,null);if(_h==0)throw new System.ComponentModel.Win32Exception();
         var info=new JOBOBJECT_EXTENDED_LIMIT_INFORMATION();
-        info.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE|JOB_OBJECT_LIMIT_JOB_MEMORY;
+        info.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE|JOB_OBJECT_LIMIT_JOB_MEMORY|JOB_OBJECT_LIMIT_ACTIVE_PROCESS;
+        info.BasicLimitInformation.ActiveProcessLimit=(uint)Math.Max(1,maxProcesses);   // no process explosions inside the job
         info.JobMemoryLimit=(nuint)memoryLimitBytes;
         if(!SetInformationJobObject(_h,9,ref info,Marshal.SizeOf<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>()))throw new System.ComponentModel.Win32Exception();
     }
@@ -80,7 +81,7 @@ public sealed class WinJob:IDisposable
     }
     public void Dispose(){if(_h!=0){CloseHandle(_h);_h=0;}}
 
-    const uint JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE=0x2000,JOB_OBJECT_LIMIT_JOB_MEMORY=0x200;
+    const uint JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE=0x2000,JOB_OBJECT_LIMIT_JOB_MEMORY=0x200,JOB_OBJECT_LIMIT_ACTIVE_PROCESS=0x8;
     [StructLayout(LayoutKind.Sequential)] struct JOBOBJECT_BASIC_LIMIT_INFORMATION
     { public long PerProcessUserTimeLimit,PerJobUserTimeLimit;public uint LimitFlags;public nuint MinimumWorkingSetSize,MaximumWorkingSetSize;public uint ActiveProcessLimit;public nuint Affinity;public uint PriorityClass,SchedulingClass; }
     [StructLayout(LayoutKind.Sequential)] struct IO_COUNTERS{public ulong a,b,c,d,e,f;}

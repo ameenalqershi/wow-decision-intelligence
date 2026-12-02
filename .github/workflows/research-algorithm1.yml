@@ -52,3 +52,9 @@ jobs:
       # faults (crash, hang, freeze, OOM, disk fill, broken pipe, forged results, ...), 2 concurrent workers; fails on any
       # invariant violation (unverified plan accepted, evidence hash mismatch, surviving worker process).
       - run: dotnet run --project research/Engine/Cli --no-restore -c Release -- stress ${{ runner.temp }}/engine-stress 40 7 2
+      # Linux only, as root: the same stress through the systemd/cgroup v2 worker sandbox (hard memory/tasks/CPU limits,
+      # no network, private filesystem view). Fails if the sandbox is not actually used.
+      - if: runner.os == 'Linux'
+        run: |
+          sudo -E env "PATH=$PATH" "DOTNET_ROOT=$DOTNET_ROOT" dotnet research/Engine/Cli/bin/Release/net10.0/wowdi-engine.dll stress ${{ runner.temp }}/engine-stress-sandbox 30 9 2 | tee stress-sandbox.txt
+          grep -q "isolation linux-sandbox" stress-sandbox.txt

@@ -10,7 +10,9 @@ namespace WowDi.Research.Engine;
 /// <summary>Isolation limits applied to every worker process (the request policy adds budget, cores and memory).</summary>
 public sealed record IsolationLimits(
     double GraceSeconds=5,double HeartbeatTimeoutSeconds=3,long DiskQuotaBytes=256L<<20,int MaxConcurrentWorkers=2,
-    double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05,double EscalationFactor=0);
+    double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05,double EscalationFactor=0,
+    double StallSeconds=10,SandboxMode Sandbox=SandboxMode.Auto,int MaxTasks=256,int MaxProcessesWindows=32,double MainShare=0.85,double EscalationMainShare=0.5,
+    string? EvidenceKeyPath=null);
 
 /// <summary>How to start a worker: <c>FileName PrefixArgs... worker &lt;dir&gt; &lt;mode&gt;</c>.</summary>
 public sealed record WorkerLauncher(string FileName,IReadOnlyList<string> PrefixArgs)
@@ -48,10 +50,21 @@ public sealed class Supervisor:IDisposable
     /// <summary>Raised when a worker has started (request id, mode, pid) — used by tests to act on the real process.</summary>
     public event Action<string,string,int>? WorkerStarted;
 
+    private readonly bool _sandbox;private readonly byte[] _key;
+    /// <summary>How workers are isolated in this supervisor ("linux-sandbox: ..." or "process: ...").</summary>
+    public string IsolationMode{get;}
+    public bool SandboxActive=>_sandbox;
+
     public Supervisor(string storeRoot,WorkerLauncher launcher,IsolationLimits? limits=null)
     {
-        _store=storeRoot;_launch=launcher;_lim=limits??new();_engine=new StandaloneEngine(storeRoot);
-        _slots=new SemaphoreSlim(_lim.MaxConcurrentWorkers);Directory.CreateDirectory(storeRoot);
+        _store=Path.GetFullPath(storeRoot);_launch=launcher;_lim=limits??new();_engine=new StandaloneEngine(_store);
+        _slots=new SemaphoreSlim(_lim.MaxConcurrentWorkers);Directory.CreateDirectory(_store);
+        var (ok,why)=_lim.Sandbox==SandboxMode.Off?(false,"sandbox disabled by configuration"):LinuxSandbox.Availability;
+        if(_lim.Sandbox==SandboxMode.Required&&!ok)throw new InvalidOperationException("worker sandbox required but unavailable: "+why);
+        _sandbox=ok;
+        IsolationMode=ok?"linux-sandbox: transient systemd service, cgroup v2 MemoryMax/TasksMax/CPUQuota, no network, private filesystem view"
+            :OperatingSystem.IsWindows()?"process: Windows Job Object (memory, process count, kill-on-close)":"process: RSS/CPU polling and process-tree kill ("+why+")";
+        _key=EvidenceSigner.LoadOrCreateKey(_lim.EvidenceKeyPath);
     }
 
     public int LiveWorkers=>_live.Count;
@@ -76,22 +89,33 @@ public sealed class Supervisor:IDisposable
             try{await _slots.WaitAsync(cts.Token);}
             catch(OperationCanceledException){return Done(req,dir,new(true,[],false,null,false,false,0,null,null,null,null,"cancelled before a worker was started"),times,reports,["cancelled while queued"],"cancelled");}
             string resolution;
+            // ONE budget per request (policy budget + one grace), shared by main, escalation and fallback workers: no stage
+            // may extend it; a follow-up worker only gets what is left (minus a 1 s start/verify reserve) or is skipped.
+            var clock=Stopwatch.StartNew();double B=req.Policy.BudgetSeconds,G=_lim.GraceSeconds;
+            double Remaining()=>B+G-clock.Elapsed.TotalSeconds;
+            bool escalation=_lim.EscalationFactor>1;
             try
             {
                 var mainFault=fault is {} mf&&mf.StartsWith("both:",StringComparison.Ordinal)?mf[5..]:fault;
-                var (rep,env)=await RunWorker(dir,req,"main",req.Policy.BudgetSeconds,mainFault,cts.Token);reports.Add(rep);
+                var mainBudget=B*(escalation?_lim.EscalationMainShare:_lim.MainShare);
+                var (rep,env)=await RunWorker(dir,req,"main",mainBudget,Math.Min(mainBudget+G,Remaining()),mainFault,cts.Token);reports.Add(rep);
                 (final,var why)=Accept(req,h,rep,env);
                 if(final is not null)
                 {
                     times=env!.Times;resolution="worker result re-verified";
-                    // escalation: a verified result below the requested evidence gets one more worker with a larger budget
-                    if(_lim.EscalationFactor>1&&!cts.IsCancellationRequested&&Rank(final)<(int)req.Policy.RequiredEvidence&&final.Found&&final.ExactValid)
+                    // escalation: a verified result below the requested evidence gets one more worker with the REST of the budget
+                    if(escalation&&!cts.IsCancellationRequested&&Rank(final)<(int)req.Policy.RequiredEvidence&&final.Found&&final.ExactValid)
                     {
-                        var (erep,eenv)=await RunWorker(dir,req,"escalation",req.Policy.BudgetSeconds*_lim.EscalationFactor,null,cts.Token);reports.Add(erep);
-                        var (efinal,ewhy)=Accept(req,h,erep,eenv);
-                        if(efinal is {Found:true,ExactValid:true}&&(Rank(efinal)>Rank(final)||Rank(efinal)==Rank(final)&&efinal.Objective<final.Objective))
-                        {final=efinal with{Strategy="escalated: "+efinal.Strategy};times=eenv!.Times;resolution="escalated worker result re-verified";}
-                        else notes.Add($"escalation worker: {erep.Outcome}{(ewhy is null?"":" ("+ewhy+")")}; evidence not improved");
+                        var rem=Remaining();
+                        if(rem-1.0<0.3)notes.Add($"escalation skipped: {Math.Max(0,rem):0.0} s of the request budget left");
+                        else
+                        {
+                            var (erep,eenv)=await RunWorker(dir,req,"escalation",rem-1.0,rem,null,cts.Token);reports.Add(erep);
+                            var (efinal,ewhy)=Accept(req,h,erep,eenv);
+                            if(efinal is {Found:true,ExactValid:true}&&(Rank(efinal)>Rank(final)||Rank(efinal)==Rank(final)&&efinal.Objective<final.Objective))
+                            {final=efinal with{Strategy="escalated: "+efinal.Strategy};times=eenv!.Times;resolution="escalated worker result re-verified";}
+                            else notes.Add($"escalation worker: {erep.Outcome}{(ewhy is null?"":" ("+ewhy+")")}; evidence not improved");
+                        }
                     }
                 }
                 else
@@ -99,10 +123,12 @@ public sealed class Supervisor:IDisposable
                     notes.Add($"main worker: {rep.Outcome}{(why is null?"":" ("+why+")")}");
                     if(Recover(req,h,dir,"main") is {} rec){final=rec;resolution="recovered journaled incumbent";}
                     else if(cts.IsCancellationRequested){resolution="cancelled";}
+                    else if(Remaining()-1.0<0.3){resolution="no budget left for a fallback";notes.Add($"fallback skipped: {Math.Max(0,Remaining()):0.0} s of the request budget left");}
                     else
                     {
                         var fbFault=fault is {} f&&f.StartsWith("both:",StringComparison.Ordinal)?f[5..]:null;
-                        var (frep,fenv)=await RunWorker(dir,req,"fallback",Math.Min(_lim.FallbackBudgetSeconds,req.Policy.BudgetSeconds),fbFault,cts.Token);reports.Add(frep);
+                        var rem=Remaining();
+                        var (frep,fenv)=await RunWorker(dir,req,"fallback",Math.Min(_lim.FallbackBudgetSeconds,rem-1.0),rem,fbFault,cts.Token);reports.Add(frep);
                         (final,why)=Accept(req,h,frep,fenv);
                         if(final is not null){times=fenv!.Times;final=final with{Strategy="fallback: "+final.Strategy};resolution="fallback worker result re-verified";}
                         else
@@ -112,6 +138,7 @@ public sealed class Supervisor:IDisposable
                         }
                     }
                 }
+                notes.Add($"request budget {B:0.###} s + grace {G:0.###} s, used {clock.Elapsed.TotalSeconds:0.00} s by {reports.Count} worker(s); isolation {(_sandbox?"linux-sandbox":"process")}");
             }
             finally{_slots.Release();}
             final??=new(true,[],false,null,false,false,0,null,null,null,null,cts.IsCancellationRequested?"cancelled; no verified incumbent had been journaled":"every worker failed and no verified incumbent was journaled");
@@ -128,6 +155,7 @@ public sealed class Supervisor:IDisposable
         var artifacts=Directory.GetFiles(dir,"*",SearchOption.AllDirectories).Select(f=>Path.GetRelativePath(dir,f).Replace('\\','/')).Where(f=>f!="SHA256SUMS").OrderBy(f=>f,StringComparer.Ordinal).ToList();
         var note=notes.Count==0?null:"Isolation: "+string.Join("; ",notes)+$". Resolution: {resolution}.";
         var res=StandaloneEngine.Finish(req,run,times,artifacts,dir,note);
+        EvidenceSigner.Sign(dir,_key);   // tamper evidence: HMAC over the manifest with a key no worker can read (sandbox)
         return new(res,reports,resolution);
     }
 
@@ -196,7 +224,9 @@ public sealed class Supervisor:IDisposable
         var f=Path.Combine(modeDir,"pids.txt");if(!File.Exists(f))return 0;int n=0;
         foreach(var line in File.ReadAllLines(f))
         {
-            var p=line.Split(' ');if(p.Length!=2||!int.TryParse(p[0],out var pid)||!long.TryParse(p[1],out var start))continue;
+            var p=line.Split(' ');
+            if(p.Length==2&&p[0]=="unit"){if(LinuxSandbox.Exists(p[1])){LinuxSandbox.Kill(p[1]);n++;}continue;}
+            if(p.Length!=2||!int.TryParse(p[0],out var pid)||!long.TryParse(p[1],out var start))continue;
             if(OperatingSystem.IsLinux()){var pr=new ProcTree.Proc(pid,0,start);if(ProcTree.Alive(pr)){ProcTree.Kill(pr);n++;}}
             else try{var q=Process.GetProcessById(pid);if(q.StartTime.ToUniversalTime().Ticks==start){q.Kill(true);n++;}}catch(Exception ex) when(ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception){}
         }
@@ -205,19 +235,37 @@ public sealed class Supervisor:IDisposable
 
     // ------------------------------------------------------------------------------------------ one worker process
 
-    private async Task<(WorkerReport,WorkerEnvelope?)> RunWorker(string dir,DecisionRequest req,string mode,double budget,string? fault,CancellationToken ct)
+    private async Task<(WorkerReport,WorkerEnvelope?)> RunWorker(string dir,DecisionRequest req,string mode,double budget,double deadline,string? fault,CancellationToken ct)
     {
         var modeDir=Path.Combine(dir,mode);Directory.CreateDirectory(modeDir);
         File.WriteAllText(Path.Combine(modeDir,"job.json"),JsonSerializer.Serialize(new WorkerJob(req.RequestId,req.Family,mode,budget,fault),Json.Options));
         var pol=req.Policy;long memLimit=(long)pol.MemoryMb<<20;
-        var psi=new ProcessStartInfo(_launch.FileName){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
-        foreach(var a in _launch.PrefixArgs)psi.ArgumentList.Add(a);
-        psi.ArgumentList.Add("worker");psi.ArgumentList.Add(dir);psi.ArgumentList.Add(mode);
-        psi.Environment["DOTNET_GCHeapHardLimit"]=Math.Max(64L<<20,memLimit*6/10).ToString("X",CultureInfo.InvariantCulture);   // managed share
-        psi.Environment["DOTNET_PROCESSOR_COUNT"]=pol.Cores.ToString(CultureInfo.InvariantCulture);
-        psi.Environment["DOTNET_gcServer"]="0";
-        psi.Environment["DOTNET_DbgEnableMiniDump"]="0";
-        if(_lim.AllowFaultInjection)psi.Environment[EngineWorker.FaultSwitch]="1";else psi.Environment.Remove(EngineWorker.FaultSwitch);
+        var env=new Dictionary<string,string>
+        {
+            ["DOTNET_GCHeapHardLimit"]=Math.Max(64L<<20,memLimit*6/10).ToString("X",CultureInfo.InvariantCulture),   // managed share
+            ["DOTNET_PROCESSOR_COUNT"]=pol.Cores.ToString(CultureInfo.InvariantCulture),["DOTNET_gcServer"]="0",["DOTNET_DbgEnableMiniDump"]="0",
+            ["DOTNET_EnableDiagnostics"]="0",["DOTNET_NOLOGO"]="1",
+        };
+        if(_lim.AllowFaultInjection)env[EngineWorker.FaultSwitch]="1";
+        var args=_launch.PrefixArgs.Concat(["worker",dir,mode]).ToList();
+        string? unit=null;ProcessStartInfo psi;
+        if(_sandbox)
+        {
+            unit=LinuxSandbox.NewUnit(req.RequestId,mode);
+            env["HOME"]=dir;env["TMPDIR"]=modeDir;
+            if(Environment.GetEnvironmentVariable("DOTNET_ROOT") is {Length:>0} dr)env["DOTNET_ROOT"]=dr;
+            var ro=new List<string>{Path.GetDirectoryName(Path.GetFullPath(_launch.FileName))!};
+            ro.AddRange(_launch.PrefixArgs.Where(File.Exists).Select(f=>Path.GetDirectoryName(Path.GetFullPath(f))!));
+            if(env.TryGetValue("DOTNET_ROOT",out var root))ro.Add(root);
+            psi=LinuxSandbox.Wrap(unit,_launch.FileName,args,env,dir,pol.MemoryMb,pol.Cores,_lim.MaxTasks,deadline+10,ro);
+        }
+        else
+        {
+            psi=new ProcessStartInfo(_launch.FileName){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
+            foreach(var a in args)psi.ArgumentList.Add(a);
+            foreach(var (k,v) in env)psi.Environment[k]=v;
+            if(!_lim.AllowFaultInjection)psi.Environment.Remove(EngineWorker.FaultSwitch);
+        }
 
         var sw=Stopwatch.StartNew();Process p;WinJob? job=null;
         try{p=Process.Start(psi)!;}
@@ -227,13 +275,14 @@ public sealed class Supervisor:IDisposable
         long start=0;
         try
         {
-            if(OperatingSystem.IsWindows()){job=new WinJob(memLimit);job.Assign(p);}
-            try{p.PriorityClass=ProcessPriorityClass.BelowNormal;}catch(Exception ex) when(ex is System.ComponentModel.Win32Exception or InvalidOperationException){}
+            if(OperatingSystem.IsWindows()){job=new WinJob(memLimit,_lim.MaxProcessesWindows);job.Assign(p);}
+            if(!_sandbox)try{p.PriorityClass=ProcessPriorityClass.BelowNormal;}catch(Exception ex) when(ex is System.ComponentModel.Win32Exception or InvalidOperationException){}
             start=OperatingSystem.IsLinux()?ProcTree.Stat(p.Id)?.Start??0:p.StartTime.ToUniversalTime().Ticks;
-            File.WriteAllText(Path.Combine(modeDir,"pids.txt"),$"{p.Id} {start}\n");
+            File.WriteAllText(Path.Combine(modeDir,"pids.txt"),unit is null?$"{p.Id} {start}\n":$"unit {unit}\n");
         }
         catch(Exception ex) when(ex is System.ComponentModel.Win32Exception or InvalidOperationException){}
-        WorkerStarted?.Invoke(req.RequestId,mode,p.Id);
+        if(unit is null)WorkerStarted?.Invoke(req.RequestId,mode,p.Id);
+        else _=Task.Run(async()=>{for(int i=0;i<100;i++){var pr=LinuxSandbox.Procs(unit);if(pr.Length>0){WorkerStarted?.Invoke(req.RequestId,mode,pr[0]);return;}await Task.Delay(30);}});
 
         int beats=0;bool doneLine=false,eof=false;var lastBeat=Stopwatch.StartNew();var eofAt=Stopwatch.StartNew();
         var stderr=new StringBuilder();
@@ -251,69 +300,107 @@ public sealed class Supervisor:IDisposable
         });
 
         string? killReason=null;long peak=0,disk=0;double cpu=0;var tree=new List<ProcTree.Proc>();var lastTree=Stopwatch.StartNew();var lastDisk=Stopwatch.StartNew();
-        double deadline=budget+_lim.GraceSeconds,cpuLimit=Math.Max(1,pol.Cores)*deadline*_lim.CpuFactor+2;
+        double cpuLimit=Math.Max(1,pol.Cores)*deadline*_lim.CpuFactor+2;
+        // stall: heartbeats keep coming but the computation uses no CPU (deadlock, endless wait): measured as CPU progress
+        double stallCpu=-1;var stallClock=Stopwatch.StartNew();
         while(!p.HasExited)
         {
             try{await Task.Delay(TimeSpan.FromSeconds(_lim.PollSeconds),ct);}catch(OperationCanceledException){killReason??="cancelled";}
             if(p.HasExited)break;
             if(killReason is null)
             {
-                if(OperatingSystem.IsLinux()&&lastTree.Elapsed.TotalSeconds>=0.5)
+                long mem;
+                if(unit is not null){mem=LinuxSandbox.MemoryCurrent(unit);peak=Math.Max(peak,LinuxSandbox.MemoryPeak(unit));cpu=LinuxSandbox.CpuSeconds(unit);}
+                else
                 {
-                    lastTree.Restart();var desc=ProcTree.Descendants(p.Id);
-                    foreach(var d in desc)if(!tree.Contains(d))tree.Add(d);
-                    try{File.WriteAllLines(Path.Combine(modeDir,"pids.txt"),new[]{$"{p.Id} {start}"}.Concat(tree.Select(t=>$"{t.Pid} {t.Start}")));}catch(IOException){}
+                    if(OperatingSystem.IsLinux()&&lastTree.Elapsed.TotalSeconds>=0.5)
+                    {
+                        lastTree.Restart();var desc=ProcTree.Descendants(p.Id);
+                        foreach(var d in desc)if(!tree.Contains(d))tree.Add(d);
+                        try{File.WriteAllLines(Path.Combine(modeDir,"pids.txt"),new[]{$"{p.Id} {start}"}.Concat(tree.Select(t=>$"{t.Pid} {t.Start}")));}catch(IOException){}
+                    }
+                    mem=OperatingSystem.IsLinux()?ProcTree.RssBytes(p.Id)+tree.Where(ProcTree.Alive).Sum(t=>ProcTree.RssBytes(t.Pid)):SafeWs(p);
+                    try{cpu=p.TotalProcessorTime.TotalSeconds;}catch(InvalidOperationException){}
                 }
-                long mem=OperatingSystem.IsLinux()?ProcTree.RssBytes(p.Id)+tree.Where(ProcTree.Alive).Sum(t=>ProcTree.RssBytes(t.Pid)):SafeWs(p);
                 peak=Math.Max(peak,mem);
-                try{cpu=p.TotalProcessorTime.TotalSeconds;}catch(InvalidOperationException){}
+                if(stallCpu<0||cpu-stallCpu>=0.05*Math.Max(1,_lim.StallSeconds/2)){stallCpu=cpu;stallClock.Restart();}
                 if(lastDisk.Elapsed.TotalSeconds>=0.25){lastDisk.Restart();disk=DirSize(modeDir);}
                 if(ct.IsCancellationRequested)killReason="cancelled";
                 else if(sw.Elapsed.TotalSeconds>deadline)killReason="killed-deadline";
-                else if(mem>memLimit)killReason="killed-memory";
+                else if(unit is null&&mem>memLimit)killReason="killed-memory";          // sandbox: the kernel enforces MemoryMax
                 else if(disk>_lim.DiskQuotaBytes)killReason="killed-disk";
                 else if(cpu>cpuLimit)killReason="killed-cpu";
                 else if(eof&&!doneLine&&eofAt.Elapsed.TotalSeconds>1)killReason="killed-connection-lost";
                 else if(!doneLine&&lastBeat.Elapsed.TotalSeconds>_lim.HeartbeatTimeoutSeconds)killReason="killed-unresponsive";
+                else if(!doneLine&&beats>0&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds)killReason="killed-stalled";   // heartbeat alive, computation not
             }
-            if(killReason is not null){KillTree(p,job,tree);break;}
+            if(killReason is not null){KillTree(p,job,tree,unit);break;}
         }
-        try{await p.WaitForExitAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));}catch(TimeoutException){KillTree(p,job,tree);}
+        try{await p.WaitForExitAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));}catch(TimeoutException){KillTree(p,job,tree,unit);}
         await Task.WhenAny(Task.WhenAll(outTask,errTask),Task.Delay(2000));
         var wall=sw.Elapsed.TotalSeconds;int? code=p.HasExited?p.ExitCode:null;
         if(OperatingSystem.IsWindows()&&job is not null)peak=Math.Max(peak,job.PeakMemory);
-        // leftovers: every process ever seen in the worker's tree must be gone (Linux), or the job must be empty (Windows)
+        string err;lock(stderr)err=stderr.ToString();
+        if(unit is not null)
+        {   // systemd's own account of the service (cgroup totals of the whole worker tree)
+            if(ParseSize(err,"Memory peak:") is {} mp)peak=Math.Max(peak,mp);
+            if(ParseSeconds(err,"CPU time consumed:") is {} cs)cpu=Math.Max(cpu,cs);
+        }
+        // leftovers: the unit's cgroup must be empty (sandbox), every process ever seen in the tree gone (Linux), or the job empty (Windows)
         await Task.Delay(100);
-        int leftover=OperatingSystem.IsLinux()?tree.Count(ProcTree.Alive):job is not null?Math.Max(0,job.ActiveProcesses):0;
-        if(leftover>0){foreach(var t in tree)ProcTree.Kill(t);job?.Terminate();await Task.Delay(100);leftover=OperatingSystem.IsLinux()?tree.Count(ProcTree.Alive):job is not null?Math.Max(0,job.ActiveProcesses):0;}
+        int Left()=>unit is not null?LinuxSandbox.Procs(unit).Length:OperatingSystem.IsLinux()?tree.Count(ProcTree.Alive):job is not null?Math.Max(0,job.ActiveProcesses):0;
+        int leftover=Left();
+        if(leftover>0){KillTree(p,job,tree,unit);await Task.Delay(200);leftover=Left();}
         job?.Dispose();_live.TryRemove(p.Id,out _);
         foreach(var tmp in Directory.GetFiles(modeDir,"*.tmp"))try{File.Delete(tmp);}catch(IOException){}
         disk=DirSize(modeDir);
         if(killReason=="killed-disk")foreach(var junk in Directory.GetFiles(modeDir,"junk*.bin"))File.Delete(junk);   // quota breach: reclaim the space
         var (entries,corrupt)=JournalWriter.Read(Path.Combine(modeDir,"journal.jsonl"));
-        WorkerEnvelope? env=null;string outcome;string detail;
-        string err;lock(stderr)err=stderr.ToString();
-        if(killReason is not null){outcome=killReason;detail=killReason switch{"killed-memory"=>$"memory {peak>>20} MB > {pol.MemoryMb} MB","killed-deadline"=>$"wall {wall:0.0} s > {deadline:0.0} s","killed-disk"=>$"disk > {_lim.DiskQuotaBytes>>20} MB","killed-cpu"=>$"cpu {cpu:0.0} s > {cpuLimit:0.0} s",_=>killReason};}
+        WorkerEnvelope? envl=null;string outcome;string detail;
+        bool oom=err.Contains("Finished with result: oom-kill",StringComparison.Ordinal);
+        if(killReason is not null){outcome=killReason;detail=killReason switch{"killed-memory"=>$"memory {peak>>20} MB > {pol.MemoryMb} MB","killed-deadline"=>$"wall {wall:0.0} s > {deadline:0.0} s","killed-disk"=>$"disk > {_lim.DiskQuotaBytes>>20} MB","killed-cpu"=>$"cpu {cpu:0.0} s > {cpuLimit:0.0} s","killed-stalled"=>$"heartbeat alive but no CPU progress for {_lim.StallSeconds:0.#} s",_=>killReason};}
         else
         {
             var envPath=Path.Combine(modeDir,"envelope.json");
             if(code==0&&File.Exists(envPath))
             {
-                try{env=JsonSerializer.Deserialize<WorkerEnvelope>(File.ReadAllBytes(envPath),Json.Options);outcome=env is null?"rejected-envelope":"completed";detail=env is null?"empty envelope":"ok";}
+                try{envl=JsonSerializer.Deserialize<WorkerEnvelope>(File.ReadAllBytes(envPath),Json.Options);outcome=envl is null?"rejected-envelope":"completed";detail=envl is null?"empty envelope":"ok";}
                 catch(JsonException ex){outcome="rejected-envelope";detail="unreadable envelope: "+ex.Message;}
             }
             else if(code==0){outcome="exited-without-result";detail="exit code 0 but no envelope";}
+            else if(oom){outcome="killed-memory";detail=$"cgroup MemoryMax {pol.MemoryMb} MB reached: killed by the kernel (peak {peak>>20} MB)";}
             else{outcome=OperatingSystem.IsWindows()&&job is not null&&peak>=memLimit*95/100?"killed-memory":"crashed";detail=$"exit code {code}; "+Tail(err);}
         }
-        return (new(mode,outcome,code,p.Id,wall,cpu,peak,disk,beats,entries.Count,corrupt,leftover,detail),env);
+        return (new(mode,outcome,code,p.Id,wall,cpu,peak,disk,beats,entries.Count,corrupt,leftover,detail),envl);
+    }
+
+    static long? ParseSize(string text,string label)
+    {
+        var i=text.LastIndexOf(label,StringComparison.Ordinal);if(i<0)return null;
+        var tok=text[(i+label.Length)..].TrimStart().Split(' ','\n','(')[0];if(tok.Length<2)return null;
+        double mul=tok[^1] switch{'K'=>1<<10,'M'=>1<<20,'G'=>1<<30,'B'=>1,_=>0};
+        return mul>0&&double.TryParse(tok[..^1],NumberStyles.Float,CultureInfo.InvariantCulture,out var v)?(long)(v*mul):null;
+    }
+    static double? ParseSeconds(string text,string label)
+    {
+        var i=text.LastIndexOf(label,StringComparison.Ordinal);if(i<0)return null;
+        var tok=text[(i+label.Length)..].TrimStart().Split('\n')[0].Trim();double total=0;
+        foreach(var part in tok.Split(' ',StringSplitOptions.RemoveEmptyEntries))
+        {
+            var num=new string(part.TakeWhile(c=>char.IsDigit(c)||c=='.').ToArray());var unitS=part[num.Length..];
+            if(!double.TryParse(num,NumberStyles.Float,CultureInfo.InvariantCulture,out var v))return null;
+            total+=unitS switch{"ms"=>v/1000,"s"=>v,"min"=>v*60,"h"=>v*3600,"us"=>v/1e6,_=>0};
+        }
+        return total;
     }
 
     private static long SafeWs(Process p){try{p.Refresh();return p.WorkingSet64;}catch(InvalidOperationException){return 0;}}
     private static string Tail(string s){s=s.Trim();return s.Length<=300?s:"…"+s[^300..];}
     private static long DirSize(string d){try{return Directory.GetFiles(d,"*",SearchOption.AllDirectories).Sum(f=>{try{return new FileInfo(f).Length;}catch(IOException){return 0L;}});}catch(IOException){return 0;}}
 
-    private static void KillTree(Process p,WinJob? job,List<ProcTree.Proc> tree)
+    private static void KillTree(Process p,WinJob? job,List<ProcTree.Proc> tree,string? unit=null)
     {
+        if(unit is not null)LinuxSandbox.Kill(unit);   // the whole cgroup, whatever the worker spawned
         if(OperatingSystem.IsLinux())foreach(var d in ProcTree.Descendants(p.Id))if(!tree.Contains(d))tree.Add(d);   // fresh snapshot before the kill
         job?.Terminate();   // Windows: the job object kills the whole tree at once (no process enumeration needed)
         try{p.Kill(entireProcessTree:job is null);}catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception or AggregateException){}
