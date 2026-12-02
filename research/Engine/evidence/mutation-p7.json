@@ -1,0 +1,16 @@
+{
+ "DataManifest.cs": {
+  "Killed": 205,
+  "Survived": 54,
+  "CompileError": 46,
+  "Ignored": 5,
+  "NoCoverage": 2
+ },
+ "Journal.cs": {
+  "Killed": 38,
+  "Ignored": 9,
+  "CompileError": 12,
+  "Survived": 4,
+  "NoCoverage": 1
+ }
+}

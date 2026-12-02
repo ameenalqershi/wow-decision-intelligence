@@ -1,9 +1,56 @@
-# Standalone engine readiness (phase 6, 2026-12-01)
+# Standalone engine readiness (phase 7, 2026-12-02; phase-6 matrix kept below for comparison)
+
+Production integration remains **deliberately postponed** (owner's decision). Definitions and weights of the 18
+phase-6 criteria are unchanged; criteria found missing in phase 7 are reported in a separate matrix so the two
+percentages are never mixed. Met = 1, Partial = 0.5, Not met = 0; "Met" requires a reproducible test or evidence file.
+
+## 1a. The 18 phase-6 criteria, re-assessed in phase 7
+
+| # | Criterion | Phase 6 | Phase 7 | Evidence (phase 7) | Remaining gap |
+|---|---|---|---|---|---|
+| 1 | Sound data intake | Partial | **Met** | data manifest for all 7 families: source, version, unit, kind, rows, recordedAt, validUntil; 15 rejection classes × 7 families (`ManifestTests`) | — |
+| 2 | Correct model building | Met | Met | unchanged + FJSP model checked against exhaustive search | — |
+| 3 | Strong algorithms | Met | Met | + FJSP CP-SAT (circuit + warm start), Brandimarte bench | — |
+| 4 | Target families supported | Partial | Partial | + flexible job shop, multi-objective (weights, limits, Pareto) | multi-site, multi-warehouse, maintenance planning, uncertainty still missing |
+| 5 | Adaptive selection | Partial | Partial | + evidence escalation (fresh worker, larger budget) | learned layer still without proven gain |
+| 6 | Independent verification of every decision | Met | Met | + supervisor re-verifies every plan a worker sends | — |
+| 7 | Rejection of wrong/forged results | Met | Met | + forged objective/bound/plan, wrong id, garbage envelope, corrupted journal | — |
+| 8 | Sound certificates | Met | Met | unchanged | mutation < 90 % on certificate code |
+| 9 | Large models | Met | Met | unchanged | — |
+| 10 | Stability under data change | Met | Met | + exact pool-mapped parallel diff (1,500 cases = naive) | — |
+| 11 | Replanning | Met | Met | + FJSP machine-failure repair with frozen past | — |
+| 12 | Resource management | Partial | **Met** | every request in a worker process: wall, CPU, memory (Linux RSS tree + GC limit; Windows Job Object), disk quota, max workers; tested through the engine on Linux and Windows (CI) | Linux memory is enforced by polling (cgroup not used) |
+| 13 | Safe failure handling | Partial | **Met** | 17 injected faults, SIGSTOP, real cancellation in build and solve, supervisor restart; fallback worker | — |
+| 14 | No result loss | Partial | **Met** | incumbent journal in every handler, recovery after crash/kill/cancel/restart, re-verified | bound certificates are not journaled (recovered plans carry no bound) |
+| 15 | Reproducibility | Met | Met | + per-request recursive SHA-256 manifest, decision-plan.json | — |
+| 16 | Target platforms | Met | Met | CI `ac97390`: Engine 62, Families 42, ScaleStudy 32, selftest 22, stress 40 on Linux AND Windows | — |
+| 17 | Integration interfaces ready | Partial | Partial | test contracts + manifest | no adapter to Solver.Contracts (by decision) |
+| 18 | Industrial simulation success | Partial | Partial | 3 seeds × 52 weeks × 13 policies, equal terminal conditions: 4-week window + change penalties beats the rule at 4 weeks (+8.4 % continuation, +11.9 % accrual) and at 52 weeks (+37.3 %), 0 unverified plans (`evidence/horizon-p7-summary.md`) | plans still ~3× more changeable than the rule (0.16 vs 0.05); 1 week below the cash reserve with the 4-week window; one synthetic plant only |
+
+**Standalone-engine completion, phase-6 criteria: (14 × 1 + 4 × 0.5) / 18 = 16 / 18 = 88.9 %** (phase 6: 77.8 %).
+
+## 1b. Criteria found missing in phase 7 (separate matrix)
+
+| # | Criterion | Status | Evidence | Gap |
+|---|---|---|---|---|
+| N1 | Liquidity / financial-risk limits respected by plans | Partial | cash rows in the plant model, liquidity policies keep cash ≥ reserve in the study | research harness only, not in the engine's factory handler; profit cost measured |
+| N2 | Plan stability control (nervousness) | Met | change penalties cut nervousness 0.38→0.14 (12-week) and 0.40→0.16 (4-week); gap-guarded freeze fixes the hard-freeze cascade (−9.0 % → +20.9 %) | not yet in the engine's factory handler |
+| N3 | Management-defined multi-objective decisions | Partial | FJSP: weights/limits from the request, Pareto front = exhaustive | other families single-objective |
+| N4 | Engine isolation stress on both OS | Met | `stress` in CI on Linux and Windows, 0 violations | — |
+| N5 | Mutation score ≥ 90 % on decision-critical code | Not met | journal + manifest 63.8 % → 79.9 % (`evidence/mutation-p7.json`) | supervisor not measured; phase-6 components below 90 % |
+
+**New criteria (separate): (2 × 1 + 2 × 0.5 + 0) / 5 = 60 %.** Combined view (23 criteria) is not used as the headline to keep the old figure comparable.
+
+Reaching 100 % of these criteria would not exclude future errors and is not production readiness or proof of value
+in a real plant.
+
+## 1c. Phase-6 matrix (as published in report 07)
+
 
 Production integration is **deliberately postponed** (owner's decision): nothing here is connected to the production
 system or merged into `main`. Three measures are kept strictly separate.
 
-## 1. Standalone-engine completion (the phase-6 primary measure)
+
 18 acceptance criteria taken from the phase-6 brief, equal weight (each is a stated requirement; none is optional for a
 standalone engine). Met = 1 (criterion satisfied, evidence linked), Partial = 0.5 (satisfied for part of the scope, gap
 named), Not met = 0.
