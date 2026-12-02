@@ -1,3 +1,4 @@
+using System.Text.Json;
 using WowDi.Research.Decomposition;
 using WowDi.Research.Sparse;
 
@@ -151,6 +152,20 @@ public static class Liquidity
             }
         }
         return g.WithDeviations(v);
+    }
+
+    /// <summary>Minimum-shortfall plan (phase 8): the plan that needs the least extra funding to keep the reserve (cash rows
+    /// with a dominating penalty on the missing cash; it still sells stock and serves profitable orders, unlike doing
+    /// nothing). Returned with its exact per-period shortfall. Never executable without a management decision.</summary>
+    public static (long[] Plan,long[] Missing)? MinimumShortfall(JsonElement data,double seconds)
+    {
+        var (g,_,_,_)=FactoryIntake.Admit(data);if(g is null||g.CashHeadroom is null)return null;
+        g.CashSlackPenalty=1000;var m=g.BuildModel();
+        var r=ScaleBench.HighsBridge.Solve(m,false,seconds,1,interruptAt:seconds);
+        if(r.X is not {} x)return null;
+        var full=g.WithDeviations(x.Take(g.Columns).Select(v=>(long)Math.Round(v)).ToArray());   // exact borrowing and shortfall recomputed
+        if(!SparseVerifier.Check(m,full,1).ExactFeasible)return null;
+        return (full[..g.Columns],Enumerable.Range(0,g.T).Select(t=>full[g.SlackCol(t)]).ToArray());
     }
 
     /// <summary>Per-period cash missing below the reserve for a plan (after using the credit line): what management would

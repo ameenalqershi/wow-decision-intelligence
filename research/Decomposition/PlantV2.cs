@@ -55,6 +55,12 @@ public sealed class PlantV2
     public long[]? BatchSize;
     bool HasBatches=>BatchSize is not null&&BatchSize.Any(b=>b>1);
     public int N(int p,int t)=>Columns+Dev+(HasCredit?T:0)+p*T+t;
+    /// <summary>Minimum-shortfall mode (phase 8): every cash row gets a slack (cash missing below the reserve) charged at this
+    /// penalty per currency unit, so the model always has a plan: the one that needs the least extra funding. Such a plan is
+    /// NOT executable without a management decision; it only quantifies the shortfall and how to minimise it.</summary>
+    public long? CashSlackPenalty;
+    bool HasSlack=>CashHeadroom is not null&&CashSlackPenalty is not null;
+    public int SlackCol(int t)=>Columns+Dev+(HasCredit?T:0)+(HasBatches?P*T:0)+t;
     public long? MaxInventory,MaxEnergy,MaxLost,MaxOvertime;
     int Dev=>2*(ChangePenalties?.Count??0);
     public int L(int t)=>Columns+Dev+t;
@@ -62,7 +68,7 @@ public sealed class PlantV2
     /// deviation columns after the base columns and one row x - d+ + d- = target.</summary>
     public List<(int Col,long Target,long Weight)>? ChangePenalties;
     /// <summary>Base columns plus stability deviation columns.</summary>
-    public int TotalColumns=>Columns+Dev+(HasCredit?T:0)+(HasBatches?P*T:0);
+    public int TotalColumns=>Columns+Dev+(HasCredit?T:0)+(HasBatches?P*T:0)+(HasSlack?T:0);
     /// <summary>Extends a base plan with the deviation columns implied by it (for verification on the stabilised model).</summary>
     public long[] WithDeviations(long[] basePlan)
     {
@@ -71,6 +77,7 @@ public sealed class PlantV2
         if(ChangePenalties is {Count:>0} cp)
             for(int i=0;i<cp.Count;i++){var d=basePlan[cp[i].Col]-cp[i].Target;v[Columns+2*i]=Math.Max(0,d);v[Columns+2*i+1]=Math.Max(0,-d);}
         if(HasBatches)for(int p=0;p<P;p++)for(int t=0;t<T;t++){var bs=Math.Max(1,BatchSize![p]);v[N(p,t)]=basePlan[X(p,t)]/bs;}   // exactness checked by the row x = B·n
+        if(HasSlack&&!HasCredit)for(int t=0;t<T;t++)v[SlackCol(t)]=Math.Max(0,CashOutUpTo(basePlan,t)-CashHeadroom!.Value);
         if(HasCredit)
         {   // the smallest borrowing that keeps every cumulative cash row satisfied (forward: interest depends on earlier balances)
             Int128 interest=0;
@@ -79,6 +86,7 @@ public sealed class PlantV2
                 if(t>0)interest+=(Int128)CreditRateBp*v[L(t-1)];
                 Int128 need=10000*(Int128)(CashOutUpTo(basePlan,t)-CashHeadroom!.Value)+interest;   // 10000*L_t >= need
                 long lt=need<=0?0:(long)((need+9999)/10000);
+                if(HasSlack){var take=Math.Min(lt,CreditLimit);v[SlackCol(t)]=lt-take;lt=take;}   // borrow first, the rest is shortfall
                 v[L(t)]=lt;   // may exceed CreditLimit: the exact check then rejects the plan
             }
         }
@@ -211,6 +219,7 @@ public sealed class PlantV2
         if(ChangePenalties is {} pen)foreach(var (_,_,wt) in pen){b.AddColumn(0,null,true,wt);b.AddColumn(0,null,true,wt);}
         if(HasCredit)for(int t=0;t<T;t++)b.AddColumn(0,CreditLimit,true,CreditRateBp==0?Q.Zero:Q.Of(CreditRateBp,10000));
         if(HasBatches)for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Q.Zero);
+        if(HasSlack)for(int t=0;t<T;t++)b.AddColumn(0,null,true,CashSlackPenalty!.Value);
         var cols=new List<int>();var vals=new List<long>();
         void Row(Q? lo,Q? hi){b.AddRow(cols.ToArray(),vals.ToArray(),lo,hi);cols.Clear();vals.Clear();}
         void Add(int col,long v){cols.Add(col);vals.Add(v);}
@@ -254,6 +263,7 @@ public sealed class PlantV2
                     if(HasCredit&&tau>=1&&CreditRateBp!=0)Add(L(tau-1),CreditRateBp);                       // interest on last period's balance
                 }
                 if(HasCredit)Add(L(t),-k10);                                                                  // borrowed cash available
+                if(HasSlack)Add(SlackCol(t),-k10);                                                             // cash missing (minimum-shortfall mode)
                 Row(null,k10*(cash-sched));
             }
         }

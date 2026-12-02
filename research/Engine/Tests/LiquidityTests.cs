@@ -110,4 +110,24 @@ public sealed class LiquidityTests
         var res=E.Precheck(JsonSerializer.SerializeToUtf8Bytes(noTable,Json.Options),out _);
         Assert.NotNull(res);Assert.Contains(res!.Rejections,w=>w.Contains("manifest.tables.finance",StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void Minimum_shortfall_plan_never_needs_more_funding_than_doing_nothing()
+    {
+        int compared=0;
+        for(int seed=6000;seed<6060&&compared<12;seed++)
+        {
+            var fd=FinanceScenarios.Make(seed);var el=JsonSerializer.SerializeToElement(fd,Json.Options);
+            var (g,f,_,_)=FactoryIntake.Admit(el);
+            if(Liquidity.Check(f!,g!,Liquidity.DoMinimum(g!)).Ok)continue;   // only cases where even doing nothing breaks the reserve
+            var ms=Liquidity.MinimumShortfall(el,5);if(ms is null)continue;
+            var dm=Liquidity.Shortfall(f!,g!,Liquidity.DoMinimum(g!));
+            long dmMax=dm is {} d?(long)Math.Ceiling(d.Missing.ToDouble()):0;
+            // first-period shortfall of doing nothing vs the least-shortfall plan's worst period (the latter may spread it)
+            Assert.True(ms.Value.Missing.Sum()<=Enumerable.Range(0,g!.T).Sum(t=>Math.Max(0,g.CashOutUpTo(Liquidity.DoMinimum(g)[..g.Columns],t)-g.CashHeadroom!.Value))+1,
+                $"seed {seed}: least-shortfall plan needs more than doing nothing");
+            compared++;_=dmMax;
+        }
+        Assert.True(compared>=5,$"only {compared} illiquid scenarios compared");
+    }
 }

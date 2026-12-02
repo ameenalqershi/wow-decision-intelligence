@@ -167,6 +167,9 @@ public static class Horizon
         else
         {   // NOTHING respects the limits (e.g. the till is empty even without new spending): a management escalation. The
             // simulation executes the least harmful plan (do-minimum without the cash rows) and records the week as insolvent.
+            // least-shortfall plan (keeps selling and producing what pays; firm orders kept), executed as the escalated decision
+            var ms=Build(false);ms.CashSlackPenalty=1000;var r3=Solve(ms,secs);
+            if(r3.Plan is {} p3)return (p3,ms,"escalation:least-shortfall",null,broken,true);
             var plain=Build(false);plain.CashHeadroom=null;var dm2=Liquidity.DoMinimum(plain);
             return (dm2[..plain.Columns],plain,"escalation:insolvent",null,broken,true);
         }

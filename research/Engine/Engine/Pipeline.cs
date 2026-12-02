@@ -195,14 +195,19 @@ sealed class FactoryHandler:IRecoverableHandler
     }
 
     /// <summary>No executable plan: either proven (certificate) or not found; never a plan that breaks a mandatory limit.</summary>
-    static FamilyRun NoPlan(FactoryData f,PlantV2 g,string strategy,ProvenanceSummary? prov,string why)
+    static FamilyRun NoPlan(FactoryData f,PlantV2 g,JsonElement data,string strategy,ProvenanceSummary? prov,string why)
     {
         if(f.Finance is not null&&Liquidity.ObligationBound(f) is {} cert)
             return new(true,[],false,strategy,false,false,0,null,null,null,prov,"PROVEN: no plan can keep the cash reserve. "+cert.Explanation+
                 ". Options that need a management decision: additional funding, a larger credit line, rescheduling commitments, or a lower reserve; the engine changes none of them."){ProvenInfeasible=true};
         var extra="";
-        if(f.Finance is not null&&Liquidity.Shortfall(f,g,Liquidity.DoMinimum(g)) is {} sf)
-            extra=$" Even the do-minimum plan (no production, no purchases) misses the reserve by {sf.Missing} in period {sf.Period}; options for management: additional funding of at least that amount by then, a larger credit line, rescheduling commitments, or a lower reserve. The engine changes none of them.";
+        if(f.Finance is not null&&Liquidity.MinimumShortfall(data,5) is {} ms&&ms.Missing.Any(v=>v>0))
+        {
+            int worst=Array.IndexOf(ms.Missing,ms.Missing.Max());
+            extra=$" The plan needing the least extra funding still misses the reserve by {ms.Missing.Max()} in period {worst} (per period: {string.Join(", ",ms.Missing)}); "+
+                "options for management: that funding by then, a larger credit line, rescheduling commitments, or a lower reserve. The engine changes none of them and does not recommend that plan.";
+        }
+        if(extra.Length==0)extra=" No executable plan was found within the budget (this is not a proof). Options for management: more time, additional funding, a larger credit line, rescheduling commitments; the engine changes none of them.";
         return new(true,[],false,strategy,false,false,0,null,null,null,prov,why+extra);
     }
 
@@ -212,7 +217,7 @@ sealed class FactoryHandler:IRecoverableHandler
         if(g is null||f is null)return FamilyRun.Rejected(errors);
         t.Select=t.Lap();
         var m0=g.BuildModel();t.Build=t.Lap();int threads=Math.Min(2,pol.Cores);
-        if(f.Finance is not null&&Liquidity.ObligationBound(f) is not null){t.Verify=t.Lap();return NoPlan(f,g,"liquidity certificate",prov,"");}
+        if(f.Finance is not null&&Liquidity.ObligationBound(f) is not null){t.Verify=t.Lap();return NoPlan(f,g,data,"liquidity certificate",prov,"");}
         var candidates=new List<(string Name,long[] Plan)>{("departmental rule plan",g.WithDeviations(g.Baseline("siloed")))};
         if(f.Finance is not null)candidates.Add(("do-minimum plan (liquidity fallback)",Liquidity.DoMinimum(g)));
         foreach(var (n0,p0) in candidates){var a0=Accept(f,g,m0,p0,1);if(a0.Ok)Incumbent.Offer(n0,(long)a0.Obj.Floor(),PlanJson.Of(new{columns=p0}));}
@@ -239,7 +244,12 @@ sealed class FactoryHandler:IRecoverableHandler
             if(best is null||a.Obj<best.Value.Obj)best=(name,plan,a.Obj);
         }
         t.Verify=t.Lap();
-        if(best is null)return NoPlan(f,g,"(l,S)+MIP",prov,"no candidate passed exact and liquidity verification ("+string.Join("; ",why)+").");
+        if(best is null&&f.Finance is not null&&Liquidity.MinimumShortfall(data,Math.Min(10,pol.BudgetSeconds)) is {} ms&&ms.Missing.All(v=>v==0))
+        {   // the least-shortfall model found a plan needing no extra funding: a genuine candidate, same acceptance test
+            var full=g.WithDeviations(ms.Plan);var a=Accept(f,g,m0,full,threads);
+            if(a.Ok)best=("least-shortfall plan (liquid)",full,a.Obj);else why.Add("least-shortfall plan: "+a.Why);
+        }
+        if(best is null)return NoPlan(f,g,data,"(l,S)+MIP",prov,"no candidate passed exact and liquidity verification ("+string.Join("; ",why)+").");
         Incumbent.Offer(best.Value.Name+" (verified)",(long)best.Value.Obj.Floor(),PlanJson.Of(new{columns=best.Value.Plan}));
         var cutViol=PlantCuts.Violations(g,best.Value.Plan);
         long? bound=null;string? method=null;
@@ -279,7 +289,7 @@ sealed class FactoryHandler:IRecoverableHandler
             return new(true,[],false,name,true,true,(long)a.Obj.Floor(),null,null,$"{g.P} products × {g.T} periods",prov,"fallback strategy"){Candidate=PlanJson.Of(new{columns=plan})};
         }
         t.Verify=t.Lap();
-        return NoPlan(f,g,"fallback",prov,"no fallback plan passes the exact and liquidity checks ("+string.Join("; ",why)+").");
+        return NoPlan(f,g,data,"fallback",prov,"no fallback plan passes the exact and liquidity checks ("+string.Join("; ",why)+").");
     }
 
     /// <summary>Re-check of a journaled factory bound: every cut must be a genuine (l,S) inequality for THESE data
