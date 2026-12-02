@@ -99,6 +99,13 @@ public sealed class VerifierMutationTests
         var o=Outcome.Classify("f","i","s",true,true,0,0,1,null,null,"");
         Assert.Equal(Evidence.ProvenOptimal,o.Evidence);Assert.Equal(0.0,o.GapPercent);
     }
+
+    [Fact]
+    public void A_bound_above_the_verified_objective_is_reported_with_both_values()
+    {
+        var ex=Assert.Throws<InvalidOperationException>(()=>Outcome.Classify("f","i","s",true,true,10,11,1,null,null,""));
+        Assert.Equal("bound 11 above verified objective 10: bound or verifier is wrong",ex.Message);
+    }
 }
 
 public sealed class VrptwBoundRobustnessTests

@@ -141,23 +141,30 @@ public static class SafeBound
     /// at stake, only tightness. Cost: O(candidates x nnz) exact work.</summary>
     public static BoundCertificate Cleaned(SparseModel m,ReadOnlySpan<double> y)
     {
-        var raw=new Q[y.Length];for(int i=0;i<y.Length;i++)raw[i]=double.IsFinite(y[i])?Q.FromDouble(y[i]):Q.Zero;
-        var candidates=new List<Q[]>{raw};
-        foreach(var k in new[]{0,8,16,24,32})candidates.Add(raw.Select(v=>Dyadic(v,k)).ToArray());
-        foreach(var maxDen in new long[]{16,1024,1<<20})candidates.Add(raw.Select(v=>Simple(v,maxDen)).ToArray());
-        var all=candidates.Concat(candidates.Select(c=>c.Select(v=>-v).ToArray())).ToArray();
+        var all=Candidates(y);
         var best=Best(m,null,all);
         if(best.Bound is null)best=Best(m,ImpliedBounds(m,2),all);  // declared box failed: retry over the exact implied box
         if(best.Bound is null)best=Best(m,ImpliedBounds(m,8),all);
         return best with{Method=best.Method+"+cleaned"};
     }
-    private static Q Dyadic(Q v,int bits)
+    /// <summary>The cleaned candidates, in a fixed order: raw, dyadic roundings to 2^-0, 2^-8, 2^-16, 2^-24, 2^-32, continued-fraction
+    /// approximations with denominators ≤ 16, 1024, 2^20, then the negation of each of these nine.</summary>
+    internal static Q[][] Candidates(ReadOnlySpan<double> y)
+    {
+        var raw=new Q[y.Length];for(int i=0;i<y.Length;i++)raw[i]=double.IsFinite(y[i])?Q.FromDouble(y[i]):Q.Zero;
+        var candidates=new List<Q[]>{raw};
+        foreach(var k in new[]{0,8,16,24,32})candidates.Add(raw.Select(v=>Dyadic(v,k)).ToArray());
+        foreach(var maxDen in new long[]{16,1024,1<<20})candidates.Add(raw.Select(v=>Simple(v,maxDen)).ToArray());
+        return candidates.Concat(candidates.Select(c=>c.Select(v=>-v).ToArray())).ToArray();
+    }
+    /// <summary>Nearest multiple of 2^-bits, ties away from zero.</summary>
+    internal static Q Dyadic(Q v,int bits)
     {
         var scale=BigInteger.One<<bits;var n=v.N*scale;var q=BigInteger.Divide(n+(n.Sign>=0?v.D/2:-(v.D/2)),v.D);
         return Q.Of(q,scale);
     }
     /// <summary>Best rational approximation with denominator ≤ maxDen (continued fractions).</summary>
-    private static Q Simple(Q v,long maxDen)
+    internal static Q Simple(Q v,long maxDen)
     {
         if(v.Sign==0)return Q.Zero;
         BigInteger h0=0,h1=1,k0=1,k1=0,n=v.N,d=v.D;

@@ -9,6 +9,9 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="WowDi.Research.ScaleStudy.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../../ScaleStudy/Sparse/WowDi.Research.Sparse.csproj" />
   </ItemGroup>
 </Project>
