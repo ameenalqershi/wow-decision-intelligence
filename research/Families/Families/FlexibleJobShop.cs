@@ -143,7 +143,53 @@ public static class FjspVerifier
             subsetB=Math.Max(subsetB,rel+(work2+size-1)/size);
         }
         long cB=f.Ops.Sum(o=>o.Sum(op=>(long)op.Min(a=>a.Cost)));
-        var w=f.W;return w.M*Math.Max(Math.Max(jobB,loadB),subsetB)+w.T*tB+w.C*cB;   // each component bound is valid, so is their weighted sum (w >= 0)
+        long wlB=(f.Release.Length==0?0:f.Release.Min())+FjspBounds.WeightedLoadBound(f).Bound;
+        var w=f.W;return w.M*Math.Max(Math.Max(Math.Max(jobB,loadB),subsetB),wlB)+w.T*tB+w.C*cB;   // each component bound is valid, so is their weighted sum (w >= 0)
+    }
+}
+
+public static class FjspBounds
+{
+    /// <summary>Phase 9 weighted machine-load bound. For ANY non-negative integer machine weights v (not all zero):
+    ///   makespan ≥ ceil( Σ_ops min_{eligible m} p(op,m)·v_m / Σ_m v_m ),
+    /// because Σ_m v_m·load_m ≥ Σ_ops min_m p·v_m and Σ_m v_m·load_m ≤ (Σ_m v_m)·makespan. This is weak duality of the
+    /// fractional assignment LP (min C: each operation assigned to eligible machines, every machine load ≤ C), so it dominates
+    /// the plain load bound (v = 1) and the subset bounds (v = indicator of S). The weights are searched heuristically
+    /// (multiplicative updates towards machines that the cheapest assignment overloads); validity never depends on the search:
+    /// the bound is recomputed exactly in integers for the returned weights, which are part of the certificate.</summary>
+    public static (long Bound,long[] Weights) WeightedLoadBound(Fjsp f,int iterations=400)
+    {
+        var ops=f.Ops.SelectMany(o=>o).Select(op=>op.GroupBy(a=>a.Machine).Select(g=>(M:g.Key,P:(long)g.Min(a=>a.Duration))).ToArray()).ToArray();
+        long Eval(long[] v)
+        {
+            long tot=v.Sum();if(tot<=0)return 0;
+            System.Numerics.BigInteger num=0;
+            foreach(var op in ops)num+=op.Min(a=>(System.Numerics.BigInteger)a.P*v[a.M]);
+            return (long)((num+tot-1)/tot);
+        }
+        var x=Enumerable.Repeat(1.0,f.Machines).ToArray();long best=0;long[] bestW=Enumerable.Repeat(1L,f.Machines).ToArray();
+        for(int it=0;it<iterations;it++)
+        {
+            var sum=x.Sum();var v=x.Select(z=>Math.Max(0L,(long)Math.Round(z/sum*10_000))).ToArray();
+            if(v.Sum()>0){var b=Eval(v);if(b>best){best=b;bestW=v;}}
+            // load of the cheapest assignment under the current weights; raise the weight of overloaded machines
+            var load=new double[f.Machines];
+            foreach(var op in ops){var a=op.MinBy(a=>a.P*x[a.M]);load[a.M]+=a.P;}
+            var avg=load.Average();if(avg<=0)break;
+            var step=0.5/Math.Sqrt(it+1);
+            for(int m=0;m<f.Machines;m++)x[m]*=Math.Exp(step*(load[m]-avg)/avg);
+        }
+        best=Math.Max(best,Eval(Enumerable.Repeat(1L,f.Machines).ToArray()));
+        return (best,bestW);
+    }
+
+    /// <summary>Independent re-check of a weighted-load certificate (any weights): recomputes the bound from the instance.</summary>
+    public static long Check(Fjsp f,long[] weights)
+    {
+        if(weights.Length!=f.Machines||weights.Any(v=>v<0)||weights.Sum()==0)throw new ArgumentException("weights");
+        System.Numerics.BigInteger num=0;
+        foreach(var op in f.Ops.SelectMany(o=>o))num+=op.Min(a=>(System.Numerics.BigInteger)a.Duration*weights[a.Machine]);
+        var tot=weights.Sum();return (long)((num+tot-1)/tot);
     }
 }
 
