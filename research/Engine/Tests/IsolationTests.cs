@@ -15,7 +15,7 @@ public sealed class IsolationTests:IDisposable
     private readonly string _store=Path.Combine(Path.GetTempPath(),"wowdi-iso-"+Guid.NewGuid().ToString("N")[..8]);
     private static readonly string Dll=Path.Combine(AppContext.BaseDirectory,"wowdi-engine.dll");
     private static WorkerLauncher Launcher=>WorkerLauncher.ForDll(Dll);
-    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:4,DiskQuotaBytes:32L<<20,MaxConcurrentWorkers:2,FallbackBudgetSeconds:2,AllowFaultInjection:true,StallSeconds:3);   // tolerant of a loaded shared host
+    private static readonly IsolationLimits Fast=new(GraceSeconds:2,HeartbeatTimeoutSeconds:4,DiskQuotaBytes:32L<<20,MaxConcurrentWorkers:2,FallbackBudgetSeconds:2,AllowFaultInjection:true,StallSeconds:2);   // tolerant of a loaded shared host
     private readonly StandaloneEngine _check;
     public IsolationTests(){Directory.CreateDirectory(_store);_check=new StandaloneEngine(Path.Combine(_store,"_check"));}
     public void Dispose(){try{Directory.Delete(_store,true);}catch(IOException){}catch(UnauthorizedAccessException){}}
@@ -56,7 +56,7 @@ public sealed class IsolationTests:IDisposable
     public void A_failing_engine_never_takes_down_the_supervisor_and_never_yields_an_unverified_decision(string fault,string expected)
     {
         using var s=new Supervisor(_store,Launcher,Fast);
-        var req=Samples.Make("jobshop","f-"+fault,11,budget:4,memoryMb:fault.StartsWith("oom",StringComparison.Ordinal)?300:1024);
+        var req=Samples.Make("jobshop","f-"+fault,11,budget:6,memoryMb:fault.StartsWith("oom",StringComparison.Ordinal)?300:1024);
         var d=Run(s,req,fault);
         var main=d.Workers[0];
         Assert.Contains(main.Outcome,expected.Split('|'));

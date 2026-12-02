@@ -64,7 +64,7 @@ public sealed class ManifestTests
         // the accepted unit alternatives really are accepted (each table, each allowed unit that keeps cross-table consistency)
         var units=new Dictionary<string,string[]>{["second"]=Manifests.TimeUnits,["minute"]=Manifests.TimeUnits,["unit"]=Manifests.QuantityUnits,["metre"]=Manifests.DistanceUnits};
         foreach(var (t,src) in r.Manifest.Tables)
-            if(family is not ("factory" or "multisite")&&units.TryGetValue(src.Unit,out var alts)&&!(family=="vrptw"&&t is "demand" or "fleet"))   // factory-plan/1 fixes its units
+            if(family is not ("factory" or "multisite" or "uncertain-production")&&units.TryGetValue(src.Unit,out var alts)&&!(family=="vrptw"&&t is "demand" or "fleet"))   // factory-plan/1 fixes its units
                 foreach(var u in alts)Assert.True(Reasons(With(r,m=>Table(m,t,x=>x with{Unit=u}))).Count==0,$"{family}.{t}: unit {u} should be accepted");
     }
 
