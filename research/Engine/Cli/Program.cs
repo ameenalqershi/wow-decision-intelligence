@@ -56,6 +56,19 @@ switch(args.ElementAtOrDefault(0))
         var bad=EvidenceSigner.Verify(args[1],EvidenceSigner.LoadOrCreateKey(args.ElementAtOrDefault(2)));
         Console.WriteLine(bad.Count==0?"EVIDENCE OK":"EVIDENCE FAILED: "+string.Join("; ",bad));return bad.Count==0?0:1;
     }
+    case "uncertainty-study":   // uncertainty-study <seeds> <products>: methods trained on 40 given scenarios, evaluated on 2000 unseen ones
+    {
+        int seeds=int.Parse(args[1]),np=int.Parse(args[2]);
+        foreach(var seed in Enumerable.Range(1,seeds))foreach(var method in UncertainPlanning.Methods)
+        {
+            var (u,test)=UncertainPlanning.World(seed,method,np);var q=UncertainPlanning.Solve(u,20);if(q is null){Console.WriteLine($"ROW {{\"seed\":{seed},\"method\":\"{method}\",\"plan\":null}}");continue;}
+            var prof=test.Select(d=>(double)Enumerable.Range(0,np).Sum(i=>UncertainPlanning.Profit(u.Products[i],q[i],d[i]))).OrderBy(v=>v).ToArray();
+            var svc=Enumerable.Range(0,np).Select(i=>test.Count(d=>d[i]<=q[i])/(double)test.Count).ToArray();
+            Console.WriteLine("ROW "+JsonSerializer.Serialize(new{seed,method,production=q,outOfSampleMean=Math.Round(prof.Average(),1),p5=prof[(int)(0.05*prof.Length)],worst=prof[0],
+                cvar90=Math.Round(-prof.Take(prof.Length/10).Average(),1),minServiceProb=Math.Round(svc.Min(),3)}));
+        }
+        return 0;
+    }
     case "recover":   // recover <store>: finalise requests left incomplete by a crashed supervisor
     {
         using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location));

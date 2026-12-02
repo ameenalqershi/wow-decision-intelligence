@@ -34,6 +34,8 @@ public static class Manifests
             ["machines"]=new(["machine"],true,d=>d.ValueKind==JsonValueKind.Object&&d.TryGetProperty("machines",out var m)&&m.TryGetInt32(out var mv)?mv:null)},
         ["multisite"]=new(){["sites"]=new([Money],true,d=>Len(d,"sites")),["warehouses"]=new(["unit"],true,d=>Len(d,"warehouses")),["products"]=new([Money],true,d=>Len(d,"products")),
             ["lanes"]=new([Money],true,d=>Len(d,"lanes")),["demand"]=new(["unit"],true,d=>Len(d,"demand")),["fleet"]=new(["unit"],true,d=>Len(d,"fleet"))},
+        ["uncertain-production"]=new(){["products"]=new([Money],true,d=>Len(d,"products")),["capacity"]=new(["hour"],true,_=>1),
+            ["scenarios"]=new(["unit"],true,d=>d.ValueKind==JsonValueKind.Object&&d.TryGetProperty("scenarios",out var sc)&&sc.ValueKind==JsonValueKind.Array?Math.Max(1,sc.GetArrayLength()):1)},
         ["factory"]=new(){["demand"]=new(["unit"],true,d=>Len(d,"demand")),["products"]=new([Money],true,d=>Len(d,"products")),["materials"]=new(["unit"],true,d=>Len(d,"materials")),
             ["offers"]=new([Money],true,d=>Len(d,"offers")),["customers"]=new([Money],true,d=>Len(d,"customers")),["capacities"]=new(["hour"],true,d=>Len(d,"regularHours")),
             ["energy"]=new(["kWh"],true,d=>Len(d,"energyPrice"))},

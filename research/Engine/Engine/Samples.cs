@@ -7,7 +7,7 @@ namespace WowDi.Research.Engine;
 /// <summary>Small synthetic requests for every family (tests, stress runs). Seeded; no real data.</summary>
 public static class Samples
 {
-    public static readonly string[] Families=["jobshop","flowshop","roster","factory","lot-sizing","vrptw","flexible-jobshop","multisite"];
+    public static readonly string[] Families=["jobshop","flowshop","roster","factory","lot-sizing","vrptw","flexible-jobshop","multisite","uncertain-production"];
 
     public static DecisionRequest Make(string family,string id,int seed,double budget=3,RequiredEvidence ev=RequiredEvidence.ExactFeasible,int memoryMb=1024)
     {
@@ -33,6 +33,7 @@ public static class Samples
                     release=f.Release,due=f.Due,weight=f.Weight,family=f.Family,setup=f.Setup,downtime=f.Downtime.Select(x=>new{machine=x.Machine,start=x.Start,end=x.End}).ToArray(),
                     operatorCapacity=f.OperatorCapacity,objective=seed%2==0?"makespan":"weighted-tardiness"};break;}
             case "multisite":data=MultiSiteHandler.Generate(seed,2+rng.Next(2),2,2+rng.Next(3),3+rng.Next(3),3);break;
+            case "uncertain-production":data=UncertainPlanning.World(seed,UncertainPlanning.Methods[seed%5],3+rng.Next(3),20).Train;break;
             default:throw new ArgumentException(family);
         }
         var el=JsonSerializer.SerializeToElement(data,Json.Options);
