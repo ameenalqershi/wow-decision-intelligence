@@ -19,7 +19,41 @@ public static class LagrangianLotSizing
 {
     public sealed record Result(BigInteger CertifiedBoundNumerator,long Denominator,string CertifiedBound,long UpperBound,
         long LotForLotCost,double Gap,int Iterations,double Seconds,double CertifySeconds,bool CertificateValid,
-        bool[,] BestPlan,List<(int Iter,double Bound,long Ub)> Trace);
+        bool[,] BestPlan,List<(int Iter,double Bound,long Ub)> Trace)
+    {
+        /// <summary>The certificate: multipliers lambda[k,t] as numerators over Denominator (all >= 0).</summary>
+        public long[,]? Lambda{get;init;}
+    }
+
+    /// <summary>Phase 9: the Lagrangian bound for GIVEN multipliers (numerators over den), recomputed from scratch: every
+    /// product subproblem solved exactly and its optimality checked with shortest-path potentials. Weak duality makes the
+    /// result a valid lower bound for any lambda >= 0. Null when the multipliers are malformed or a check fails.</summary>
+    public static BigInteger? BoundFromMultipliers(LotSizingData m,long[,] lam,long den,int parallelism=1)
+    {
+        int P=m.P,T=m.T,R=m.R;
+        if(den<=0||lam.GetLength(0)!=R||lam.GetLength(1)!=T)return null;
+        for(int k=0;k<R;k++)for(int t=0;t<T;t++)if(lam[k,t]<0)return null;
+        BigInteger total=0;bool valid=true;object gate=new();
+        try
+        {
+            Parallel.For(0,P,new ParallelOptions{MaxDegreeOfParallelism=Math.Max(1,parallelism)},()=>(BigInteger.Zero,true),(p,_,acc)=>
+            {
+                var unit=new long[T];var setup=new long[T];
+                for(int t=0;t<T;t++)
+                {
+                    long u=m.Unit[p,t]*den,s=m.Setup[p,t]*den;
+                    for(int k=0;k<R;k++){u=checked(u+lam[k,t]*m.A[p,k]);s=checked(s+lam[k,t]*m.B[p,k]);}
+                    unit[t]=u;setup[t]=s;
+                }
+                var (cost,pi,_)=SolveScaled(m,p,unit,setup,den);
+                return (acc.Item1+cost,acc.Item2&&CheckCertificateScaled(m,p,unit,setup,pi,cost,den));
+            },acc=>{lock(gate){total+=acc.Item1;valid&=acc.Item2;}});
+        }
+        catch(AggregateException ex) when(ex.InnerExceptions.All(e=>e is OverflowException)){return null;}
+        if(!valid)return null;
+        BigInteger capTerm=0;for(int k=0;k<R;k++)for(int t=0;t<T;t++)capTerm+=(BigInteger)lam[k,t]*m.Cap[k,t];
+        return total-capTerm;
+    }
 
     public static Result Run(LotSizingData m,int iterations,int parallelism,long denominator=1L<<16)
     {
@@ -73,7 +107,7 @@ public static class LagrangianLotSizing
         // integral objective: round the bound up
         var lb=q.Ceiling();
         double gap=ub==0?0:(double)(ub-lb)/ub;
-        return new(num,denominator,lb.ToString(),ub,lfl,gap,iter,solve,certifySecs,valid,bestPlan,trace);
+        return new(num,denominator,lb.ToString(),ub,lfl,gap,iter,solve,certifySecs,valid,bestPlan,trace){Lambda=lam};
     }
 
     private static long cumMax(LotSizingData m){long mx=0;for(int p=0;p<m.P;p++){long s=0;for(int t=0;t<m.T;t++)s+=m.D[p,t];mx=Math.Max(mx,s);}return mx;}

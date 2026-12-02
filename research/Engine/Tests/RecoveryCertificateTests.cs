@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using WowDi.Research.Decomposition;
 using WowDi.Research.Engine;
 using WowDi.Research.Families;
+using WowDi.Research.Sparse;
 using Xunit;
 
 namespace WowDi.Research.Engine.Tests;
@@ -20,7 +21,7 @@ public sealed class RecoveryCertificateTests:IDisposable
     public void Dispose(){try{Directory.Delete(_store,true);}catch(IOException){}}
 
     [Theory]
-    [InlineData("jobshop")][InlineData("flowshop")][InlineData("roster")][InlineData("flexible-jobshop")][InlineData("factory")]
+    [InlineData("jobshop")][InlineData("flowshop")][InlineData("roster")][InlineData("flexible-jobshop")][InlineData("factory")][InlineData("lot-sizing")]
     public void A_killed_worker_keeps_its_verified_plan_and_its_re_checked_bound(string family)
     {
         // the worker finishes all work (incl. the bound), then hangs before reporting: it is killed at the deadline
@@ -78,4 +79,33 @@ public sealed class RecoveryCertificateTests:IDisposable
         var rec=Assert.Single(s.RecoverIncomplete());
         Assert.Equal("model-b",rec.RequestId);Assert.Equal(Verdict.NoSolutionWithinResources,rec.Verdict);Assert.Null(rec.Objective);
     }
+
+    [Fact]
+    public void Clst_multipliers_are_the_certificate_and_tampering_is_rejected()
+    {
+        var req=Samples.Make("lot-sizing","clst",5,budget:3);var path=Path.Combine(_store,"c.jsonl");Directory.CreateDirectory(_store);
+        var w=new JournalWriter(path,Fingerprint.Of(req));Incumbent.Attach(w);
+        try{_e.Execute(req,false,(_,_)=>{});}finally{Incumbent.Attach(null);}
+        var b=JournalWriter.ReadDetailed(path).Entries.Single(e=>e.Kind=="bound");
+        var h=(IRecoverableHandler)_e.Handler("lot-sizing")!;
+        Assert.True(h.CheckBound(req.Data,b.Stage,b.Claimed,b.Plan));
+        Assert.False(h.CheckBound(req.Data,b.Stage,b.Claimed+1_000_000,b.Plan));                       // inflated
+        var neg=JsonNode.Parse(b.Plan.GetRawText())!;neg["lambda"]![0]![0]=-1;                          // negative multiplier: not a valid dual
+        Assert.False(h.CheckBound(req.Data,b.Stage,b.Claimed,JsonSerializer.SerializeToElement(neg)));
+        var shortL=JsonNode.Parse(b.Plan.GetRawText())!;shortL["lambda"]!.AsArray().RemoveAt(0);            // incomplete certificate
+        Assert.False(h.CheckBound(req.Data,b.Stage,b.Claimed,JsonSerializer.SerializeToElement(shortL)));
+        // another model: the bound is RECOMPUTED on that model's data (any lambda >= 0 gives a valid bound there), so the
+        // check accepts exactly when the value does not exceed that recomputed bound; swapping models in the journal is
+        // stopped earlier by the fingerprint (Journal_entries_of_another_model_are_never_reused)
+        var other=Samples.Make("lot-sizing","clst2",6,budget:3);
+        var od=other.Data;var mo=new WowDi.Research.Decomposition.LotSizingData{P=od.GetProperty("products").GetInt32(),T=od.GetProperty("periods").GetInt32(),R=od.GetProperty("resources").GetInt32(),
+            D=M2(od,"demand"),Unit=M2(od,"unitCost"),Hold=M2(od,"holding"),Setup=M2(od,"setupCost"),A=M2(od,"usage"),B=M2(od,"setupUsage"),Cap=M2(od,"capacity")};
+        var rows=b.Plan.GetProperty("lambda").Deserialize<long[][]>()!;var den=b.Plan.GetProperty("denominator").GetInt64();
+        bool sameShape=rows.Length==mo.R&&rows.All(r=>r.Length==mo.T);
+        bool expected=false;
+        if(sameShape){var lam=new long[mo.R,mo.T];for(int k=0;k<mo.R;k++)for(int t=0;t<mo.T;t++)lam[k,t]=rows[k][t];
+            expected=WowDi.Research.Decomposition.LagrangianLotSizing.BoundFromMultipliers(mo,lam,den) is {} num&&b.Claimed<=(long)Q.Of(num,den).Ceiling();}
+        Assert.Equal(expected,h.CheckBound(od,b.Stage,b.Claimed,b.Plan));
+    }
+    private static long[,] M2(JsonElement d,string name){var a=d.GetProperty(name).Deserialize<long[][]>()!;var r=new long[a.Length,a[0].Length];for(int i=0;i<a.Length;i++)for(int j=0;j<a[0].Length;j++)r[i,j]=a[i][j];return r;}
 }

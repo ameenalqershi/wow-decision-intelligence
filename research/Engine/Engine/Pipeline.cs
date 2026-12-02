@@ -500,8 +500,26 @@ sealed class LotSizingHandler:IRecoverableHandler
         var x=m.Assignment(r.BestPlan);var c=SparseVerifier.Check(sm,x,Math.Min(2,pol.Cores));t.Verify=t.Lap();
         if(c.ExactFeasible)Incumbent.Offer($"lagrangian ({iterations} iterations)",(long)c.Objective.Floor(),PlanJson.Of(new{columns=x}));
         long? lb=r.CertificateValid?(long)Q.Of(r.CertifiedBoundNumerator,r.Denominator).Ceiling():null;t.Bound=t.Lap();
+        if(lb is {} lbv&&r.Lambda is {} lam)   // phase 9: the multipliers are the certificate (re-checked after a crash)
+            Incumbent.OfferBound("Lagrangian bound with checked shortest-path potentials",lbv,PlanJson.Of(new{denominator=r.Denominator,
+                lambda=Enumerable.Range(0,lam.GetLength(0)).Select(k=>Enumerable.Range(0,lam.GetLength(1)).Select(tt=>lam[k,tt]).ToArray()).ToArray()}));
         return new(true,[],false,$"lagrangian (Wagner-Whitin, certified potentials, {iterations} iterations)",true,c.ExactFeasible,(long)c.Objective.Floor(),lb,lb is null?null:"Lagrangian bound with checked shortest-path potentials",
             $"{m.P} products × {m.T} periods × {m.R} resources",null,c.ExactFeasible?"ok":"plan failed exact verification"){Candidate=PlanJson.Of(new{columns=x})};
+    }
+    /// <summary>Re-check of a journaled Lagrangian bound: the subproblems are re-solved exactly for the journaled
+    /// multipliers (each certified by potentials); the value must not exceed the recomputed bound.</summary>
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {
+        if(method!="Lagrangian bound with checked shortest-path potentials"||cert is not {} c)return false;
+        try
+        {
+            var m=Load(data,[],out var oos);if(m is null||oos is not null)return false;
+            var den=c.GetProperty("denominator").GetInt64();var rows=c.GetProperty("lambda").Deserialize<long[][]>()!;
+            if(rows.Length!=m.R||rows.Any(r=>r is null||r.Length!=m.T))return false;
+            var lam=new long[m.R,m.T];for(int k=0;k<m.R;k++)for(int tt=0;tt<m.T;tt++)lam[k,tt]=rows[k][tt];
+            return WowDi.Research.Decomposition.LagrangianLotSizing.BoundFromMultipliers(m,lam,den) is {} num&&value<=(long)Q.Of(num,den).Ceiling();
+        }
+        catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException){return false;}
     }
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
