@@ -13,7 +13,12 @@ public sealed record FactoryData(
     IReadOnlyList<CustomerRow> Customers,IReadOnlyList<DemandRow> Demand,
     IReadOnlyList<long> RegularHours,OvertimeRow Overtime,IReadOnlyList<long> TruckCapacity,
     IReadOnlyList<long> EnergyPrice,IReadOnlyList<long> EnergyCap,MaintenanceRow Maintenance,BudgetRow? Budgets,
-    IReadOnlyDictionary<string,string> Sources,FinanceRow? Finance=null);
+    IReadOnlyDictionary<string,string> Sources,FinanceRow? Finance=null,ObjectiveSpec? Objectives=null);
+
+/// <summary>Management objectives besides profit (phase 8). Weights convert each measure into the request currency per
+/// unit (inventory: per unit of finished stock per period; energy: per kWh; lostSales: per unit not served; overtime: per
+/// shift) — chosen by management, never by the engine. Limits are hard: no plan above a limit is ever proposed.</summary>
+public sealed record ObjectiveSpec(IReadOnlyDictionary<string,long>? Weights,IReadOnlyDictionary<string,long>? Limits);
 
 /// <summary>Phase 8 liquidity data (all amounts in the request currency, per period). The reserve is a hard limit set by
 /// management: the engine never lowers it, and a plan whose cash balance falls below it in any period is not executable.
@@ -96,6 +101,14 @@ public static class FactoryIntake
         Need(f.Maintenance is not null&&f.Maintenance.Window>=1&&f.Maintenance.Window<=T&&f.Maintenance.Hours>=0&&f.Maintenance.Cost>=0,"maintenance: window 1..periods, hours and cost >= 0");
         if(f.Maintenance is not null&&f.RegularHours is {Count:>0})Need(f.RegularHours.All(h=>h>=f.Maintenance.Hours)||f.Maintenance.Window>1,"maintenance needs more hours than a single-period window offers");
         if(f.Budgets is {} b)Need(b.Procurement>=0&&b.Distribution>=0&&b.Overtime>=0,"budgets must be >= 0");
+        if(f.Objectives is {} ob)
+        {
+            string[] keys=["inventory","energy","lostSales","overtime"];
+            Need(ob.Weights is not null||ob.Limits is not null,"objectives: give weights and/or limits (or omit the section)");
+            foreach(var k in (ob.Weights?.Keys??[]).Concat(ob.Limits?.Keys??[]))Need(keys.Contains(k),$"objectives: unknown measure '{k}' (known: {string.Join(", ",keys)})");
+            Need((ob.Weights?.Values??[]).All(v=>v is >=0 and <=1_000_000),"objectives: weights must be 0..1e6 currency per unit");
+            Need((ob.Limits?.Values??[]).All(v=>v is >=0 and <=Max),"objectives: limits must be >= 0");
+        }
         if(f.Finance is {} fi)
         {
             Need(fi.OpeningCash is >=0 and <=Max&&fi.Reserve is >=0 and <=Max,"finance: opening cash and reserve must be 0..1e9 (the reserve is a management limit, never adjusted by the engine)");
@@ -135,6 +148,12 @@ public static class FactoryIntake
         g.OtHours=f.Overtime.HoursPerShift;g.OtCost=f.Overtime.CostPerShift;g.OtMax=f.Overtime.MaxShifts;g.XMax=100_000;
         g.MaintWindow=f.Maintenance.Window;g.MaintHours=f.Maintenance.Hours;g.MaintCost=f.Maintenance.Cost;
         if(f.Budgets is {} b){g.BudProc=b.Procurement;g.BudDist=b.Distribution;g.BudHr=b.Overtime;}
+        if(f.Objectives is {} ob)
+        {
+            long W(string k)=>ob.Weights?.GetValueOrDefault(k)??0;long? L(string k)=>ob.Limits is not null&&ob.Limits.TryGetValue(k,out var v)?v:null;
+            g.WInventory=W("inventory");g.WEnergy=W("energy");g.WLost=W("lostSales");g.WOvertime=W("overtime");
+            g.MaxInventory=L("inventory");g.MaxEnergy=L("energy");g.MaxLost=L("lostSales");g.MaxOvertime=L("overtime");
+        }
         if(f.Finance is {} fi)
         {
             g.CashHeadroom=fi.OpeningCash-fi.Reserve;g.ReceivableDelay=fi.CustomerCollectionDelay;g.PayDelay=fi.SupplierPaymentDelay;

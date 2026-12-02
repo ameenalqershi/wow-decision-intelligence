@@ -12,6 +12,29 @@ namespace WowDi.Research.Engine;
 /// maintenance and scheduled obligations paid). If it is below the reserve in some period, infeasibility is proven.</para>
 /// <para>DoMinimum: the liquidity fallback (produce and buy nothing, mandatory maintenance only) and the shortfall report
 /// for management when even that breaks the reserve.</para></summary>
+/// <summary>Management measures of a factory plan recomputed from the request data (independent of the model rows), and
+/// the check of the hard limits in ObjectiveSpec.</summary>
+public static class FactoryKpi
+{
+    public sealed record Kpi(long MaxInventory,long Energy,long LostSales,long OvertimeShifts);
+    public static Kpi Of(FactoryData f,PlantV2 g,long[] x)
+    {
+        long inv=0;for(int t=0;t<f.Periods;t++){long s=0;for(int p=0;p<f.Products.Count;p++)s+=x[g.F(p,t)];inv=Math.Max(inv,s);}
+        long kwh=0;for(int p=0;p<f.Products.Count;p++)for(int t=0;t<f.Periods;t++)kwh+=f.Products[p].Kwh*x[g.X(p,t)];
+        long lost=0;for(int p=0;p<f.Products.Count;p++)for(int c=0;c<f.Customers.Count;c++)for(int t=0;t<f.Periods;t++)lost+=x[g.U(p,c,t)];
+        long ot=0;for(int t=0;t<f.Periods;t++)ot+=x[g.O(t)];
+        return new(inv,kwh,lost,ot);
+    }
+    public static string? Violation(FactoryData f,Kpi k)
+    {
+        if(f.Objectives?.Limits is not {} l)return null;
+        foreach(var (name,v,lim) in new[]{("inventory",k.MaxInventory,l.GetValueOrDefault("inventory",long.MaxValue)),("energy",k.Energy,l.GetValueOrDefault("energy",long.MaxValue)),
+            ("lostSales",k.LostSales,l.GetValueOrDefault("lostSales",long.MaxValue)),("overtime",k.OvertimeShifts,l.GetValueOrDefault("overtime",long.MaxValue))})
+            if(v>lim)return $"{name} {v} above the management limit {lim}";
+        return null;
+    }
+}
+
 public static class Liquidity
 {
     public sealed record CashTrace(bool Ok,IReadOnlyList<Q> Balance,IReadOnlyList<long> Borrowed,string Detail,long PayablesAfterHorizon);

@@ -32,6 +32,7 @@ var res=mode switch
     "testmodels"=>Bench.TestModels(args[1]),
     "plant-select"=>Bench.PlantSelect(int.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture),args[3],int.Parse(args[4],CultureInfo.InvariantCulture)),
     "incremental"=>Bench.IncrementalRun(long.Parse(args[1],CultureInfo.InvariantCulture),double.Parse(args[2],CultureInfo.InvariantCulture)),
+    "plantgap8"=>Bench.PlantGapP8(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plantcuts"=>Bench.PlantCutsRun(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "replan"=>Bench.Replan(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture)),
     "plant2"=>Bench.Plant2(args[1],double.Parse(args[2],CultureInfo.InvariantCulture),int.Parse(args[3],CultureInfo.InvariantCulture),int.Parse(args[4],CultureInfo.InvariantCulture),args[5]=="budgets"),
@@ -507,6 +508,33 @@ static class Bench
         if(double.IsNaN(best??double.NaN))best=null;
         double? Gap(double? obj,Q? bd)=>obj is {} o&&bd is {} q?(o-q.ToDouble())/Math.Abs(o):null;
         d["A_gapOwn"]=Gap(a.obj,la);d["B_gapOwn"]=Gap(b.obj,lb);
+        return Mem(d);
+    }
+
+    /// <summary>Phase 8 gap re-measurement, equal wall budget per variant (cut loop + MIP + safe bound all inside it is NOT
+    /// required: the bound LP is extra, as in phase 6): B = (l,S) cuts + MIP (phase-6 reference); C = B + MIP start from the
+    /// verified rule plan; D = C + demand-capped setup big-M (valid by dominance). Objectives verified on the ORIGINAL model.</summary>
+    public static Dictionary<string,object?> PlantGapP8(string scenario,double budget,int products,int seed)
+    {
+        var d=new Dictionary<string,object?>{["mode"]="plantgap8",["scenario"]=scenario,["seed"]=seed,["products"]=products,["budget"]=budget};
+        foreach(var v in new[]{"B","C","D"})
+        {
+            var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);g.DemandBigM=v=="D";var m0=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true).BuildModel();
+            var sw=Stopwatch.StartNew();int rounds=0;
+            while(rounds<40&&sw.Elapsed.TotalSeconds<0.3*budget)
+            {var lp=HighsBridge.Solve(g.BuildModel(),true,budget,2);if(lp.X is not {} x)break;var cuts=WowDi.Research.Decomposition.PlantCuts.Separate(g,x);if(cuts.Count==0)break;g.Cuts.AddRange(cuts);rounds++;}
+            var mc=g.BuildModel();var rule=g.Baseline("siloed");
+            long[]? start=v=="B"?null:SparseVerifier.Check(mc,rule,1).ExactFeasible?rule:null;
+            var left=Math.Max(1,budget-sw.Elapsed.TotalSeconds);
+            var mip=HighsBridge.Solve(mc,false,left,2,interruptAt:left,start:start);
+            double? obj=null;
+            foreach(var cand in new[]{mip.X?.Select(x=>(long)Math.Round(x)).ToArray(),start})
+                if(cand is not null&&SparseVerifier.Check(m0,cand,2) is {ExactFeasible:true} c&&(obj is null||c.Objective.ToDouble()<obj))obj=c.Objective.ToDouble();
+            var secs=sw.Elapsed.TotalSeconds;
+            var lpb=HighsBridge.Solve(mc,true,60,2);Q? bd=lpb.RowDual is {} y?WowDi.Research.Certificates.SafeBound.Cleaned(mc,y).Bound:null;
+            d[v+"_objective"]=obj;d[v+"_bound"]=bd?.ToDouble();d[v+"_seconds"]=Math.Round(secs,2);d[v+"_cuts"]=g.Cuts.Count;
+            d[v+"_gap"]=obj is {} o&&bd is {} q?(o-q.ToDouble())/Math.Abs(o):null;
+        }
         return Mem(d);
     }
 

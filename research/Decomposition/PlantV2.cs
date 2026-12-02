@@ -45,6 +45,9 @@ public sealed class PlantV2
     /// per period on L_t, paid in the next period (and charged in the objective).</summary>
     public long CreditLimit=0;public long CreditRateBp=0;
     public bool HasCredit=>CashHeadroom is not null&&CreditLimit>0;
+    // ---- phase-8 management objectives (weights in currency per unit, chosen by management) and hard limits
+    public long WInventory,WEnergy,WLost,WOvertime;
+    public long? MaxInventory,MaxEnergy,MaxLost,MaxOvertime;
     int Dev=>2*(ChangePenalties?.Count??0);
     public int L(int t)=>Columns+Dev+t;
     /// <summary>Plan stability: (column, previously planned value, penalty per unit of change). Each adds two non-negative
@@ -92,7 +95,19 @@ public sealed class PlantV2
     /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
     /// and any bound of the tightened model is a bound of the original.</summary>
     public bool ImpliedBigM=false;   // measured: ~4% of the gap closed, and the safe-bound cleaning lost tightness on multi-breakdown -> off by default
+    /// <summary>Phase 8: setup big-M also capped by the remaining demand D(t..T-1) of the product. Not a valid inequality
+    /// for every feasible point (over-production is feasible) but valid by DOMINANCE: with non-negative costs, no terminal
+    /// value and no change penalties, cutting over-production never increases the objective, so at least one optimal plan
+    /// satisfies it and any bound of the restricted model bounds the original. Plans are always verified on the ORIGINAL
+    /// model. Ignored (unsafe) when terminal values or change penalties are present.</summary>
+    public bool DemandBigM=false;
     public long BigM(int p,int t)
+    {
+        long m=BigMCapacity(p,t);
+        if(DemandBigM&&TerminalFg is null&&ChangePenalties is null){long rem=0;for(int k=t;k<T;k++)for(int c=0;c<C;c++)rem+=Dem[p,c,k];m=Math.Min(m,rem);}
+        return Math.Max(0,m);
+    }
+    long BigMCapacity(int p,int t)
     {
         if(!ImpliedBigM)return XMax;
         long hours=(RegHours[t]+OtMax*OtHours-SetupHours[p])/Hours[p];long power=ECap[t]/Kwh[p];
@@ -175,14 +190,14 @@ public sealed class PlantV2
     {
         var b0=new SparseBuilder($"plant2-{Scenario}-p{P}-t{T}",false);
         var b=new ColumnFixer(b0,Fixed);
-        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,XMax,true,UnitCost[p]+Kwh[p]*EPrice[t]);
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,XMax,true,UnitCost[p]+Kwh[p]*EPrice[t]+WEnergy*Kwh[p]);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,1,true,SetupCost[p]);
-        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]-(t==T-1&&TerminalFg is not null?TerminalFg[p]:0));
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]+WInventory-(t==T-1&&TerminalFg is not null?TerminalFg[p]:0));
         for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldRaw[m]-(t==T-1&&TerminalRaw is not null?TerminalRaw[m]:0));
         for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,SupCap[v,m,t],true,PriceT[v,m,t]);
-        for(int t=0;t<T;t++)b.AddColumn(0,OtMax,true,OtCost);
+        for(int t=0;t<T;t++)b.AddColumn(0,OtMax,true,OtCost+WOvertime);
         for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Transport[c]-Revenue[p]);
-        for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Goodwill[p]);
+        for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Goodwill[p]+WLost);
         for(int t=0;t<T;t++)b.AddColumn(0,1,true,MaintCost);
         if(ChangePenalties is {} pen)foreach(var (_,_,wt) in pen){b.AddColumn(0,null,true,wt);b.AddColumn(0,null,true,wt);}
         if(HasCredit)for(int t=0;t<T;t++)b.AddColumn(0,CreditLimit,true,CreditRateBp==0?Q.Zero:Q.Of(CreditRateBp,10000));
@@ -232,6 +247,10 @@ public sealed class PlantV2
                 Row(null,k10*(cash-sched));
             }
         }
+        if(MaxInventory is {} mi)for(int t=0;t<T;t++){for(int p=0;p<P;p++)Add(F(p,t),1);Row(null,mi);}
+        if(MaxEnergy is {} me){for(int p=0;p<P;p++)for(int t=0;t<T;t++)Add(X(p,t),Kwh[p]);Row(null,me);}
+        if(MaxLost is {} ml){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(U(p,c,t),1);Row(null,ml);}
+        if(MaxOvertime is {} mo){for(int t=0;t<T;t++)Add(O(t),1);Row(null,mo);}
         if(ChangePenalties is {} cps)for(int i=0;i<cps.Count;i++){Add(cps[i].Col,1);Add(Columns+2*i,-1);Add(Columns+2*i+1,1);Row(cps[i].Target,cps[i].Target);}
         foreach(var (cc,vv,up) in Cuts)b.AddRow(cc,vv,null,up);
         return b0.Build();

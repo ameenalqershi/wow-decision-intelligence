@@ -189,6 +189,7 @@ sealed class FactoryHandler:IRecoverableHandler
         if(x.Length!=m0.Columns)return (false,Q.Zero,$"plan has {x.Length} columns, model has {m0.Columns}");
         var c=SparseVerifier.Check(m0,x,threads);if(!c.ExactFeasible)return (false,Q.Zero,"not exactly feasible on the original model");
         if(f.Finance is not null&&Liquidity.Check(f,g,x) is {Ok:false} cash)return (false,Q.Zero,"liquidity: "+cash.Detail);
+        if(FactoryKpi.Violation(f,FactoryKpi.Of(f,g,x)) is {} lim)return (false,Q.Zero,"limit: "+lim);   // independent of the model's limit rows
         return (true,c.Objective,"ok");
     }
 
