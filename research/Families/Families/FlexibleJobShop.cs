@@ -131,8 +131,19 @@ public static class FjspVerifier
         long tB=f.Due.Length==0?0:Enumerable.Range(0,f.Jobs).Sum(j=>(long)(f.Weight.Length==0?1:f.Weight[j])*Math.Max(0,f.Rel(j)+work[j]-f.Due[j]));
         long jobB=Enumerable.Range(0,f.Jobs).Max(j=>f.Rel(j)+work[j]);
         long loadB=(work.Sum()+f.Machines-1)/f.Machines+(f.Release.Length==0?0:f.Release.Min());
+        // machine-subset bound (phase 8): operations whose every alternative lies in a set S of machines must all be
+        // processed on S, each at least its shortest duration within S; S cannot start them before the earliest release
+        // of their jobs, so makespan >= min release + ceil(work_S / |S|). Valid for every schedule; |S| = 1 and 2.
+        long subsetB=0;
+        var opsMach=f.Ops.SelectMany((o,j)=>o.Select(op=>(J:j,M:op.Select(a=>a.Machine).Distinct().ToArray(),Min:(long)op.Min(a=>a.Duration)))).ToList();
+        for(int a=0;a<f.Machines;a++)for(int b=a;b<f.Machines;b++)
+        {
+            var inS=opsMach.Where(o=>o.M.All(m=>m==a||m==b)).ToList();if(inS.Count==0)continue;
+            int size=a==b?1:2;long work2=inS.Sum(o=>o.Min);long rel=inS.Min(o=>(long)f.Rel(o.J));
+            subsetB=Math.Max(subsetB,rel+(work2+size-1)/size);
+        }
         long cB=f.Ops.Sum(o=>o.Sum(op=>(long)op.Min(a=>a.Cost)));
-        var w=f.W;return w.M*Math.Max(jobB,loadB)+w.T*tB+w.C*cB;   // each component bound is valid, so is their weighted sum (w >= 0)
+        var w=f.W;return w.M*Math.Max(Math.Max(jobB,loadB),subsetB)+w.T*tB+w.C*cB;   // each component bound is valid, so is their weighted sum (w >= 0)
     }
 }
 
