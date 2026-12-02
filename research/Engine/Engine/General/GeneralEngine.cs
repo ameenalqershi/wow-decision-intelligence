@@ -42,7 +42,24 @@ public static class GeneralEngine
         if(cm is null)return new("Rejected",errs,null,null,null,null,[],[],"-",0,0);
         var m=cm.Model;var notes=new List<string>(cm.Notes);
         var structure=Classify(cm);notes.Add("structure: "+structure);
-        var run=HighsBridge.Solve(m,false,seconds,1);
+        // adaptive route: with a decomposable structure, the plain MIP gets half the budget; if it is not proven optimal,
+        // the generic Lagrangian decomposition gets the rest and the better EXACTLY verified plan is kept
+        var structureFound=m.Columns>=200?GeneralDecomposition.Detect(cm):null;
+        var run=HighsBridge.Solve(m,false,structureFound is null?seconds:seconds/2,1);
+        GeneralDecomposition.Outcome? dec=null;
+        if(structureFound is not null&&run.Status!="kOptimal")
+        {
+            dec=GeneralDecomposition.Solve(cm,seconds/2);
+            if(dec?.Plan is {} dp)
+            {
+                var dc=SparseVerifier.Check(m,dp);
+                var rc0=run.X is {} rx?SparseVerifier.Check(m,rx.Select((v,j)=>m.Integer[j]?Q.Of((long)Math.Round(v)):Q.FromDouble(v)).ToArray()):null;
+                if(dc.ExactFeasible&&(rc0 is null||!rc0.ExactFeasible||dc.Objective<rc0.Objective))
+                    run=run with{X=dp.Select(q=>q.ToDouble()).ToArray(),Status="decomposition"};
+            }
+            if(dec?.Bound is {} lb&&(run.DualBound is null||lb>run.DualBound))run=run with{DualBound=lb};
+            notes.Add("route: "+(dec?.Note??"decomposition found no plan")+$"; plain MIP status {run.Status}");
+        }
         if(run.Status is "kInfeasible")return new("Infeasible",[],null,null,null,null,[],[..notes,"solver reports infeasible (not an exact certificate)"],structure,m.Columns,m.Rows);
         if(run.X is not {} xd)return new("Abstained",[],null,null,null,null,[],[..notes,"no plan within the budget: "+run.Status],structure,m.Columns,m.Rows);
         // integer columns are rounded (solver tolerance), continuous columns are taken as exact dyadic values
