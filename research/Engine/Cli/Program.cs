@@ -69,6 +69,13 @@ switch(args.ElementAtOrDefault(0))
         }
         return 0;
     }
+    case "sectors":   // sectors <seeds> <budget> [sizes]: factory handler on six synthetic sector presets
+    {
+        var e=new StandaloneEngine(Path.Combine(Path.GetTempPath(),"wowdi-sectors"));int seeds=int.Parse(args[1]);double budget=double.Parse(args[2],System.Globalization.CultureInfo.InvariantCulture);
+        var sizes=args.Length>3?args[3].Split(',').Select(int.Parse).ToArray():[10,20];
+        foreach(var sec in Sectors.Names)foreach(var n in sizes)for(int s=1;s<=seeds;s++)Console.WriteLine("ROW "+JsonSerializer.Serialize(Sectors.Run(e,sec,n,s,budget)));
+        return 0;
+    }
     case "recover":   // recover <store>: finalise requests left incomplete by a crashed supervisor
     {
         using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location));

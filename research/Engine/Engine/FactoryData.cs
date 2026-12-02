@@ -32,7 +32,8 @@ public sealed record FinanceRow(long OpeningCash,long Reserve,int SupplierPaymen
     IReadOnlyList<long> ScheduledCollections,long CreditLimit,long CreditRateBp,long InventoryCapitalRateBp);
 
 public sealed record FactoryUnits(string Quantity,string Time,string Energy);
-public sealed record ProductRow(string Id,long UnitCost,long SetupCost,long Holding,long Goodwill,long Hours,long SetupHours,long Revenue,long Kwh,IReadOnlyDictionary<string,long> Bom);
+public sealed record ProductRow(string Id,long UnitCost,long SetupCost,long Holding,long Goodwill,long Hours,long SetupHours,long Revenue,long Kwh,IReadOnlyDictionary<string,long> Bom,
+    int? ShelfLife=null,long? BatchSize=null);
 public sealed record MaterialRow(string Id,long Holding,long InitialStock);
 public sealed record SupplierOfferRow(string Supplier,string Material,IReadOnlyList<long> Price,IReadOnlyList<long> Capacity);
 public sealed record CustomerRow(string Id,long TransportCost);
@@ -75,6 +76,8 @@ public static class FactoryIntake
             Need(p.Hours>0&&p.Kwh>0,$"product {p.Id}: hours and kwh per unit must be positive");
             Need(new[]{p.UnitCost,p.SetupCost,p.Holding,p.Goodwill,p.SetupHours,p.Revenue}.All(v=>v is >=0 and <=Max),$"product {p.Id}: costs/times must be 0..{Max}");
             Need(p.Bom is {Count:>0},$"product {p.Id}: bill of materials is empty");
+            Need(p.ShelfLife is null or (>=1 and <=520),$"product {p.Id}: shelf life must be 1..520 periods (omit when unlimited)");
+            Need(p.BatchSize is null or (>=1 and <=1_000_000),$"product {p.Id}: batch size must be 1..1e6");
             if(p.Bom is not null)foreach(var (m,q) in p.Bom){Need(mid.ContainsKey(m),$"product {p.Id}: BOM references unknown material {m}");Need(q is >0 and <=Max,$"product {p.Id}: BOM quantity for {m} must be positive");}
         }
         foreach(var m in f.Materials)Need(m.Holding>=0&&m.InitialStock>=0,$"material {m.Id}: holding and initial stock must be >= 0");
@@ -148,6 +151,8 @@ public static class FactoryIntake
         g.OtHours=f.Overtime.HoursPerShift;g.OtCost=f.Overtime.CostPerShift;g.OtMax=f.Overtime.MaxShifts;g.XMax=100_000;
         g.MaintWindow=f.Maintenance.Window;g.MaintHours=f.Maintenance.Hours;g.MaintCost=f.Maintenance.Cost;
         if(f.Budgets is {} b){g.BudProc=b.Procurement;g.BudDist=b.Distribution;g.BudHr=b.Overtime;}
+        if(f.Products.Any(p=>p.ShelfLife is not null))g.ShelfLife=f.Products.Select(p=>p.ShelfLife??0).ToArray();
+        if(f.Products.Any(p=>p.BatchSize is >1))g.BatchSize=f.Products.Select(p=>p.BatchSize??1).ToArray();
         if(f.Objectives is {} ob)
         {
             long W(string k)=>ob.Weights?.GetValueOrDefault(k)??0;long? L(string k)=>ob.Limits is not null&&ob.Limits.TryGetValue(k,out var v)?v:null;

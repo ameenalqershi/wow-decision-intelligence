@@ -190,6 +190,7 @@ sealed class FactoryHandler:IRecoverableHandler
         var c=SparseVerifier.Check(m0,x,threads);if(!c.ExactFeasible)return (false,Q.Zero,"not exactly feasible on the original model");
         if(f.Finance is not null&&Liquidity.Check(f,g,x) is {Ok:false} cash)return (false,Q.Zero,"liquidity: "+cash.Detail);
         if(FactoryKpi.Violation(f,FactoryKpi.Of(f,g,x)) is {} lim)return (false,Q.Zero,"limit: "+lim);   // independent of the model's limit rows
+        if(FactoryKpi.SectorViolation(f,g,x) is {} sec)return (false,Q.Zero,"sector rule: "+sec);
         return (true,c.Objective,"ok");
     }
 

@@ -25,6 +25,29 @@ public static class FactoryKpi
         long ot=0;for(int t=0;t<f.Periods;t++)ot+=x[g.O(t)];
         return new(inv,kwh,lost,ot);
     }
+    /// <summary>Sector rules recomputed from the data: FIFO shelf life (no unit older than its shelf life in stock) and
+    /// whole batches.</summary>
+    public static string? SectorViolation(FactoryData f,PlantV2 g,long[] x)
+    {
+        for(int p=0;p<f.Products.Count;p++)
+        {
+            var pr=f.Products[p];
+            if(pr.BatchSize is >1 and var bs)for(int t=0;t<f.Periods;t++)if(x[g.X(p,t)]%bs!=0)return $"{pr.Id} period {t}: {x[g.X(p,t)]} is not a whole number of batches of {bs}";
+            if(pr.ShelfLife is {} L)
+            {   // FIFO: sales take the oldest units first; any unit older than L at the end of a period is a violation
+                var lots=new Queue<(int Made,long Qty)>();
+                for(int t=0;t<f.Periods;t++)
+                {
+                    if(x[g.X(p,t)]>0)lots.Enqueue((t,x[g.X(p,t)]));
+                    long sold=0;for(int c=0;c<f.Customers.Count;c++)sold+=x[g.Z(p,c,t)];
+                    while(sold>0&&lots.Count>0){var (m,q)=lots.Dequeue();var take=Math.Min(q,sold);sold-=take;if(q>take){var rest=new Queue<(int,long)>();rest.Enqueue((m,q-take));foreach(var l in lots)rest.Enqueue(l);lots=rest;}}
+                    if(lots.Any(l=>t-l.Made+1>L&&l.Qty>0))return $"{pr.Id} period {t}: stock older than its shelf life of {L}";
+                }
+            }
+        }
+        return null;
+    }
+
     public static string? Violation(FactoryData f,Kpi k)
     {
         if(f.Objectives?.Limits is not {} l)return null;
