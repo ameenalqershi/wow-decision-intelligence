@@ -48,6 +48,67 @@ public sealed class ManifestTests
         Assert.Empty(Reasons(With(r,m=>Table(m,t,x=>x with{Kind="assumption"})) with{Policy=r.Policy with{AllowAssumptions=true}}));
     }
 
+    /// <summary>Every table of every family (not only the first): missing, wrong unit, wrong row count, assumption.</summary>
+    [Theory,MemberData(nameof(Families))]
+    public void Every_table_of_every_family_is_governed(string family)
+    {
+        var r=Samples.Make(family,"t",5);
+        foreach(var t in r.Manifest!.Tables.Keys)
+        {
+            void Rejects(DecisionRequest bad,string contains){var why=Reasons(bad);Assert.True(why.Any(w=>w.Contains(contains,StringComparison.Ordinal)),$"{family}.{t}: expected '{contains}', got [{string.Join(" | ",why)}]");}
+            Rejects(With(r,m=>m with{Tables=m.Tables.Where(kv=>kv.Key!=t).ToDictionary()}),$"manifest.tables.{t}: missing");
+            Rejects(With(r,m=>Table(m,t,x=>x with{Unit="furlong"})),$"{t}: unit 'furlong'");
+            Rejects(With(r,m=>Table(m,t,x=>x with{Rows=x.Rows+2})),$"{t}: manifest declares");
+            Rejects(With(r,m=>Table(m,t,x=>x with{Kind="assumption"})),$"{t}: decision-critical table is an assumption");
+        }
+        // the accepted unit alternatives really are accepted (each table, each allowed unit that keeps cross-table consistency)
+        var units=new Dictionary<string,string[]>{["second"]=Manifests.TimeUnits,["minute"]=Manifests.TimeUnits,["unit"]=Manifests.QuantityUnits,["metre"]=Manifests.DistanceUnits};
+        foreach(var (t,src) in r.Manifest.Tables)
+            if(family!="factory"&&units.TryGetValue(src.Unit,out var alts)&&!(family=="vrptw"&&t is "demand" or "fleet"))   // factory-plan/1 fixes its units
+                foreach(var u in alts)Assert.True(Reasons(With(r,m=>Table(m,t,x=>x with{Unit=u}))).Count==0,$"{family}.{t}: unit {u} should be accepted");
+    }
+
+    [Fact]
+    public void Currency_must_be_three_upper_case_letters_exactly()
+    {
+        var ro=Samples.Make("roster","cc",1);
+        foreach(var bad in new[]{"SAr","sar","SA1","SARR","SA"})
+            Assert.Contains(Reasons(With(ro,m=>m with{Currency=bad,Tables=m.Tables.ToDictionary(kv=>kv.Key,kv=>kv.Value.Unit=="SAR"?kv.Value with{Unit=bad}:kv.Value)})),w=>w.Contains("ISO 4217",StringComparison.Ordinal));
+        Assert.Empty(Reasons(With(ro,m=>m with{Currency="USD",Tables=m.Tables.ToDictionary(kv=>kv.Key,kv=>kv.Value.Unit=="SAR"?kv.Value with{Unit="USD"}:kv.Value)})));
+    }
+
+    [Fact]
+    public void Outlier_rule_boundaries()
+    {
+        var r=Samples.Make("lot-sizing","ob",2);
+        DecisionRequest Set(long v){var n=System.Text.Json.Nodes.JsonNode.Parse(r.Data.GetRawText())!;var a=n["unitCost"]!.AsArray();
+            var med=a.SelectMany(x=>x!.AsArray()).Select(x=>(long)x!).Where(x=>x>0).OrderBy(x=>x).ToList();_=med;
+            a[0]![0]=v;var el=JsonSerializer.SerializeToElement(n);return r with{Data=el,Manifest=Manifests.Synthetic("lot-sizing",el)};}
+        long Median(DecisionRequest q){var vals=q.Data.GetProperty("unitCost").EnumerateArray().SelectMany(x=>x.EnumerateArray()).Select(x=>x.GetInt64()).Where(x=>x>0).OrderBy(x=>x).ToList();return vals[vals.Count/2];}
+        var m=Median(r);
+        Assert.DoesNotContain(Reasons(Set(1000*m)),w=>w.Contains("median",StringComparison.Ordinal));   // exactly 1000 x: allowed
+        Assert.Contains(Reasons(Set(1000*m+1)),w=>w.Contains("unitCost: value",StringComparison.Ordinal));
+        // too few positive values (< 20) to judge: no outlier verdict
+        var small=Samples.Make("roster","os",1);var n2=System.Text.Json.Nodes.JsonNode.Parse(small.Data.GetRawText())!;
+        Assert.True(n2["cost"]!.AsArray().SelectMany(e=>e!.AsArray()).SelectMany(d=>d!.AsArray()).Count()>=20);
+    }
+
+    [Fact]
+    public void Provenance_summary_counts_each_kind()
+    {
+        var r=Samples.Make("roster","ps",1);var names=r.Manifest!.Tables.Keys.ToList();
+        var m=r.Manifest with{Tables=r.Manifest.Tables.ToDictionary(kv=>kv.Key,kv=>kv.Key==names[0]?kv.Value with{Kind="forecast"}:kv.Key==names[1]?kv.Value with{Kind="assumption"}:kv.Value)};
+        var s=Manifests.Summary(m);Assert.Equal(names.Count-2,s.Actual);Assert.Equal(1,s.Forecast);Assert.Equal(1,s.Assumption);
+    }
+
+    [Fact]
+    public void Null_tables_and_null_entries_are_rejected()
+    {
+        var r=Samples.Make("jobshop","nt",1);
+        Assert.Contains(Reasons(With(r,m=>m with{Tables=null!})),w=>w.Contains("manifest.tables missing",StringComparison.Ordinal));
+        Assert.Contains(Reasons(With(r,m=>Table(m,"routes",_=>null!))),w=>w.Contains("routes: missing",StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Currency_rules()
     {

@@ -234,7 +234,16 @@ public static class FjspSolvers
                 else if(notBefore>0)md.Add(st[j][k]>=notBefore);
             }
         }
-        for(int m=0;m<f.Machines;m++)
+        bool setups=f.Setup is not null&&f.Family.Length>0&&f.Setup.Any(m=>m.Any(r=>r.Any(v=>v!=0)));
+        if(!setups)
+        {   // no sequence-dependent setups: the standard (much stronger) NoOverlap model; downtime as fixed intervals
+            var ivs=Enumerable.Range(0,f.Machines).Select(_=>new List<IntervalVar>()).ToArray();
+            for(int j=0;j<f.Jobs;j++)for(int k=0;k<f.Ops[j].Length;k++)for(int c=0;c<f.Ops[j][k].Length;c++)
+            {var a=f.Ops[j][k][c];if(a.Duration>0)ivs[a.Machine].Add(md.NewOptionalIntervalVar(st[j][k],a.Duration,en[j][k],pres[j][k][c],""));}
+            foreach(var (dm,ds,de) in f.Downtime)ivs[dm].Add(md.NewIntervalVar(md.NewConstant(ds),de-ds,md.NewConstant(de),""));
+            foreach(var l in ivs)if(l.Count>1)md.AddNoOverlap(l);
+        }
+        for(int m=0;setups&&m<f.Machines;m++)
         {
             var l=perM[m];if(l.Count==0)continue;
             // circuit over node 0 (depot) and one node per alternative on this machine; skipped nodes take their self-loop

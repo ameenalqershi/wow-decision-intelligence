@@ -55,6 +55,25 @@ public sealed class JournalTests:IDisposable
     }
 
     [Fact]
+    public void Equal_claims_are_not_improvements_and_the_hook_sees_every_write()
+    {
+        var w=new JournalWriter(_path);var seen=new List<int>();w.AfterWrite=n=>seen.Add(n);
+        w.Offer("a",50,P(1));w.Offer("b",50,P(2));Thread.Sleep(JournalWriter.MinInterval+TimeSpan.FromMilliseconds(20));
+        w.Offer("c",50,P(3));w.Offer("d",49,P(4));
+        Assert.Equal([1,2],seen);Assert.Equal(["a","d"],JournalWriter.Read(_path).Entries.Select(e=>e.Stage));
+        w.Offer("e",10,P(5));w.FlushPending();Assert.Equal([1,2,3],seen);
+    }
+
+    [Fact]
+    public void A_journal_being_written_can_be_read_concurrently()
+    {
+        var w=new JournalWriter(_path);w.Offer("a",9,P(1));
+        using var holder=new FileStream(_path,FileMode.Open,FileAccess.ReadWrite,FileShare.ReadWrite|FileShare.Delete);   // a writer still holding it
+        var (e,bad)=JournalWriter.Read(_path);Assert.Single(e);Assert.Equal(0,bad);
+        Assert.Equal(9,e[0].Claimed);Assert.Equal(1,e[0].Seq);
+    }
+
+    [Fact]
     public void A_missing_journal_is_empty_not_an_error()
     {
         var (e,bad)=JournalWriter.Read(_path+".none");Assert.Empty(e);Assert.Equal(0,bad);

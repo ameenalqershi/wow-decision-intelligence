@@ -120,6 +120,17 @@ public sealed class FjspTests
     }
 
     [Fact]
+    public void NoOverlap_model_without_setups_matches_exhaustive_search()
+    {
+        for(int s=0;s<15;s++)
+        {
+            var t=Tiny(100+s);var f=new Fjsp{Name=t.Name,Machines=t.Machines,Ops=t.Ops,Release=t.Release,Downtime=t.Downtime};   // no setups
+            var c=FjspSolvers.CpSat(f,10,1);Assert.Equal("Optimal",c.Status);
+            var v=FjspVerifier.Check(f,c.Schedule!);Assert.True(v.Valid,v.Detail);Assert.Equal(BruteForce(f),v.Makespan);
+        }
+    }
+
+    [Fact]
     public void Industrial_instances_solve_validly_with_every_side_constraint()
     {
         foreach(var wt in new[]{false,true})for(int s=0;s<6;s++)
