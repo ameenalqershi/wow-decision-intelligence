@@ -50,8 +50,9 @@ public sealed class JournalTests:IDisposable
         JournalWriter.WriteRaw(_path,"no tab at all\n");                                                           // garbage
         var nf="{\"seq\":3}";JournalWriter.WriteRaw(_path,nf+"\t"+JournalWriter.Sha(nf)+"\n");                     // digest ok, fields missing
         JournalWriter.WriteRaw(_path,"{\"seq\":4,\"stage\":\"torn");                                               // torn tail
-        var (e,bad)=JournalWriter.Read(_path);
-        Assert.Single(e);Assert.Equal("good",e[0].Stage);Assert.Equal(5,bad);
+        var r=JournalWriter.ReadDetailed(_path);
+        Assert.Single(r.Entries);Assert.Equal("good",r.Entries[0].Stage);
+        Assert.Equal(4,r.Corrupt);Assert.True(r.TornTail);   // the unterminated last line was never durably written: not 'corrupt'
     }
 
     [Fact]

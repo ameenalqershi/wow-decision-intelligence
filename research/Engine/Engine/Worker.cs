@@ -41,7 +41,10 @@ public static class EngineWorker
             Environment.Exit(75);   // stdin EOF: the supervisor died or detached -> never run on as an orphan
         }){IsBackground=true,Name="parent-watch"}.Start();
 
-        var writer=new JournalWriter(Path.Combine(dir,"journal.jsonl"));Incumbent.Attach(writer);
+        var bytes=File.ReadAllBytes(Path.Combine(requestDir,"request.json"));
+        var engine=new StandaloneEngine(dir);
+        if(engine.Precheck(bytes,out var req) is not null||req is null){Console.Error.WriteLine("request rejected by the worker's precheck");return 64;}
+        var writer=new JournalWriter(Path.Combine(dir,"journal.jsonl"),Fingerprint.Of(req));Incumbent.Attach(writer);
         switch(fault)
         {
             case "crash-start":Environment.FailFast("injected fault: crash at start");break;
@@ -71,12 +74,6 @@ public static class EngineWorker
             };break;
         }
 
-        var bytes=File.ReadAllBytes(Path.Combine(requestDir,"request.json"));
-        var engine=new StandaloneEngine(dir);
-        if(engine.Precheck(bytes,out var req) is {} pre||req is null)
-        {
-            Console.Error.WriteLine("request rejected by the worker's precheck");return 64;
-        }
         if(req.RequestId!=job.RequestId||req.Family!=job.Family){Console.Error.WriteLine("job/request mismatch");return 65;}
         req=req with{Policy=req.Policy with{BudgetSeconds=job.BudgetSeconds}};
         if(fault=="hang-before-solve")Thread.Sleep(Timeout.Infinite);

@@ -98,8 +98,9 @@ public sealed class Supervisor:IDisposable
             {
                 var mainFault=fault is {} mf&&mf.StartsWith("both:",StringComparison.Ordinal)?mf[5..]:fault;
                 var mainBudget=B*(escalation?_lim.EscalationMainShare:_lim.MainShare);
+                State(dir,"main-running",reports,0);
                 var (rep,env)=await RunWorker(dir,req,"main",mainBudget,Math.Min(mainBudget+G,Remaining()),mainFault,cts.Token);reports.Add(rep);
-                (final,var why)=Accept(req,h,rep,env);
+                (final,var why)=Accept(req,h,rep,env);State(dir,"main-finished",reports,clock.Elapsed.TotalSeconds);
                 if(final is not null)
                 {
                     times=env!.Times;resolution="worker result re-verified";
@@ -138,6 +139,7 @@ public sealed class Supervisor:IDisposable
                         }
                     }
                 }
+                State(dir,"verifying",reports,clock.Elapsed.TotalSeconds);
                 notes.Add($"request budget {B:0.###} s + grace {G:0.###} s, used {clock.Elapsed.TotalSeconds:0.00} s by {reports.Count} worker(s); isolation {(_sandbox?"linux-sandbox":"process")}");
             }
             finally{_slots.Release();}
@@ -149,6 +151,7 @@ public sealed class Supervisor:IDisposable
 
     private SupervisedDecision Done(DecisionRequest req,string dir,FamilyRun run,StageTimes times,List<WorkerReport> reports,List<string> notes,string resolution)
     {
+        State(dir,"finished",reports,reports.Sum(r=>r.WallSeconds));
         File.WriteAllText(Path.Combine(dir,"worker-report.json"),JsonSerializer.Serialize(new{resolution,notes,workers=reports},Json.Options));
         // the exact plan the verdict refers to (re-verified by the supervisor): lets anyone re-check the decision later
         if(run.Found&&run.ExactValid&&run.Candidate is {} cand)File.WriteAllText(Path.Combine(dir,"decision-plan.json"),JsonSerializer.Serialize(cand,Json.Options));
@@ -182,21 +185,40 @@ public sealed class Supervisor:IDisposable
         return (run,null);
     }
 
-    /// <summary>Best journaled incumbent that passes the supervisor's exact check (claims are ignored except for order).</summary>
+    /// <summary>Best journaled incumbent and best journaled bound that pass the supervisor's own checks. Only durable
+    /// entries (a torn last line was never completely written) of THIS model (same fingerprint) are considered; plan claims
+    /// only order the candidates; every bound certificate is re-checked independently and must not exceed the plan.</summary>
     private static FamilyRun? Recover(DecisionRequest req,IRecoverableHandler h,string dir,string mode)
     {
-        var (entries,corrupt)=JournalWriter.Read(Path.Combine(dir,mode,"journal.jsonl"));
+        var jr=JournalWriter.ReadDetailed(Path.Combine(dir,mode,"journal.jsonl"));var fp=Fingerprint.Of(req);
+        var mine=jr.Entries.Where(e=>e.Fingerprint==fp).ToList();int foreign=jr.Entries.Count-mine.Count;
         (JournalEntry E,PlanCheck C)? best=null;int rejected=0;
-        foreach(var e in entries.OrderBy(e=>e.Claimed).ThenByDescending(e=>e.Seq).Take(64))
+        foreach(var e in mine.Where(e=>e.Kind=="plan").OrderBy(e=>e.Claimed).ThenByDescending(e=>e.Seq).Take(64))
         {
             var c=h.CheckPlan(req.Data,e.Plan);
             if(!c.Valid){rejected++;continue;}
             if(best is null||c.Objective<best.Value.C.Objective)best=(e,c);
         }
         if(best is not {} b)return null;
-        return new(true,[],false,$"recovered incumbent ({b.E.Stage})",true,true,b.C.Objective,null,null,null,null,
-            $"recovered from the {mode} worker's journal (entry {b.E.Seq}; {entries.Count} intact, {corrupt} corrupt lines skipped, {rejected} entries failed re-verification); no certified bound")
+        long? bound=null;string? method=null;int boundsRejected=0;
+        foreach(var e in mine.Where(e=>e.Kind=="bound").OrderByDescending(e=>e.Claimed).Take(16))
+        {
+            JsonElement? cert=e.Plan.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined?null:e.Plan;
+            if(e.Claimed<=b.C.Objective&&h.CheckBound(req.Data,e.Stage,e.Claimed,cert)){bound=e.Claimed;method="recovered and independently re-checked: "+e.Stage;break;}
+            boundsRejected++;
+        }
+        return new(true,[],false,$"recovered incumbent ({b.E.Stage})",true,true,b.C.Objective,bound,method,null,null,
+            $"recovered from the {mode} worker's journal (entry {b.E.Seq}; {jr.Entries.Count} durable, {jr.Corrupt} corrupt, torn tail: {(jr.TornTail?"yes":"no")}, " +
+            $"{foreign} of another model ignored, {rejected} plans and {boundsRejected} bounds failed re-verification); "+(bound is null?"no certified bound":"certified bound re-checked"))
             {Candidate=b.E.Plan};
+    }
+
+    /// <summary>Request state for restarts and audits (stage, workers, time used).</summary>
+    private static void State(string dir,string stage,List<WorkerReport> reports,double used)
+    {
+        try{File.WriteAllText(Path.Combine(dir,"state.json"),JsonSerializer.Serialize(new{stage,updated=DateTimeOffset.UtcNow,usedSeconds=Math.Round(used,2),
+            workers=reports.Select(r=>new{r.Mode,r.Outcome,r.WallSeconds,r.CpuSeconds,r.PeakMemoryBytes})},Json.Options));}
+        catch(IOException){}
     }
 
     /// <summary>Requests left without a result by a previous supervisor (crash, kill, power loss): kill any surviving
@@ -214,7 +236,8 @@ public sealed class Supervisor:IDisposable
             if(_engine.Precheck(bytes,out var req) is {} pre||req is null)continue;
             var h=(IRecoverableHandler)_engine.Handler(req.Family)!;
             var run=Recover(req,h,dir,"main")??Recover(req,h,dir,"fallback")??new(true,[],false,null,false,false,0,null,null,null,null,"supervisor restarted; no verified incumbent had been journaled");
-            done.Add(Done(req,dir,run,new(0,0,0,0,0,0,0),[],[$"supervisor restart: request found incomplete, {killed} surviving worker process(es) killed"],"recovered after supervisor restart").Result);
+            var last=File.Exists(Path.Combine(dir,"state.json"))?JsonDocument.Parse(File.ReadAllText(Path.Combine(dir,"state.json"))).RootElement.GetProperty("stage").GetString():"unknown";
+            done.Add(Done(req,dir,run,new(0,0,0,0,0,0,0),[],[$"supervisor restart: request found incomplete at stage '{last}', {killed} surviving worker process(es) killed"],"recovered after supervisor restart").Result);
         }
         return done;
     }

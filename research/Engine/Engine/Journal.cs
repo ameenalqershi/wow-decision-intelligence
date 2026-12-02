@@ -14,15 +14,38 @@ public static class Incumbent
     public static bool Active=>_w is not null;
     public static void Attach(JournalWriter? w)=>_w=w;
     public static void Offer(string stage,long claimed,JsonElement plan)=>_w?.Offer(stage,claimed,plan);
+    /// <summary>A lower bound (minimisation) with the certificate the supervisor needs to re-check it independently.</summary>
+    public static void OfferBound(string method,long value,JsonElement? certificate)=>_w?.OfferBound(method,value,certificate);
     public static void Flush()=>_w?.FlushPending();
 }
 
-public sealed record JournalEntry(long Seq,string Stage,long Claimed,JsonElement Plan);
+/// <summary>Kind "plan": Claimed = claimed objective, Plan = candidate. Kind "bound": Claimed = bound value, Stage = method,
+/// Plan = certificate (or null). Fingerprint = model/data fingerprint of the request the entry belongs to.</summary>
+public sealed record JournalEntry(long Seq,string Stage,long Claimed,JsonElement Plan,string Kind="plan",string Fingerprint="");
+public sealed record JournalRead(List<JournalEntry> Entries,int Corrupt,bool TornTail);
+
+/// <summary>Model/data fingerprint: SHA-256 of family, canonical data and manifest. A journaled plan or bound is only
+/// reused for exactly the same model (same data, same provenance); any change invalidates it.</summary>
+public static class Fingerprint
+{
+    public static string Of(DecisionRequest r)=>Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(
+        "wowdi.model/1\n"+r.Family+"\n"+JsonSerializer.Serialize(r.Data)+"\n"+(r.Manifest is null?"":JsonSerializer.Serialize(r.Manifest,Json.Options)))));
+}
 
 /// <summary>Append-only JSON-lines file; each line is <c>body TAB sha256(body)</c>, written with an fsync so that a
 /// torn, truncated or edited line is detected and skipped on recovery.</summary>
-public sealed class JournalWriter(string path)
+public sealed class JournalWriter(string path,string fingerprint="")
 {
+    private long _bestBound=long.MinValue;
+    public void OfferBound(string method,long value,JsonElement? cert)
+    {
+        lock(_gate)
+        {
+            if(value<=_bestBound)return;_bestBound=value;
+            var body=JsonSerializer.Serialize(new{seq=++_seq,kind="bound",stage=method,claimed=value,plan=cert,fingerprint});
+            WriteRaw(path,body+"\t"+Sha(body)+"\n");Written++;
+        }
+    }
     public static readonly TimeSpan MinInterval=TimeSpan.FromMilliseconds(100);
     private readonly object _gate=new();private long _seq;private long _best=long.MaxValue;
     private DateTime _last=DateTime.MinValue;private (string Stage,long Claimed,JsonElement Plan)? _pending;
@@ -53,7 +76,7 @@ public sealed class JournalWriter(string path)
 
     private int Write(string stage,long claimed,JsonElement plan)
     {
-        var body=JsonSerializer.Serialize(new{seq=++_seq,stage,claimed,plan});
+        var body=JsonSerializer.Serialize(new{seq=++_seq,kind="plan",stage,claimed,plan,fingerprint});
         WriteRaw(path,body+"\t"+Sha(body)+"\n");
         _last=DateTime.UtcNow;return ++Written;
     }
@@ -67,14 +90,20 @@ public sealed class JournalWriter(string path)
     public static string Sha(string body)=>Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(body)));
 
     /// <summary>Reads every intact line; lines with a wrong digest, bad JSON or missing fields are counted as corrupt.</summary>
-    public static (List<JournalEntry> Entries,int Corrupt) Read(string path)
+    public static (List<JournalEntry> Entries,int Corrupt) Read(string path){var r=ReadDetailed(path);return (r.Entries,r.Corrupt);}
+
+    /// <summary>Durable entries only. A last line without its terminating newline was not completely written before the
+    /// process died (TornTail, not counted as corrupt); any other damaged line is corrupt.</summary>
+    public static JournalRead ReadDetailed(string path)
     {
-        var list=new List<JournalEntry>();int bad=0;
-        if(!File.Exists(path))return (list,0);
+        var list=new List<JournalEntry>();int bad=0;bool torn=false;
+        if(!File.Exists(path))return new(list,0,false);
         string text;
         try{using var fs=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);using var sr=new StreamReader(fs,Encoding.UTF8);text=sr.ReadToEnd();}
-        catch(IOException){return (list,1);}
-        foreach(var line in text.Split('\n'))
+        catch(IOException){return new(list,1,false);}
+        var lines=text.Split('\n');
+        if(lines.Length>0&&lines[^1].Length>0){torn=true;lines=lines[..^1];}   // incomplete final write
+        foreach(var line in lines)
         {
             if(line.Length==0)continue;
             var tab=line.LastIndexOf('\t');
@@ -82,10 +111,11 @@ public sealed class JournalWriter(string path)
             try
             {
                 using var doc=JsonDocument.Parse(line[..tab]);var r=doc.RootElement;
-                list.Add(new(r.GetProperty("seq").GetInt64(),r.GetProperty("stage").GetString()??"",r.GetProperty("claimed").GetInt64(),r.GetProperty("plan").Clone()));
+                list.Add(new(r.GetProperty("seq").GetInt64(),r.GetProperty("stage").GetString()??"",r.GetProperty("claimed").GetInt64(),r.GetProperty("plan").Clone(),
+                    r.TryGetProperty("kind",out var k)?k.GetString()??"plan":"plan",r.TryGetProperty("fingerprint",out var fp)?fp.GetString()??"":""));
             }
             catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException){bad++;}
         }
-        return (list,bad);
+        return new(list,bad,torn);
     }
 }

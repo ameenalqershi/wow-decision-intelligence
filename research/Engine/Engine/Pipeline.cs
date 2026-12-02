@@ -24,6 +24,9 @@ public interface IRecoverableHandler:IFamilyHandler
     /// Never throws: any malformed plan is simply invalid.</summary>
     PlanCheck CheckPlan(JsonElement data,JsonElement plan);
     FamilyRun RunFallback(JsonElement data,EnginePolicy policy,Action<string,string> artifact,ref Timer timer);
+    /// <summary>Independent re-check of a journaled lower bound (minimisation) from the request data and its certificate.
+    /// False when the method is unknown, the certificate is missing/incomplete, or it does not support the value.</summary>
+    bool CheckBound(JsonElement data,string method,long value,JsonElement? certificate)=>false;
 }
 
 public sealed record PlanCheck(bool Valid,long Objective,string Detail);
@@ -241,7 +244,11 @@ sealed class FactoryHandler:IRecoverableHandler
         if(cutViol==0)
         {
             var lp=HighsBridge.Solve(mc,true,budget,threads);
-            if(lp.RowDual is {} y&&SafeBound.Cleaned(mc,y).Bound is {} b){bound=(long)b.Ceiling();method="safe bound on LP duals of the (l,S)-tightened model";}
+            if(lp.RowDual is {} y&&SafeBound.Cleaned(mc,y).Bound is {} b)
+            {
+                bound=(long)b.Ceiling();method="safe bound on LP duals of the (l,S)-tightened model";
+                Incumbent.OfferBound(method,bound.Value,PlanJson.Of(new{cuts=g.Cuts.Select(c=>new{cols=c.Cols,vals=c.Vals,upper=c.Upper}).ToArray(),duals=y}));
+            }
         }
         t.Bound=t.Lap();
         var obj=best.Value.Obj;
@@ -271,6 +278,44 @@ sealed class FactoryHandler:IRecoverableHandler
         }
         t.Verify=t.Lap();
         return NoPlan(f,g,"fallback",prov,"no fallback plan passes the exact and liquidity checks ("+string.Join("; ",why)+").");
+    }
+
+    /// <summary>Re-check of a journaled factory bound: every cut must be a genuine (l,S) inequality for THESE data
+    /// (columns, coefficients D(t,l) and right-hand side recomputed), then the exact safe bound is recomputed from the
+    /// journaled duals on the rebuilt model; the value must not exceed it.</summary>
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {
+        if(method!="safe bound on LP duals of the (l,S)-tightened model"||cert is not {} c)return false;
+        try
+        {
+            var (g,_,_,_)=FactoryIntake.Admit(data);if(g is null)return false;
+            foreach(var cut in c.GetProperty("cuts").EnumerateArray())
+            {
+                var cols=cut.GetProperty("cols").Deserialize<int[]>()!;var vals=cut.GetProperty("vals").Deserialize<long[]>()!;var up=cut.GetProperty("upper").GetInt64();
+                if(!IsLS(g,cols,vals,up))return false;
+                g.Cuts.Add((cols,vals,up));
+            }
+            var y=c.GetProperty("duals").Deserialize<double[]>()!;var mc=g.BuildModel();
+            if(y.Length!=mc.Rows)return false;
+            return SafeBound.Cleaned(mc,y).Bound is {} b&&value<=(long)b.Ceiling();
+        }
+        catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException or ArgumentException){return false;}
+    }
+    static bool IsLS(PlantV2 g,int[] cols,long[] vals,long upper)
+    {
+        if(upper!=0||cols.Length!=vals.Length||cols.Length<2)return false;
+        int fCol=cols[^1];int p=-1,l=-1;
+        for(int pp=0;pp<g.P&&p<0;pp++)for(int ll=0;ll<g.T;ll++)if(g.F(pp,ll)==fCol){p=pp;l=ll;break;}
+        if(p<0||vals[^1]!=-1)return false;
+        var seen=new HashSet<int>();
+        for(int i=0;i<cols.Length-1;i++)
+        {
+            int t=-1;for(int tt=0;tt<=l;tt++)if(g.X(p,tt)==cols[i]){t=tt;break;}
+            if(t<0||vals[i]!=1||!seen.Add(t))return false;
+            var d=PlantCuts.D(g,p,t,l);
+            if(d>0){i++;if(i>=cols.Length-1||cols[i]!=g.Y(p,t)||vals[i]!=-d)return false;}
+        }
+        return seen.Count>0;
     }
 
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
@@ -311,6 +356,7 @@ sealed class FlowShopHandler:IRecoverableHandler
         }
         t.Solve=t.Lap();
         var v=FlowShopVerifier.Check(f,perm,mk);t.Verify=t.Lap();t.Bound=t.Lap();
+        if(method=="two-machine bound")Incumbent.OfferBound(method,lb,null);   // B&B proofs are not journaled (not re-checkable cheaply)
         artifact("plan.json",JsonSerializer.Serialize(new{sequence=perm,makespan=v.Makespan},Json.Options));
         return new(true,[],false,plan.Steps.FirstOrDefault()?.Strategy??"neh+iterated-greedy",true,v.Valid,v.Makespan,lb,method,$"{f.Jobs} jobs × {f.Machines} machines",null,v.Detail)
             {Candidate=PlanJson.Of(new{sequence=perm})};
@@ -323,6 +369,8 @@ sealed class FlowShopHandler:IRecoverableHandler
         artifact("plan.json",JsonSerializer.Serialize(new{sequence=perm,makespan=v.Makespan},Json.Options));
         return new(true,[],false,"neh",true,v.Valid,v.Makespan,lb,"two-machine bound",$"{f.Jobs} jobs × {f.Machines} machines",null,v.Detail){Candidate=PlanJson.Of(new{sequence=perm})};
     }
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {var f=Load(data,[]);return f is not null&&method=="two-machine bound"&&value<=FlowShopVerifier.LowerBound(f);}
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
         var err=new List<string>();var f=Load(data,err);if(f is null)return new(false,0,"data rejected");
@@ -371,7 +419,11 @@ sealed class VrptwHandler:IRecoverableHandler
         {
             var chk=VrptwBoundChecker.Check(p,c,TimeSpan.FromSeconds(Math.Max(30,pol.BudgetSeconds)));
             artifact("bound-certificate.json",JsonSerializer.Serialize(new{c.PiScaled,scale=VrptwBound.Scale,c.K,c.MinReducedCostScaled,c.BoundCeil,c.NgSize,checker=chk},Json.Options));
-            if(chk.Valid&&c.BoundCeil<=v.Distance){lb=c.BoundCeil;method="ng-route Lasdon bound (independently re-priced)";}
+            if(chk.Valid&&c.BoundCeil<=v.Distance)
+            {
+                lb=c.BoundCeil;method="ng-route Lasdon bound (independently re-priced)";
+                Incumbent.OfferBound(method,c.BoundCeil,PlanJson.Of(new{piScaled=c.PiScaled,k=c.K,minReducedCostScaled=c.MinReducedCostScaled,ngSize=c.NgSize}));
+            }
         }
         t.Bound=t.Lap();
         artifact("plan.json",JsonSerializer.Serialize(new{routes=a.Routes,distanceTimes10=v.Distance},Json.Options));
@@ -385,6 +437,19 @@ sealed class VrptwHandler:IRecoverableHandler
         var v=VrptwVerifier.Check(p,a.Routes,a.Distance);t.Verify=t.Lap();
         artifact("plan.json",JsonSerializer.Serialize(new{routes=a.Routes,distanceTimes10=v.Distance},Json.Options));
         return new(true,[],false,"alns (short)",true,v.Valid,v.Distance,null,null,$"{p.Nodes-1} customers, {v.Routes} routes",null,v.Detail){Candidate=PlanJson.Of(new{routes=a.Routes})};
+    }
+    /// <summary>The certificate (duals, K, min reduced cost) is rebuilt from its raw numbers (the bound value is recomputed,
+    /// not trusted) and re-priced by the independent checker.</summary>
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {
+        if(method!="ng-route Lasdon bound (independently re-priced)"||cert is not {} c)return false;
+        try
+        {
+            var p=Load(data,[]);if(p is null)return false;
+            var cc=VrptwBound.MakeCert(c.GetProperty("piScaled").Deserialize<long[]>()!,c.GetProperty("k").GetInt32(),c.GetProperty("minReducedCostScaled").GetInt64(),c.GetProperty("ngSize").GetInt32());
+            return value<=cc.BoundCeil&&VrptwBoundChecker.Check(p,cc,TimeSpan.FromSeconds(60)).Valid;
+        }
+        catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException or ArgumentException){return false;}
     }
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
@@ -464,6 +529,7 @@ public sealed class JobShopHandler:IRecoverableHandler
         t.Solve=t.Lap();
         var (start,strat,claim)=c.Start is null||c.Makespan>rule.Makespan?(rule.Start!,"dispatch rule (better verified candidate)",rule.Status):(c.Start,"cp-sat",c.Status);
         var v=JobShopVerifier.Check(js,start,null);t.Verify=t.Lap();var lb=JobShopVerifier.LowerBound(js);t.Bound=t.Lap();
+        Incumbent.OfferBound("one-machine preemptive bound",lb,null);
         artifact("plan.json",JsonSerializer.Serialize(new{start,makespan=v.Makespan,engineClaim=claim},Json.Options));
         return new(true,[],false,strat,true,v.Valid,v.Makespan,lb,"one-machine preemptive bound",$"{js.Jobs} jobs x {js.Machines} machines",null,v.Detail){Candidate=PlanJson.Of(new{start})};
     }
@@ -474,6 +540,8 @@ public sealed class JobShopHandler:IRecoverableHandler
         artifact("plan.json",JsonSerializer.Serialize(new{start=rule.Start,makespan=v.Makespan},Json.Options));
         return new(true,[],false,"dispatch rule",true,v.Valid,v.Makespan,lb,"one-machine preemptive bound",$"{js.Jobs} jobs x {js.Machines} machines",null,v.Detail){Candidate=PlanJson.Of(new{start=rule.Start})};
     }
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {var js=Load(data,[]);return js is not null&&method=="one-machine preemptive bound"&&value<=JobShopVerifier.LowerBound(js);}
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
         var err=new List<string>();var js=Load(data,err);if(js is null)return new(false,0,"data rejected");
@@ -514,6 +582,7 @@ public sealed class RosterHandler:IRecoverableHandler
         if(a is null||RosterVerifier.Check(r,g.Assign!).Cost<RosterVerifier.Check(r,a).Cost){a=g.Assign;strat="greedy (better verified candidate)";}
         var v=RosterVerifier.Check(r,a!);t.Verify=t.Lap();
         var lp=RosterBound.Certify(r);long lb=Math.Max(RosterVerifier.LowerBound(r),lp.Bound??long.MinValue);t.Bound=t.Lap();
+        Incumbent.OfferBound(lp.Bound is null?"coverage relaxation":"exact LP safe bound",lb,null);
         artifact("plan.json",JsonSerializer.Serialize(new{assignment=a,cost=v.Cost,shortage=v.Shortage},Json.Options));
         return new(true,[],false,strat,true,v.Valid,v.Cost,lb,lp.Bound is null?"coverage relaxation":"exact LP safe bound",$"{r.E} employees x {r.D} days",null,v.Detail){Candidate=PlanJson.Of(new{assignment=a})};
     }
@@ -523,6 +592,17 @@ public sealed class RosterHandler:IRecoverableHandler
         var g=RosterSolvers.Greedy(r);t.Solve=t.Lap();var v=RosterVerifier.Check(r,g.Assign!);t.Verify=t.Lap();var lb=RosterVerifier.LowerBound(r);t.Bound=t.Lap();
         artifact("plan.json",JsonSerializer.Serialize(new{assignment=g.Assign,cost=v.Cost,shortage=v.Shortage},Json.Options));
         return new(true,[],false,"greedy",true,v.Valid,v.Cost,lb,"coverage relaxation",$"{r.E} employees x {r.D} days",null,v.Detail){Candidate=PlanJson.Of(new{assignment=g.Assign})};
+    }
+    /// <summary>Coverage bound recomputed; the exact LP safe bound recomputed in exact arithmetic by the supervisor.</summary>
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {
+        var r=Load(data,[]);if(r is null)return false;
+        return method switch
+        {
+            "coverage relaxation"=>value<=RosterVerifier.LowerBound(r),
+            "exact LP safe bound"=>value<=Math.Max(RosterVerifier.LowerBound(r),RosterBound.Certify(r).Bound??long.MinValue),
+            _=>false,
+        };
     }
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
@@ -592,6 +672,7 @@ public sealed class FlexibleJobShopHandler:IRecoverableHandler
         var cv=c.Schedule is null?null:FjspVerifier.Check(f,c.Schedule);
         var (sch,v,strat)=cv is {Valid:true}&&(!rv.Valid||FjspVerifier.Objective(f,cv)<=FjspVerifier.Objective(f,rv))?(c.Schedule!,cv,"cp-sat (warm-started by the rule)"):(rule.Schedule!,rv,"dispatch rule (better verified candidate)");
         t.Verify=t.Lap();var lb=FjspVerifier.LowerBound(f);t.Bound=t.Lap();
+        if(v.Valid)Incumbent.OfferBound(f.WeightedTardiness?"release/work tardiness bound":"job and workload bound",lb,null);
         if(!v.Valid)return new(true,[],false,strat,false,false,0,null,null,null,null,
             $"no candidate satisfies every rule and requested limit (rule: {rv.Detail}; CP-SAT: {c.Status}); a CP-SAT infeasibility claim is not an independent proof");
         artifact("plan.json",JsonSerializer.Serialize(new{choice=sch.Choice,start=sch.Start,makespan=v.Makespan,weightedTardiness=v.WeightedTardiness,cost=v.Cost,engineClaim=c.Status},Json.Options));
@@ -604,6 +685,8 @@ public sealed class FlexibleJobShopHandler:IRecoverableHandler
         var r=FjspSolvers.Dispatch(f);t.Solve=t.Lap();var v=FjspVerifier.Check(f,r.Schedule!);t.Verify=t.Lap();
         return new(true,[],false,"dispatch rule (ECT)",true,v.Valid,FjspVerifier.Objective(f,v),FjspVerifier.LowerBound(f),"job and workload bound",$"{f.Jobs} jobs",null,v.Detail){Candidate=Cand(r.Schedule!)};
     }
+    public bool CheckBound(JsonElement data,string method,long value,JsonElement? cert)
+    {var f=Load(data,[]);return f is not null&&method is "release/work tardiness bound" or "job and workload bound"&&value<=FjspVerifier.LowerBound(f);}
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
         var err=new List<string>();var f=Load(data,err);if(f is null)return new(false,0,"data rejected");
