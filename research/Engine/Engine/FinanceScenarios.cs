@@ -22,7 +22,7 @@ public static class FinanceScenarios
         var fin=new FinanceRow(opening,reserve,r.Next(3),r.Next(4),
             Enumerable.Range(0,T).Select(_=>U(0,0.3)).ToList(),Enumerable.Range(0,T).Select(_=>U(0,0.15)).ToList(),Lumpy(0.2,0.2,1.2).ToList(),
             Enumerable.Range(0,T).Select(t=>t<2&&r.Next(2)==0?U(0,0.6):0).ToList(),Enumerable.Range(0,T).Select(t=>t<2&&r.Next(2)==0?U(0,0.6):0).ToList(),
-            r.Next(3)==0?0:U(0,1.5),r.Next(0,300),r.Next(0,50));
+            r.Next(3)==0?0:U(0,1.5),r.Next(0,300),r.Next(0,50),r.Next(2)==0?"end-of-period":"outflows-first");
         return fd with{Finance=fin,Sources=new Dictionary<string,string>(fd.Sources){["finance"]="synthetic finance scenario "+seed}};
     }
 

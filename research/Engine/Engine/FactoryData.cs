@@ -29,7 +29,7 @@ public sealed record ObjectiveSpec(IReadOnlyDictionary<string,long>? Weights,IRe
 /// stock (planning cost, not a cash flow).</summary>
 public sealed record FinanceRow(long OpeningCash,long Reserve,int SupplierPaymentDelay,int CustomerCollectionDelay,
     IReadOnlyList<long> Payroll,IReadOnlyList<long> FixedExpenses,IReadOnlyList<long> Commitments,IReadOnlyList<long> ExistingPayables,
-    IReadOnlyList<long> ScheduledCollections,long CreditLimit,long CreditRateBp,long InventoryCapitalRateBp);
+    IReadOnlyList<long> ScheduledCollections,long CreditLimit,long CreditRateBp,long InventoryCapitalRateBp,string? Timing=null);
 
 public sealed record FactoryUnits(string Quantity,string Time,string Energy);
 public sealed record ProductRow(string Id,long UnitCost,long SetupCost,long Holding,long Goodwill,long Hours,long SetupHours,long Revenue,long Kwh,IReadOnlyDictionary<string,long> Bom,
@@ -116,6 +116,7 @@ public static class FactoryIntake
         {
             Need(fi.OpeningCash is >=0 and <=Max&&fi.Reserve is >=0 and <=Max,"finance: opening cash and reserve must be 0..1e9 (the reserve is a management limit, never adjusted by the engine)");
             Need(fi.SupplierPaymentDelay>=0&&fi.SupplierPaymentDelay<=T&&fi.CustomerCollectionDelay>=0&&fi.CustomerCollectionDelay<=T,"finance: payment and collection delays must be 0..periods");
+            Need(fi.Timing is "end-of-period" or "outflows-first","finance.timing must be stated: end-of-period (flows of a period are netted) or outflows-first (payments leave before collections arrive); it is never assumed");
             Need(fi.CreditLimit is >=0 and <=Max&&fi.CreditRateBp is >=0 and <=10000&&fi.InventoryCapitalRateBp is >=0 and <=10000,"finance: credit limit 0..1e9, rates 0..10000 basis points per period");
             Len(fi.Payroll,"finance.payroll");Len(fi.FixedExpenses,"finance.fixedExpenses");Len(fi.Commitments,"finance.commitments");
             Len(fi.ExistingPayables,"finance.existingPayables");Len(fi.ScheduledCollections,"finance.scheduledCollections");
@@ -164,6 +165,7 @@ public static class FactoryIntake
             g.CashHeadroom=fi.OpeningCash-fi.Reserve;g.ReceivableDelay=fi.CustomerCollectionDelay;g.PayDelay=fi.SupplierPaymentDelay;
             g.ScheduledNetOut=Enumerable.Range(0,T).Select(t=>fi.Payroll[t]+fi.FixedExpenses[t]+fi.Commitments[t]+fi.ExistingPayables[t]-fi.ScheduledCollections[t]).ToArray();
             g.CreditLimit=fi.CreditLimit;g.CreditRateBp=fi.CreditRateBp;
+            g.InflowsAfterOutflows=fi.Timing=="outflows-first";g.ScheduledIn=fi.ScheduledCollections.ToArray();
             if(fi.InventoryCapitalRateBp>0)
             {   // capital tied up in stock: planning surcharge on holding (valued at cost), excluded from the cash rows
                 g.CashHoldFg=(long[])g.HoldFg.Clone();g.CashHoldRaw=(long[])g.HoldRaw.Clone();

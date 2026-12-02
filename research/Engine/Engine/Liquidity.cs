@@ -92,6 +92,11 @@ public static class Liquidity
             foreach(var m in f.Materials)outflow+=m.Holding*x[g.Rw(mid[m.Id],t)];
             foreach(var o in f.Offers){int ordered=t-fi.SupplierPaymentDelay;if(ordered>=0)outflow+=o.Price[ordered]*x[g.B(sid[o.Supplier],mid[o.Material],ordered)];}
             outflow+=f.Overtime.CostPerShift*x[g.O(t)]+f.Maintenance.Cost*x[g.W(t)];
+            if(fi.Timing=="outflows-first")
+            {   // payments leave first (borrowing is available at the start of the period), collections arrive afterwards
+                var low=cash+(lt-prevL)-outflow;
+                if(low<fi.Reserve)return new(false,bal,borrowed,$"period {t}: cash {low} below the reserve {fi.Reserve} after the period's payments, before its collections",0);
+            }
             cash+=inflow-outflow;bal.Add(cash);borrowed.Add(lt);prevL=lt;
             if(cash<fi.Reserve)return new(false,bal,borrowed,$"period {t}: cash {cash} below the reserve {fi.Reserve}",0);
         }
@@ -108,11 +113,12 @@ public static class Liquidity
     {
         var fi=f.Finance!;int T=f.Periods;var rev=f.Products.ToDictionary(p=>p.Id,p=>p.Revenue,StringComparer.Ordinal);
         var maxRevenue=new long[T];foreach(var d in f.Demand)maxRevenue[d.Period]+=d.Quantity*rev[d.Product];
-        long ub=fi.OpeningCash+fi.CreditLimit;long collectible=0;
+        long ub=fi.OpeningCash+fi.CreditLimit;long collectible=0;bool late=fi.Timing=="outflows-first";
         for(int t=0;t<T;t++)
         {
-            ub+=fi.ScheduledCollections[t]-fi.Payroll[t]-fi.FixedExpenses[t]-fi.Commitments[t]-fi.ExistingPayables[t];
-            int sold=t-fi.CustomerCollectionDelay;if(sold>=0)collectible+=maxRevenue[sold];
+            // outflows-first: the binding moment is after period t's payments and BEFORE its collections
+            ub+=(late?(t>0?fi.ScheduledCollections[t-1]:0):fi.ScheduledCollections[t])-fi.Payroll[t]-fi.FixedExpenses[t]-fi.Commitments[t]-fi.ExistingPayables[t];
+            int sold=t-fi.CustomerCollectionDelay-(late?1:0);if(sold>=0)collectible+=maxRevenue[sold];
             int W=f.Maintenance.Window;long maint=0;for(int s=0;s+W<=T;s+=W)if(s+W-1<=t)maint+=f.Maintenance.Cost;   // one maintenance per complete window, paid by its end
             var bound=ub+collectible-maint;
             if(bound<fi.Reserve)

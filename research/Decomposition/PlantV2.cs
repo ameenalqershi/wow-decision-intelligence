@@ -41,6 +41,11 @@ public sealed class PlantV2
     /// <summary>Net scheduled cash out-flow per period not decided by the plan: payroll and fixed expenses, loan
     /// repayments and other commitments, existing payables, minus scheduled collections (may be negative).</summary>
     public long[]? ScheduledNetOut;
+    /// <summary>Phase 9, intra-period timing: when true, every out-flow of a period is paid BEFORE any in-flow of that period
+    /// arrives (collections of period t only count from period t+1 on), so the balance must stay at or above the reserve
+    /// after the out-flows; ScheduledIn (collections) must then be given separately. False = netting at period end.</summary>
+    public bool InflowsAfterOutflows;public long[]? ScheduledIn;
+    int Late=>InflowsAfterOutflows?1:0;
     /// <summary>Credit line: outstanding balance L_t (0..CreditLimit) at the end of each period; interest CreditRateBp/10000
     /// per period on L_t, paid in the next period (and charged in the objective).</summary>
     public long CreditLimit=0;public long CreditRateBp=0;
@@ -101,11 +106,12 @@ public sealed class PlantV2
         for(int tau=0;tau<=t;tau++)
         {
             for(int p=0;p<P;p++){s+=(UnitCost[p]+Kwh[p]*EPrice[tau])*x[X(p,tau)]+SetupCost[p]*x[Y(p,tau)]+(CashHoldFg??HoldFg)[p]*x[F(p,tau)];
-                for(int c=0;c<C;c++)s+=(Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0))*x[Z(p,c,tau)];}
+                for(int c=0;c<C;c++)s+=(Transport[c]-(tau+ReceivableDelay+Late<=t?Revenue[p]:0))*x[Z(p,c,tau)];}
             if(tau+PayDelay<=t)for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)s+=PriceT[v,m,tau]*x[B(v,m,tau)];
             for(int m=0;m<Mat;m++)s+=(CashHoldRaw??HoldRaw)[m]*x[Rw(m,tau)];
             s+=OtCost*x[O(tau)]+MaintCost*x[W(tau)]+(ScheduledNetOut?[tau]??0);
         }
+        if(InflowsAfterOutflows)s+=ScheduledIn?[t]??0;   // this period's collections are not there yet
         return s;
     }
     /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
@@ -252,10 +258,11 @@ public sealed class PlantV2
             for(int t=0;t<T;t++)
             {
                 sched+=ScheduledNetOut?[t]??0;
+                long notYet=InflowsAfterOutflows?ScheduledIn?[t]??0:0;
                 for(int tau=0;tau<=t;tau++)
                 {
                     for(int p=0;p<P;p++){Add(X(p,tau),k10*(UnitCost[p]+Kwh[p]*EPrice[tau]));if(SetupCost[p]!=0)Add(Y(p,tau),k10*SetupCost[p]);
-                        for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k10*k);}}
+                        for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay+Late<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k10*k);}}
                     if(tau+PayDelay<=t)for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)Add(B(v,m,tau),k10*PriceT[v,m,tau]);   // paid after the supplier terms
                     for(int p=0;p<P;p++){var h=(CashHoldFg??HoldFg)[p];if(h!=0)Add(F(p,tau),k10*h);}          // storage is paid in cash too
                     for(int m=0;m<Mat;m++){var h=(CashHoldRaw??HoldRaw)[m];if(h!=0)Add(Rw(m,tau),k10*h);}
@@ -264,7 +271,7 @@ public sealed class PlantV2
                 }
                 if(HasCredit)Add(L(t),-k10);                                                                  // borrowed cash available
                 if(HasSlack)Add(SlackCol(t),-k10);                                                             // cash missing (minimum-shortfall mode)
-                Row(null,k10*(cash-sched));
+                Row(null,k10*(cash-sched-notYet));
             }
         }
         if(ShelfLife is {} sl)for(int p=0;p<P;p++)if(sl[p]>0)for(int t=0;t<T;t++)
