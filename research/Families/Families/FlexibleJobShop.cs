@@ -20,6 +20,17 @@ public sealed class Fjsp
     public (int Machine,int Start,int End)[] Downtime{get;init;}=[];
     public int OperatorCapacity{get;init;}=int.MaxValue;
     public bool WeightedTardiness{get;init;}
+    /// <summary>Multi-objective (phase 7): weights of (makespan, weighted tardiness, processing cost) supplied by the requester.
+    /// null = the single objective selected by <see cref="WeightedTardiness"/>. The engine never chooses priorities.</summary>
+    public (long Makespan,long Tardiness,long Cost)? Weights{get;init;}
+    /// <summary>Hard limits per objective (management caps, also used by the epsilon-constraint Pareto method).</summary>
+    public long? CapMakespan{get;init;}
+    public long? CapTardiness{get;init;}
+    public long? CapCost{get;init;}
+    public (long M,long T,long C) W=>Weights??(WeightedTardiness?(0,1,0):(1,0,0));
+    public Fjsp With((long,long,long)? weights,long? capM=null,long? capT=null,long? capC=null)=>new()
+    {Name=Name,Machines=Machines,Ops=Ops,Release=Release,Due=Due,Weight=Weight,Family=Family,Setup=Setup,Downtime=Downtime,OperatorCapacity=OperatorCapacity,
+     WeightedTardiness=WeightedTardiness,Weights=weights,CapMakespan=capM,CapTardiness=capT,CapCost=capC};
     public int Jobs=>Ops.Length;
     public int Rel(int j)=>Release.Length==0?0:Release[j];
     public int SetupTime(int m,int ja,int jb)=>Setup is null||Family.Length==0?0:Setup[m][Family[ja]][Family[jb]];
@@ -64,7 +75,7 @@ public sealed record FjspSchedule(int[][] Choice,long[][] Start);
 public static class FjspVerifier
 {
     public sealed record Verdict(bool Valid,long Makespan,long WeightedTardiness,long Cost,string Detail);
-    public static long Objective(Fjsp f,Verdict v)=>f.WeightedTardiness?v.WeightedTardiness:v.Makespan;
+    public static long Objective(Fjsp f,Verdict v){var w=f.W;return checked(w.M*v.Makespan+w.T*v.WeightedTardiness+w.C*v.Cost);}
 
     /// <summary>Independent check of every rule: shape, alternative eligibility, release dates, job precedence, machine
     /// capacity including sequence-dependent setups, downtime windows, operator capacity; recomputes all objectives.</summary>
@@ -104,6 +115,9 @@ public static class FjspVerifier
             long use=0;foreach(var (t,d) in ev.OrderBy(e=>e.T).ThenBy(e=>e.D))   // releases before acquisitions at equal times
             {use+=d;if(use>f.OperatorCapacity)return Bad($"operators: {use} needed at time {t} > capacity {f.OperatorCapacity}");}
         }
+        if(f.CapMakespan is {} cm&&mk>cm)return Bad($"makespan {mk} exceeds the requested limit {cm}");
+        if(f.CapTardiness is {} ct&&wt>ct)return Bad($"weighted tardiness {wt} exceeds the requested limit {ct}");
+        if(f.CapCost is {} cc&&cost>cc)return Bad($"cost {cost} exceeds the requested limit {cc}");
         return new(true,mk,wt,cost,"ok");
         static Verdict Bad(string why)=>new(false,0,0,0,why);
     }
@@ -114,10 +128,11 @@ public static class FjspVerifier
     public static long LowerBound(Fjsp f)
     {
         var work=Enumerable.Range(0,f.Jobs).Select(j=>(long)f.Ops[j].Sum(o=>o.Min(a=>a.Duration))).ToArray();
-        if(f.WeightedTardiness)return Enumerable.Range(0,f.Jobs).Sum(j=>(long)(f.Weight.Length==0?1:f.Weight[j])*Math.Max(0,f.Rel(j)+work[j]-(f.Due.Length==0?long.MaxValue/4:f.Due[j])));
+        long tB=f.Due.Length==0?0:Enumerable.Range(0,f.Jobs).Sum(j=>(long)(f.Weight.Length==0?1:f.Weight[j])*Math.Max(0,f.Rel(j)+work[j]-f.Due[j]));
         long jobB=Enumerable.Range(0,f.Jobs).Max(j=>f.Rel(j)+work[j]);
         long loadB=(work.Sum()+f.Machines-1)/f.Machines+(f.Release.Length==0?0:f.Release.Min());
-        return Math.Max(jobB,loadB);
+        long cB=f.Ops.Sum(o=>o.Sum(op=>(long)op.Min(a=>a.Cost)));
+        var w=f.W;return w.M*Math.Max(jobB,loadB)+w.T*tB+w.C*cB;   // each component bound is valid, so is their weighted sum (w >= 0)
     }
 }
 
@@ -239,8 +254,21 @@ public static class FjspSolvers
         }
         if(demands.Count>0&&f.OperatorCapacity!=int.MaxValue)
         {var cum=md.AddCumulative(f.OperatorCapacity);foreach(var (iv,u) in demands)cum.AddDemand(iv,u);}
-        IntVar obj;
-        if(f.WeightedTardiness)
+        IntVar obj;var wts=f.W;
+        if(f.Weights is not null||f.CapMakespan is not null||f.CapTardiness is not null||f.CapCost is not null)
+        {   // weighted sum of exact components (+ caps): makespan, weighted tardiness, processing cost
+            var mkv=md.NewIntVar(0,horizon,"");md.AddMaxEquality(mkv,Enumerable.Range(0,f.Jobs).Select(j=>en[j][^1]));
+            var tt=new List<LinearExpr>();
+            for(int j=0;j<f.Jobs&&f.Due.Length>0;j++)
+            {var late=md.NewIntVar(-horizon,horizon,"");md.Add(late==en[j][^1]-f.Due[j]);var t=md.NewIntVar(0,horizon,"");md.AddMaxEquality(t,[late,md.NewConstant(0)]);tt.Add(t*(f.Weight.Length==0?1:f.Weight[j]));}
+            long maxCost=f.Ops.Sum(o=>o.Sum(op=>(long)op.Max(a=>a.Cost)));
+            var tv=md.NewIntVar(0,horizon*f.Jobs*1000,"");md.Add(tv==(tt.Count==0?LinearExpr.Constant(0):LinearExpr.Sum(tt)));
+            var cv=md.NewIntVar(0,maxCost,"");
+            md.Add(cv==LinearExpr.Sum(Enumerable.Range(0,f.Jobs).SelectMany(j=>Enumerable.Range(0,f.Ops[j].Length).SelectMany(k=>Enumerable.Range(0,f.Ops[j][k].Length).Select(c=>pres[j][k][c]*f.Ops[j][k][c].Cost)))));
+            if(f.CapMakespan is {} cm)md.Add(mkv<=cm);if(f.CapTardiness is {} ct)md.Add(tv<=ct);if(f.CapCost is {} cc)md.Add(cv<=cc);
+            obj=md.NewIntVar(0,long.MaxValue/4,"");md.Add(obj==mkv*wts.M+tv*wts.T+cv*wts.C);
+        }
+        else if(f.WeightedTardiness)
         {
             var terms=new List<LinearExpr>();
             for(int j=0;j<f.Jobs;j++)
@@ -262,6 +290,31 @@ public static class FjspSolvers
         var status=onSolution is null?solver.Solve(md):solver.Solve(md,new Incumbents(cb=>onSolution(Read(v=>cb.Value(v)),cb.Value(obj))));
         if(status is not (CpSolverStatus.Optimal or CpSolverStatus.Feasible))return new(status.ToString(),null,null,null,sw.Elapsed.TotalSeconds);
         return new(status.ToString(),Read(v=>solver.Value(v)),solver.Value(obj),(long)Math.Ceiling(solver.BestObjectiveBound-1e-9),sw.Elapsed.TotalSeconds);
+    }
+
+    /// <summary>Two-objective Pareto front by the epsilon-constraint method: minimise A (tie-break B) subject to B &lt;= eps,
+    /// then tighten eps to B-1 of the point found, until infeasible or the point budget is used. Each point is a verified
+    /// schedule; a point is reported as proven non-dominated only if both solves were optimal. The front is information
+    /// for management, who choose; the engine does not.</summary>
+    public static List<(long A,long B,FjspSchedule S,bool Proven)> Pareto(Fjsp f,string a,string b,int maxPoints,double secondsPerPoint)
+    {
+        (long,long,long) Wt(string o,long big)=>o switch{"makespan"=>(big,0,0),"weighted-tardiness"=>(0,big,0),"cost"=>(0,0,big),_=>throw new ArgumentException(o)};
+        long Pick(string o,FjspVerifier.Verdict v)=>o switch{"makespan"=>v.Makespan,"weighted-tardiness"=>v.WeightedTardiness,_=>v.Cost};
+        var front=new List<(long,long,FjspSchedule,bool)>();long? eps=null;
+        // lexicographic weights: A dominates (scaled above any possible B), B breaks ties
+        long scaleB=1+(b=="cost"?f.Ops.Sum(o=>o.Sum(op=>(long)op.Max(x=>x.Cost))):f.Ops.Sum(o=>o.Sum(op=>(long)op.Max(x=>x.Duration)))*Math.Max(1,f.Jobs)*Math.Max(1,f.Weight.DefaultIfEmpty(1).Max())+(f.Release.Length==0?0:f.Release.Max())*f.Jobs);
+        for(int i=0;i<maxPoints;i++)
+        {
+            var wa=Wt(a,scaleB);var wb=Wt(b,1);var w=(wa.Item1+wb.Item1,wa.Item2+wb.Item2,wa.Item3+wb.Item3);
+            var g=f.With(w,b=="makespan"?eps:null,b=="weighted-tardiness"?eps:null,b=="cost"?eps:null);
+            var r=CpSat(g,secondsPerPoint,1);
+            if(r.Schedule is null)break;
+            var v=FjspVerifier.Check(g,r.Schedule);if(!v.Valid)break;
+            long va=Pick(a,v),vb=Pick(b,v);
+            if(front.Count==0||vb<front[^1].Item2)front.Add((va,vb,r.Schedule,r.Status=="Optimal"));
+            eps=vb-1;if(eps<0)break;
+        }
+        return front;
     }
 
     /// <summary>Machine failure at time t on machine m for d time units: operations started before t stay exactly as they

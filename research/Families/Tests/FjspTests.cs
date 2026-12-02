@@ -46,6 +46,64 @@ public sealed class FjspTests
         return best;
     }
 
+    /// <summary>All (makespan, cost) outcomes of every semi-active schedule (same decoder as <see cref="BruteForce"/>).</summary>
+    private static HashSet<(long Mk,long Cost)> Outcomes(Fjsp f)
+    {
+        var ops=Enumerable.Range(0,f.Jobs).SelectMany(j=>Enumerable.Range(0,f.Ops[j].Length).Select(k=>(j,k))).ToList();var res=new HashSet<(long,long)>();
+        IEnumerable<List<(int J,int K)>> Orders(List<(int J,int K)> acc,int[] next)
+        {
+            if(acc.Count==ops.Count){yield return acc;yield break;}
+            for(int j=0;j<f.Jobs;j++)if(next[j]<f.Ops[j].Length){acc.Add((j,next[j]));next[j]++;foreach(var o in Orders(acc,next))yield return o;next[j]--;acc.RemoveAt(acc.Count-1);}
+        }
+        var choices=ops.Select(o=>f.Ops[o.j][o.k].Length).ToArray();
+        foreach(var order in Orders([],new int[f.Jobs]))
+        {
+            var idx=order.Select(o=>ops.IndexOf(o)).ToArray();var c=new int[ops.Count];
+            while(true)
+            {
+                var ready=Enumerable.Range(0,f.Jobs).Select(j=>(long)f.Rel(j)).ToArray();var mEnd=new long[f.Machines];var mLast=Enumerable.Repeat(-1,f.Machines).ToArray();long cost=0;
+                foreach(var (pos,(j,k)) in idx.Zip(order))
+                {
+                    var a=f.Ops[j][k][c[pos]];cost+=a.Cost;long t=Math.Max(ready[j],mLast[a.Machine]<0?0:mEnd[a.Machine]+f.SetupTime(a.Machine,mLast[a.Machine],j));
+                    foreach(var (dm,ds,de) in f.Downtime)if(dm==a.Machine&&t<de&&ds<t+a.Duration)t=de;
+                    ready[j]=t+a.Duration;mEnd[a.Machine]=t+a.Duration;mLast[a.Machine]=j;
+                }
+                res.Add((ready.Max(),cost));
+                int p=0;while(p<c.Length&&++c[p]==choices[p]){c[p]=0;p++;}if(p==c.Length)break;
+            }
+        }
+        return res;
+    }
+
+    [Fact]
+    public void Pareto_front_of_makespan_and_cost_matches_exhaustive_enumeration()
+    {
+        for(int s=0;s<12;s++)
+        {
+            var t=Tiny(s);var r=new Random(s+50);
+            var f=new Fjsp{Name=t.Name,Machines=t.Machines,Ops=t.Ops.Select(o=>o.Select(op=>op.Select(a=>a with{Cost=1+r.Next(9)}).ToArray()).ToArray()).ToArray(),
+                Release=t.Release,Family=t.Family,Setup=t.Setup,Downtime=t.Downtime};
+            var all=Outcomes(f);
+            var truth=all.Where(p=>!all.Any(q=>q.Mk<=p.Mk&&q.Cost<=p.Cost&&q!=p)).OrderBy(p=>p.Mk).ToList();
+            var front=FjspSolvers.Pareto(f,"makespan","cost",20,10);
+            Assert.All(front,p=>Assert.True(p.Proven));
+            Assert.Equal(truth.Select(p=>(p.Mk,p.Cost)),front.Select(p=>(p.A,p.B)));
+            foreach(var p in front){var v=FjspVerifier.Check(f,p.S);Assert.True(v.Valid);Assert.Equal(p.A,v.Makespan);Assert.Equal(p.B,v.Cost);}
+        }
+    }
+
+    [Fact]
+    public void Requested_weights_and_caps_are_respected_exactly()
+    {
+        var f=Fjsp.Generate("w",6,3,3,9);
+        var w=f.With((2,1,1));var c=FjspSolvers.CpSat(w,3,1,hint:FjspSolvers.Dispatch(f).Schedule);var v=FjspVerifier.Check(w,c.Schedule!);
+        Assert.True(v.Valid);Assert.Equal(c.Objective,2*v.Makespan+v.WeightedTardiness+v.Cost);Assert.True(FjspVerifier.LowerBound(w)<=c.Objective);
+        var capped=f.With((1,0,0),capC:v.Cost-1);   // a cost limit below the plan's cost: that plan must now be rejected
+        Assert.False(FjspVerifier.Check(capped,c.Schedule!).Valid);
+        var c2=FjspSolvers.CpSat(capped,3,1);
+        if(c2.Schedule is not null){var v2=FjspVerifier.Check(capped,c2.Schedule);Assert.True(v2.Valid);Assert.True(v2.Cost<=v.Cost-1);}
+    }
+
     [Fact]
     public void CpSat_optimum_matches_exhaustive_search_and_bound_is_valid()
     {

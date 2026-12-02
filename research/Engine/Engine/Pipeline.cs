@@ -495,15 +495,22 @@ public sealed class FlexibleJobShopHandler:IRecoverableHandler
 {
     public sealed record Alternative(int Machine,int Duration,int Cost,int Operators);
     public sealed record Downtime(int Machine,int Start,int End);
+    /// <summary>Management's weights / limits (never chosen by the engine). Objective "weighted" requires weights.</summary>
+    public sealed record ObjectiveWeights(long Makespan,long WeightedTardiness,long Cost);
+    public sealed record ObjectiveLimits(long? Makespan,long? WeightedTardiness,long? Cost);
     public sealed record Data(int Machines,Alternative[][][] Operations,int[] Release,int[] Due,int[] Weight,int[] Family,int[][][]? Setup,
-        Downtime[] Downtime,int? OperatorCapacity,string Objective);
+        Downtime[] Downtime,int? OperatorCapacity,string Objective,ObjectiveWeights? Weights=null,ObjectiveLimits? Limits=null);
     public string Family=>"flexible-jobshop";
     static Fjsp? Load(JsonElement data,List<string> err)
     {
         Data? d;try{d=data.Deserialize<Data>(Json.Options);}catch(JsonException ex){err.Add(ex.Message);return null;}
         if(d is null||d.Machines is <1 or >200||d.Operations is null||d.Operations.Length is <1 or >500){err.Add("machines 1..200 and jobs 1..500 required");return null;}
         int n=d.Operations.Length;
-        if(d.Objective is not ("makespan" or "weighted-tardiness"))err.Add("objective must be stated explicitly: makespan | weighted-tardiness");
+        if(d.Objective is not ("makespan" or "weighted-tardiness" or "weighted"))err.Add("objective must be stated explicitly: makespan | weighted-tardiness | weighted (with weights)");
+        if(d.Objective=="weighted"&&(d.Weights is not {} w||w.Makespan<0||w.WeightedTardiness<0||w.Cost<0||w.Makespan+w.WeightedTardiness+w.Cost==0||w.Makespan>1000||w.WeightedTardiness>1000||w.Cost>1000))
+            err.Add("objective 'weighted' needs management weights for makespan, weightedTardiness and cost (0..1000, not all zero); the engine does not choose priorities");
+        if(d.Objective!="weighted"&&d.Weights is not null)err.Add("weights given but objective is not 'weighted' (contradiction)");
+        if(d.Limits is {} lim&&(lim.Makespan<0||lim.WeightedTardiness<0||lim.Cost<0))err.Add("limits must be >= 0");
         for(int j=0;j<n;j++)
         {
             if(d.Operations[j] is not {Length:>=1 and <=100} ops){err.Add($"job {j}: 1..100 operations");continue;}
@@ -527,7 +534,8 @@ public sealed class FlexibleJobShopHandler:IRecoverableHandler
         if(err.Count>0)return null;
         return new Fjsp{Name="request",Machines=d.Machines,Ops=d.Operations.Select(o=>o.Select(a=>a.Select(x=>new Fjsp.Alt(x.Machine,x.Duration,x.Cost,x.Operators)).ToArray()).ToArray()).ToArray(),
             Release=d.Release,Due=d.Due,Weight=d.Weight,Family=d.Family,Setup=d.Setup,Downtime=d.Downtime!.Select(x=>(x.Machine,x.Start,x.End)).ToArray(),
-            OperatorCapacity=d.OperatorCapacity??int.MaxValue,WeightedTardiness=d.Objective=="weighted-tardiness"};
+            OperatorCapacity=d.OperatorCapacity??int.MaxValue,WeightedTardiness=d.Objective=="weighted-tardiness",
+            Weights=d.Weights is {} ww?(ww.Makespan,ww.WeightedTardiness,ww.Cost):null,CapMakespan=d.Limits?.Makespan,CapTardiness=d.Limits?.WeightedTardiness,CapCost=d.Limits?.Cost};
     }
     static JsonElement Cand(FjspSchedule s)=>PlanJson.Of(new{choice=s.Choice,start=s.Start});
     public FamilyRun Run(JsonElement data,EnginePolicy pol,Selector sel,Action<string,string> artifact,ref Timer t)
@@ -542,6 +550,8 @@ public sealed class FlexibleJobShopHandler:IRecoverableHandler
         var cv=c.Schedule is null?null:FjspVerifier.Check(f,c.Schedule);
         var (sch,v,strat)=cv is {Valid:true}&&(!rv.Valid||FjspVerifier.Objective(f,cv)<=FjspVerifier.Objective(f,rv))?(c.Schedule!,cv,"cp-sat (warm-started by the rule)"):(rule.Schedule!,rv,"dispatch rule (better verified candidate)");
         t.Verify=t.Lap();var lb=FjspVerifier.LowerBound(f);t.Bound=t.Lap();
+        if(!v.Valid)return new(true,[],false,strat,false,false,0,null,null,null,null,
+            $"no candidate satisfies every rule and requested limit (rule: {rv.Detail}; CP-SAT: {c.Status}); a CP-SAT infeasibility claim is not an independent proof");
         artifact("plan.json",JsonSerializer.Serialize(new{choice=sch.Choice,start=sch.Start,makespan=v.Makespan,weightedTardiness=v.WeightedTardiness,cost=v.Cost,engineClaim=c.Status},Json.Options));
         return new(true,[],false,strat,true,v.Valid,FjspVerifier.Objective(f,v),lb,f.WeightedTardiness?"release/work tardiness bound":"job and workload bound",
             $"{f.Jobs} jobs, {f.Ops.Sum(o=>o.Length)} operations, {f.Machines} machines",null,v.Detail){Candidate=Cand(sch)};
