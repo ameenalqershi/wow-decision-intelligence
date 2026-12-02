@@ -58,10 +58,11 @@ switch(args.ElementAtOrDefault(0))
     }
     case "uncertainty-study":   // uncertainty-study <seeds> <products>: methods trained on 40 given scenarios, evaluated on 2000 unseen ones
     {
-        int seeds=int.Parse(args[1]),np=int.Parse(args[2]);
-        foreach(var seed in Enumerable.Range(1,seeds))foreach(var method in UncertainPlanning.Methods)
+        int seeds=int.Parse(args[1]),np=int.Parse(args[2]);double level=args.Length>3?double.Parse(args[3],System.Globalization.CultureInfo.InvariantCulture):0.8;
+        var methods=args.Length>4?args[4].Split(','):UncertainPlanning.Methods;
+        foreach(var seed in Enumerable.Range(1,seeds))foreach(var method in methods)
         {
-            var (u,test)=UncertainPlanning.World(seed,method,np);var q=UncertainPlanning.Solve(u,20);if(q is null){Console.WriteLine($"ROW {{\"seed\":{seed},\"method\":\"{method}\",\"plan\":null}}");continue;}
+            var (u,test)=UncertainPlanning.World(seed,method,np,serviceLevel:level);var q=UncertainPlanning.Solve(u,20);if(q is null){Console.WriteLine($"ROW {{\"seed\":{seed},\"method\":\"{method}\",\"plan\":null}}");continue;}
             var prof=test.Select(d=>(double)Enumerable.Range(0,np).Sum(i=>UncertainPlanning.Profit(u.Products[i],q[i],d[i]))).OrderBy(v=>v).ToArray();
             var svc=Enumerable.Range(0,np).Select(i=>test.Count(d=>d[i]<=q[i])/(double)test.Count).ToArray();
             Console.WriteLine("ROW "+JsonSerializer.Serialize(new{seed,method,production=q,outOfSampleMean=Math.Round(prof.Average(),1),p5=prof[(int)(0.05*prof.Length)],worst=prof[0],

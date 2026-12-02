@@ -135,7 +135,7 @@ public static class UncertainPlanning
 
     /// <summary>Synthetic world: products with costs; the TRUE demand distribution (lognormal-ish, product-correlated) is
     /// used to draw the scenarios given to the engine (training) and an independent test set the engine never sees.</summary>
-    public static (UncertainData Train,List<long[]> Test) World(int seed,string method,int products=4,int trainScenarios=40,int testScenarios=2000)
+    public static (UncertainData Train,List<long[]> Test) World(int seed,string method,int products=4,int trainScenarios=40,int testScenarios=2000,double serviceLevel=0.8)
     {
         var r=new Random(seed);
         var mean=Enumerable.Range(0,products).Select(_=>60+r.Next(140)).ToArray();var cv=Enumerable.Range(0,products).Select(_=>0.15+0.5*r.NextDouble()).ToArray();
@@ -150,7 +150,7 @@ public static class UncertainPlanning
         }).ToList();
         long hours=(long)(prods.Sum(p=>p.Hours*p.Nominal)*(0.8+0.4*r.NextDouble()));
         var data=new UncertainData(prods,hours,prods.Sum(p=>p.Cost*p.Nominal)*2,train.Select((d,k)=>new UpScenario($"s{k}",1,d)).ToList(),train.Count,method,
-            method=="cvar"?0.9:null,method=="cvar"?0.5:null,method=="chance"?0.8:null);
+            method=="cvar"?0.9:null,method=="cvar"?0.5:null,method=="chance"?serviceLevel:null);
         return (data,test);
     }
 }

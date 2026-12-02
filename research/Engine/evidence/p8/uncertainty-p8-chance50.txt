@@ -1,0 +1,10 @@
+ROW {"seed":1,"method":"chance","production":[90,103,150,186,172,123],"outOfSampleMean":33717.8,"p5":20450,"worst":10104,"cvar90":-19602.1,"minServiceProb":0.51}
+ROW {"seed":2,"method":"chance","production":[145,133,93,212,77,104],"outOfSampleMean":24530.8,"p5":14778,"worst":4333,"cvar90":-14071.8,"minServiceProb":0.494}
+ROW {"seed":3,"method":"chance","production":[104,269,163,90,145,81],"outOfSampleMean":23460.7,"p5":10667,"worst":-869,"cvar90":-10170,"minServiceProb":0.434}
+ROW {"seed":4,"method":"chance","production":[174,207,147,169,69,69],"outOfSampleMean":24857.2,"p5":10285,"worst":-1527,"cvar90":-9427,"minServiceProb":0.586}
+ROW {"seed":5,"method":"chance","production":[99,100,96,173,139,216],"outOfSampleMean":27995.5,"p5":14102,"worst":-139,"cvar90":-13264.1,"minServiceProb":0.422}
+ROW {"seed":6,"method":"chance","production":[201,163,230,166,155,187],"outOfSampleMean":31610.6,"p5":13941,"worst":-2431,"cvar90":-12608.1,"minServiceProb":0.464}
+ROW {"seed":7,"method":"chance","plan":null}
+ROW {"seed":8,"method":"chance","plan":null}
+ROW {"seed":9,"method":"chance","plan":null}
+ROW {"seed":10,"method":"chance","plan":null}
