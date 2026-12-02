@@ -35,18 +35,58 @@ public sealed class PlantV2
     /// <summary>Cash part of the holding costs (storage actually paid); null = HoldFg/HoldRaw. Capital-cost surcharges
     /// added to the holding costs for planning are not cash and are excluded here.</summary>
     public long[]? CashHoldFg,CashHoldRaw;
+    // ---- phase-8 finance (with CashHeadroom): supplier terms, scheduled flows, credit line
+    /// <summary>Purchases are paid this many periods after the order (supplier payment terms).</summary>
+    public int PayDelay=0;
+    /// <summary>Net scheduled cash out-flow per period not decided by the plan: payroll and fixed expenses, loan
+    /// repayments and other commitments, existing payables, minus scheduled collections (may be negative).</summary>
+    public long[]? ScheduledNetOut;
+    /// <summary>Credit line: outstanding balance L_t (0..CreditLimit) at the end of each period; interest CreditRateBp/10000
+    /// per period on L_t, paid in the next period (and charged in the objective).</summary>
+    public long CreditLimit=0;public long CreditRateBp=0;
+    public bool HasCredit=>CashHeadroom is not null&&CreditLimit>0;
+    int Dev=>2*(ChangePenalties?.Count??0);
+    public int L(int t)=>Columns+Dev+t;
     /// <summary>Plan stability: (column, previously planned value, penalty per unit of change). Each adds two non-negative
     /// deviation columns after the base columns and one row x - d+ + d- = target.</summary>
     public List<(int Col,long Target,long Weight)>? ChangePenalties;
     /// <summary>Base columns plus stability deviation columns.</summary>
-    public int TotalColumns=>Columns+2*(ChangePenalties?.Count??0);
+    public int TotalColumns=>Columns+Dev+(HasCredit?T:0);
     /// <summary>Extends a base plan with the deviation columns implied by it (for verification on the stabilised model).</summary>
     public long[] WithDeviations(long[] basePlan)
     {
-        if(ChangePenalties is not {Count:>0} cp)return basePlan;
+        if(TotalColumns==Columns)return basePlan;
         var v=new long[TotalColumns];Array.Copy(basePlan,v,Columns);
-        for(int i=0;i<cp.Count;i++){var d=basePlan[cp[i].Col]-cp[i].Target;v[Columns+2*i]=Math.Max(0,d);v[Columns+2*i+1]=Math.Max(0,-d);}
+        if(ChangePenalties is {Count:>0} cp)
+            for(int i=0;i<cp.Count;i++){var d=basePlan[cp[i].Col]-cp[i].Target;v[Columns+2*i]=Math.Max(0,d);v[Columns+2*i+1]=Math.Max(0,-d);}
+        if(HasCredit)
+        {   // the smallest borrowing that keeps every cumulative cash row satisfied (forward: interest depends on earlier balances)
+            Int128 interest=0;
+            for(int t=0;t<T;t++)
+            {
+                if(t>0)interest+=(Int128)CreditRateBp*v[L(t-1)];
+                Int128 need=10000*(Int128)(CashOutUpTo(basePlan,t)-CashHeadroom!.Value)+interest;   // 10000*L_t >= need
+                long lt=need<=0?0:(long)((need+9999)/10000);
+                v[L(t)]=lt;   // may exceed CreditLimit: the exact check then rejects the plan
+            }
+        }
         return v;
+    }
+
+    /// <summary>Cumulative plan-dependent cash out-flow minus collected revenue up to period t, plus scheduled net
+    /// out-flows (the left side of cash row t without borrowing).</summary>
+    public long CashOutUpTo(long[] x,int t)
+    {
+        long s=0;
+        for(int tau=0;tau<=t;tau++)
+        {
+            for(int p=0;p<P;p++){s+=(UnitCost[p]+Kwh[p]*EPrice[tau])*x[X(p,tau)]+SetupCost[p]*x[Y(p,tau)]+(CashHoldFg??HoldFg)[p]*x[F(p,tau)];
+                for(int c=0;c<C;c++)s+=(Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0))*x[Z(p,c,tau)];}
+            if(tau+PayDelay<=t)for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)s+=PriceT[v,m,tau]*x[B(v,m,tau)];
+            for(int m=0;m<Mat;m++)s+=(CashHoldRaw??HoldRaw)[m]*x[Rw(m,tau)];
+            s+=OtCost*x[O(tau)]+MaintCost*x[W(tau)]+(ScheduledNetOut?[tau]??0);
+        }
+        return s;
     }
     /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
     /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
@@ -145,6 +185,7 @@ public sealed class PlantV2
         for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Goodwill[p]);
         for(int t=0;t<T;t++)b.AddColumn(0,1,true,MaintCost);
         if(ChangePenalties is {} pen)foreach(var (_,_,wt) in pen){b.AddColumn(0,null,true,wt);b.AddColumn(0,null,true,wt);}
+        if(HasCredit)for(int t=0;t<T;t++)b.AddColumn(0,CreditLimit,true,CreditRateBp==0?Q.Zero:Q.Of(CreditRateBp,10000));
         var cols=new List<int>();var vals=new List<long>();
         void Row(Q? lo,Q? hi){b.AddRow(cols.ToArray(),vals.ToArray(),lo,hi);cols.Clear();vals.Clear();}
         void Add(int col,long v){cols.Add(col);vals.Add(v);}
@@ -171,19 +212,26 @@ public sealed class PlantV2
         if(BudDist is {} bd){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(Z(p,c,t),Transport[c]);Row(null,bd);}
         if(BudHr is {} bh){for(int t=0;t<T;t++)Add(O(t),OtCost);Row(null,bh);}
         if(CashHeadroom is {} cash)
+        {
+            long k10=HasCredit&&CreditRateBp!=0?10000:1;   // scale rows to keep the interest coefficients integral
+            long sched=0;
             for(int t=0;t<T;t++)
             {
+                sched+=ScheduledNetOut?[t]??0;
                 for(int tau=0;tau<=t;tau++)
                 {
-                    for(int p=0;p<P;p++){Add(X(p,tau),UnitCost[p]+Kwh[p]*EPrice[tau]);if(SetupCost[p]!=0)Add(Y(p,tau),SetupCost[p]);
-                        for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k);}}
-                    for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)Add(B(v,m,tau),PriceT[v,m,tau]);
-                    for(int p=0;p<P;p++){var h=(CashHoldFg??HoldFg)[p];if(h!=0)Add(F(p,tau),h);}          // storage is paid in cash too
-                    for(int m=0;m<Mat;m++){var h=(CashHoldRaw??HoldRaw)[m];if(h!=0)Add(Rw(m,tau),h);}
-                    Add(O(tau),OtCost);Add(W(tau),MaintCost);
+                    for(int p=0;p<P;p++){Add(X(p,tau),k10*(UnitCost[p]+Kwh[p]*EPrice[tau]));if(SetupCost[p]!=0)Add(Y(p,tau),k10*SetupCost[p]);
+                        for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k10*k);}}
+                    if(tau+PayDelay<=t)for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)Add(B(v,m,tau),k10*PriceT[v,m,tau]);   // paid after the supplier terms
+                    for(int p=0;p<P;p++){var h=(CashHoldFg??HoldFg)[p];if(h!=0)Add(F(p,tau),k10*h);}          // storage is paid in cash too
+                    for(int m=0;m<Mat;m++){var h=(CashHoldRaw??HoldRaw)[m];if(h!=0)Add(Rw(m,tau),k10*h);}
+                    Add(O(tau),k10*OtCost);Add(W(tau),k10*MaintCost);
+                    if(HasCredit&&tau>=1&&CreditRateBp!=0)Add(L(tau-1),CreditRateBp);                       // interest on last period's balance
                 }
-                Row(null,cash);
+                if(HasCredit)Add(L(t),-k10);                                                                  // borrowed cash available
+                Row(null,k10*(cash-sched));
             }
+        }
         if(ChangePenalties is {} cps)for(int i=0;i<cps.Count;i++){Add(cps[i].Col,1);Add(Columns+2*i,-1);Add(Columns+2*i+1,1);Row(cps[i].Target,cps[i].Target);}
         foreach(var (cc,vv,up) in Cuts)b.AddRow(cc,vv,null,up);
         return b0.Build();

@@ -44,6 +44,8 @@ public static class Manifests
     {
         var e=new List<string>();
         if(!Schemas.TryGetValue(family,out var schema))return e;
+        if(family=="factory"&&data.ValueKind==JsonValueKind.Object&&data.TryGetProperty("finance",out var fin)&&fin.ValueKind==JsonValueKind.Object)
+            schema=new(schema){["finance"]=new([Money],true,_=>1)};   // liquidity data must be declared like every other table
         if(m is null){e.Add("data manifest missing: the source, version, unit, kind and validity of every table are required (nothing is assumed)");return e;}
         if(m.Tables is null){e.Add("manifest.tables missing");return e;}
         bool money=schema.Values.Any(s=>s.Units.Contains(Money));
@@ -98,7 +100,9 @@ public static class Manifests
     public static DataManifest Synthetic(string family,JsonElement data,string source="synthetic generator (no real data)")
     {
         var asOf=new DateTimeOffset(2026,12,1,0,0,0,TimeSpan.Zero);
-        var schema=Schemas[family];bool money=schema.Values.Any(s=>s.Units.Contains(Money));
+        var schema=Schemas[family];
+        if(family=="factory"&&data.ValueKind==JsonValueKind.Object&&data.TryGetProperty("finance",out var fin)&&fin.ValueKind==JsonValueKind.Object)schema=new(schema){["finance"]=new([Money],true,_=>1)};
+        bool money=schema.Values.Any(s=>s.Units.Contains(Money));
         var cur=family=="factory"&&data.TryGetProperty("currency",out var fc)?fc.GetString():money?"SAR":null;
         var tables=schema.ToDictionary(kv=>kv.Key,kv=>new TableSource(source,"v1",kv.Value.Units[0]==Money?cur!:kv.Value.Units[0] switch{"second"=>"minute",var u=>u},
             "actual",kv.Value.Rows(data)??1,asOf.AddDays(-1),asOf.AddDays(30)));

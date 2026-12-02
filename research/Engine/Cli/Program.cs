@@ -38,6 +38,19 @@ switch(args.ElementAtOrDefault(0))
         }
         return 0;
     }
+    case "finance-sweep":   // finance-sweep <count> <firstSeed>: liquidity invariants on synthetic financial scenarios
+    {
+        var engine=new StandaloneEngine(Path.Combine(Path.GetTempPath(),"wowdi-fin"));int n=int.Parse(args[1]),s0=int.Parse(args[2]),bad=0;
+        var counts=new Dictionary<string,int>();int ruleIlliquid=0,ruleIlliquidButPlan=0;
+        for(int i=0;i<n;i++)
+        {
+            var o=FinanceScenarios.Run(engine,s0+i,1);if(o.Violations.Count>0)bad++;
+            counts[o.Verdict]=counts.GetValueOrDefault(o.Verdict)+1;if(!o.RulePlanLiquid){ruleIlliquid++;if(o.Verdict=="Plan")ruleIlliquidButPlan++;}
+            Console.WriteLine("ROW "+JsonSerializer.Serialize(o));
+        }
+        Console.WriteLine($"FINANCE {n} scenarios, {bad} with violations; verdicts {string.Join(", ",counts.Select(kv=>kv.Key+"="+kv.Value))}; rule plan illiquid in {ruleIlliquid} (a liquid plan found instead in {ruleIlliquidButPlan})");
+        return bad==0?0:1;
+    }
     case "recover":   // recover <store>: finalise requests left incomplete by a crashed supervisor
     {
         using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location));

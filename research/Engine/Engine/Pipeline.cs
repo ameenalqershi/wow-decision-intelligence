@@ -35,6 +35,8 @@ public sealed record FamilyRun(bool Accepted,List<string> Rejections,bool OutOfS
     long? Bound,string? BoundMethod,string? Plan,ProvenanceSummary? Provenance,string Detail)
 {
     public JsonElement? Candidate{get;init;}
+    /// <summary>Set only together with Found=false and an independently checkable certificate (Detail).</summary>
+    public bool ProvenInfeasible{get;init;}
     public static FamilyRun Rejected(List<string> why)=>new(false,why,false,null,false,false,0,null,null,null,null,"");
 }
 
@@ -115,6 +117,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
         if(!run.Accepted)return Reject(req.RequestId,req.Family,run.Rejections,new Timer());
         Verdict v;double? gap=null;
         if(run.OutOfScope)v=Verdict.OutOfScope;
+        else if(!run.Found&&run.ProvenInfeasible)v=Verdict.ProvenInfeasible;
         else if(!run.Found)v=Verdict.NoSolutionWithinResources;
         else if(!run.ExactValid)v=Verdict.Invalid;
         else if(run.Bound is {} b)
@@ -131,6 +134,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
         {
             Verdict.OutOfScope=>"Out of scope: "+run.Detail+". The engine abstains instead of guessing.",
             Verdict.NoSolutionWithinResources=>"No verified plan within the budget. This is not a proof of infeasibility. "+run.Detail,
+            Verdict.ProvenInfeasible=>"No executable plan exists for these data (independently checkable certificate). "+run.Detail,
             Verdict.Invalid=>"The engine's candidate failed exact verification and is rejected. "+run.Detail,
             _=>(meets?"Recommended for review: ":"Below the required evidence; for information only: ")+
                $"verified objective {run.Objective}"+(run.Bound is {} bb?$", certified bound {bb} ({run.BoundMethod}), gap {gap:0.###}%":", no certified bound")+
@@ -174,36 +178,63 @@ static class PlanJson
 sealed class FactoryHandler:IRecoverableHandler
 {
     public string Family=>"factory";
+
+    /// <summary>Acceptance test of a full plan vector: exact on the ORIGINAL model (cuts never count) and, when the request
+    /// carries finance data, the independent per-period cash-flow check (reserve and credit limit in every period).</summary>
+    static (bool Ok,Q Obj,string Why) Accept(FactoryData f,PlantV2 g,SparseModel m0,long[] x,int threads)
+    {
+        if(x.Length!=m0.Columns)return (false,Q.Zero,$"plan has {x.Length} columns, model has {m0.Columns}");
+        var c=SparseVerifier.Check(m0,x,threads);if(!c.ExactFeasible)return (false,Q.Zero,"not exactly feasible on the original model");
+        if(f.Finance is not null&&Liquidity.Check(f,g,x) is {Ok:false} cash)return (false,Q.Zero,"liquidity: "+cash.Detail);
+        return (true,c.Objective,"ok");
+    }
+
+    /// <summary>No executable plan: either proven (certificate) or not found; never a plan that breaks a mandatory limit.</summary>
+    static FamilyRun NoPlan(FactoryData f,PlantV2 g,string strategy,ProvenanceSummary? prov,string why)
+    {
+        if(f.Finance is not null&&Liquidity.ObligationBound(f) is {} cert)
+            return new(true,[],false,strategy,false,false,0,null,null,null,prov,"PROVEN: no plan can keep the cash reserve. "+cert.Explanation+
+                ". Options that need a management decision: additional funding, a larger credit line, rescheduling commitments, or a lower reserve; the engine changes none of them."){ProvenInfeasible=true};
+        var extra="";
+        if(f.Finance is not null&&Liquidity.Shortfall(f,g,Liquidity.DoMinimum(g)) is {} sf)
+            extra=$" Even the do-minimum plan (no production, no purchases) misses the reserve by {sf.Missing} in period {sf.Period}; options for management: additional funding of at least that amount by then, a larger credit line, rescheduling commitments, or a lower reserve. The engine changes none of them.";
+        return new(true,[],false,strategy,false,false,0,null,null,null,prov,why+extra);
+    }
+
     public FamilyRun Run(JsonElement data,EnginePolicy pol,Selector sel,Action<string,string> artifact,ref Timer t)
     {
-        var (g,_,errors,prov)=FactoryIntake.Admit(data);t.Validate=t.Lap();
-        if(g is null)return FamilyRun.Rejected(errors);
+        var (g,f,errors,prov)=FactoryIntake.Admit(data);t.Validate=t.Lap();
+        if(g is null||f is null)return FamilyRun.Rejected(errors);
         t.Select=t.Lap();
-        var m0=g.BuildModel();t.Build=t.Lap();
-        var candidates=new List<(string Name,long[] Plan)>{("departmental rule plan",g.Baseline("siloed"))};
-        {var c0=SparseVerifier.Check(m0,candidates[0].Plan,1);if(c0.ExactFeasible)Incumbent.Offer("departmental rule plan",(long)c0.Objective.Floor(),PlanJson.Of(new{columns=candidates[0].Plan}));}
-        // (l,S) cut rounds on the LP (<= 30% of budget), then MIP on the tightened model; fallback: departmental rule plan
-        var sw=Stopwatch.StartNew();double budget=pol.BudgetSeconds;int threads=Math.Min(2,pol.Cores);
+        var m0=g.BuildModel();t.Build=t.Lap();int threads=Math.Min(2,pol.Cores);
+        if(f.Finance is not null&&Liquidity.ObligationBound(f) is not null){t.Verify=t.Lap();return NoPlan(f,g,"liquidity certificate",prov,"");}
+        var candidates=new List<(string Name,long[] Plan)>{("departmental rule plan",g.WithDeviations(g.Baseline("siloed")))};
+        if(f.Finance is not null)candidates.Add(("do-minimum plan (liquidity fallback)",Liquidity.DoMinimum(g)));
+        foreach(var (n0,p0) in candidates){var a0=Accept(f,g,m0,p0,1);if(a0.Ok)Incumbent.Offer(n0,(long)a0.Obj.Floor(),PlanJson.Of(new{columns=p0}));}
+        // (l,S) cut rounds on the LP (<= 30% of budget), then MIP on the tightened model
+        var sw=Stopwatch.StartNew();double budget=pol.BudgetSeconds;
         while(sw.Elapsed.TotalSeconds<0.3*budget&&g.Cuts.Count<200_000)
         {
             var lp=HighsBridge.Solve(g.BuildModel(),true,budget,threads);if(lp.X is not {} x)break;
             var cuts=PlantCuts.Separate(g,x);if(cuts.Count==0)break;g.Cuts.AddRange(cuts);
         }
         var mc=g.BuildModel();
-        // HiGHS incumbents are journaled unverified (the supervisor re-verifies every journaled plan on the original model)
-        var ruleStart=SparseVerifier.Check(mc,candidates[0].Plan,1).ExactFeasible?candidates[0].Plan:null;   // MIP start: the verified rule plan
-        var mip=HighsBridge.Solve(mc,false,Math.Max(1,budget-sw.Elapsed.TotalSeconds),threads,interruptAt:Math.Max(1,budget-sw.Elapsed.TotalSeconds),start:ruleStart,
+        // MIP start: the best candidate that is feasible for the (cut) model; HiGHS incumbents are journaled unverified
+        var start=candidates.Select(c=>c.Plan).FirstOrDefault(p=>SparseVerifier.Check(mc,p,1).ExactFeasible);
+        var left=Math.Max(1,budget-sw.Elapsed.TotalSeconds);
+        var mip=HighsBridge.Solve(mc,false,left,threads,interruptAt:left,start:start,
             onIncumbent:Incumbent.Active?(obj,x)=>Incumbent.Offer("(l,S)-tightened MIP incumbent",(long)Math.Floor(obj),PlanJson.Of(new{columns=x.Select(v=>(long)Math.Round(v)).ToArray()})):null);
         t.Solve=t.Lap();
         if(mip.X is {} mx)candidates.Insert(0,("(l,S)-tightened MIP (HiGHS)",mx.Select(v=>(long)Math.Round(v)).ToArray()));
-        (string Name,long[] Plan,Q Obj)? best=null;
+        (string Name,long[] Plan,Q Obj)? best=null;var why=new List<string>();
         foreach(var (name,plan) in candidates)
         {
-            var c=SparseVerifier.Check(m0,plan,threads);   // the ORIGINAL model: cuts are never part of the acceptance test
-            if(c.ExactFeasible&&(best is null||c.Objective<best.Value.Obj))best=(name,plan,c.Objective);
+            var a=Accept(f,g,m0,plan,threads);
+            if(!a.Ok){why.Add($"{name}: {a.Why}");continue;}
+            if(best is null||a.Obj<best.Value.Obj)best=(name,plan,a.Obj);
         }
         t.Verify=t.Lap();
-        if(best is null)return new(true,[],false,"(l,S)+MIP",false,false,0,null,null,null,prov,"no candidate passed exact verification");
+        if(best is null)return NoPlan(f,g,"(l,S)+MIP",prov,"no candidate passed exact and liquidity verification ("+string.Join("; ",why)+").");
         Incumbent.Offer(best.Value.Name+" (verified)",(long)best.Value.Obj.Floor(),PlanJson.Of(new{columns=best.Value.Plan}));
         var cutViol=PlantCuts.Violations(g,best.Value.Plan);
         long? bound=null;string? method=null;
@@ -214,28 +245,39 @@ sealed class FactoryHandler:IRecoverableHandler
         }
         t.Bound=t.Lap();
         var obj=best.Value.Obj;
-        artifact("plan.json",JsonSerializer.Serialize(new{best.Value.Name,departments=g.Breakdown(best.Value.Plan),columns=best.Value.Plan},Json.Options));
+        var cashNote=f.Finance is null?"":$"; liquidity verified independently in every period (reserve {f.Finance.Reserve})";
+        artifact("plan.json",JsonSerializer.Serialize(new{best.Value.Name,departments=g.Breakdown(best.Value.Plan),columns=best.Value.Plan,
+            cash=f.Finance is null?null:Liquidity.Check(f,g,best.Value.Plan).Balance.Select(q=>q.ToString()).ToArray()},Json.Options));
         return new(true,[],false,best.Value.Name,true,true,(long)obj.Floor(),bound,method,$"{g.P} products × {g.T} periods",prov,
-            cutViol==0?"":"a verified plan violated a cut: bound withheld"){Candidate=PlanJson.Of(new{columns=best.Value.Plan})};
+            (cutViol==0?"":"a verified plan violated a cut: bound withheld")+cashNote){Candidate=PlanJson.Of(new{columns=best.Value.Plan})};
     }
 
     public FamilyRun RunFallback(JsonElement data,EnginePolicy pol,Action<string,string> artifact,ref Timer t)
     {
-        var (g,_,errors,prov)=FactoryIntake.Admit(data);t.Validate=t.Lap();
-        if(g is null)return FamilyRun.Rejected(errors);
-        var m0=g.BuildModel();t.Build=t.Lap();var plan=g.Baseline("siloed");t.Solve=t.Lap();
-        var c=SparseVerifier.Check(m0,plan,1);t.Verify=t.Lap();
-        if(!c.ExactFeasible)return new(true,[],false,"departmental rule plan",false,false,0,null,null,null,prov,"the rule plan is not feasible for this data");
-        artifact("plan.json",JsonSerializer.Serialize(new{name="departmental rule plan",columns=plan},Json.Options));
-        return new(true,[],false,"departmental rule plan",true,true,(long)c.Objective.Floor(),null,null,$"{g.P} products × {g.T} periods",prov,"fallback strategy"){Candidate=PlanJson.Of(new{columns=plan})};
+        var (g,f,errors,prov)=FactoryIntake.Admit(data);t.Validate=t.Lap();
+        if(g is null||f is null)return FamilyRun.Rejected(errors);
+        var m0=g.BuildModel();t.Build=t.Lap();
+        // every fallback candidate must pass the same exact and liquidity checks: a fallback never relaxes a mandatory limit
+        var cands=new List<(string,long[])>{("departmental rule plan",g.WithDeviations(g.Baseline("siloed")))};
+        if(f.Finance is not null)cands.Add(("do-minimum plan (liquidity fallback)",Liquidity.DoMinimum(g)));
+        t.Solve=t.Lap();var why=new List<string>();
+        foreach(var (name,plan) in cands)
+        {
+            var a=Accept(f,g,m0,plan,1);
+            if(!a.Ok){why.Add($"{name}: {a.Why}");continue;}
+            t.Verify=t.Lap();
+            artifact("plan.json",JsonSerializer.Serialize(new{name,columns=plan},Json.Options));
+            return new(true,[],false,name,true,true,(long)a.Obj.Floor(),null,null,$"{g.P} products × {g.T} periods",prov,"fallback strategy"){Candidate=PlanJson.Of(new{columns=plan})};
+        }
+        t.Verify=t.Lap();
+        return NoPlan(f,g,"fallback",prov,"no fallback plan passes the exact and liquidity checks ("+string.Join("; ",why)+").");
     }
 
     public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
     {
-        var (g,_,errors,_)=FactoryIntake.Admit(data);if(g is null)return new(false,0,"data rejected: "+string.Join("; ",errors));
+        var (g,f,errors,_)=FactoryIntake.Admit(data);if(g is null||f is null)return new(false,0,"data rejected: "+string.Join("; ",errors));
         var m0=g.BuildModel();var x=PlanJson.Get<long[]>(plan,"columns");
-        if(x.Length!=m0.Columns)return new(false,0,$"plan has {x.Length} columns, model has {m0.Columns}");
-        var c=SparseVerifier.Check(m0,x,1);return c.ExactFeasible?new(true,(long)c.Objective.Floor(),"exactly feasible on the original model"):new(false,0,"not exactly feasible on the original model");
+        var a=Accept(f,g,m0,x,1);return a.Ok?new(true,(long)a.Obj.Floor(),"exactly feasible on the original model"+(f.Finance is null?"":" and liquid in every period")):new(false,0,a.Why);
     });
 }
 
