@@ -52,6 +52,30 @@ public sealed class SparseDiffTests
     }
 
     [Fact]
+    public void PoolMappedParallelDiffEqualsANaiveExactComparison()
+    {
+        // naive reference: compare every entry as exact rationals (the phase-6 definition), on random changed models
+        static int[] Naive(SparseModel a,SparseModel b)=>Enumerable.Range(0,a.Rows).Where(i=>
+        {
+            int sa=a.RowStart[i],ea=a.RowStart[i+1],sb=b.RowStart[i],eb=b.RowStart[i+1];
+            bool B(int x,int y)=>x<0?y<0:y>=0&&a.Pool[x]==b.Pool[y];
+            if(ea-sa!=eb-sb||!B(a.RowLower[i],b.RowLower[i])||!B(a.RowUpper[i],b.RowUpper[i]))return true;
+            for(int k=0;k<ea-sa;k++)if(a.ColIndex[sa+k]!=b.ColIndex[sb+k]||a.Pool[a.ValueIndex[sa+k]]!=b.Pool[b.ValueIndex[sb+k]])return true;
+            return false;
+        }).ToArray();
+        for(int s=0;s<1500;s++)
+        {
+            var r=new Random(s);int n=r.Next(1,14),m=r.Next(1,40);var seed=r.Next();int target=r.Next(m),tj=r.Next(n),delta=r.Next(-5,6);
+            var a=Make(new Random(seed),n,m,tweakRow:_=>(null,null));
+            // coefficients introduce values absent from a's pool (delta far away) or present in it; pools differ in order
+            var b=Make(new Random(seed),n,m,tweakCoef:(i,j)=>i==target&&j==tj?Math.Max(1,2+delta*7):0,tweakRow:i=>i==(target*3+1)%m&&delta>0?(null,(long?)(13+delta)):(null,null));
+            var want=Naive(a,b);
+            Assert.Equal(want,SparseDiff.Diff(a,b).Rows);
+            Assert.Equal(want,SparseDiff.Diff(a,b,4).Rows);
+        }
+    }
+
+    [Fact]
     public void DifferentLayoutFallsBackToAFullCheck()
     {
         var r=new Random(1);var a=Make(r,4,3);var b=Make(new Random(2),5,3);

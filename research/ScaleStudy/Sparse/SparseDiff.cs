@@ -9,25 +9,35 @@ public static class SparseDiff
 {
     public sealed record Changes(bool SameLayout,int[] Rows,int[] Columns,bool ObjectiveChanged);
 
-    public static Changes Diff(SparseModel a,SparseModel b)
+    /// <summary>Phase 7: values are first mapped from a's pool to b's pool once (exact rational equality, O(pool)); every
+    /// per-entry comparison is then an integer comparison. Sound for any pools: equal mapped indices imply equal values;
+    /// a value absent from b maps to -2 and always counts as changed. Rows are scanned in parallel blocks.</summary>
+    public static Changes Diff(SparseModel a,SparseModel b,int parallelism=1)
     {
         if(a.Columns!=b.Columns||a.Rows!=b.Rows||a.Maximize!=b.Maximize)return new(false,[],[],true);
-        static bool Same(SparseModel ma,int ia,SparseModel mb,int ib)=>ia<0&&ib<0||ia>=0&&ib>=0&&ma.Pool[ia]==mb.Pool[ib];
-        var cols=new List<int>();bool obj=!Same(a,a.ObjectiveOffset,b,b.ObjectiveOffset);
+        var index=new Dictionary<Q,int>(b.Pool.Length);for(int i=0;i<b.Pool.Length;i++)index.TryAdd(b.Pool[i],i);
+        var map=new int[a.Pool.Length];for(int i=0;i<map.Length;i++)map[i]=index.TryGetValue(a.Pool[i],out var k)?k:-2;
+        bool Same(int ia,int ib)=>ia<0?ib<0:ib>=0&&(map[ia]==ib||a.Pool[ia]==b.Pool[ib]);   // fallback compare: duplicate values in b's pool
+        var cols=new List<int>();bool obj=!Same(a.ObjectiveOffset,b.ObjectiveOffset);
         for(int j=0;j<a.Columns;j++)
         {
-            if(!Same(a,a.ColLower[j],b,b.ColLower[j])||!Same(a,a.ColUpper[j],b,b.ColUpper[j])||a.Integer[j]!=b.Integer[j])cols.Add(j);
-            if(!Same(a,a.Objective[j],b,b.Objective[j]))obj=true;
+            if(!Same(a.ColLower[j],b.ColLower[j])||!Same(a.ColUpper[j],b.ColUpper[j])||a.Integer[j]!=b.Integer[j])cols.Add(j);
+            if(!Same(a.Objective[j],b.Objective[j]))obj=true;
         }
-        var rows=new List<int>();
-        for(int i=0;i<a.Rows;i++)
+        const int Block=1<<14;int blocks=(a.Rows+Block-1)/Block;var found=new List<int>[blocks];
+        Parallel.For(0,blocks,new ParallelOptions{MaxDegreeOfParallelism=Math.Max(1,parallelism)},blk=>
         {
-            int sa=a.RowStart[i],ea=a.RowStart[i+1],sb=b.RowStart[i],eb=b.RowStart[i+1];
-            bool same=ea-sa==eb-sb&&Same(a,a.RowLower[i],b,b.RowLower[i])&&Same(a,a.RowUpper[i],b,b.RowUpper[i]);
-            for(int k=0;same&&k<ea-sa;k++)same=a.ColIndex[sa+k]==b.ColIndex[sb+k]&&a.Pool[a.ValueIndex[sa+k]]==b.Pool[b.ValueIndex[sb+k]];
-            if(!same)rows.Add(i);
-        }
-        return new(true,rows.ToArray(),cols.ToArray(),obj);
+            var l=new List<int>();int end=Math.Min(a.Rows,(blk+1)*Block);
+            for(int i=blk*Block;i<end;i++)
+            {
+                int sa=a.RowStart[i],ea=a.RowStart[i+1],sb=b.RowStart[i],eb=b.RowStart[i+1];
+                bool same=ea-sa==eb-sb&&Same(a.RowLower[i],b.RowLower[i])&&Same(a.RowUpper[i],b.RowUpper[i]);
+                for(int k=0;same&&k<ea-sa;k++){int va=a.ValueIndex[sa+k],vb=b.ValueIndex[sb+k];same=a.ColIndex[sa+k]==b.ColIndex[sb+k]&&(map[va]==vb||a.Pool[va]==b.Pool[vb]);}
+                if(!same)l.Add(i);
+            }
+            found[blk]=l;
+        });
+        return new(true,found.SelectMany(l=>l).ToArray(),cols.ToArray(),obj);
     }
 
     public sealed record Incremental(bool ExactFeasible,Q Objective,int CheckedRows,int CheckedColumns,int ViolatedRows,int ViolatedColumns,bool UsedFullCheck);

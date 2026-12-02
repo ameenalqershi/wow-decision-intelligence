@@ -545,13 +545,16 @@ static class Bench
         var da=WowDi.Research.Decomposition.LotSizingData.Generate(P,20,2,42);var a=da.BuildModel();
         var db=WowDi.Research.Decomposition.LotSizingData.Generate(P,20,2,42);var r=new Random(7);int changed=0;
         for(int p=0;p<P;p++)if(r.NextDouble()<changeFraction){changed++;int t=r.Next(20);db.D[p,t]=db.D[p,t]+1+r.Next(5);}
-        var b=db.BuildModel();
+        SparseModel b=null!;var buildB=T(()=>b=db.BuildModel());
         var lfl=WowDi.Research.Decomposition.LagrangianLotSizing.LotForLot(da,out var plan);var x=da.Assignment(plan);
-        var d=new Dictionary<string,object?>{["mode"]="incremental",["nonzeros"]=a.Nonzeros,["rows"]=a.Rows,["productsChanged"]=changed};
+        var d=new Dictionary<string,object?>{["mode"]="incremental",["nonzeros"]=a.Nonzeros,["rows"]=a.Rows,["productsChanged"]=changed,["buildBms"]=buildB};
         SparseCheck ca=null!;d["fullCheckAms"]=T(()=>ca=SparseVerifier.Check(a,x,2));d["planFeasibleOnA"]=ca.ExactFeasible;
         SparseCheck cb=null!;d["fullCheckBms"]=T(()=>cb=SparseVerifier.Check(b,x,2));
         SparseDiff.Changes ch=null!;d["diffMs"]=T(()=>ch=SparseDiff.Diff(a,b));
+        SparseDiff.Changes ch2=null!;d["diffParallel2Ms"]=T(()=>ch2=SparseDiff.Diff(a,b,2));
+        d["diffsAgree"]=ch.Rows.SequenceEqual(ch2.Rows)&&ch.Columns.SequenceEqual(ch2.Columns)&&ch.ObjectiveChanged==ch2.ObjectiveChanged;
         SparseDiff.Incremental inc=null!;d["incrementalMs"]=T(()=>inc=SparseDiff.Recheck(b,x,ca.ExactFeasible,ch,2));
+        d["endToEndIncrementalMs"]=(double)d["diffParallel2Ms"]!+(double)d["incrementalMs"]!;d["endToEndFullMs"]=d["fullCheckBms"];
         d["changedRows"]=ch.Rows.Length;d["changedColumns"]=ch.Columns.Length;d["fullVerdict"]=cb.ExactFeasible;d["incrementalVerdict"]=inc.ExactFeasible;
         d["verdictsAgree"]=cb.ExactFeasible==inc.ExactFeasible&&cb.Objective==inc.Objective;d["violatedRowsFull"]=cb.ViolatedRows;d["violatedRowsIncremental"]=inc.ViolatedRows;
         return Mem(d);
