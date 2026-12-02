@@ -517,9 +517,10 @@ static class Bench
     public static Dictionary<string,object?> PlantGapP8(string scenario,double budget,int products,int seed)
     {
         var d=new Dictionary<string,object?>{["mode"]="plantgap8",["scenario"]=scenario,["seed"]=seed,["products"]=products,["budget"]=budget};
-        foreach(var v in new[]{"B","C","D"})
+        foreach(var v in (Environment.GetEnvironmentVariable("WOWDI_GAP_VARIANTS")??"B,C,D").Split(','))
         {
-            var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);g.DemandBigM=v=="D";var m0=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true).BuildModel();
+            // phase 9: E = D + capacity-implied setup big-M
+            var g=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true);g.DemandBigM=v is "D" or "E";g.ImpliedBigM=v=="E";var m0=WowDi.Research.Decomposition.PlantV2.Generate(products,12,seed,scenario,true).BuildModel();
             var sw=Stopwatch.StartNew();int rounds=0;
             while(rounds<40&&sw.Elapsed.TotalSeconds<0.3*budget)
             {var lp=HighsBridge.Solve(g.BuildModel(),true,budget,2);if(lp.X is not {} x)break;var cuts=WowDi.Research.Decomposition.PlantCuts.Separate(g,x);if(cuts.Count==0)break;g.Cuts.AddRange(cuts);rounds++;}
