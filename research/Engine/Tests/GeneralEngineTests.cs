@@ -15,7 +15,7 @@ public sealed class GeneralEngineTests
     static SetSpec Set(params string[] el)=>new(el);
     static int Cases(int d)=>int.TryParse(Environment.GetEnvironmentVariable("WOWDI_GENERAL_CASES"),out var n)?n:d;
 
-    public sealed record Env(string Kind,ModelSpec Spec,long? Optimum);   // Optimum: reference value (null = infeasible)
+    public sealed record Env(string Kind,ModelSpec Spec,long? Optimum){public Q? Exact{get;init;}}   // Optimum/Exact: reference value (both null = infeasible)
 
     // ---------------------------------------------------------------- environment A: multi-period make/stock with capacity
     public static Env MakeStock(Random r)
@@ -129,7 +129,81 @@ public sealed class GeneralEngineTests
         return new("ship",spec,best==long.MaxValue?null:best);
     }
 
-    public static readonly Func<Random,Env>[] Generators=[MakeStock,Cover,Select,Ship];
+    // ---------------------------------------------------------------- environment E: continuous mix of two inputs (LP)
+    /// <summary>Reference: exact vertex enumeration in rationals (every pair of tight constraints/bounds), independent of HiGHS.</summary>
+    public static Env Mix(Random r)
+    {
+        int m=r.Next(1,4);var a=new int[m,2];var rhs=new int[m];var ge=new bool[m];
+        for(int i=0;i<m;i++){a[i,0]=r.Next(1,6);a[i,1]=r.Next(1,6);ge[i]=r.Next(2)==0;rhs[i]=r.Next(2,20);}
+        var c=new[]{r.Next(1,9),r.Next(1,9)};var ub=new[]{r.Next(3,10),r.Next(3,10)};
+        var spec=new ModelSpec(GeneralCompiler.ContractId,"E","SAR",new Dictionary<string,SetSpec>{["G"]=new(["in0","in1"]),["N"]=new(Enumerable.Range(0,m).Select(i=>"n"+i).ToArray())},
+            new Dictionary<string,ParamSpec>{["content"]=P(["N","G"],"unit/kg",Enumerable.Range(0,m).Select(i=>new[]{a[i,0],a[i,1]}).ToArray()),
+                ["need"]=P(["N"],"unit",rhs),["price"]=P(["G"],"SAR/kg",c),["avail"]=P(["G"],"kg",ub)},
+            new Dictionary<string,VarSpec>{["use"]=new(["g in G"],"continuous","kg","0","avail[g]")},
+            [..Enumerable.Range(0,m).Select(i=>new RuleSpec("nut"+i,$"sum(g in G) content[\"n{i}\",g] * use[g] {(ge[i]?">=":"<=")} need[\"n{i}\"]"))],
+            [new("price","minimize","sum(g in G) price[g] * use[g]")]);
+        // lines: a_i x = rhs_i, x0 = 0, x0 = ub0, x1 = 0, x1 = ub1
+        var L=new List<(Q A,Q B,Q C)>();for(int i=0;i<m;i++)L.Add((Q.Of(a[i,0]),Q.Of(a[i,1]),Q.Of(rhs[i])));
+        L.Add((Q.One,Q.Zero,Q.Zero));L.Add((Q.One,Q.Zero,Q.Of(ub[0])));L.Add((Q.Zero,Q.One,Q.Zero));L.Add((Q.Zero,Q.One,Q.Of(ub[1])));
+        Q? best=null;
+        for(int i=0;i<L.Count;i++)for(int j=i+1;j<L.Count;j++)
+        {
+            var det=L[i].A*L[j].B-L[i].B*L[j].A;if(det==Q.Zero)continue;
+            var x0=(L[i].C*L[j].B-L[i].B*L[j].C)/det;var x1=(L[i].A*L[j].C-L[i].C*L[j].A)/det;
+            if(x0<Q.Zero||x1<Q.Zero||x0>Q.Of(ub[0])||x1>Q.Of(ub[1]))continue;
+            bool ok=true;for(int k=0;k<m&&ok;k++){var v=Q.Of(a[k,0])*x0+Q.Of(a[k,1])*x1;ok=ge[k]?v>=Q.Of(rhs[k]):v<=Q.Of(rhs[k]);}
+            if(!ok)continue;var cost=Q.Of(c[0])*x0+Q.Of(c[1])*x1;if(best is null||cost<best)best=cost;
+        }
+        return new("mix-lp",spec,null){Exact=best};
+    }
+
+    public static readonly Func<Random,Env>[] Generators=[MakeStock,Cover,Select,Ship,Mix];
+
+    /// <summary>Corruptions a client could send; each must be rejected (abstention), never solved.</summary>
+    public static (string Kind,ModelSpec Spec) Corrupt(Env env,Random r)
+    {
+        var s=env.Spec;var name=s.Params.Keys.ElementAt(r.Next(s.Params.Count));var p=s.Params[name];
+        switch(r.Next(5))
+        {
+            case 0:return ("missing-data",s with{Params=new Dictionary<string,ParamSpec>(s.Params){[name]=p with{Values=JsonSerializer.SerializeToElement(new{})}}});
+            case 1:return ("no-provenance",s with{Params=new Dictionary<string,ParamSpec>(s.Params){[name]=p with{Source=new("","","actual")}}});
+            case 2:return ("unapproved-assumption",s with{Params=new Dictionary<string,ParamSpec>(s.Params){[name]=p with{Source=p.Source with{Kind="assumption"}}}});
+            case 3:return ("unit-mismatch",s with{Params=new Dictionary<string,ParamSpec>(s.Params){[name]=p with{Unit=p.Unit+"*zz"}}});
+            default:return ("unknown-name",s with{Rules=[..s.Rules,new RuleSpec("extra","sum(g in "+s.Sets.Keys.First()+") nothere[g] <= 1")]});
+        }
+    }
+
+    [Fact]
+    public void Evaluation_report_on_unseen_valid_corrupted_and_infeasible_environments()
+    {
+        var rnd=new Random(2027);int n=Cases(150);
+        var m=new Dictionary<string,int>{["valid"]=0,["validSolvedCorrect"]=0,["validWrong"]=0,["validAbstained"]=0,["infeasible"]=0,["infeasibleDetected"]=0,
+            ["infeasibleFalseAccept"]=0,["corrupted"]=0,["corruptedRejected"]=0,["corruptedFalseAccept"]=0};
+        var perKind=new Dictionary<string,int[]>();var accepted=new List<string>();
+        for(int c=0;c<n;c++)
+        {
+            var env=Generators[c%Generators.Length](rnd);
+            var res=GeneralEngine.Solve(GeneralEngine.Parse(JsonSerializer.Serialize(env.Spec,Json.Options)),5);
+            var k=perKind.TryGetValue(env.Kind,out var a)?a:perKind[env.Kind]=new int[3];
+            bool infeasible=env.Exact is null&&env.Optimum is null&&env.Kind!="select";
+            if(infeasible){m["infeasible"]++;if(res.Verdict=="Infeasible")m["infeasibleDetected"]++;else if(res.Verdict is "Optimal" or "Verified")m["infeasibleFalseAccept"]++;}
+            else
+            {
+                m["valid"]++;var want=env.Exact??Q.Of(env.Optimum!.Value);
+                if(res.Verdict=="Optimal"&&res.ObjectiveExact==want+" SAR"){m["validSolvedCorrect"]++;k[0]++;}
+                else if(res.Verdict is "Optimal" or "Verified"){m["validWrong"]++;k[1]++;}
+                else{m["validAbstained"]++;k[2]++;}
+            }
+            var (ck,bad)=Corrupt(env,rnd);m["corrupted"]++;
+            var rb=GeneralEngine.Solve(bad,2);
+            if(rb.Verdict=="Rejected")m["corruptedRejected"]++;else{m["corruptedFalseAccept"]++;accepted.Add(ck);}
+        }
+        if(Environment.GetEnvironmentVariable("WOWDI_GENERAL_REPORT") is {Length:>0} path)
+            File.WriteAllText(path,JsonSerializer.Serialize(new{cases=n,metrics=m,perKind=perKind.ToDictionary(kv=>kv.Key,kv=>new{correct=kv.Value[0],wrong=kv.Value[1],abstained=kv.Value[2]}),
+                engineChangesPerEnvironment=0,note="frozen engine; references written from generator arrays (exhaustive search or exact vertex enumeration)"},new JsonSerializerOptions{WriteIndented=true}));
+        Assert.Equal(0,m["validWrong"]);Assert.Equal(0,m["infeasibleFalseAccept"]);Assert.True(m["corruptedFalseAccept"]==0,string.Join(",",accepted));
+        Assert.Equal(m["valid"],m["validSolvedCorrect"]);Assert.Equal(m["infeasible"],m["infeasibleDetected"]);
+    }
 
     [Fact]
     public void Unseen_environments_match_independent_references_without_code_changes()
@@ -143,10 +217,10 @@ public sealed class GeneralEngineTests
             var res=GeneralEngine.Solve(spec,seconds:5,allowAssumptions:false);
             var s=stats.TryGetValue(env.Kind,out var a)?a:stats[env.Kind]=new int[4];
             Assert.Empty(res.Errors);
-            if(env.Optimum is null){Assert.Equal("Infeasible",res.Verdict);s[1]++;continue;}
+            if(env.Optimum is null&&env.Exact is null){Assert.Equal("Infeasible",res.Verdict);s[1]++;continue;}
             if(res.Verdict=="Abstained"){s[3]++;continue;}
             Assert.Equal("Optimal",res.Verdict);
-            Assert.Equal(env.Optimum.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)+" SAR",res.ObjectiveExact);
+            Assert.Equal((env.Exact??Q.Of(env.Optimum!.Value))+" SAR",res.ObjectiveExact);
             s[0]++;
         }
         foreach(var (k,v) in stats)Assert.True(v[3]==0,$"{k}: {v[3]} abstentions");
@@ -192,6 +266,7 @@ public sealed class GeneralEngineTests
         Rejects(b with{Objectives=[]},"at least one objective");
         Rejects(b with{Objectives=[..b.Objectives,new("x","maximize","sum(p in P, t in T) make[p,t]")]},"state combine");
         Rejects(b with{Contract="other/1"},"contract");
+        Rejects(b with{Objectives=[new("cost","minimize","sum(p in P, t in T) make[p,t]")]},"declared SAR");               // units, not money
         // the assumption is accepted only when the policy says so
         ps=new(b.Params){["use"]=b.Params["use"] with{Source=new("x","v","assumption")}};
         Assert.NotEqual("Rejected",GeneralEngine.Solve(b with{Params=ps},2,allowAssumptions:true).Verdict);
@@ -202,7 +277,7 @@ public sealed class GeneralEngineTests
     {
         // two goals on a shipping environment: freight (SAR) and moves from src1 (ton)
         var env=Ship(new Random(77));while(env.Optimum is null)env=Ship(new Random(Random.Shared.Next()));
-        var extra=new GoalSpec("src1","minimize","sum(k in K) move[\"src1\",k]");
+        var extra=new GoalSpec("src1","minimize","sum(k in K) move[\"src1\",k]",Unit:"ton");
         // weighted: freight + 3 SAR/ton * src1 tonnage — compared with a reference over the same enumeration
         var w=env.Spec with{Objectives=[env.Spec.Objectives[0] with{Weight="1"},extra with{Weight="3[SAR/ton]"}],Combine="weighted"};
         var rw=GeneralEngine.Solve(w,5);Assert.Equal("Optimal",rw.Verdict);
@@ -221,7 +296,7 @@ public sealed class GeneralEngineTests
         {
             var env=Select(new Random(500+seed));var sp=env.Spec;
             var spec=sp with{Rules=sp.Rules.Where(r=>!r.Soft).ToList(),
-                Objectives=[sp.Objectives[0],new GoalSpec("effort","minimize","sum(j in J) hours[j] * pick[j]")],Combine="lexicographic"};
+                Objectives=[sp.Objectives[0],new GoalSpec("effort","minimize","sum(j in J) hours[j] * pick[j]",Unit:"hour")],Combine="lexicographic"};
             var pts=GeneralEngine.TradeOff(spec,"value","effort",4,5);
             Assert.NotEmpty(pts);
             // reference from the raw data, never from the spec text

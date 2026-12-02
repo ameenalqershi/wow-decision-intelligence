@@ -50,13 +50,15 @@ public static class GeneralEngine
         RepairSoftSlacks(cm,xq);
         var chk=SparseVerifier.Check(m,xq);
         var viol=new List<string>();
-        if(!chk.ExactFeasible)
-        {
-            // try snapping continuous columns to nearby decimals (solver noise), then re-check exactly
-            for(int j=0;j<m.Columns;j++)if(!m.Integer[j])xq[j]=Q.Parse(Math.Round(xd[j],6).ToString("0.######",System.Globalization.CultureInfo.InvariantCulture));
-            RepairSoftSlacks(cm,xq);
-            chk=SparseVerifier.Check(m,xq);
-        }
+        // continuous columns: the float point is usually a slightly perturbed rational vertex. Try continued-fraction snaps with
+        // growing denominators and keep the exactly feasible candidate with the best exact objective (raw point included).
+        if(m.Integer.Any(b=>!b))
+            foreach(var den in new long[]{1,10,100,1000,10_000,1_000_000})
+            {
+                var cand=(Q[])xq.Clone();for(int j=0;j<m.Columns;j++)if(!m.Integer[j])cand[j]=Snap(Q.FromDouble(xd[j]),den);
+                RepairSoftSlacks(cm,cand);var c2=SparseVerifier.Check(m,cand);
+                if(c2.ExactFeasible&&(!chk.ExactFeasible||c2.Objective<chk.Objective)){xq=cand;chk=c2;}
+            }
         var own=Evaluate(cm,xq);   // second, independent check against the spec text
         viol.AddRange(own);
         if(!chk.ExactFeasible||own.Count>0)
@@ -69,9 +71,36 @@ public static class GeneralEngine
         double? gap=null;
         if(run.DualBound is {} d){var o=chk.Objective.ToDouble();gap=Math.Abs(o-d)/Math.Max(1e-9,Math.Abs(o))*100;}
         var verdict=run.Status=="kOptimal"&&gap is <=1e-4?"Optimal":"Verified";
+        if(m.Integer.All(b=>!b))
+        {   // pure LP: optimality is PROVEN exactly (weak duality with the solver's duals, exact rational arithmetic), not claimed
+            var lp=HighsBridge.Solve(m,true,seconds,1);
+            var cert=lp.RowDual is {} y?WowDi.Research.Certificates.SafeBound.Cleaned(m,y):null;
+            if(cert?.Bound is {} lb)
+            {
+                var exactGap=chk.Objective-lb;bound=(cm.Negated?-lb:lb).ToDouble();gap=exactGap.ToDouble()/Math.Max(1e-9,Math.Abs(chk.Objective.ToDouble()))*100;
+                verdict=exactGap==Q.Zero?"Optimal":"Verified";notes.Add(exactGap==Q.Zero?"LP optimality proven by an exact dual certificate":$"exact gap {exactGap}");
+            }
+            else{verdict="Verified";notes.Add("no exact dual certificate: feasibility verified, optimality not proven");}
+        }
+        else if(verdict=="Optimal")notes.Add("optimality reported by the MIP solver within 1e-4 %; feasibility and objective verified exactly");
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int j=0;j<m.Columns;j++)if(xq[j]!=Q.Zero)values[$"{cm.Cols[j].Var}[{string.Join(",",cm.Cols[j].Index)}]"]=xq[j].ToString();
         return new(verdict,[],obj.ToString()+" "+cm.ObjectiveUnit,bound,gap,values,[],notes,structure,m.Columns,m.Rows);
+    }
+
+    /// <summary>Best rational approximation with denominator ≤ maxDen (continued fractions); used only to propose candidates,
+    /// which are then checked exactly.</summary>
+    static Q Snap(Q v,long maxDen)
+    {
+        if(v.Sign==0)return Q.Zero;
+        System.Numerics.BigInteger h0=0,h1=1,k0=1,k1=0,n=v.N,d=v.D;
+        while(!d.IsZero)
+        {
+            var a=System.Numerics.BigInteger.Divide(n,d);if(n.Sign<0&&a*d!=n)a-=1;
+            var h2=a*h1+h0;var k2=a*k1+k0;if(k2>maxDen)break;
+            h0=h1;h1=h2;k0=k1;k1=k2;var r=n-a*d;n=d;d=r;
+        }
+        return k1.IsZero?Q.Zero:Q.Of(h1,k1);
     }
 
     /// <summary>A violation column of a soft rule appears in exactly one row with coefficient ±1 and has a positive cost, so

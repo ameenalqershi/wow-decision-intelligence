@@ -23,7 +23,9 @@ public sealed record VarSpec(IReadOnlyList<string> Over,string Type,string Unit,
 public sealed record RuleSpec(string Id,string Rule,IReadOnlyList<string>? Forall=null,string? Where=null,string? Source=null,bool Soft=false,string? Penalty=null);
 /// <summary>Objective: sense minimize|maximize, a linear expression; Weight (constant expression with unit) when several
 /// objectives are combined by weights, Priority when combined lexicographically. Never chosen by the engine.</summary>
-public sealed record GoalSpec(string Id,string Sense,string Expr,string? Weight=null,int? Priority=null);
+/// Unit: what the goal is measured in (default: the environment's currency); checked symbolically, so a cost with a wrong
+/// unit cannot pass unnoticed.
+public sealed record GoalSpec(string Id,string Sense,string Expr,string? Weight=null,int? Priority=null,string? Unit=null);
 public sealed record TemplateUse(string Template,IReadOnlyDictionary<string,string> Args);
 
 public sealed record CompileError(string Where,string Message);
@@ -65,6 +67,9 @@ public static class GeneralCompiler
     sealed class Lin
     {
         public readonly Dictionary<int,Q> C=new();public Q K=Q.Zero;public Unit U=Unit.One;public bool HasVars=>C.Count>0;
+        /// <summary>A unit-free zero (the literal 0 without a unit, or an empty sum): compatible with any unit. Units are
+        /// checked symbolically: a parameter whose VALUE happens to be zero is never free, so data cannot hide a unit error.</summary>
+        public bool Free;
         public static Lin Const(Q v,Unit u)=>new(){K=v,U=u};
     }
 
@@ -176,6 +181,8 @@ public static class GeneralCompiler
             try
             {
                 var f=Eval(x,ExprParser.ParseExpr(g.Expr),new(StringComparer.Ordinal),"objectives."+g.Id);
+                if((g.Unit??spec.Currency) is {} declared&&!f.Free&&!f.U.Equals(Unit.Parse(declared)))
+                    throw new FormatException($"objective is measured in {f.U}, declared {declared} (state the goal's unit if it is not money)");
                 if(combine=="weighted")
                 {
                     var w=Eval(x,ExprParser.ParseExpr(g.Weight!),new(StringComparer.Ordinal),"objectives."+g.Id+".weight");
@@ -250,7 +257,7 @@ public static class GeneralCompiler
         return (new CompiledModel{Model=b.Build(),Cols=cols,Rows=info,Negated=negate,ObjectiveUnit=(objUnit??Unit.One).ToString(),ColIndex=x.Col,Spec=spec,Notes=notes,ActiveGoal=activeGoal,GoalLimits=goalLimits},e);
     }
 
-    static bool IsZero(Lin l)=>!l.HasVars&&l.K==Q.Zero;
+    static bool IsZero(Lin l)=>l.Free;
     static bool IsName(string n)=>n.Length is >0 and <=64&&(char.IsAsciiLetter(n[0])||n[0]=='_')&&n.All(c=>char.IsAsciiLetterOrDigit(c)||c=='_');
     static void CheckUnit(Lin f,Unit u,string where,List<CompileError> e){if(!f.U.Equals(u)&&!IsZero(f))e.Add(new(where,$"unit {f.U}, expected {u}"));}
     static void Add(Lin a,Lin b,int sign)
@@ -258,7 +265,7 @@ public static class GeneralCompiler
         foreach(var (k,v) in b.C){var n=a.C.GetValueOrDefault(k,Q.Zero)+(sign>0?v:-v);if(n==Q.Zero)a.C.Remove(k);else a.C[k]=n;}
         a.K+=sign>0?b.K:-b.K;
     }
-    static Lin Scale(Lin f,Q s,Unit u){var r=new Lin{K=f.K*s,U=f.U.Times(u)};foreach(var (k,v) in f.C){var n=v*s;if(n!=Q.Zero)r.C[k]=n;}return r;}
+    static Lin Scale(Lin f,Q s,Unit u,bool free=false){var r=new Lin{K=f.K*s,U=f.U.Times(u),Free=f.Free||free};foreach(var (k,v) in f.C){var n=v*s;if(n!=Q.Zero)r.C[k]=n;}return r;}
 
     static void ReadValues(JsonElement v,List<List<string>> dims,int d,List<string> prefix,Dictionary<string,Q> into,string where,List<CompileError> e)
     {
@@ -335,19 +342,19 @@ public static class GeneralCompiler
     {
         switch(n)
         {
-            case NumNode num:return Lin.Const(num.Value,num.Unit);
+            case NumNode num:{var c=Lin.Const(num.Value,num.Unit);c.Free=num.Value==Q.Zero&&num.Unit.Equals(Unit.One);return c;}
             case NegNode neg:return Scale(Eval(x,neg.E,bind,where),-Q.One,Unit.One);
             case BinNode bn when bn.Op is '+' or '-':
             {
                 var l=Eval(x,bn.L,bind,where);var r=Eval(x,bn.R,bind,where);
                 if(!l.U.Equals(r.U)&&!IsZero(l)&&!IsZero(r))throw new FormatException($"cannot add {l.U} and {r.U}");
-                var res=new Lin{U=IsZero(l)?r.U:l.U};Add(res,l,1);Add(res,r,bn.Op=='+'?1:-1);return res;
+                var res=new Lin{U=IsZero(l)?r.U:l.U,Free=l.Free&&r.Free};Add(res,l,1);Add(res,r,bn.Op=='+'?1:-1);return res;
             }
             case BinNode bn:   // '*'
             {
                 var l=Eval(x,bn.L,bind,where);var r=Eval(x,bn.R,bind,where);
                 if(l.HasVars&&r.HasVars)throw new FormatException("product of two decision expressions is not linear (not supported; the rule is rejected, not approximated)");
-                return l.HasVars?Scale(l,r.K,r.U):Scale(r,l.K,l.U);
+                return l.HasVars?Scale(l,r.K,r.U,r.Free):Scale(r,l.K,l.U,l.Free);
             }
             case SumNode sn:
             {
@@ -364,7 +371,7 @@ public static class GeneralCompiler
                     }
                 }
                 finally{_setOf=saved;}
-                acc.U=u??Unit.One;return acc;
+                acc.U=u??Unit.One;acc.Free=u is null;return acc;
             }
             case RefNode rf:
             {
