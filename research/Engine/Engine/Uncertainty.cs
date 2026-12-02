@@ -133,6 +133,43 @@ public static class UncertainPlanning
         return r.X is {} x?x.Take(n).Select(v=>(long)Math.Round(v)).ToArray():null;
     }
 
+    /// <summary>Out-of-sample statistics with stated confidence (phase 9). From an independent sample of demand vectors the
+    /// plan never saw: mean profit with a two-sided confidence interval (normal approximation, z for the level), per-product
+    /// service probability with a Wilson score interval, and whether a target service level is met WITH that confidence
+    /// (the interval's lower end, not the point estimate, must reach the target).</summary>
+    public sealed record Confidence(double Level,int Samples,double MeanProfit,double MeanLow,double MeanHigh,double[] Service,double[] ServiceLow,
+        double[] ServiceHigh,bool[]? TargetMet);
+    public static Confidence OutOfSample(UncertainData u,long[] q,IReadOnlyList<long[]> sample,double level=0.95,double? target=null)
+    {
+        if(sample.Count<2)throw new ArgumentException("at least two samples are needed for an interval");
+        if(level is <=0.5 or >=1)throw new ArgumentOutOfRangeException(nameof(level));
+        var z=NormalQuantile(0.5+level/2);var P=u.Products;int n=sample.Count;
+        var prof=sample.Select(d=>(double)Enumerable.Range(0,P.Count).Sum(i=>Profit(P[i],q[i],d[i]))).ToArray();
+        var mean=prof.Average();var sd=Math.Sqrt(prof.Sum(v=>(v-mean)*(v-mean))/(n-1));var half=z*sd/Math.Sqrt(n);
+        var sv=new double[P.Count];var lo=new double[P.Count];var hi=new double[P.Count];
+        for(int i=0;i<P.Count;i++)
+        {
+            var k=sample.Count(d=>d[i]<=q[i]);var ph=(double)k/n;sv[i]=ph;
+            var den=1+z*z/n;var c=(ph+z*z/(2*n))/den;var w=z*Math.Sqrt(ph*(1-ph)/n+z*z/(4.0*n*n))/den;
+            lo[i]=Math.Max(0,c-w);hi[i]=Math.Min(1,c+w);
+        }
+        return new(level,n,mean,mean-half,mean+half,sv,lo,hi,target is {} t?lo.Select(l=>l>=t).ToArray():null);
+    }
+    /// <summary>Standard normal quantile (Acklam's rational approximation, |error| &lt; 1.2e-9).</summary>
+    public static double NormalQuantile(double p)
+    {
+        if(p is <=0 or >=1)throw new ArgumentOutOfRangeException(nameof(p));
+        double[] a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+        double[] b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+        double[] c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+        double[] d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+        const double pl=0.02425;
+        if(p<pl){var q=Math.Sqrt(-2*Math.Log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+        if(p>1-pl){var q=Math.Sqrt(-2*Math.Log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+        var qq=p-0.5;var r=qq*qq;
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*qq/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+    }
+
     /// <summary>Synthetic world: products with costs; the TRUE demand distribution (lognormal-ish, product-correlated) is
     /// used to draw the scenarios given to the engine (training) and an independent test set the engine never sees.</summary>
     public static (UncertainData Train,List<long[]> Test) World(int seed,string method,int products=4,int trainScenarios=40,int testScenarios=2000,double serviceLevel=0.8)

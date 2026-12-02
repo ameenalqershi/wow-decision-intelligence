@@ -213,4 +213,36 @@ public sealed class GeneralEngineTests
         var bad=w with{Objectives=[env.Spec.Objectives[0] with{Weight="1"},extra with{Weight="3"}]};
         Assert.Equal("Rejected",GeneralEngine.Solve(bad,1).Verdict);
     }
+
+    [Fact]
+    public void Trade_off_curve_matches_an_independent_enumeration()
+    {
+        for(int seed=0;seed<12;seed++)
+        {
+            var env=Select(new Random(500+seed));var sp=env.Spec;
+            var spec=sp with{Rules=sp.Rules.Where(r=>!r.Soft).ToList(),
+                Objectives=[sp.Objectives[0],new GoalSpec("effort","minimize","sum(j in J) hours[j] * pick[j]")],Combine="lexicographic"};
+            var pts=GeneralEngine.TradeOff(spec,"value","effort",4,5);
+            Assert.NotEmpty(pts);
+            // reference from the raw data, never from the spec text
+            var val=Vals(spec,"value");var spend=Vals(spec,"spend");var hours=Vals(spec,"hours");var budget=Scalar(spec,"budget");var needs=spec.Params["needs"].Values;int n=val.Length;
+            foreach(var p in pts)
+            {
+                long best=long.MinValue;
+                for(int mask=0;mask<1<<n;mask++)
+                {
+                    bool Pk(int i)=>(mask>>i&1)==1;
+                    if(Enumerable.Range(0,n).Where(Pk).Sum(i=>spend[i])>budget)continue;
+                    if(Enumerable.Range(0,n).Where(Pk).Sum(i=>hours[i])>p.Secondary.ToDouble()+1e-9)continue;
+                    bool ok=true;for(int i=0;i<n&&ok;i++)for(int j=0;j<n&&ok;j++)if(needs[i][j].GetInt32()==1&&Pk(i)&&!Pk(j))ok=false;
+                    if(ok)best=Math.Max(best,Enumerable.Range(0,n).Where(Pk).Sum(i=>val[i]));
+                }
+                Assert.Equal(Q.Of(best),p.Primary);
+            }
+            // non-dominated and monotone: allowing more effort never lowers the best value
+            for(int k=1;k<pts.Count;k++){Assert.True(pts[k].Secondary>=pts[k-1].Secondary);Assert.True(pts[k].Primary>=pts[k-1].Primary);}
+        }
+    }
+    static long[] Vals(ModelSpec s,string n)=>s.Params[n].Values.EnumerateArray().Select(v=>v.GetInt64()).ToArray();
+    static long Scalar(ModelSpec s,string n)=>s.Params[n].Values.GetInt64();
 }

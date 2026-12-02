@@ -135,5 +135,27 @@ public static class GeneralEngine
         return res;
     }
 
+    public sealed record TradeOffPoint(Q Secondary,Q Primary,string Verdict);
+    /// <summary>Trade-off curve (epsilon constraint) between two management goals: the secondary goal is held at a series of
+    /// levels between its own optimum and its value at the primary optimum, and the primary goal is optimised at each level.
+    /// Only exactly verified, solver-optimal points are reported; the curve never invents a preference between goals.</summary>
+    public static List<TradeOffPoint> TradeOff(ModelSpec spec,string primary,string secondary,int levels=5,double seconds=5)
+    {
+        var lex=spec with{Combine="lexicographic",Objectives=spec.Objectives.Select(g=>g with{Weight=null,Priority=g.Id==primary?1:g.Id==secondary?2:3+spec.Objectives.ToList().IndexOf(g)}).ToList()};
+        Q? Value(GeneralResult r)=>r.Verdict=="Optimal"?Q.Parse(r.ObjectiveExact!.Split(' ')[0]):null;
+        var best2=Value(SolveStage(lex,seconds,false,secondary,null));                                  // secondary alone
+        var p1=SolveStage(lex,seconds,false,primary,null);var v1=Value(p1);if(best2 is null||v1 is null)return [];
+        var at1=Value(SolveStage(lex,seconds,false,secondary,[(primary,v1.Value)]));                    // secondary given primary optimum
+        if(at1 is null)return [];
+        var pts=new List<TradeOffPoint>();
+        for(int k=0;k<levels;k++)
+        {
+            var eps=levels==1?at1.Value:best2.Value+(at1.Value-best2.Value)*Q.Of(k,levels-1);
+            var r=SolveStage(lex,seconds,false,primary,[(secondary,eps)]);
+            if(Value(r) is {} v)pts.Add(new(eps,v,r.Verdict));
+        }
+        return pts;
+    }
+
     public static ModelSpec Parse(string json)=>JsonSerializer.Deserialize<ModelSpec>(json,Json.Options)??throw new JsonException("empty spec");
 }
