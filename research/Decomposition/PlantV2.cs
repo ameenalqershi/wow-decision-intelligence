@@ -124,10 +124,28 @@ public sealed class PlantV2
     /// satisfies it and any bound of the restricted model bounds the original. Plans are always verified on the ORIGINAL
     /// model. Ignored (unsafe) when terminal values or change penalties are present.</summary>
     public bool DemandBigM=false;
+    /// <summary>Why the demand cap would not be valid by dominance here (null: valid). Dominance needs: removing production never
+    /// raises the objective (no terminal value on finished goods, no change penalties — a lower plan could cost a change) and
+    /// no production quantity is imposed from outside (a fixed production column above the cap would make the restricted
+    /// model infeasible). Batches are handled by rounding the cap up to whole batches.</summary>
+    public string? DemandCapUnsafe()
+    {
+        if(TerminalFg is not null)return "terminal value on finished goods";
+        if(ChangePenalties is not null)return "change penalties";
+        if(Fixed is not null)for(int p=0;p<P;p++)for(int t=0;t<T;t++)if(Fixed.ContainsKey(X(p,t)))return "fixed production quantity";
+        return null;
+    }
     public long BigM(int p,int t)
     {
         long m=BigMCapacity(p,t);
-        if(DemandBigM&&TerminalFg is null&&ChangePenalties is null){long rem=0;for(int k=t;k<T;k++)for(int c=0;c<C;c++)rem+=Dem[p,c,k];m=Math.Min(m,rem);}
+        if(DemandBigM&&DemandCapUnsafe() is null)
+        {
+            long rem=0;for(int k=t;k<T;k++)for(int c=0;c<C;c++)rem+=Dem[p,c,k];
+            // phase 9: with mandatory batches the cap must be a whole number of batches (ceil), otherwise serving the remaining
+            // demand can need more than rem and the restricted model loses the optimum (measured: 23/108 small plants)
+            if(HasBatches&&BatchSize![p]>1){var b=BatchSize[p];rem=(rem+b-1)/b*b;}
+            m=Math.Min(m,rem);
+        }
         return Math.Max(0,m);
     }
     long BigMCapacity(int p,int t)
