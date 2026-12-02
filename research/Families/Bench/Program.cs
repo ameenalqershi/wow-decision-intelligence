@@ -115,6 +115,24 @@ switch(args[0])
         }
         break;
     }
+    case "fjsp":   // fjsp <dir with mk01..mk10.txt> <seconds>: Brandimarte FJSP, dispatch rule vs CP-SAT (warm-started by the rule, 1 worker), equal budget
+    {
+        // best known makespans (literature, upper bounds; Mk01, Mk02, Mk08, Mk09 proven optimal): reference only, never a proof
+        var bkv=new Dictionary<string,int>{["mk01"]=40,["mk02"]=26,["mk03"]=204,["mk04"]=60,["mk05"]=172,["mk06"]=57,["mk07"]=139,["mk08"]=523,["mk09"]=307,["mk10"]=189};
+        var secs=double.Parse(args[2],inv);
+        foreach(var file in Directory.GetFiles(args[1],"mk*.txt").OrderBy(x=>x,StringComparer.Ordinal))
+        {
+            var name=Path.GetFileNameWithoutExtension(file);var f=Fjsp.Parse(name,File.ReadAllText(file),zeroBased:true);
+            var d=FjspSolvers.Dispatch(f);var dv=FjspVerifier.Check(f,d.Schedule!);
+            var c=FjspSolvers.CpSat(f,Math.Max(0.1,secs-d.Seconds),1,hint:d.Schedule);var cv=c.Schedule is null?null:FjspVerifier.Check(f,c.Schedule);
+            var lb=FjspVerifier.LowerBound(f);
+            Console.WriteLine(JsonSerializer.Serialize(new{instance=name,jobs=f.Jobs,machines=f.Machines,ops=f.Ops.Sum(o=>o.Length),seconds=secs,
+                rule=dv.Valid?dv.Makespan:(long?)null,cpsat=cv is {Valid:true}?cv.Makespan:(long?)null,cpsatStatus=c.Status,cpsatBoundClaim=c.EngineBound,
+                independentLowerBound=lb,bestKnown=bkv.GetValueOrDefault(name),gapToBestKnownPct=cv is {Valid:true}&&bkv.ContainsKey(name)?Math.Round(100.0*(cv.Makespan-bkv[name])/bkv[name],2):(double?)null,
+                verified=dv.Valid&&cv is {Valid:true}}));
+        }
+        break;
+    }
     case "roster":   // roster <employees> <days> <seconds> <seed>: CP-SAT (1 worker) vs greedy, equal wall budget
     {
         var r=Roster.Generate($"roster-{args[1]}x{args[2]}-s{args[4]}",int.Parse(args[1],inv),int.Parse(args[2],inv),int.Parse(args[4],inv));double secs=double.Parse(args[3],inv);

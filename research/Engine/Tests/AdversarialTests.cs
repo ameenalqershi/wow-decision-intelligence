@@ -143,7 +143,8 @@ DER 0
         // fuzz: 40 random structural/value mutations of a valid request; every outcome must be a rejection with reasons
         // or a verified/abstained verdict, and the engine must not throw.
         var g=PlantV2.Generate(4,4,1,"base",false);var fd=FactoryIntake.FromPlant(g);
-        var baseJson=JsonSerializer.Serialize(new DecisionRequest("wowdi.engine.request/1","fz","factory",new(RequiredEvidence.ExactFeasible,2,1,512),JsonSerializer.SerializeToElement(fd,Json.Options)),Json.Options);
+        var fdEl=JsonSerializer.SerializeToElement(fd,Json.Options);
+        var baseJson=JsonSerializer.Serialize(new DecisionRequest("wowdi.engine.request/1","fz","factory",new(RequiredEvidence.ExactFeasible,2,1,512),fdEl,Manifests.Synthetic("factory",fdEl)),Json.Options);
         var r=new Random(11);int rejected=0,decided=0;
         var dir=Path.Combine(Path.GetTempPath(),"wowdi-fuzz-"+Guid.NewGuid().ToString("N")[..8]);
         try

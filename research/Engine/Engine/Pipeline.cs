@@ -51,7 +51,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
     private readonly Dictionary<string,IFamilyHandler> _handlers=new(StringComparer.Ordinal)
     {
         ["factory"]=new FactoryHandler(),["flowshop"]=new FlowShopHandler(),["vrptw"]=new VrptwHandler(),["lot-sizing"]=new LotSizingHandler(),
-        ["jobshop"]=new JobShopHandler(),["roster"]=new RosterHandler(),
+        ["jobshop"]=new JobShopHandler(),["roster"]=new RosterHandler(),["flexible-jobshop"]=new FlexibleJobShopHandler(),
     };
     public Selector Selector{get;}=new();
     private bool _init;
@@ -71,6 +71,8 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
             return Reject("?",req.Family,["requestId must be 1..64 of [A-Za-z0-9_-]"],timer);
         if(req.Policy is null||!(req.Policy.BudgetSeconds is >0 and <=3600)||req.Policy.Cores is <1 or >64||req.Policy.MemoryMb is <64 or >65536)
             return Reject(req.RequestId,req.Family,["policy out of range (budget 0..3600 s, cores 1..64, memory 64..65536 MB)"],timer);
+        if(req.Family is not null&&_handlers.ContainsKey(req.Family)&&Manifests.Validate(req.Family,req.Manifest,req.Data,req.Policy) is {Count:>0} why)
+            return Reject(req.RequestId,req.Family,why,timer);
         request=req;
         if(!_handlers.ContainsKey(req.Family??""))
             return Finish(req,new FamilyRun(true,[],true,null,false,false,0,null,null,null,null,$"family '{req.Family}' is not supported; supported: {string.Join(", ",_handlers.Keys)}"),timer.Times,[]);
@@ -98,6 +100,7 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
             else run=new(true,[],false,null,false,false,0,null,null,null,null,"no fallback strategy for this family");
         }
         catch(Exception ex) when(ex is not OutOfMemoryException){run=new(true,[],false,null,false,false,0,null,null,null,null,"engine failure: "+ex.GetType().Name+": "+ex.Message);}
+        if(run.Provenance is null&&req.Manifest is {} man)run=run with{Provenance=Manifests.Summary(man)};   // per-table kinds (factory: per demand row)
         return (run,timer.Times);
     }
 
@@ -483,5 +486,76 @@ public sealed class RosterHandler:IRecoverableHandler
     {
         var err=new List<string>();var r=Load(data,err);if(r is null)return new(false,0,"data rejected");
         var v=RosterVerifier.Check(r,PlanJson.Get<int[][]>(plan,"assignment"));return new(v.Valid,v.Cost,v.Detail);
+    });
+}
+
+/// <summary>Flexible job shop with alternative machines, sequence-dependent setups, downtime, operators, release/due
+/// dates and priorities. Objective chosen by the request (makespan | weighted-tardiness), never by the engine.</summary>
+public sealed class FlexibleJobShopHandler:IRecoverableHandler
+{
+    public sealed record Alternative(int Machine,int Duration,int Cost,int Operators);
+    public sealed record Downtime(int Machine,int Start,int End);
+    public sealed record Data(int Machines,Alternative[][][] Operations,int[] Release,int[] Due,int[] Weight,int[] Family,int[][][]? Setup,
+        Downtime[] Downtime,int? OperatorCapacity,string Objective);
+    public string Family=>"flexible-jobshop";
+    static Fjsp? Load(JsonElement data,List<string> err)
+    {
+        Data? d;try{d=data.Deserialize<Data>(Json.Options);}catch(JsonException ex){err.Add(ex.Message);return null;}
+        if(d is null||d.Machines is <1 or >200||d.Operations is null||d.Operations.Length is <1 or >500){err.Add("machines 1..200 and jobs 1..500 required");return null;}
+        int n=d.Operations.Length;
+        if(d.Objective is not ("makespan" or "weighted-tardiness"))err.Add("objective must be stated explicitly: makespan | weighted-tardiness");
+        for(int j=0;j<n;j++)
+        {
+            if(d.Operations[j] is not {Length:>=1 and <=100} ops){err.Add($"job {j}: 1..100 operations");continue;}
+            for(int k=0;k<ops.Length;k++)
+            {
+                if(ops[k] is not {Length:>=1} alts){err.Add($"job {j} op {k}: at least one eligible machine");continue;}
+                if(alts.Any(a=>a is null||a.Machine<0||a.Machine>=d.Machines||a.Duration is <0 or >1_000_000||a.Cost is <0 or >1_000_000||a.Operators<0))err.Add($"job {j} op {k}: machine/duration/cost/operators out of range");
+                else if(alts.Select(a=>a.Machine).Distinct().Count()!=alts.Length)err.Add($"job {j} op {k}: duplicate machine alternative (contradictory durations)");
+            }
+        }
+        bool Vec(int[]? a,string name,int lo,int hi){if(a is null||a.Length!=n||a.Any(v=>v<lo||v>hi)){err.Add($"{name} must have one value per job in {lo}..{hi}");return false;}return true;}
+        Vec(d.Release,"release",0,100_000_000);Vec(d.Due,"due",0,100_000_000);Vec(d.Weight,"weight",1,1000);
+        if(Vec(d.Family,"family",0,99))
+        {
+            int fams=d.Family.Max()+1;
+            if(d.Setup is not null&&(d.Setup.Length!=d.Machines||d.Setup.Any(m=>m is null||m.Length<fams||m.Any(r=>r is null||r.Length<fams||r.Any(v=>v is <0 or >1_000_000)))))
+                err.Add("setup must be machines × families × families, 0..1e6");
+        }
+        if(d.Downtime is null||d.Downtime.Any(x=>x is null||x.Machine<0||x.Machine>=d.Machines||x.Start<0||x.End<=x.Start))err.Add("downtime entries need a valid machine and start < end");
+        if(d.OperatorCapacity is <0)err.Add("operatorCapacity must be >= 0 (omit it when operators are not limited)");
+        if(err.Count>0)return null;
+        return new Fjsp{Name="request",Machines=d.Machines,Ops=d.Operations.Select(o=>o.Select(a=>a.Select(x=>new Fjsp.Alt(x.Machine,x.Duration,x.Cost,x.Operators)).ToArray()).ToArray()).ToArray(),
+            Release=d.Release,Due=d.Due,Weight=d.Weight,Family=d.Family,Setup=d.Setup,Downtime=d.Downtime!.Select(x=>(x.Machine,x.Start,x.End)).ToArray(),
+            OperatorCapacity=d.OperatorCapacity??int.MaxValue,WeightedTardiness=d.Objective=="weighted-tardiness"};
+    }
+    static JsonElement Cand(FjspSchedule s)=>PlanJson.Of(new{choice=s.Choice,start=s.Start});
+    public FamilyRun Run(JsonElement data,EnginePolicy pol,Selector sel,Action<string,string> artifact,ref Timer t)
+    {
+        var err=new List<string>();var f=Load(data,err);t.Validate=t.Lap();if(f is null)return FamilyRun.Rejected(err);
+        t.Select=t.Lap();
+        var rule=FjspSolvers.Dispatch(f);t.Build=t.Lap();
+        var rv=FjspVerifier.Check(f,rule.Schedule!);if(rv.Valid)Incumbent.Offer("dispatch rule (ECT)",FjspVerifier.Objective(f,rv),Cand(rule.Schedule!));
+        var c=FjspSolvers.CpSat(f,pol.BudgetSeconds,Math.Min(pol.Cores,8),hint:rule.Schedule,
+            onSolution:Incumbent.Active?(s,o)=>Incumbent.Offer("cp-sat incumbent",o,Cand(s)):null);
+        t.Solve=t.Lap();
+        var cv=c.Schedule is null?null:FjspVerifier.Check(f,c.Schedule);
+        var (sch,v,strat)=cv is {Valid:true}&&(!rv.Valid||FjspVerifier.Objective(f,cv)<=FjspVerifier.Objective(f,rv))?(c.Schedule!,cv,"cp-sat (warm-started by the rule)"):(rule.Schedule!,rv,"dispatch rule (better verified candidate)");
+        t.Verify=t.Lap();var lb=FjspVerifier.LowerBound(f);t.Bound=t.Lap();
+        artifact("plan.json",JsonSerializer.Serialize(new{choice=sch.Choice,start=sch.Start,makespan=v.Makespan,weightedTardiness=v.WeightedTardiness,cost=v.Cost,engineClaim=c.Status},Json.Options));
+        return new(true,[],false,strat,true,v.Valid,FjspVerifier.Objective(f,v),lb,f.WeightedTardiness?"release/work tardiness bound":"job and workload bound",
+            $"{f.Jobs} jobs, {f.Ops.Sum(o=>o.Length)} operations, {f.Machines} machines",null,v.Detail){Candidate=Cand(sch)};
+    }
+    public FamilyRun RunFallback(JsonElement data,EnginePolicy pol,Action<string,string> artifact,ref Timer t)
+    {
+        var err=new List<string>();var f=Load(data,err);t.Validate=t.Lap();if(f is null)return FamilyRun.Rejected(err);
+        var r=FjspSolvers.Dispatch(f);t.Solve=t.Lap();var v=FjspVerifier.Check(f,r.Schedule!);t.Verify=t.Lap();
+        return new(true,[],false,"dispatch rule (ECT)",true,v.Valid,FjspVerifier.Objective(f,v),FjspVerifier.LowerBound(f),"job and workload bound",$"{f.Jobs} jobs",null,v.Detail){Candidate=Cand(r.Schedule!)};
+    }
+    public PlanCheck CheckPlan(JsonElement data,JsonElement plan)=>PlanJson.Guard(()=>
+    {
+        var err=new List<string>();var f=Load(data,err);if(f is null)return new(false,0,"data rejected");
+        var v=FjspVerifier.Check(f,new FjspSchedule(PlanJson.Get<int[][]>(plan,"choice"),PlanJson.Get<long[][]>(plan,"start")));
+        return new(v.Valid,FjspVerifier.Objective(f,v),v.Detail);
     });
 }

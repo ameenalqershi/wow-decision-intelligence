@@ -300,8 +300,8 @@ public sealed class Supervisor:IDisposable
     private static void KillTree(Process p,WinJob? job,List<ProcTree.Proc> tree)
     {
         if(OperatingSystem.IsLinux())foreach(var d in ProcTree.Descendants(p.Id))if(!tree.Contains(d))tree.Add(d);   // fresh snapshot before the kill
-        job?.Terminate();
-        try{p.Kill(entireProcessTree:true);}catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception or AggregateException){}
+        job?.Terminate();   // Windows: the job object kills the whole tree at once (no process enumeration needed)
+        try{p.Kill(entireProcessTree:job is null);}catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception or AggregateException){}
         foreach(var t in tree)ProcTree.Kill(t);
     }
 

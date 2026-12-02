@@ -8,9 +8,12 @@ namespace WowDi.Research.Engine;
 /// exists so the standalone engine can be exercised end to end and later mapped onto the team's agreed contracts
 /// (UDIR, Factory source admission, Solver.Contracts). Every request is answered with a recommendation that requires
 /// human review; nothing is executed.</summary>
-public sealed record DecisionRequest(string Contract,string RequestId,string Family,EnginePolicy Policy,JsonElement Data);
+public sealed record DecisionRequest(string Contract,string RequestId,string Family,EnginePolicy Policy,JsonElement Data,DataManifest? Manifest=null);
 
-public sealed record EnginePolicy(RequiredEvidence RequiredEvidence=RequiredEvidence.ExactFeasible,double BudgetSeconds=30,int Cores=1,int MemoryMb=1024);
+/// <summary>AllowAssumptions / AllowOutliers must be set explicitly by the requester; by default assumption-based critical
+/// tables and implausible outliers are rejected.</summary>
+public sealed record EnginePolicy(RequiredEvidence RequiredEvidence=RequiredEvidence.ExactFeasible,double BudgetSeconds=30,int Cores=1,int MemoryMb=1024,
+    bool AllowAssumptions=false,bool AllowOutliers=false);
 
 /// <summary>The eight outcome classes required for phase 6 (seven verified-fact classes + out of scope).</summary>
 public enum Verdict
@@ -48,5 +51,6 @@ public static class Json
         Converters={new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)},
         UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,
         NumberHandling=JsonNumberHandling.Strict,
+        AllowDuplicateProperties=false,   // a duplicated field/record is a contradiction, never 'last one wins'
     };
 }

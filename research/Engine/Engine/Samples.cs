@@ -7,7 +7,7 @@ namespace WowDi.Research.Engine;
 /// <summary>Small synthetic requests for every family (tests, stress runs). Seeded; no real data.</summary>
 public static class Samples
 {
-    public static readonly string[] Families=["jobshop","flowshop","roster","factory","lot-sizing","vrptw"];
+    public static readonly string[] Families=["jobshop","flowshop","roster","factory","lot-sizing","vrptw","flexible-jobshop"];
 
     public static DecisionRequest Make(string family,string id,int seed,double budget=3,RequiredEvidence ev=RequiredEvidence.ExactFeasible,int memoryMb=1024)
     {
@@ -28,9 +28,14 @@ public static class Samples
             case "vrptw":{int n=8+rng.Next(6);
                 var nodes=Enumerable.Range(0,n+1).Select(i=>new{id=i,x=i==0?50:rng.Next(100),y=i==0?50:rng.Next(100),demand=i==0?0:1+rng.Next(10),ready=0L,due=i==0?1000L:400L+rng.Next(500),service=i==0?0L:10L}).ToList();
                 data=new{vehicles=n,capacity=40,nodes};break;}
+            case "flexible-jobshop":{var f=Fjsp.Generate("s",5+rng.Next(4),3+rng.Next(2),3,seed);
+                data=new{machines=f.Machines,operations=f.Ops.Select(o=>o.Select(a=>a.Select(x=>new{machine=x.Machine,duration=x.Duration,cost=x.Cost,operators=x.Operators}).ToArray()).ToArray()).ToArray(),
+                    release=f.Release,due=f.Due,weight=f.Weight,family=f.Family,setup=f.Setup,downtime=f.Downtime.Select(x=>new{machine=x.Machine,start=x.Start,end=x.End}).ToArray(),
+                    operatorCapacity=f.OperatorCapacity,objective=seed%2==0?"makespan":"weighted-tardiness"};break;}
             default:throw new ArgumentException(family);
         }
-        return new("wowdi.engine.request/1",id,family,new(ev,budget,1,memoryMb),JsonSerializer.SerializeToElement(data,Json.Options));
+        var el=JsonSerializer.SerializeToElement(data,Json.Options);
+        return new("wowdi.engine.request/1",id,family,new(ev,budget,1,memoryMb),el,Manifests.Synthetic(family,el));
     }
 
     public static byte[] Bytes(DecisionRequest r)=>JsonSerializer.SerializeToUtf8Bytes(r,Json.Options);
