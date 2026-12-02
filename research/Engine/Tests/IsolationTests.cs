@@ -142,6 +142,20 @@ public sealed class IsolationTests:IDisposable
     }
 
     [Fact]
+    public void A_result_below_the_required_evidence_is_escalated_once_with_a_larger_budget()
+    {
+        using var s=new Supervisor(_store,Launcher,Fast with{AllowFaultInjection=false,EscalationFactor=100});
+        // ta003 needs IG + B&B for a proof (about 10 s): 0.3 s is not enough, 30 s is
+        var ta=FlowShop.Taillard("ta003",20,5,1866992158);
+        var el=JsonSerializer.SerializeToElement(new{jobs=20,machines=5,p=ta.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},Json.Options);
+        var req=new DecisionRequest("wowdi.engine.request/1","escalate","flowshop",new(RequiredEvidence.ProvenOptimal,0.3,1,1024),el,Manifests.Synthetic("flowshop",el));
+        var d=Run(s,req);
+        Assert.Equal(["main","escalation"],d.Workers.Select(w=>w.Mode));
+        Assert.Equal(Verdict.ProvenOptimal,d.Result.Verdict);Assert.Equal(1081,d.Result.Objective);Assert.StartsWith("escalated",d.Result.Strategy);
+        Assert.True(d.Result.MeetsRequiredEvidence);
+    }
+
+    [Fact]
     public async Task A_request_id_cannot_be_reused_or_run_twice()
     {
         using var s=new Supervisor(_store,Launcher,Fast);

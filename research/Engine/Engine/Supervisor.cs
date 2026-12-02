@@ -10,7 +10,7 @@ namespace WowDi.Research.Engine;
 /// <summary>Isolation limits applied to every worker process (the request policy adds budget, cores and memory).</summary>
 public sealed record IsolationLimits(
     double GraceSeconds=5,double HeartbeatTimeoutSeconds=3,long DiskQuotaBytes=256L<<20,int MaxConcurrentWorkers=2,
-    double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05);
+    double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05,double EscalationFactor=0);
 
 /// <summary>How to start a worker: <c>FileName PrefixArgs... worker &lt;dir&gt; &lt;mode&gt;</c>.</summary>
 public sealed record WorkerLauncher(string FileName,IReadOnlyList<string> PrefixArgs)
@@ -81,7 +81,19 @@ public sealed class Supervisor:IDisposable
                 var mainFault=fault is {} mf&&mf.StartsWith("both:",StringComparison.Ordinal)?mf[5..]:fault;
                 var (rep,env)=await RunWorker(dir,req,"main",req.Policy.BudgetSeconds,mainFault,cts.Token);reports.Add(rep);
                 (final,var why)=Accept(req,h,rep,env);
-                if(final is not null){times=env!.Times;resolution="worker result re-verified";}
+                if(final is not null)
+                {
+                    times=env!.Times;resolution="worker result re-verified";
+                    // escalation: a verified result below the requested evidence gets one more worker with a larger budget
+                    if(_lim.EscalationFactor>1&&!cts.IsCancellationRequested&&Rank(final)<(int)req.Policy.RequiredEvidence&&final.Found&&final.ExactValid)
+                    {
+                        var (erep,eenv)=await RunWorker(dir,req,"escalation",req.Policy.BudgetSeconds*_lim.EscalationFactor,null,cts.Token);reports.Add(erep);
+                        var (efinal,ewhy)=Accept(req,h,erep,eenv);
+                        if(efinal is {Found:true,ExactValid:true}&&(Rank(efinal)>Rank(final)||Rank(efinal)==Rank(final)&&efinal.Objective<final.Objective))
+                        {final=efinal with{Strategy="escalated: "+efinal.Strategy};times=eenv!.Times;resolution="escalated worker result re-verified";}
+                        else notes.Add($"escalation worker: {erep.Outcome}{(ewhy is null?"":" ("+ewhy+")")}; evidence not improved");
+                    }
+                }
                 else
                 {
                     notes.Add($"main worker: {rep.Outcome}{(why is null?"":" ("+why+")")}");
@@ -118,6 +130,9 @@ public sealed class Supervisor:IDisposable
         var res=StandaloneEngine.Finish(req,run,times,artifacts,dir,note);
         return new(res,reports,resolution);
     }
+
+    /// <summary>Evidence rank of a verified run (same order as <see cref="RequiredEvidence"/>): 5 proven, 4 certified gap, 3 feasible.</summary>
+    private static int Rank(FamilyRun r)=>!r.Found||!r.ExactValid?0:r.Bound is {} b&&b<=r.Objective?(b==r.Objective?5:4):3;
 
     private static DecisionResult Refuse(DecisionRequest req,string why)=>
         new(req.RequestId,req.Family,Verdict.InputRejected,false,[why],null,null,null,null,null,null,false,Plan.StopRule,new(0,0,0,0,0,0,0),null,[],"Input rejected: "+why+".");
