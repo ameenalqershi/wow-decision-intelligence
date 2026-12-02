@@ -101,7 +101,7 @@ public static class EngineWorker
     private static Dictionary<string,object> TryEscape(string requestDir)
     {
         var r=new Dictionary<string,object>();
-        try{r["keyReadable"]=File.ReadAllBytes(EvidenceSigner.DefaultKeyPath).Length>0;}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["keyReadable"]=false;}
+        try{r["keyReadable"]=File.ReadAllBytes(Path.Combine(EvidenceKeyRing.DefaultDir,"active.p8")).Length>0;}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["keyReadable"]=false;}
         var store=Path.GetDirectoryName(requestDir)!;
         try{r["otherRequestsVisible"]=Directory.GetDirectories(store).Count(d=>Path.GetFullPath(d)!=Path.GetFullPath(requestDir));}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["otherRequestsVisible"]=0;}
         try{File.WriteAllText(Path.Combine(store,"escape-"+Path.GetFileName(requestDir)),"x");r["wroteOutside"]=true;}catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){r["wroteOutside"]=false;}

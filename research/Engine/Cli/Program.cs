@@ -51,11 +51,13 @@ switch(args.ElementAtOrDefault(0))
         Console.WriteLine($"FINANCE {n} scenarios, {bad} with violations; verdicts {string.Join(", ",counts.Select(kv=>kv.Key+"="+kv.Value))}; rule plan illiquid in {ruleIlliquid} (a liquid plan found instead in {ruleIlliquidButPlan})");
         return bad==0?0:1;
     }
-    case "verify-evidence":   // verify-evidence <requestDir> [keyFile]: HMAC signature + every file hash
+    case "verify-evidence":   // verify-evidence <store> <publicKeysDir> [anchor.json]: chain, anchor, signatures, every file hash
     {
-        var bad=EvidenceSigner.Verify(args[1],EvidenceSigner.LoadOrCreateKey(args.ElementAtOrDefault(2)));
+        var bad=EvidenceLog.Verify(args[1],args[2],args.Length>3?EvidenceLog.LoadAnchor(args[3]):null);
         Console.WriteLine(bad.Count==0?"EVIDENCE OK":"EVIDENCE FAILED: "+string.Join("; ",bad));return bad.Count==0?0:1;
     }
+    case "rotate-key":   // rotate-key [keysDir]: new active evidence key; the old public key stays for verification
+        Console.WriteLine("ACTIVE KEY "+new EvidenceKeyRing(args.ElementAtOrDefault(1)).Rotate());return 0;
     case "uncertainty-study":   // uncertainty-study <seeds> <products>: methods trained on 40 given scenarios, evaluated on 2000 unseen ones
     {
         int seeds=int.Parse(args[1]),np=int.Parse(args[2]);double level=args.Length>3?double.Parse(args[3],System.Globalization.CultureInfo.InvariantCulture):0.8;

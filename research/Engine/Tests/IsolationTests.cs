@@ -249,11 +249,10 @@ public sealed class IsolationTests:IDisposable
     [Fact]
     public void Evidence_is_signed_and_any_edit_is_detected()
     {
-        var key=Path.Combine(_store,"test.key");
-        using var s=new Supervisor(Path.Combine(_store,"ev"),Launcher,Fast with{EvidenceKeyPath=key});
-        var d=s.Decide(Samples.Bytes(Samples.Make("flowshop","sig",1,budget:1)));var dir=Path.Combine(_store,"ev","sig");
-        var k=EvidenceSigner.LoadOrCreateKey(key);
-        Assert.Empty(EvidenceSigner.Verify(dir,k));
+        var keys=Path.Combine(_store,"keys");
+        using var s=new Supervisor(Path.Combine(_store,"ev"),Launcher,Fast with{EvidenceKeyDir=keys});
+        s.Decide(Samples.Bytes(Samples.Make("flowshop","sig",1,budget:1)));var dir=Path.Combine(_store,"ev","sig");var pub=Path.Combine(keys,"public");
+        Assert.Empty(EvidenceSigner.Verify(dir,pub));
         var res=Path.Combine(dir,"result.json");var orig=File.ReadAllText(res);
         // an attacker who edits the result AND recomputes the SHA-256 manifest is still caught by the signature
         File.WriteAllText(res,orig.Replace("\"objective\":","\"objective\": 1+"));
@@ -261,11 +260,10 @@ public sealed class IsolationTests:IDisposable
             .Where(r=>r is not ("SHA256SUMS" or "SHA256SUMS.sig")).OrderBy(r=>r,StringComparer.Ordinal)
             .Select(r=>Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(dir,r))))+"  "+r))+"\n";
         File.WriteAllText(Path.Combine(dir,"SHA256SUMS"),sums);
-        Assert.Contains(EvidenceSigner.Verify(dir,k),w=>w.Contains("signature invalid",StringComparison.Ordinal));
-        Assert.NotEmpty(EvidenceSigner.Verify(dir,System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));   // another key: rejected
+        Assert.Contains(EvidenceSigner.Verify(dir,pub),w=>w.Contains("signature invalid",StringComparison.Ordinal));
+        Assert.NotEmpty(EvidenceSigner.Verify(dir,Path.Combine(_store,"no-keys")));   // unknown key: rejected
         File.WriteAllText(res,orig);File.WriteAllText(Path.Combine(dir,"extra.txt"),"planted");
-        Assert.Contains(EvidenceSigner.Verify(dir,k),w=>w.Contains("unlisted file",StringComparison.Ordinal));
-        _=d;
+        Assert.Contains(EvidenceSigner.Verify(dir,pub),w=>w.Contains("unlisted file",StringComparison.Ordinal));
     }
 
     [Fact]

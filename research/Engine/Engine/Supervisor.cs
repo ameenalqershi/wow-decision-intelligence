@@ -12,7 +12,7 @@ public sealed record IsolationLimits(
     double GraceSeconds=5,double HeartbeatTimeoutSeconds=3,long DiskQuotaBytes=256L<<20,int MaxConcurrentWorkers=2,
     double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05,double EscalationFactor=0,
     double StallSeconds=10,SandboxMode Sandbox=SandboxMode.Auto,int MaxTasks=256,int MaxProcessesWindows=32,double MainShare=0.85,double EscalationMainShare=0.5,
-    string? EvidenceKeyPath=null);
+    string? EvidenceKeyDir=null);
 
 /// <summary>How to start a worker: <c>FileName PrefixArgs... worker &lt;dir&gt; &lt;mode&gt;</c>.</summary>
 public sealed record WorkerLauncher(string FileName,IReadOnlyList<string> PrefixArgs)
@@ -50,10 +50,11 @@ public sealed class Supervisor:IDisposable
     /// <summary>Raised when a worker has started (request id, mode, pid) — used by tests to act on the real process.</summary>
     public event Action<string,string,int>? WorkerStarted;
 
-    private readonly bool _sandbox;private readonly byte[] _key;
+    private readonly bool _sandbox;private readonly EvidenceKeyRing _keys;private readonly string _anchor;
     /// <summary>How workers are isolated in this supervisor ("linux-sandbox: ..." or "process: ...").</summary>
     public string IsolationMode{get;}
     public bool SandboxActive=>_sandbox;
+    public EvidenceKeyRing Keys=>_keys;public string AnchorPath=>_anchor;public string Store=>_store;
 
     public Supervisor(string storeRoot,WorkerLauncher launcher,IsolationLimits? limits=null)
     {
@@ -64,7 +65,9 @@ public sealed class Supervisor:IDisposable
         _sandbox=ok;
         IsolationMode=ok?"linux-sandbox: transient systemd service, cgroup v2 MemoryMax/TasksMax/CPUQuota, no network, private filesystem view"
             :OperatingSystem.IsWindows()?"process: Windows Job Object (memory, process count, kill-on-close)":"process: RSS/CPU polling and process-tree kill ("+why+")";
-        _key=EvidenceSigner.LoadOrCreateKey(_lim.EvidenceKeyPath);
+        _keys=new EvidenceKeyRing(_lim.EvidenceKeyDir);
+        // the anchor lives with the keys (outside the store): a store replaced by an older copy no longer matches it
+        _anchor=Path.Combine(_keys.Dir,"anchor-"+Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(_store)))[..12]+".json");
     }
 
     public int LiveWorkers=>_live.Count;
@@ -158,7 +161,8 @@ public sealed class Supervisor:IDisposable
         var artifacts=Directory.GetFiles(dir,"*",SearchOption.AllDirectories).Select(f=>Path.GetRelativePath(dir,f).Replace('\\','/')).Where(f=>f!="SHA256SUMS").OrderBy(f=>f,StringComparer.Ordinal).ToList();
         var note=notes.Count==0?null:"Isolation: "+string.Join("; ",notes)+$". Resolution: {resolution}.";
         var res=StandaloneEngine.Finish(req,run,times,artifacts,dir,note);
-        EvidenceSigner.Sign(dir,_key);   // tamper evidence: HMAC over the manifest with a key no worker can read (sandbox)
+        EvidenceSigner.Sign(dir,_keys);   // ECDSA over the manifest, key invisible to sandboxed workers
+        EvidenceLog.Append(_store,_keys,_anchor,req.RequestId,Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(dir,"SHA256SUMS")))));
         return new(res,reports,resolution);
     }
 
