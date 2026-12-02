@@ -46,19 +46,22 @@ public sealed class FactoryObjectiveTests
     }
 
     [Fact]
-    public void A_larger_energy_weight_never_increases_energy_of_proven_optimal_plans()
+    public void A_larger_energy_weight_never_increases_energy_of_optimal_plans()
     {
+        // weighted-sum property of exact optima: solved to HiGHS optimality (gap 0) on small plants, every plan verified exactly
         int compared=0;
-        for(int s=1;s<=4;s++)
+        for(int s=1;s<=6;s++)
         {
             var fd=Small(10+s);long? prevE=null;
             foreach(var w in new long[]{0,20,200})
             {
-                var r=Run(fd with{Objectives=new(new Dictionary<string,long>{["energy"]=w},null)},10);
-                if(!(r.Found&&r.Bound==r.Objective)){prevE=null;continue;}   // only proven optima are comparable
-                var e=Kpi(fd,r).Energy;if(prevE is {} pe){Assert.True(e<=pe,$"seed {s}: weight {w} energy {e} > {pe}");compared++;}prevE=e;
+                var (g,f,_,_)=FactoryIntake.Admit(JsonSerializer.SerializeToElement(fd with{Objectives=new(new Dictionary<string,long>{["energy"]=w},null)},Json.Options));
+                var m=g!.BuildModel();var r=ScaleBench.HighsBridge.Solve(m,false,30,1);
+                if(r.Status!="kOptimal"||r.X is null){prevE=null;continue;}
+                var x=r.X.Select(v=>(long)Math.Round(v)).ToArray();Assert.True(WowDi.Research.Sparse.SparseVerifier.Check(m,x,1).ExactFeasible);
+                var e=FactoryKpi.Of(f!,g,x).Energy;if(prevE is {} pe){Assert.True(e<=pe,$"seed {s}: weight {w} energy {e} > {pe}");compared++;}prevE=e;
             }
         }
-        Assert.True(compared>=2,$"only {compared} proven comparisons");
+        Assert.True(compared>=4,$"only {compared} comparisons");
     }
 }
