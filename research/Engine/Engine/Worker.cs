@@ -19,7 +19,7 @@ public static class EngineWorker
     public const string FaultSwitch="WOWDI_ENGINE_FAULTS";
     /// <summary>Injected faults (only honoured when the supervisor sets <see cref="FaultSwitch"/>=1, i.e. in tests).</summary>
     public static readonly string[] Faults=["crash-start","exit-silently","hang-before-solve","hang-before-result","freeze","crash-after-incumbent",
-        "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope","fork-bomb","escape"];
+        "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope","fork-bomb","escape","drop-bound"];
 
     private static volatile bool _beat=true;
 
@@ -87,6 +87,7 @@ public static class EngineWorker
             case "forge-bound":env=env with{Run=run with{Bound=run.Objective+1}};break;
             case "forge-plan":env=env with{Run=run with{Candidate=JsonSerializer.SerializeToElement(new{columns=new[]{1L},sequence=new[]{0},routes=new[]{new[]{1}},start=new[]{new[]{0L}},assignment=new[]{new[]{0}}})}};break;
             case "wrong-id":env=env with{RequestId=env.RequestId+"-other"};break;
+            case "drop-bound":env=env with{Run=run with{Bound=null,BoundMethod=null}};break;   // honest but weaker evidence
         }
         var tmp=Path.Combine(dir,"envelope.json.tmp");
         if(fault=="garbage-envelope")File.WriteAllText(tmp,"{\"requestId\":\"x\",\"run\":");

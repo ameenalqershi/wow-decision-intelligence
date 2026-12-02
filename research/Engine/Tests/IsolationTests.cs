@@ -60,7 +60,10 @@ public sealed class IsolationTests:IDisposable
         var d=Run(s,req,fault);
         var main=d.Workers[0];
         Assert.Contains(main.Outcome,expected.Split('|'));
-        Assert.True(Good(d.Result),fault+": "+d.Result.Recommendation);   // recovered incumbent or fallback, always re-verified
+        // recovered incumbent or fallback, always re-verified; a process explosion may exhaust the request budget, then the
+        // engine abstains (no plan) — never an unverified one
+        if(fault!="fork-bomb")Assert.True(Good(d.Result),fault+": "+d.Result.Recommendation);
+        else Assert.True(Good(d.Result)||d.Result.Verdict==Verdict.NoSolutionWithinResources&&d.Result.Objective is null,d.Result.Recommendation);
         Assert.Equal(0,main.LeftoverProcesses);
         if(fault=="freeze")Assert.True(main.WallSeconds<4,"unresponsive worker must be detected before the deadline");
         if(fault=="corrupt-journal"){Assert.True(main.JournalCorrupt>=2);Assert.Equal("recovered journaled incumbent",d.Resolution);}
@@ -144,17 +147,19 @@ public sealed class IsolationTests:IDisposable
     [Fact]
     public void A_result_below_the_required_evidence_is_escalated_once_with_a_larger_budget()
     {
-        // escalation lives INSIDE the request budget: main gets 10 % of it, the escalation worker the rest (never more)
-        using var s=new Supervisor(_store,Launcher,Fast with{AllowFaultInjection=false,EscalationFactor=2,EscalationMainShare=0.1});
-        // ta003 needs IG + B&B for a proof (about 10 s): 2.4 s is not enough, the remaining ~22 s are
-        var ta=FlowShop.Taillard("ta003",20,5,1866992158);
-        var el=JsonSerializer.SerializeToElement(new{jobs=20,machines=5,p=ta.P.Select(r=>r.Select(v=>(long)v).ToArray()).ToArray()},Json.Options);
-        var req=new DecisionRequest("wowdi.engine.request/1","escalate","flowshop",new(RequiredEvidence.ProvenOptimal,24,1,1024),el,Manifests.Synthetic("flowshop",el));
-        var sw=Stopwatch.StartNew();var d=Run(s,req);
-        Assert.True(sw.Elapsed.TotalSeconds<=24+2+3,$"request took {sw.Elapsed.TotalSeconds:0.0} s for a 24 s budget + 2 s grace");
+        // escalation lives INSIDE the request budget. The main worker returns a verified plan without its bound
+        // (test fault 'drop-bound': below the required CertifiedGap), the escalation worker (no fault) supplies the evidence.
+        using var s=new Supervisor(_store,Launcher,Fast with{EscalationFactor=2,EscalationMainShare=0.4});
+        var req=Samples.Make("flowshop","escalate",3,budget:8,ev:RequiredEvidence.CertifiedGap);
+        var sw=Stopwatch.StartNew();var d=Run(s,req,"drop-bound");
+        Assert.True(sw.Elapsed.TotalSeconds<=8+2+3,$"request took {sw.Elapsed.TotalSeconds:0.0} s for an 8 s budget + 2 s grace");
         Assert.Equal(["main","escalation"],d.Workers.Select(w=>w.Mode));
-        Assert.Equal(Verdict.ProvenOptimal,d.Result.Verdict);Assert.Equal(1081,d.Result.Objective);Assert.StartsWith("escalated",d.Result.Strategy);
+        Assert.True(d.Result.Verdict is Verdict.CertifiedGap or Verdict.ProvenOptimal);Assert.StartsWith("escalated",d.Result.Strategy);
         Assert.True(d.Result.MeetsRequiredEvidence);
+        // without escalation the same request stays below the required evidence (no hidden extra resources)
+        using var s2=new Supervisor(Path.Combine(_store,"noesc"),Launcher,Fast);
+        var d2=s2.Decide(Samples.Bytes(req with{RequestId="noesc"}),"drop-bound");
+        Assert.Single(d2.Workers);Assert.False(d2.Result.MeetsRequiredEvidence);
     }
 
     [Fact]
