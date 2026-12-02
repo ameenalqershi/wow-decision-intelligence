@@ -241,7 +241,8 @@ public sealed class IsolationTests:IDisposable
         foreach(var fault in new[]{"hang-before-result","freeze","both:hang-before-solve","crash-start"})
         {
             var sw=Stopwatch.StartNew();var d=Run(s,Samples.Make("roster","b-"+fault.Replace(":","-"),2,budget:3),fault);
-            Assert.True(sw.Elapsed.TotalSeconds<=3+2+2.5,$"{fault}: {sw.Elapsed.TotalSeconds:0.0} s for a 3 s budget + 2 s grace");
+            Assert.True(sw.Elapsed.TotalSeconds<=3+2+2.5,$"{fault}: {sw.Elapsed.TotalSeconds:0.0} s for a 3 s budget + 2 s grace; workers: "+
+                string.Join(", ",d.Workers.Select(w=>$"{w.Mode} {w.Outcome} wall {w.WallSeconds:0.00} s leftover {w.LeftoverProcesses}")));
             Assert.Contains("request budget",d.Result.Recommendation+string.Join(";",File.ReadAllText(Path.Combine(_store,"b-"+fault.Replace(":","-"),"worker-report.json"))));
         }
     }

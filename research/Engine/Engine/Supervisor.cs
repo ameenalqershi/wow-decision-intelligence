@@ -365,7 +365,8 @@ public sealed class Supervisor:IDisposable
                 else if(cpu>cpuLimit)killReason="killed-cpu";
                 else if(eof&&!doneLine&&eofAt.Elapsed.TotalSeconds>1)killReason="killed-connection-lost";
                 else if(!doneLine&&lastBeat.Elapsed.TotalSeconds>_lim.HeartbeatTimeoutSeconds)killReason="killed-unresponsive";
-                else if(!doneLine&&beats>0&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds)killReason="killed-stalled";   // heartbeat alive, computation not
+                else if(!doneLine&&beats>0&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds
+                    &&lastBeat.Elapsed.TotalSeconds<stallClock.Elapsed.TotalSeconds-0.5*_lim.StallSeconds)killReason="killed-stalled";   // alive DURING the stall, not merely before it   // heartbeat alive, computation not
             }
             if(killReason is not null){KillTree(p,job,tree,unit);break;}
         }
@@ -436,7 +437,8 @@ public sealed class Supervisor:IDisposable
                 else if(disk>_lim.DiskQuotaBytes)kill="killed-disk";
                 else if(cpu>cpuLimit)kill="killed-cpu";
                 else if(!done&&lastBeat.Elapsed.TotalSeconds>_lim.HeartbeatTimeoutSeconds+(beats==0?3:0))kill="killed-unresponsive";
-                else if(!done&&beats>1&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds)kill="killed-stalled";
+                else if(!done&&beats>1&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds
+                    &&lastBeat.Elapsed.TotalSeconds<stallClock.Elapsed.TotalSeconds-0.5*_lim.StallSeconds)kill="killed-stalled";   // alive DURING the stall, not merely before it
             }
             if(kill is not null){Call(new("kill",Unit:unit));await Task.Delay(200);st=Call(new("status",Unit:unit));break;}
         }
