@@ -1,0 +1,13 @@
+{
+  "stryker-config": {
+    "project": "WowDi.Research.Engine.csproj",
+    "test-projects": ["WowDi.Research.Engine.Tests.csproj"],
+    "mutate": ["**/Journal.cs", "**/DataManifest.cs"],
+    "test-case-filter": "FullyQualifiedName~JournalTests|FullyQualifiedName~ManifestTests",
+    "configuration": "Release",
+    "concurrency": 1,
+    "coverage-analysis": "perTest",
+    "reporters": ["json", "progress", "cleartext"],
+    "thresholds": { "high": 90, "low": 80, "break": 0 }
+  }
+}

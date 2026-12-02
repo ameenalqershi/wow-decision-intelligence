@@ -32,6 +32,9 @@ public sealed class PlantV2
     /// cumulative cash out-flow (purchases, production, setups, overtime, transport, maintenance) minus the cumulative
     /// in-flow (revenue, received <see cref="ReceivableDelay"/> periods after delivery) up to t must not exceed it.</summary>
     public long? CashHeadroom;public int ReceivableDelay=1;
+    /// <summary>Cash part of the holding costs (storage actually paid); null = HoldFg/HoldRaw. Capital-cost surcharges
+    /// added to the holding costs for planning are not cash and are excluded here.</summary>
+    public long[]? CashHoldFg,CashHoldRaw;
     /// <summary>Plan stability: (column, previously planned value, penalty per unit of change). Each adds two non-negative
     /// deviation columns after the base columns and one row x - d+ + d- = target.</summary>
     public List<(int Col,long Target,long Weight)>? ChangePenalties;
@@ -175,6 +178,8 @@ public sealed class PlantV2
                     for(int p=0;p<P;p++){Add(X(p,tau),UnitCost[p]+Kwh[p]*EPrice[tau]);if(SetupCost[p]!=0)Add(Y(p,tau),SetupCost[p]);
                         for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k);}}
                     for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)Add(B(v,m,tau),PriceT[v,m,tau]);
+                    for(int p=0;p<P;p++){var h=(CashHoldFg??HoldFg)[p];if(h!=0)Add(F(p,tau),h);}          // storage is paid in cash too
+                    for(int m=0;m<Mat;m++){var h=(CashHoldRaw??HoldRaw)[m];if(h!=0)Add(Rw(m,tau),h);}
                     Add(O(tau),OtCost);Add(W(tau),MaintCost);
                 }
                 Row(null,cash);

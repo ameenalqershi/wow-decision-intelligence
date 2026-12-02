@@ -21,7 +21,9 @@ public static class Horizon
 {
     public const int Continuation=8,MaxWindow=12;
 
-    public sealed record Policy(string Name,bool Engine,int Window=12,double TerminalAlpha=0,double CapitalRatePerWeek=0,bool Cash=false,long ChangeWeight=0,int Freeze=0);
+    /// <summary>FreezeGuard: a frozen solve whose certified gap exceeds 20 % (or that finds nothing) is re-solved without the
+    /// freeze (counted as a broken freeze): poor frozen incumbents must not be propagated week after week.</summary>
+    public sealed record Policy(string Name,bool Engine,int Window=12,double TerminalAlpha=0,double CapitalRatePerWeek=0,bool Cash=false,long ChangeWeight=0,int Freeze=0,bool FreezeGuard=false);
 
     public static readonly Policy[] Policies=
     [
@@ -33,6 +35,12 @@ public static class Horizon
         new("engine-12+stab",true,ChangeWeight:4),                              // change penalties (production + purchases)
         new("engine-12+freeze1",true,Freeze:1),                                 // the imminent week is frozen once planned
         new("engine-12+mpc",true,TerminalAlpha:0.8,CapitalRatePerWeek:0.004,Cash:true,ChangeWeight:4),
+        // follow-up (after the first run): short window variants, guarded freeze
+        new("engine-4+tv",true,Window:4,TerminalAlpha:0.8),
+        new("engine-4+stab",true,Window:4,ChangeWeight:4),
+        new("engine-4+cc+cash",true,Window:4,CapitalRatePerWeek:0.004,Cash:true),
+        new("engine-4+mpc",true,Window:4,CapitalRatePerWeek:0.004,Cash:true,ChangeWeight:4),
+        new("engine-12+freeze1g",true,Freeze:1,FreezeGuard:true),
     ];
 
     public sealed record State(long[] Raw,long[] InTransit,long[] Fg,long Cash,long Receivable);
@@ -107,6 +115,7 @@ public static class Horizon
             }
             if(pol.CapitalRatePerWeek>0)
             {
+                g.CashHoldFg=world.HoldFg;g.CashHoldRaw=world.HoldRaw;
                 g.HoldFg=Enumerable.Range(0,P).Select(p=>world.HoldFg[p]+(long)Math.Ceiling(pol.CapitalRatePerWeek*FgValue(world,p,w))).ToArray();
                 g.HoldRaw=Enumerable.Range(0,M).Select(m=>world.HoldRaw[m]+(long)Math.Ceiling(pol.CapitalRatePerWeek*RawValue(world,m,w))).ToArray();
             }
@@ -132,7 +141,7 @@ public static class Horizon
         if(!pol.Engine){var gr=Build(false);return (gr.Baseline("siloed"),gr,"rule",null,false,false);}
         bool tryFreeze=pol.Freeze>0&&prev is not null;
         var g=Build(tryFreeze);var r=Solve(g,secs);bool broken=false;
-        if(r.Plan is null&&tryFreeze){g=Build(false);r=Solve(g,secs);broken=true;}   // frozen commitments became infeasible (disruption): re-open
+        if(tryFreeze&&(r.Plan is null||pol.FreezeGuard&&!(r.Gap is {} gp&&gp<=20))){g=Build(false);r=Solve(g,secs);broken=true;}   // infeasible or poor under the freeze: re-open
         var m0=g.BuildModel();
         var rule=g.WithDeviations(g.Baseline("siloed"));var cr=SparseVerifier.Check(m0,rule,1);
         long[] plan;string src;
