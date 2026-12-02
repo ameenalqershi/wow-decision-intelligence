@@ -16,7 +16,7 @@ public sealed record WorkerEnvelope(string RequestId,string Family,string Mode,F
 /// written. The worker exits on its own when the supervisor disappears (stdin reaches EOF or stdout breaks).</summary>
 public static class EngineWorker
 {
-    public const string FaultSwitch="WOWDI_ENGINE_FAULTS";
+    public const string FaultSwitch="WOWDI_ENGINE_FAULTS",HeartbeatFileVar="WOWDI_HEARTBEAT_FILE";
     /// <summary>Injected faults (only honoured when the supervisor sets <see cref="FaultSwitch"/>=1, i.e. in tests).</summary>
     public static readonly string[] Faults=["crash-start","exit-silently","hang-before-solve","hang-before-result","freeze","crash-after-incumbent",
         "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope","fork-bomb","escape","drop-bound"];
@@ -29,17 +29,30 @@ public static class EngineWorker
         var dir=Path.Combine(requestDir,mode);
         var fault=Environment.GetEnvironmentVariable(FaultSwitch)=="1"?job.Fault:null;
         var stdout=Console.Out;
+        // broker mode (phase 9): no pipe to the supervisor; heartbeats and DONE go to a file in the worker's own directory
+        var hbFile=Environment.GetEnvironmentVariable(HeartbeatFileVar);
+        long beatNo=0;var sig=new object();bool done=false;
+        void Signal(string what)
+        {
+            lock(sig)
+            {
+                if(done)return;   // nothing may overwrite DONE
+                if(what=="DONE")done=true;
+                if(hbFile is null){lock(stdout){stdout.WriteLine(what);stdout.Flush();}return;}
+                var tmp=hbFile+".tmp";File.WriteAllText(tmp,$"{what} {++beatNo}");File.Move(tmp,hbFile,true);
+            }
+        }
         var hb=new Thread(()=>
         {
-            try{while(true){if(_beat){Incumbent.Flush();lock(stdout){stdout.WriteLine("HB");stdout.Flush();}}Thread.Sleep(200);}}
+            try{while(true){if(_beat){Incumbent.Flush();Signal("HB");}Thread.Sleep(200);}}
             catch(Exception ex) when(ex is IOException or ObjectDisposedException){Environment.Exit(74);}   // supervisor gone
         }){IsBackground=true,Name="heartbeat"};
         hb.Start();
-        new Thread(()=>
+        if(hbFile is null)new Thread(()=>
         {
             try{var s=Console.OpenStandardInput();var b=new byte[64];while(s.Read(b,0,b.Length)>0){}}catch(IOException){}
             Environment.Exit(75);   // stdin EOF: the supervisor died or detached -> never run on as an orphan
-        }){IsBackground=true,Name="parent-watch"}.Start();
+        }){IsBackground=true,Name="parent-watch"}.Start();   // broker mode: RuntimeMaxSec + supervisor recovery bound the lifetime
 
         var bytes=File.ReadAllBytes(Path.Combine(requestDir,"request.json"));
         var engine=new StandaloneEngine(dir);
@@ -93,7 +106,7 @@ public static class EngineWorker
         if(fault=="garbage-envelope")File.WriteAllText(tmp,"{\"requestId\":\"x\",\"run\":");
         else File.WriteAllText(tmp,JsonSerializer.Serialize(env,Json.Options));
         File.Move(tmp,Path.Combine(dir,"envelope.json"),true);
-        lock(stdout){stdout.WriteLine("DONE");stdout.Flush();}
+        _beat=false;Signal("DONE");
         return 0;
     }
 

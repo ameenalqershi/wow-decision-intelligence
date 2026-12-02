@@ -41,12 +41,17 @@ public static class LinuxSandbox
 
     /// <summary>Wraps the worker command into systemd-run with the limits and the filesystem view of this request.</summary>
     public static ProcessStartInfo Wrap(string unit,string fileName,IEnumerable<string> args,IDictionary<string,string> env,string requestDir,
-        long memoryMb,int cores,int maxTasks,double runtimeMaxSeconds,IEnumerable<string> readOnlyPaths)
+        long memoryMb,int cores,int maxTasks,double runtimeMaxSeconds,IEnumerable<string> readOnlyPaths,bool detached=false,uint? user=null)
     {
         var psi=new ProcessStartInfo(Exe("/usr/bin/systemd-run","/bin/systemd-run")!)
             {UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
         void P(string kv){psi.ArgumentList.Add("-p");psi.ArgumentList.Add(kv);}
-        foreach(var a in new[]{$"--unit={unit}","--pipe","--wait","--collect","--service-type=exec",$"--working-directory={requestDir}","--nice=10"})psi.ArgumentList.Add(a);
+        // attached (supervisor holds the pipe, unit collected on exit) or detached (broker: the unit stays until reaped so its
+        // Result — success / exit-code / oom-kill / signal — can be read)
+        foreach(var a in detached?new[]{$"--unit={unit}","--service-type=exec",$"--working-directory={requestDir}","--nice=10","--quiet"}
+                                 :new[]{$"--unit={unit}","--pipe","--wait","--collect","--service-type=exec",$"--working-directory={requestDir}","--nice=10"})psi.ArgumentList.Add(a);
+        if(user is {} u){P($"User={u}");P($"Group={u}");}
+        P("CapabilityBoundingSet=");P("AmbientCapabilities=");   // no Linux capabilities at all, even for a root worker
         P($"MemoryMax={memoryMb}M");P("MemorySwapMax=0");P($"TasksMax={maxTasks}");P($"CPUQuota={Math.Max(1,cores)*100}%");
         P($"RuntimeMaxSec={Math.Ceiling(runtimeMaxSeconds).ToString(CultureInfo.InvariantCulture)}");
         P("PrivateNetwork=yes");P("NoNewPrivileges=yes");P("ProtectSystem=strict");P("PrivateDevices=yes");P("ProtectKernelTunables=yes");P("ProtectControlGroups=yes");

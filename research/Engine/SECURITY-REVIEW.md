@@ -1,44 +1,44 @@
-# Security review of the worker path (phase 8)
+# Security review of the standalone engine (second review, phase 9)
 
-Scope: the standalone engine's supervisor, its worker processes, the files they exchange and the stored evidence.
-Research code, synthetic data only; nothing is connected to production.
+Scope: supervisor, isolation broker, worker processes, files they exchange, stored evidence and its log. Research code,
+synthetic data only; nothing is connected to production. First review: phase 8 (kept in git history, commit aa7fae0).
 
-## Trust model
-| Component | Trusted? | Why |
-|---|---|---|
-| Supervisor (request intake, verification, evidence) | yes | small, managed code; holds the evidence key |
-| Worker process (model building, native solvers HiGHS / OR-Tools, our heuristics) | **no** | native code on untrusted input; may crash, hang, lie or be compromised |
-| Worker output (envelope, journal, artifacts) | no | re-verified exactly by the supervisor before any use |
-| Request data | no (validated) | manifest + strict schema + range/outlier checks; never repaired |
+## Components and trust
+| Component | Runs as | Trusted? | Notes |
+|---|---|---|---|
+| Isolation broker (Linux) | root | yes — the only privileged part | ~300 lines; fixed protocol; validates every field |
+| Supervisor | ordinary user (broker mode) or root (direct sandbox) | yes, for decisions | re-verifies every worker result exactly; holds the evidence key |
+| Worker (models, native solvers) | the supervisor's uid, no capabilities, sandboxed | **no** | untrusted: may crash, hang, lie, be compromised |
+| Evidence verifier | anyone with the public keys | — | needs no secret |
 
-Consequences implemented: identity of every envelope checked; every plan re-verified (objective must match, bound must
-not exceed it); journal lines carry SHA-256 and are re-verified; liquidity re-checked by an independent cash-flow
-verifier; a worker can never extend its own budget; the request id is single-use.
+## Threat model and what stops each threat
+| Attacker | Can | Is stopped by | Not stopped |
+|---|---|---|---|
+| Compromised worker | run code in the sandbox | cgroup limits (memory, tasks, CPU, time), no network, no capabilities, read-only system, only its own request directory visible; supervisor re-verifies every claim; fingerprinted journals | denial of its own request (bounded by the budget) |
+| Another local user | connect to the broker | peer credentials (SO_PEERCRED) allowlist; directories must belong to the caller; no symlinks; caps on limits; executable chosen by the broker | — |
+| Unauthorised user with file access to the store | edit/delete decisions or the log | ECDSA signature per decision, signed hash-chained log, anchor outside the store | an attacker who also holds the active private key AND the anchor |
+| Administrator / root | anything on the host | nothing on the same host: root can read the private key, replace binaries and rewrite anchor and log consistently | requires an external anchor (another system / Telegram / append-only storage) and a hardware/remote key — future work |
+| Someone replacing the store by an older copy | roll back decisions | anchor (last sequence + hash) kept outside the store | rollback of store AND anchor together |
+| Someone swapping model/data | reuse a plan or bound for other data | fingerprint (family + data + manifest) on every journal entry; bound certificates re-checked on the current data | — |
 
-## Isolation (Linux, supervisor as root on a systemd host — "linux-sandbox")
-Each worker is a transient systemd service: cgroup v2 `MemoryMax` (no swap), `TasksMax`, `CPUQuota`, `RuntimeMaxSec`;
-`PrivateNetwork`, `NoNewPrivileges`, `ProtectSystem=strict`, `PrivateDevices`, `ProtectKernelTunables`,
-`ProtectControlGroups`, `RestrictSUIDSGID`; `/root /home /opt /srv /mnt /media /tmp /var/tmp` replaced by empty read-only
-tmpfs; only the worker binaries (read-only) and its own request directory (read-write) are mounted.
-Tested (`IsolationTests`, fault `escape`): the worker cannot read the evidence key, cannot see other requests or other
-projects, cannot write outside its directory, has no network. Kernel enforces memory (OOM kill inside the unit) and
-process count (fork bomb contained). Kill = SIGKILL to the whole cgroup.
+## Strict isolation
+A request with `policy.requireIsolation=true` is refused (InputRejected, no worker started) when the supervisor has no
+sandbox; the in-process engine refuses it too. There is no silent downgrade.
 
-## Fallback isolation ("process" mode: non-root Linux, Windows)
-Linux: RSS of the process tree polled every 50 ms + .NET GC heap limit (a very fast native allocation can overshoot
-before the kill), process-tree kill. Windows: Job Object with job memory limit, active-process limit and kill-on-close.
-**No filesystem or network isolation in this mode** — the worker runs with the supervisor's rights. For a real pilot
-the supervisor must run in the sandbox mode (requirement before any real data).
+## Windows (reviewed separately)
+Job Object: job memory limit, active-process limit, kill-on-close. **Not** a security boundary for the file system or the
+network: a Windows worker runs with the supervisor's rights. Requests requiring isolation are therefore refused on Windows
+(no sandbox → strict mode refuses). AppContainer / Windows Sandbox are future work.
 
-## Evidence integrity
-SHA-256 manifests detect accidental corruption only (an attacker can recompute them). The manifest is therefore signed
-with HMAC-SHA256 under a 256-bit key held by the supervisor (`%APPDATA%/wowdi-engine/evidence.key`, mode 0600, invisible
-to sandboxed workers). `wowdi-engine verify-evidence <dir>` checks signature, every hash and unlisted files. Limits: a
-symmetric key proves integrity to the key holder only (not to third parties); key rotation and an external timestamp
-/ append-only log are future work.
+## Tests (all through the engine itself)
+Broker validation (path outside root, `..`, symlink, foreign owner, memory/cores/deadline caps, faults not allowed,
+foreign unit, unknown op), peer authentication (root refused when only `nobody` is allowed), unprivileged supervisor
+(`nobody`) deciding through the broker with a sandboxed worker also running as `nobody`, fault recovery in broker mode,
+strict mode, compromised-worker probe (no key, no other requests, no other projects, no network, no writes outside),
+evidence attacks (edit, delete, duplicate, truncate, rollback, swap, forged key), key rotation.
 
 ## Residual risks
-1. Process mode has no filesystem/network isolation (see above).
-2. Disk quota is polled (a burst can exceed it briefly before the kill); a quota'd filesystem per request is future work.
-3. The evidence key is a local file; whoever has root on the host can forge evidence.
-4. Workers share the supervisor's user in process mode; a dedicated unprivileged user is future work.
+1. Root on the host can forge evidence (key on disk, anchor local). Needs an external anchor and a protected key.
+2. Process mode (non-Linux, or Linux without broker/root) has no file-system/network isolation; strict mode refuses.
+3. Disk quota is polled (short bursts above the quota before the kill).
+4. The broker itself is a privileged service: keep it small, reviewed, and its configuration root-owned.

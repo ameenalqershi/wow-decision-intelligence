@@ -13,7 +13,7 @@ public sealed record DecisionRequest(string Contract,string RequestId,string Fam
 /// <summary>AllowAssumptions / AllowOutliers must be set explicitly by the requester; by default assumption-based critical
 /// tables and implausible outliers are rejected.</summary>
 public sealed record EnginePolicy(RequiredEvidence RequiredEvidence=RequiredEvidence.ExactFeasible,double BudgetSeconds=30,int Cores=1,int MemoryMb=1024,
-    bool AllowAssumptions=false,bool AllowOutliers=false);
+    bool AllowAssumptions=false,bool AllowOutliers=false,bool RequireIsolation=false);
 
 /// <summary>The eight outcome classes required for phase 6 (seven verified-fact classes + out of scope).</summary>
 public enum Verdict

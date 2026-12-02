@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Net.Sockets;
 using System.Text.Json;
 using WowDi.Research.Families;
 
@@ -12,7 +13,7 @@ public sealed record IsolationLimits(
     double GraceSeconds=5,double HeartbeatTimeoutSeconds=3,long DiskQuotaBytes=256L<<20,int MaxConcurrentWorkers=2,
     double FallbackBudgetSeconds=5,double CpuFactor=1.5,bool AllowFaultInjection=false,double PollSeconds=0.05,double EscalationFactor=0,
     double StallSeconds=10,SandboxMode Sandbox=SandboxMode.Auto,int MaxTasks=256,int MaxProcessesWindows=32,double MainShare=0.85,double EscalationMainShare=0.5,
-    string? EvidenceKeyDir=null);
+    string? EvidenceKeyDir=null,string? BrokerSocket=null);
 
 /// <summary>How to start a worker: <c>FileName PrefixArgs... worker &lt;dir&gt; &lt;mode&gt;</c>.</summary>
 public sealed record WorkerLauncher(string FileName,IReadOnlyList<string> PrefixArgs)
@@ -50,7 +51,7 @@ public sealed class Supervisor:IDisposable
     /// <summary>Raised when a worker has started (request id, mode, pid) — used by tests to act on the real process.</summary>
     public event Action<string,string,int>? WorkerStarted;
 
-    private readonly bool _sandbox;private readonly EvidenceKeyRing _keys;private readonly string _anchor;
+    private readonly bool _sandbox;private readonly string? _broker;private readonly EvidenceKeyRing _keys;private readonly string _anchor;
     /// <summary>How workers are isolated in this supervisor ("linux-sandbox: ..." or "process: ...").</summary>
     public string IsolationMode{get;}
     public bool SandboxActive=>_sandbox;
@@ -60,10 +61,12 @@ public sealed class Supervisor:IDisposable
     {
         _store=Path.GetFullPath(storeRoot);_launch=launcher;_lim=limits??new();_engine=new StandaloneEngine(_store);
         _slots=new SemaphoreSlim(_lim.MaxConcurrentWorkers);Directory.CreateDirectory(_store);
-        var (ok,why)=_lim.Sandbox==SandboxMode.Off?(false,"sandbox disabled by configuration"):LinuxSandbox.Availability;
+        _broker=_lim.BrokerSocket is {} bs&&OperatingSystem.IsLinux()?bs:null;
+        var (ok,why)=_lim.Sandbox==SandboxMode.Off?(false,"sandbox disabled by configuration"):_broker is not null?(true,"broker"):LinuxSandbox.Availability;
         if(_lim.Sandbox==SandboxMode.Required&&!ok)throw new InvalidOperationException("worker sandbox required but unavailable: "+why);
         _sandbox=ok;
-        IsolationMode=ok?"linux-sandbox: transient systemd service, cgroup v2 MemoryMax/TasksMax/CPUQuota, no network, private filesystem view"
+        IsolationMode=_broker is not null?"broker-sandbox: unprivileged supervisor; workers started by the isolation broker as the caller's uid, cgroup v2 limits, no network, no capabilities, private filesystem view"
+            :ok?"linux-sandbox: transient systemd service, cgroup v2 MemoryMax/TasksMax/CPUQuota, no network, no capabilities, private filesystem view"
             :OperatingSystem.IsWindows()?"process: Windows Job Object (memory, process count, kill-on-close)":"process: RSS/CPU polling and process-tree kill ("+why+")";
         _keys=new EvidenceKeyRing(_lim.EvidenceKeyDir);
         // the anchor lives with the keys (outside the store): a store replaced by an older copy no longer matches it
@@ -80,6 +83,8 @@ public sealed class Supervisor:IDisposable
         var pre=_engine.Precheck(request,out var req);
         if(pre is not null)return new(pre,[],"precheck");
         var dir=Path.Combine(_store,req!.RequestId);
+        if(req.Policy.RequireIsolation&&!_sandbox)   // strict mode: never a silent downgrade to an unisolated worker
+            return new(Refuse(req,"the request requires worker isolation, which is not available here ("+IsolationMode+")"),[],"isolation-required");
         using var cts=CancellationTokenSource.CreateLinkedTokenSource(ct);
         // one live request per id and immutable evidence: a reused id is refused, results can never be mixed
         if(!_active.TryAdd(req.RequestId,cts))return new(Refuse(req,"a request with this requestId is already running"),[],"duplicate");
@@ -252,7 +257,7 @@ public sealed class Supervisor:IDisposable
         foreach(var line in File.ReadAllLines(f))
         {
             var p=line.Split(' ');
-            if(p.Length==2&&p[0]=="unit"){if(LinuxSandbox.Exists(p[1])){LinuxSandbox.Kill(p[1]);n++;}continue;}
+            if(p.Length==2&&p[0]=="unit"){if(LinuxSandbox.Exists(p[1])){LinuxSandbox.Kill(p[1]);n++;}continue;}   // broker mode: the broker's RuntimeMaxSec bounds orphans
             if(p.Length!=2||!int.TryParse(p[0],out var pid)||!long.TryParse(p[1],out var start))continue;
             if(OperatingSystem.IsLinux()){var pr=new ProcTree.Proc(pid,0,start);if(ProcTree.Alive(pr)){ProcTree.Kill(pr);n++;}}
             else try{var q=Process.GetProcessById(pid);if(q.StartTime.ToUniversalTime().Ticks==start){q.Kill(true);n++;}}catch(Exception ex) when(ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception){}
@@ -264,6 +269,7 @@ public sealed class Supervisor:IDisposable
 
     private async Task<(WorkerReport,WorkerEnvelope?)> RunWorker(string dir,DecisionRequest req,string mode,double budget,double deadline,string? fault,CancellationToken ct)
     {
+        if(_broker is not null&&OperatingSystem.IsLinux())return await RunWorkerBroker(dir,req,mode,budget,deadline,fault,ct);
         var modeDir=Path.Combine(dir,mode);Directory.CreateDirectory(modeDir);
         File.WriteAllText(Path.Combine(modeDir,"job.json"),JsonSerializer.Serialize(new WorkerJob(req.RequestId,req.Family,mode,budget,fault),Json.Options));
         var pol=req.Policy;long memLimit=(long)pol.MemoryMb<<20;
@@ -399,6 +405,59 @@ public sealed class Supervisor:IDisposable
             else{outcome=OperatingSystem.IsWindows()&&job is not null&&peak>=memLimit*95/100?"killed-memory":"crashed";detail=$"exit code {code}; "+Tail(err);}
         }
         return (new(mode,outcome,code,p.Id,wall,cpu,peak,disk,beats,entries.Count,corrupt,leftover,detail),envl);
+    }
+
+    /// <summary>Broker mode: the worker is started, inspected, killed and reaped by the isolation broker; heartbeats come
+    /// through a file in the worker's directory; the supervisor needs no privileges.</summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("linux")]
+    private async Task<(WorkerReport,WorkerEnvelope?)> RunWorkerBroker(string dir,DecisionRequest req,string mode,double budget,double deadline,string? fault,CancellationToken ct)
+    {
+        var modeDir=Path.Combine(dir,mode);Directory.CreateDirectory(modeDir);var hbPath=Path.Combine(modeDir,"heartbeat");
+        File.WriteAllText(Path.Combine(modeDir,"job.json"),JsonSerializer.Serialize(new WorkerJob(req.RequestId,req.Family,mode,budget,fault),Json.Options));
+        var pol=req.Policy;var sw=Stopwatch.StartNew();
+        IsolationBroker.Response Call(IsolationBroker.Request q){try{return IsolationBroker.Call(_broker!,q);}catch(Exception ex) when(ex is SocketException or IOException){return new(false,"broker unreachable: "+ex.Message);}}
+        var l=Call(new("launch",dir,mode,budget,deadline,pol.MemoryMb,pol.Cores,_lim.AllowFaultInjection&&fault is not null));
+        if(!l.Ok)return (new(mode,"start-failed",null,0,0,0,0,0,0,0,0,0,"broker refused: "+l.Error),null);
+        var unit=l.Unit!;File.WriteAllText(Path.Combine(modeDir,"pids.txt"),$"unit {unit}\n");
+        _=Task.Run(async()=>{for(int i=0;i<100;i++){var pr=LinuxSandbox.Procs(unit);if(pr.Length>0){WorkerStarted?.Invoke(req.RequestId,mode,pr[0]);return;}await Task.Delay(30);}});
+        string? kill=null;string lastHb="";var lastBeat=Stopwatch.StartNew();var lastStatus=Stopwatch.StartNew();bool done=false;int beats=0;long peak=0,disk=0;double cpu=0,stallCpu=-1;var stallClock=Stopwatch.StartNew();
+        IsolationBroker.Response st=new(true);double cpuLimit=Math.Max(1,pol.Cores)*deadline*_lim.CpuFactor+2;
+        while(true)
+        {
+            try{await Task.Delay(TimeSpan.FromSeconds(_lim.PollSeconds),ct);}catch(OperationCanceledException){kill??="cancelled";}
+            try{var hb=File.Exists(hbPath)?File.ReadAllText(hbPath):"";if(hb!=lastHb){lastHb=hb;lastBeat.Restart();beats++;if(hb.StartsWith("DONE",StringComparison.Ordinal))done=true;}}catch(IOException){}
+            if(lastStatus.Elapsed.TotalSeconds>=0.25||done){lastStatus.Restart();st=Call(new("status",Unit:unit));if(st.Ok){peak=Math.Max(peak,st.MemoryPeak);cpu=Math.Max(cpu,st.CpuSeconds);}disk=DirSize(modeDir);}
+            if(st.Ok&&st.State is "inactive" or "failed")break;
+            if(kill is null)
+            {
+                if(stallCpu<0||cpu-stallCpu>=0.05*Math.Max(1,_lim.StallSeconds/2)){stallCpu=cpu;stallClock.Restart();}
+                if(ct.IsCancellationRequested)kill="cancelled";
+                else if(sw.Elapsed.TotalSeconds>deadline)kill="killed-deadline";
+                else if(disk>_lim.DiskQuotaBytes)kill="killed-disk";
+                else if(cpu>cpuLimit)kill="killed-cpu";
+                else if(!done&&lastBeat.Elapsed.TotalSeconds>_lim.HeartbeatTimeoutSeconds+(beats==0?3:0))kill="killed-unresponsive";
+                else if(!done&&beats>1&&lastBeat.Elapsed.TotalSeconds<0.5*_lim.HeartbeatTimeoutSeconds&&stallClock.Elapsed.TotalSeconds>_lim.StallSeconds)kill="killed-stalled";
+            }
+            if(kill is not null){Call(new("kill",Unit:unit));await Task.Delay(200);st=Call(new("status",Unit:unit));break;}
+        }
+        var fin=Call(new("status",Unit:unit));if(fin.Ok)st=fin;
+        int leftover=st.Procs;Call(new("reap",Unit:unit));
+        var wall=sw.Elapsed.TotalSeconds;
+        foreach(var tmp in Directory.GetFiles(modeDir,"*.tmp"))try{File.Delete(tmp);}catch(IOException){}
+        if(kill=="killed-disk")foreach(var junk in Directory.GetFiles(modeDir,"junk*.bin"))File.Delete(junk);
+        disk=DirSize(modeDir);
+        var (entries,corrupt)=JournalWriter.Read(Path.Combine(modeDir,"journal.jsonl"));
+        WorkerEnvelope? envl=null;string outcome,detail;var envPath=Path.Combine(modeDir,"envelope.json");
+        if(kill is not null){outcome=kill;detail=kill;}
+        else if(st.Result=="oom-kill"){outcome="killed-memory";detail=$"cgroup MemoryMax {pol.MemoryMb} MB reached: killed by the kernel";}
+        else if(st.ExitStatus==0&&File.Exists(envPath))
+        {
+            try{envl=JsonSerializer.Deserialize<WorkerEnvelope>(File.ReadAllBytes(envPath),Json.Options);outcome=envl is null?"rejected-envelope":"completed";detail=envl is null?"empty envelope":"ok";}
+            catch(JsonException ex){outcome="rejected-envelope";detail="unreadable envelope: "+ex.Message;}
+        }
+        else if(st.ExitStatus==0){outcome="exited-without-result";detail="exit code 0 but no envelope";}
+        else{outcome="crashed";detail=$"service result {st.Result}, exit status {st.ExitStatus}";}
+        return (new(mode,outcome,st.ExitStatus,0,wall,cpu,peak,disk,beats,entries.Count,corrupt,leftover,detail),envl);
     }
 
     static long? ParseSize(string text,string label)

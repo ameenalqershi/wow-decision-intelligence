@@ -87,6 +87,8 @@ public sealed class StandaloneEngine(string storeRoot,IEnumerable<IFamilyHandler
     public DecisionResult Decide(byte[] requestBytes)
     {
         var pre=Precheck(requestBytes,out var req);if(pre is not null)return pre;
+        if(req!.Policy.RequireIsolation)   // the in-process engine isolates nothing: refuse instead of silently running unisolated
+            return Reject(req.RequestId,req.Family,["the request requires worker isolation; the in-process engine provides none (use the supervisor with a sandbox)"],new Timer());
         var dir=Path.Combine(storeRoot,req!.RequestId);Directory.CreateDirectory(dir);
         var artifacts=new List<string>();
         File.WriteAllBytes(Path.Combine(dir,"request.json"),requestBytes);artifacts.Add("request.json");

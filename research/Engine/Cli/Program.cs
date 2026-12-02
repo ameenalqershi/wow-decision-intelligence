@@ -11,9 +11,12 @@ switch(args.ElementAtOrDefault(0))
         return EngineWorker.Main(args[1],args[2]);
     case "supervise":   // supervise <store> <request.json> [fault]: one request through an isolated worker
     {
-        using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location),new IsolationLimits(AllowFaultInjection:args.Length>3));
+        var broker=Environment.GetEnvironmentVariable("WOWDI_BROKER_SOCKET");
+        using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location),new IsolationLimits(AllowFaultInjection:args.Length>3,BrokerSocket:broker,
+            EvidenceKeyDir:Environment.GetEnvironmentVariable("WOWDI_EVIDENCE_KEYS")));
         var d=sup.Decide(File.ReadAllBytes(args[2]),args.ElementAtOrDefault(3));
-        Console.WriteLine(JsonSerializer.Serialize(new{d.Result,d.Workers,d.Resolution},Json.Options));return d.Result.Verdict is Verdict.Invalid?3:0;
+        uint? uid=OperatingSystem.IsLinux()?File.ReadAllLines("/proc/self/status").Where(l=>l.StartsWith("Uid:",StringComparison.Ordinal)).Select(l=>uint.Parse(l.Split('\t',StringSplitOptions.RemoveEmptyEntries)[1])).FirstOrDefault():null;
+        Console.WriteLine(JsonSerializer.Serialize(new{d.Result,d.Workers,d.Resolution,supervisorUid=uid,isolation=sup.IsolationMode},Json.Options));return d.Result.Verdict is Verdict.Invalid?3:0;
     }
     case "stress":   // stress <store> <cycles> <seed> [parallel]: mixed fault injection through the supervisor
     {
@@ -55,6 +58,14 @@ switch(args.ElementAtOrDefault(0))
     {
         var bad=EvidenceLog.Verify(args[1],args[2],args.Length>3?EvidenceLog.LoadAnchor(args[3]):null);
         Console.WriteLine(bad.Count==0?"EVIDENCE OK":"EVIDENCE FAILED: "+string.Join("; ",bad));return bad.Count==0?0:1;
+    }
+    case "isolation-broker":   // isolation-broker <socket> <allowedRoot> <uid[,uid]> [faults]: the only privileged component
+    {
+        if(!OperatingSystem.IsLinux()){Console.Error.WriteLine("Linux only");return 2;}
+        var self=WorkerLauncher.Self(typeof(SelfTest).Assembly.Location);
+        var cfg=new BrokerConfig([args[2]],args[3].Split(',').Select(uint.Parse).ToArray(),self.FileName,self.PrefixArgs,AllowFaultInjection:args.Length>4);
+        Console.WriteLine("BROKER LISTENING "+args[1]);
+        new IsolationBroker(args[1],cfg).Run(CancellationToken.None).GetAwaiter().GetResult();return 0;
     }
     case "rotate-key":   // rotate-key [keysDir]: new active evidence key; the old public key stays for verification
         Console.WriteLine("ACTIVE KEY "+new EvidenceKeyRing(args.ElementAtOrDefault(1)).Rotate());return 0;
