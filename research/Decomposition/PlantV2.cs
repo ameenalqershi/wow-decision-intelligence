@@ -24,6 +24,27 @@ public sealed class PlantV2
     public List<(int[] Cols,long[] Vals,long Upper)> Cuts=[];
     /// <summary>Opening finished-goods stock per product (rolling horizon); null = 0.</summary>
     public long[]? InitFg;
+    // ---- phase-7 rolling-horizon options (all off by default: the model is unchanged unless set)
+    /// <summary>Terminal value credited per unit of finished goods / raw material left at the end of the window
+    /// (counters the end-of-horizon effect: a window must not treat leftover stock as worthless).</summary>
+    public long[]? TerminalFg,TerminalRaw;
+    /// <summary>Liquidity: cash available above the reserve at the start of the window. When set, for every period t the
+    /// cumulative cash out-flow (purchases, production, setups, overtime, transport, maintenance) minus the cumulative
+    /// in-flow (revenue, received <see cref="ReceivableDelay"/> periods after delivery) up to t must not exceed it.</summary>
+    public long? CashHeadroom;public int ReceivableDelay=1;
+    /// <summary>Plan stability: (column, previously planned value, penalty per unit of change). Each adds two non-negative
+    /// deviation columns after the base columns and one row x - d+ + d- = target.</summary>
+    public List<(int Col,long Target,long Weight)>? ChangePenalties;
+    /// <summary>Base columns plus stability deviation columns.</summary>
+    public int TotalColumns=>Columns+2*(ChangePenalties?.Count??0);
+    /// <summary>Extends a base plan with the deviation columns implied by it (for verification on the stabilised model).</summary>
+    public long[] WithDeviations(long[] basePlan)
+    {
+        if(ChangePenalties is not {Count:>0} cp)return basePlan;
+        var v=new long[TotalColumns];Array.Copy(basePlan,v,Columns);
+        for(int i=0;i<cp.Count;i++){var d=basePlan[cp[i].Col]-cp[i].Target;v[Columns+2*i]=Math.Max(0,d);v[Columns+2*i+1]=Math.Max(0,-d);}
+        return v;
+    }
     /// <summary>Use the big-M implied by the constraints (hours incl. maximum overtime, and peak power) instead of XMax in
     /// the setup link x &lt;= M y. Every integer-feasible point satisfies x &lt;= M (implied), so the feasible set is unchanged
     /// and any bound of the tightened model is a bound of the original.</summary>
@@ -113,13 +134,14 @@ public sealed class PlantV2
         var b=new ColumnFixer(b0,Fixed);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,XMax,true,UnitCost[p]+Kwh[p]*EPrice[t]);
         for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,1,true,SetupCost[p]);
-        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]);
-        for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldRaw[m]);
+        for(int p=0;p<P;p++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldFg[p]-(t==T-1&&TerminalFg is not null?TerminalFg[p]:0));
+        for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,HoldRaw[m]-(t==T-1&&TerminalRaw is not null?TerminalRaw[m]:0));
         for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)b.AddColumn(0,SupCap[v,m,t],true,PriceT[v,m,t]);
         for(int t=0;t<T;t++)b.AddColumn(0,OtMax,true,OtCost);
         for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Transport[c]-Revenue[p]);
         for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)b.AddColumn(0,null,true,Goodwill[p]);
         for(int t=0;t<T;t++)b.AddColumn(0,1,true,MaintCost);
+        if(ChangePenalties is {} pen)foreach(var (_,_,wt) in pen){b.AddColumn(0,null,true,wt);b.AddColumn(0,null,true,wt);}
         var cols=new List<int>();var vals=new List<long>();
         void Row(Q? lo,Q? hi){b.AddRow(cols.ToArray(),vals.ToArray(),lo,hi);cols.Clear();vals.Clear();}
         void Add(int col,long v){cols.Add(col);vals.Add(v);}
@@ -145,6 +167,19 @@ public sealed class PlantV2
         if(BudProc is {} bp){for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)for(int t=0;t<T;t++)Add(B(v,m,t),PriceT[v,m,t]);Row(null,bp);}
         if(BudDist is {} bd){for(int p=0;p<P;p++)for(int c=0;c<C;c++)for(int t=0;t<T;t++)Add(Z(p,c,t),Transport[c]);Row(null,bd);}
         if(BudHr is {} bh){for(int t=0;t<T;t++)Add(O(t),OtCost);Row(null,bh);}
+        if(CashHeadroom is {} cash)
+            for(int t=0;t<T;t++)
+            {
+                for(int tau=0;tau<=t;tau++)
+                {
+                    for(int p=0;p<P;p++){Add(X(p,tau),UnitCost[p]+Kwh[p]*EPrice[tau]);if(SetupCost[p]!=0)Add(Y(p,tau),SetupCost[p]);
+                        for(int c=0;c<C;c++){long k=Transport[c]-(tau+ReceivableDelay<=t?Revenue[p]:0);if(k!=0)Add(Z(p,c,tau),k);}}
+                    for(int v=0;v<V;v++)for(int m=0;m<Mat;m++)Add(B(v,m,tau),PriceT[v,m,tau]);
+                    Add(O(tau),OtCost);Add(W(tau),MaintCost);
+                }
+                Row(null,cash);
+            }
+        if(ChangePenalties is {} cps)for(int i=0;i<cps.Count;i++){Add(cps[i].Col,1);Add(Columns+2*i,-1);Add(Columns+2*i+1,1);Row(cps[i].Target,cps[i].Target);}
         foreach(var (cc,vv,up) in Cuts)b.AddRow(cc,vv,null,up);
         return b0.Build();
     }

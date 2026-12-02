@@ -48,3 +48,7 @@ jobs:
       - run: dotnet restore research/Engine/Cli --locked-mode
       # Standalone engine end to end (factory, flow shop, lot sizing, rejected inputs, out-of-scope) on this OS.
       - run: dotnet run --project research/Engine/Cli --no-restore -c Release -- selftest ${{ runner.temp }}/engine-selftest
+      # Engine isolation stress on this OS: 40 requests through the supervisor (worker processes), random injected
+      # faults (crash, hang, freeze, OOM, disk fill, broken pipe, forged results, ...), 2 concurrent workers; fails on any
+      # invariant violation (unverified plan accepted, evidence hash mismatch, surviving worker process).
+      - run: dotnet run --project research/Engine/Cli --no-restore -c Release -- stress ${{ runner.temp }}/engine-stress 40 7 2

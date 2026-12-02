@@ -27,9 +27,9 @@ public static class Shadow
         return (Simulate(world,ev,weeks,seed,secondsPerWeek,engine:true),Simulate(world,ev,weeks,seed,secondsPerWeek,engine:false));
     }
 
-    sealed record Event(int Start,int Length,string Kind,double Factor);
+    internal sealed record Event(int Start,int Length,string Kind,double Factor);
 
-    static List<Event> Events(PlantV2 w,int weeks,int seed)
+    internal static List<Event> Events(PlantV2 w,int weeks,int seed)
     {
         var r=new Random(seed*7919+1);var list=new List<Event>();
         for(int t=0;t<weeks;t++)
@@ -112,7 +112,7 @@ public static class Shadow
 
     /// <summary>12-week window starting at week w: actual orders for week w, noisy forecasts later; disruptions only if
     /// already started (not anticipated); current stocks and in-transit purchases as opening state.</summary>
-    static PlantV2 Window(PlantV2 world,List<Event> events,double[,,] noise,int w,long[] raw,long[] inTransit,long[] fg)
+    internal static PlantV2 Window(PlantV2 world,List<Event> events,double[,,] noise,int w,long[] raw,long[] inTransit,long[] fg,int H=H)
     {
         int P=world.P,M=world.Mat,V=world.V,C=world.C;
         var g=new PlantV2{P=P,T=H,Mat=M,V=V,C=C,Scenario=$"week{w}",Bom=world.Bom,UnitCost=world.UnitCost,SetupCost=world.SetupCost,HoldFg=world.HoldFg,

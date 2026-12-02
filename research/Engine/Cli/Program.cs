@@ -7,6 +7,41 @@ using WowDi.Research.Families;
 var store=args.Length>2?args[2]:Path.Combine(Path.GetTempPath(),"wowdi-engine-runs");
 switch(args.ElementAtOrDefault(0))
 {
+    case "worker":   // internal: one isolated engine run (started by the supervisor)
+        return EngineWorker.Main(args[1],args[2]);
+    case "supervise":   // supervise <store> <request.json> [fault]: one request through an isolated worker
+    {
+        using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location),new IsolationLimits(AllowFaultInjection:args.Length>3));
+        var d=sup.Decide(File.ReadAllBytes(args[2]),args.ElementAtOrDefault(3));
+        Console.WriteLine(JsonSerializer.Serialize(new{d.Result,d.Workers,d.Resolution},Json.Options));return d.Result.Verdict is Verdict.Invalid?3:0;
+    }
+    case "stress":   // stress <store> <cycles> <seed> [parallel]: mixed fault injection through the supervisor
+    {
+        int cycles=int.Parse(args[2]),seed=int.Parse(args[3]),par=args.Length>4?int.Parse(args[4]):2;
+        using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location),new IsolationLimits(GraceSeconds:2,HeartbeatTimeoutSeconds:2,DiskQuotaBytes:32L<<20,MaxConcurrentWorkers:par,FallbackBudgetSeconds:2,AllowFaultInjection:true));
+        int bad=0,n=0;var fd0=ProcTree.OpenFds();
+        foreach(var row in IsolationStress.Run(sup,args[1],cycles,seed,par)){n++;if(row.Violations.Count>0)bad++;Console.WriteLine("ROW "+JsonSerializer.Serialize(row,Json.Options).Replace("\n","").Replace("\r",""));}
+        Console.WriteLine($"STRESS {n} requests, {bad} with invariant violations, live workers {sup.LiveWorkers}, fds {fd0}->{ProcTree.OpenFds()}, os {System.Runtime.InteropServices.RuntimeInformation.OSDescription}");
+        return bad==0&&sup.LiveWorkers==0?0:1;
+    }
+    case "horizon":   // horizon <products> <weeks> <seed> <secondsPerWeek> [policy,policy,...]: rolling-horizon / stability study
+    {
+        var names=args.Length>5?args[5].Split(','):null;
+        var pols=names is null?Horizon.Policies:Horizon.Policies.Where(p=>names.Contains(p.Name)).ToArray();
+        foreach(var pol in pols)
+        {
+            var run=Horizon.Study(int.Parse(args[1]),int.Parse(args[2]),int.Parse(args[3]),double.Parse(args[4],System.Globalization.CultureInfo.InvariantCulture),[pol])[0];
+            Console.WriteLine("RUN "+JsonSerializer.Serialize(run with{Trace=[]},Json.Options).Replace("\n","").Replace("\r",""));
+            Console.WriteLine("TRACE "+JsonSerializer.Serialize(new{run.Policy,run.Seed,run.Trace}));
+        }
+        return 0;
+    }
+    case "recover":   // recover <store>: finalise requests left incomplete by a crashed supervisor
+    {
+        using var sup=new Supervisor(args[1],WorkerLauncher.Self(typeof(SelfTest).Assembly.Location));
+        foreach(var r in sup.RecoverIncomplete())Console.WriteLine("RECOVERED "+JsonSerializer.Serialize(new{r.RequestId,verdict=r.Verdict.ToString(),r.Objective,r.Strategy}));
+        return 0;
+    }
     case "run":
     {
         var r=new StandaloneEngine(store).Decide(File.ReadAllBytes(args[1]));

@@ -9,7 +9,7 @@ public static class HighsBridge
 {
     public sealed record Run(string Status,double? Objective,double? DualBound,double[]? X,double[]? RowDual,double Seconds,bool Mip,int InterruptCalls=0,int Interrupts=0,bool InterruptActive=false);
 
-    public static Run Solve(SparseModel m,bool relax,double timeLimit,int threads,double? interruptAt=null,Action<double,double[]>? onIncumbent=null)
+    public static Run Solve(SparseModel m,bool relax,double timeLimit,int threads,double? interruptAt=null,Action<double,double[]>? onIncumbent=null,long[]? start=null)
     {
         const double inf=1e30;
         double D(int i,double dflt)=>i<0?dflt:m.Pool[i].ToDouble();
@@ -28,6 +28,7 @@ public static class HighsBridge
             m.RowLower.Select(i=>D(i,-inf)).ToArray(),m.RowUpper.Select(i=>D(i,inf)).ToArray(),m.RowStart[..(m.Rows+1)],m.ColIndex,
             m.ValueIndex.Select(i=>m.Pool[i].ToDouble()).ToArray(),mip?m.Integer.Select(b=>b?1:0).ToArray():null);
         if(!ok)return new("passError",null,null,null,null,0,mip);
+        if(mip&&start is not null&&start.Length==m.Columns)h.SetStart(start.Select(v=>(double)v).ToArray());
         using(var irq=interruptAt is {} ia?new HighsInterrupt(h,TimeSpan.FromSeconds(ia),onIncumbent):null)
         {
             h.Run();

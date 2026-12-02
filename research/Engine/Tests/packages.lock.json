@@ -152,6 +152,12 @@
           "WowDi.Verification.Independent": "[1.0.0, )"
         }
       },
+      "wowdi-engine": {
+        "type": "Project",
+        "dependencies": {
+          "WowDi.Research.Engine": "[1.0.0, )"
+        }
+      },
       "wowdi.contracts": {
         "type": "Project"
       },

@@ -26,6 +26,7 @@ public sealed class HighsNative:SafeHandle
     [DllImport(Lib)] private static extern int Highs_passMip(IntPtr h,int nc,int nr,int nz,int fmt,int sense,double offset,
         double[] cost,double[] cl,double[] cu,double[] rl,double[] ru,int[] start,int[] index,double[] value,int[] integrality);
     [DllImport(Lib)] private static extern int Highs_run(IntPtr h);
+    [DllImport(Lib)] private static extern int Highs_setSolution(IntPtr h,double[]? cv,double[]? rv,double[]? cd,double[]? rd);
     [DllImport(Lib)] private static extern int Highs_getModelStatus(IntPtr h);
     [DllImport(Lib)] private static extern int Highs_getSolution(IntPtr h,double[]? cv,double[]? cd,double[]? rv,double[]? rd);
     [DllImport(Lib,CharSet=CharSet.Ansi)] private static extern int Highs_getDoubleInfoValue(IntPtr h,string name,out double v);
@@ -62,6 +63,8 @@ public sealed class HighsNative:SafeHandle
         return st!=-1;
     }
     public int Run()=>Highs_run(handle);
+    /// <summary>MIP start (feasible incumbent supplied by the caller; HiGHS checks it before use).</summary>
+    public bool SetStart(double[] x)=>Highs_setSolution(handle,x,null,null,null)!=-1;
     /// <summary>HighsModelStatus as its enum name (HConst.h v1.16).</summary>
     public string ModelStatus=>Highs_getModelStatus(handle) switch
     {

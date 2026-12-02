@@ -78,7 +78,7 @@ public static class RosterSolvers
 {
     public sealed record Result(string Status,int[][]? Assign,long? Cost,long? EngineBound,double Seconds);
 
-    public static Result CpSat(Roster r,double seconds,int workers,int seed=1)
+    public static Result CpSat(Roster r,double seconds,int workers,int seed=1,Action<int[][],long>? onSolution=null)
     {
         var sw=System.Diagnostics.Stopwatch.StartNew();var m=new CpModel();
         var x=new BoolVar[r.E,r.D,r.S];var terms=new List<LinearExpr>();
@@ -97,7 +97,8 @@ public static class RosterSolvers
         m.Minimize(LinearExpr.Sum(terms));
         var left=Math.Max(0.05,seconds-sw.Elapsed.TotalSeconds);
         var solver=new CpSolver{StringParameters=$"max_time_in_seconds:{left.ToString(System.Globalization.CultureInfo.InvariantCulture)} num_workers:{workers} random_seed:{seed}"};
-        var st=solver.Solve(m);
+        int[][] Read(Func<IntVar,long> val){var a=new int[r.E][];for(int e=0;e<r.E;e++){a[e]=new int[r.D];for(int d=0;d<r.D;d++){a[e][d]=-1;for(int s=0;s<r.S;s++)if(val(x[e,d,s])==1)a[e][d]=s;}}return a;}
+        var st=onSolution is null?solver.Solve(m):solver.Solve(m,new Incumbents(cb=>onSolution(Read(v=>cb.Value(v)),(long)cb.ObjectiveValue())));
         if(st is not (CpSolverStatus.Optimal or CpSolverStatus.Feasible))return new(st.ToString(),null,null,null,sw.Elapsed.TotalSeconds);
         var a=new int[r.E][];
         for(int e=0;e<r.E;e++){a[e]=new int[r.D];for(int d=0;d<r.D;d++){a[e][d]=-1;for(int s=0;s<r.S;s++)if(solver.Value(x[e,d,s])==1)a[e][d]=s;}}

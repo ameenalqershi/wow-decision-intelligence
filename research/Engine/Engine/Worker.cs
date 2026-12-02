@@ -1,0 +1,115 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+
+namespace WowDi.Research.Engine;
+
+/// <summary>What the supervisor hands a worker (job.json in the request directory).</summary>
+public sealed record WorkerJob(string RequestId,string Family,string Mode,double BudgetSeconds,string? Fault);
+
+/// <summary>What a worker hands back (envelope.json, written atomically). Untrusted by the supervisor: the candidate is
+/// re-verified exactly and the identity fields are checked before anything is used.</summary>
+public sealed record WorkerEnvelope(string RequestId,string Family,string Mode,FamilyRun Run,StageTimes Times);
+
+/// <summary>Worker process entry (<c>wowdi-engine worker &lt;requestDir&gt; &lt;mode&gt;</c>). One request per process. Protocol
+/// on stdout: "HB" every 200 ms (heartbeat; also flushes the newest pending incumbent), "DONE" after the envelope is
+/// written. The worker exits on its own when the supervisor disappears (stdin reaches EOF or stdout breaks).</summary>
+public static class EngineWorker
+{
+    public const string FaultSwitch="WOWDI_ENGINE_FAULTS";
+    /// <summary>Injected faults (only honoured when the supervisor sets <see cref="FaultSwitch"/>=1, i.e. in tests).</summary>
+    public static readonly string[] Faults=["crash-start","exit-silently","hang-before-solve","hang-before-result","freeze","crash-after-incumbent",
+        "corrupt-journal","oom-managed","oom-native","disk-fill","close-pipe","spawn-children","forge-objective","forge-bound","forge-plan","wrong-id","garbage-envelope"];
+
+    private static volatile bool _beat=true;
+
+    public static int Main(string requestDir,string mode)
+    {
+        var job=JsonSerializer.Deserialize<WorkerJob>(File.ReadAllBytes(Path.Combine(requestDir,mode,"job.json")),Json.Options)!;
+        var dir=Path.Combine(requestDir,mode);
+        var fault=Environment.GetEnvironmentVariable(FaultSwitch)=="1"?job.Fault:null;
+        var stdout=Console.Out;
+        var hb=new Thread(()=>
+        {
+            try{while(true){if(_beat){Incumbent.Flush();lock(stdout){stdout.WriteLine("HB");stdout.Flush();}}Thread.Sleep(200);}}
+            catch(Exception ex) when(ex is IOException or ObjectDisposedException){Environment.Exit(74);}   // supervisor gone
+        }){IsBackground=true,Name="heartbeat"};
+        hb.Start();
+        new Thread(()=>
+        {
+            try{var s=Console.OpenStandardInput();var b=new byte[64];while(s.Read(b,0,b.Length)>0){}}catch(IOException){}
+            Environment.Exit(75);   // stdin EOF: the supervisor died or detached -> never run on as an orphan
+        }){IsBackground=true,Name="parent-watch"}.Start();
+
+        var writer=new JournalWriter(Path.Combine(dir,"journal.jsonl"));Incumbent.Attach(writer);
+        switch(fault)
+        {
+            case "crash-start":Environment.FailFast("injected fault: crash at start");break;
+            case "exit-silently":Environment.Exit(0);break;
+            case "freeze":_beat=false;Thread.Sleep(Timeout.Infinite);break;
+            case "close-pipe":_beat=false;CloseStdout();Thread.Sleep(Timeout.Infinite);break;
+            case "oom-managed":{var keep=new List<byte[]>();while(true){var a=new byte[16<<20];Array.Fill(a,(byte)1);keep.Add(a);}}
+            case "oom-native":{var src=new byte[16<<20];Array.Fill(src,(byte)1);while(true){var p=Marshal.AllocHGlobal(src.Length);Marshal.Copy(src,0,p,src.Length);}}
+            case "disk-fill":{var junk=new byte[4<<20];for(int i=0;;i++)File.WriteAllBytes(Path.Combine(dir,$"junk{i}.bin"),junk);}
+            case "spawn-children":SpawnSleepers();Thread.Sleep(Timeout.Infinite);break;
+            case "crash-after-incumbent":writer.AfterWrite=_=>Environment.FailFast("injected fault: crash after first incumbent");break;
+            case "corrupt-journal":writer.AfterWrite=_=>
+            {
+                JournalWriter.WriteRaw(writer.FilePath,"{\"seq\":99,\"stage\":\"torn");                                        // torn line
+                var forged=JsonSerializer.Serialize(new{seq=100,stage="forged",claimed=0,plan=new{columns=new[]{0},sequence=new[]{0},routes=Array.Empty<int[]>(),start=Array.Empty<long[]>(),assignment=Array.Empty<int[]>()}});
+                JournalWriter.WriteRaw(writer.FilePath,"\n"+forged+"\t"+JournalWriter.Sha(forged)+"\n");                     // digest ok, plan forged
+                JournalWriter.WriteRaw(writer.FilePath,forged.Replace("forged","edited")+"\t"+JournalWriter.Sha(forged)+"\n"); // digest mismatch
+                Environment.FailFast("injected fault: crash after corrupting the journal");
+            };break;
+        }
+
+        var bytes=File.ReadAllBytes(Path.Combine(requestDir,"request.json"));
+        var engine=new StandaloneEngine(dir);
+        if(engine.Precheck(bytes,out var req) is {} pre||req is null)
+        {
+            Console.Error.WriteLine("request rejected by the worker's precheck");return 64;
+        }
+        if(req.RequestId!=job.RequestId||req.Family!=job.Family){Console.Error.WriteLine("job/request mismatch");return 65;}
+        req=req with{Policy=req.Policy with{BudgetSeconds=job.BudgetSeconds}};
+        if(fault=="hang-before-solve")Thread.Sleep(Timeout.Infinite);
+        var (run,times)=engine.Execute(req,mode=="fallback",(name,content)=>File.WriteAllText(Path.Combine(dir,name),content));
+        Incumbent.Flush();
+        if(fault=="hang-before-result")Thread.Sleep(Timeout.Infinite);
+        var env=new WorkerEnvelope(job.RequestId,job.Family,mode,run,times);
+        switch(fault)
+        {
+            case "forge-objective":env=env with{Run=run with{Objective=run.Objective-1}};break;
+            case "forge-bound":env=env with{Run=run with{Bound=run.Objective+1}};break;
+            case "forge-plan":env=env with{Run=run with{Candidate=JsonSerializer.SerializeToElement(new{columns=new[]{1L},sequence=new[]{0},routes=new[]{new[]{1}},start=new[]{new[]{0L}},assignment=new[]{new[]{0}}})}};break;
+            case "wrong-id":env=env with{RequestId=env.RequestId+"-other"};break;
+        }
+        var tmp=Path.Combine(dir,"envelope.json.tmp");
+        if(fault=="garbage-envelope")File.WriteAllText(tmp,"{\"requestId\":\"x\",\"run\":");
+        else File.WriteAllText(tmp,JsonSerializer.Serialize(env,Json.Options));
+        File.Move(tmp,Path.Combine(dir,"envelope.json"),true);
+        lock(stdout){stdout.WriteLine("DONE");stdout.Flush();}
+        return 0;
+    }
+
+    private static void SpawnSleepers()
+    {
+        for(int i=0;i<2;i++)
+        {
+            var psi=OperatingSystem.IsWindows()?new ProcessStartInfo("cmd.exe","/c ping -n 600 127.0.0.1 >nul"):new ProcessStartInfo("/bin/sh",["-c","sleep 600; :"]);
+            psi.UseShellExecute=false;psi.RedirectStandardInput=true;   // own stdin: the grandchild must not see our EOF
+            Process.Start(psi);
+        }
+    }
+
+    [DllImport("libc",EntryPoint="close")]private static extern int CloseFd(int fd);
+    [DllImport("kernel32.dll")]private static extern nint GetStdHandle(int which);
+    [DllImport("kernel32.dll")]private static extern bool CloseHandle(nint h);
+    private static void CloseStdout()
+    {
+        if(OperatingSystem.IsWindows()){CloseHandle(GetStdHandle(-11));return;}
+        // .NET keeps a dup() of fd 1 for Console.Out: close every descriptor that refers to the same pipe
+        var target=File.ResolveLinkTarget("/proc/self/fd/1",false)?.ToString();
+        foreach(var f in Directory.GetFiles("/proc/self/fd"))
+            if(int.TryParse(Path.GetFileName(f),out var fd)&&(fd==1||(target is not null&&File.ResolveLinkTarget(f,false)?.ToString()==target)))CloseFd(fd);
+    }
+}

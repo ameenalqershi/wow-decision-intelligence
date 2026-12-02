@@ -87,12 +87,19 @@ public static class JobShopVerifier
     }
 }
 
+/// <summary>CP-SAT solution callback: hands every improving incumbent to the caller (used for progressive journaling so
+/// that a killed or crashed solver process loses at most the work since its last incumbent).</summary>
+public sealed class Incumbents(Action<CpSolverSolutionCallback> onSolution):CpSolverSolutionCallback
+{
+    public override void OnSolutionCallback()=>onSolution(this);
+}
+
 public static class JobShopSolvers
 {
     public sealed record Result(string Status,long[][]? Start,long? Makespan,long? EngineBound,double Seconds);
 
     /// <summary>CP-SAT interval model (the standard formulation). Its bound is recorded as an engine claim only.</summary>
-    public static Result CpSat(JobShop s,double seconds,int workers,int seed=1)
+    public static Result CpSat(JobShop s,double seconds,int workers,int seed=1,Action<long[][],long>? onSolution=null)
     {
         var sw=System.Diagnostics.Stopwatch.StartNew();
         long horizon=s.Dur.Sum(r=>r.Sum(x=>(long)x));var model=new CpModel();
@@ -113,7 +120,7 @@ public static class JobShopSolvers
         var mk=model.NewIntVar(0,horizon,"");model.AddMaxEquality(mk,ends);model.Minimize(mk);
         var left=Math.Max(0.05,seconds-sw.Elapsed.TotalSeconds);   // wall budget includes model construction
         var solver=new CpSolver{StringParameters=$"max_time_in_seconds:{left.ToString(System.Globalization.CultureInfo.InvariantCulture)} num_workers:{workers} random_seed:{seed}"};
-        var status=solver.Solve(model);
+        var status=onSolution is null?solver.Solve(model):solver.Solve(model,new Incumbents(cb=>onSolution(st.Select(r=>r.Select(v=>cb.Value(v)).ToArray()).ToArray(),cb.Value(mk))));
         if(status is not (CpSolverStatus.Optimal or CpSolverStatus.Feasible))return new(status.ToString(),null,null,null,sw.Elapsed.TotalSeconds);
         var start=st.Select(r=>r.Select(v=>solver.Value(v)).ToArray()).ToArray();
         return new(status.ToString(),start,solver.Value(mk),(long)Math.Ceiling(solver.BestObjectiveBound-1e-9),sw.Elapsed.TotalSeconds);
