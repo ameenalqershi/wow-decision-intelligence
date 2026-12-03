@@ -1,0 +1,44 @@
+{
+ "DataManifest.cs": {
+  "Killed": 237,
+  "Survived": 76,
+  "CompileError": 54,
+  "Ignored": 5,
+  "NoCoverage": 2
+ },
+ "Journal.cs": {
+  "Killed": 42,
+  "CompileError": 20,
+  "NoCoverage": 24,
+  "Ignored": 11,
+  "Survived": 14
+ },
+ "Liquidity.cs": {
+  "Ignored": 19,
+  "Survived": 72,
+  "Killed": 100,
+  "CompileError": 28,
+  "Timeout": 3,
+  "NoCoverage": 77
+ },
+ "SafeBound.cs": {
+  "Ignored": 18,
+  "Killed": 172,
+  "CompileError": 106,
+  "Survived": 48,
+  "Timeout": 4
+ },
+ "Evidence.cs": {
+  "Ignored": 1,
+  "Killed": 13,
+  "CompileError": 2,
+  "Survived": 2
+ },
+ "Selector.cs": {
+  "Ignored": 7,
+  "Survived": 48,
+  "Killed": 93,
+  "CompileError": 12,
+  "NoCoverage": 1
+ }
+}
