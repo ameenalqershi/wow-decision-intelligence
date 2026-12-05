@@ -6,7 +6,13 @@ if(args.Length>0)
     // Dispatch below keeps the verifier independent from native solver packages.
 {
     if(args[0]=="--bench"&&args.Length==1){ArithmeticBench.Run();return;}
-    if(args[0]=="--identity"&&args.Length==2){var src=StrictMps.Read(args[1]);Console.WriteLine(src.SourceSha256+" "+src.SemanticSha256);return;}
+    if(args[0]=="--identity"&&args.Length==2)
+    {
+        try {var src=StrictMps.Read(args[1]);Console.WriteLine(src.SourceSha256+" "+src.SemanticSha256);}
+        catch(Exception e)when(e is FormatException or NotSupportedException or IOException or UnauthorizedAccessException or ArithmeticException or ArgumentException)
+        {Console.Error.WriteLine("source refused: "+e.GetType().Name);Environment.ExitCode=2;}
+        return;
+    }
     if(args[0]=="--verify"&&args.Length==5){var receipt=SourceCertificate.Check(args[1],args[2],args[3],File.ReadAllText(args[4]));Console.WriteLine(JsonSerializer.Serialize(new {status=receipt.Status.ToString(),objective=receipt.Objective?.ToString(),bound=receipt.Bound?.ToString(),reason=receipt.Reason}));Environment.ExitCode=receipt.Status==Verdict.Rejected?1:0;return;}
     throw new ArgumentException("unsupported command");
 }
