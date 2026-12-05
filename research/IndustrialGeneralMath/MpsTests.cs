@@ -10,6 +10,13 @@ internal static class MpsTests
         string head="NAME TEST\nOBJSENSE MAX\nROWS\n N OBJ\n E EQ\n L L1\n G G1\nCOLUMNS\n X OBJ 1.25 EQ 1\n X EQ 1 L1 1\n Y OBJ -0.5 G1 1\n";
         string tail="RHS\n RHS1 EQ 4 L1 3\n RHS1 G1 1 OBJ -3\nRANGES\n RNG EQ -2 L1 2\n RNG G1 4\nBOUNDS\n BV B X\n LO B Y -1.5\n UP B Y 5\nENDATA\n";
         var m=StrictMps.Parse(head+tail);
+        Need(StrictMps.SemanticHash(m)==StrictMps.SemanticHash(StrictMps.Parse((head+tail).Replace("NAME TEST","NAME TEST (ALT-1)"))),"NAME alias is nonsemantic");
+        foreach(var header in new[]{"NAME TEST ALT","NAME TEST ()","NAME TEST (A B)","NAME TEST (ALT) EXTRA","NAME TEST ((ALT))","NAME TEST (A*B)"})
+        {
+            bool rejected=false;
+            try{_=StrictMps.Parse((head+tail).Replace("NAME TEST",header));}catch(FormatException){rejected=true;}
+            Need(rejected,"invalid NAME annotation accepted");
+        }
         Need(m.Maximize&&m.Offset==3&&m.Variables.Length==2&&m.Rows.Length==3,"shape/sense/offset");
         Need(m.Variables[0].Integer&&m.Variables[0].Upper==1&&m.Variables[0].Cost==Q.Of(5,4),"binary");
         Need(!m.Variables[1].Integer&&m.Variables[1].Lower==Q.Of(-3,2)&&m.Variables[1].Upper==5,"continuous");
@@ -51,6 +58,11 @@ internal static class MpsTests
         var p=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".mps");var g=p+".gz";
         try
         {
+            File.WriteAllText(p,simple);
+            var plain=StrictMps.Read(p);
+            File.WriteAllText(p,simple.Replace("NAME L","NAME L (ALIAS)"));
+            var annotated=StrictMps.Read(p);
+            Need(plain.SemanticSha256==annotated.SemanticSha256&&plain.SourceSha256!=annotated.SourceSha256,"alias byte identity retained");
             File.WriteAllText(p,simple);
             using(var f=File.Create(g))using(var z=new GZipStream(f,CompressionLevel.Optimal))using(var w=new StreamWriter(z))w.Write(simple);
             var a=StrictMps.Read(p);var b=StrictMps.Read(g);
