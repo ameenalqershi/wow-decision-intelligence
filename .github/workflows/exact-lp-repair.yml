@@ -1,0 +1,39 @@
+name: Exact LP repair regression
+on:
+  pull_request:
+    paths:
+      - research/IndustrialGeneralMath/**
+      - research/IndustrialExactPivot/**
+      - research/IndustrialProductIntegration/external-lp-repair/**
+      - .github/workflows/exact-lp-repair.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-verifier:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project research/IndustrialGeneralMath/GeneralMath.csproj -c Release
+  external-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build research/IndustrialGeneralMath/GeneralMath.csproj -c Release
+      - run: dotnet restore research/IndustrialGeneralMath/proposal/Proposal.csproj --locked-mode --source https://api.nuget.org/v3/index.json
+      - run: dotnet build research/IndustrialGeneralMath/proposal/Proposal.csproj -c Release --no-restore
+      - name: Replay exposed Netlib repair regression
+        shell: bash
+        run: bash research/IndustrialProductIntegration/external-lp-repair/run.sh "$RUNNER_TEMP/external-lp-repair"

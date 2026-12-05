@@ -4,8 +4,16 @@ using Highs;
 using IndustrialGeneralMath;
 using WowDi.Research.Sparse;
 if(args.Length is not (1 or 2 or 3))throw new ArgumentException("source");
-var source=StrictMps.Read(args[0]);var m=source.Model;
-if(m.Variables.Any(v=>v.Integer))throw new NotSupportedException("LP only");
+SourceModel source;
+try
+{
+    source=StrictMps.Read(args[0]);
+    if(source.Model.Variables.Any(v=>v.Integer))throw new NotSupportedException("LP only");
+}
+catch(Exception e)when(e is FormatException or NotSupportedException or IOException or UnauthorizedAccessException or ArithmeticException or ArgumentException)
+{Console.Error.WriteLine("source refused: "+e.GetType().Name);Environment.ExitCode=2;return;}
+var m=source.Model;
+bool repair=args.Length>=2&&args[1]=="--repair";
 var starts=new int[m.Rows.Length];var indices=new List<int>();var vals=new List<double>();
 for(int i=0;i<m.Rows.Length;i++){starts[i]=indices.Count;foreach(var (j,a) in m.Rows[i].Terms){indices.Add(j);vals.Add(a.ToDouble());}}
 var model=new HighsModel(m.Variables.Select(v=>v.Cost.ToDouble()).ToArray(),
@@ -44,9 +52,29 @@ Q Approx(double v)
     }
     return k1.IsZero?q:Q.Of(q.Sign*h1,k1);
 }
-if(args.Length>=2&&args[1]=="--basis")
+if(args.Length>=2&&(args[1]=="--basis"||repair))
 {
-    var (x,y)=BasisRecovery.Recover(m,h.getBasis());
+    var basis=h.getBasis();
+    var (x,y)=BasisRecovery.Recover(m,basis);
+    if(repair)
+    {
+        var original=ExactLinear.Check(m,x,y);
+        if(original.Status is Verdict.VerifiedFeasible or Verdict.CertifiedGap)
+        {
+            try
+            {
+                var candidate=ExactPivot.Solve(m,basis);
+                // Keep original vectors unless the exact checker establishes full optimality.
+                if(ExactLinear.Check(m,candidate.X,candidate.Y).Status==Verdict.ProvenOptimal)
+                {
+                    (x,y)=(candidate.X,candidate.Y);
+                    Console.Error.WriteLine("exact_pivot_repair="+candidate.Pivots);
+                }
+            }
+            catch(Exception e)when(e is NotSupportedException or ArithmeticException or ArgumentException or InvalidOperationException)
+            {Console.Error.WriteLine("exact_pivot_refused="+e.GetType().Name);}
+        }
+    }
     var pp=m.Variables.Select((v,i)=>(v.Name,Value:x[i].ToString())).ToDictionary(z=>z.Name,z=>z.Value);
     var dd=m.Rows.Select((r,i)=>(r.Name,Value:y[i].ToString())).ToDictionary(z=>z.Name,z=>z.Value);
     Console.Error.WriteLine("solver_report="+status+" exact_basis_reconstruction");

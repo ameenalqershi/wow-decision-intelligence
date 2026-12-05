@@ -82,7 +82,14 @@ internal static class StrictMps
                 section=f[0];
                 int next=section switch{"NAME"=>1,"OBJSENSE"=>2,"ROWS"=>3,"COLUMNS"=>4,"RHS"=>5,"RANGES"=>6,"BOUNDS"=>7,"ENDATA"=>8,_=>throw new NotSupportedException("section "+section)};
                 Need(next>stage,"section order or duplicate");
-                if(next==1)Need(stage==0&&f.Length is 1 or 2,"NAME");
+                if(next==1)
+                {
+                    // Restricted legacy NAME annotation (e.g. STOCFOR1 (STOCHFOR)).
+                    // A single identifier in parentheses is metadata, never model semantics.
+                    bool alias=f.Length==3&&f[2].Length>=3&&f[2][0]=='('&&f[2][^1]==')'&&
+                        f[2][1..^1].All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.');
+                    Need(stage==0&&(f.Length is 1 or 2||alias),"NAME");
+                }
                 else if(next==2){Need(stage==1&&f.Length is 1 or 2,"OBJSENSE");if(f.Length==2)Sense(f[1]);}
                 else
                 {
