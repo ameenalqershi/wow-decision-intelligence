@@ -6,4 +6,5 @@
 <Compile Include="../StrictMps.cs" Link="StrictMps.cs"/>
 <Compile Include="../ExactToken.cs" Link="ExactToken.cs"/>
 <Compile Include="../ExactLinear.cs" Link="ExactLinear.cs"/>
+<Compile Include="../../IndustrialExactPivot/ExactPivot.cs" Link="ExactPivot.cs"/>
 </ItemGroup></Project>
