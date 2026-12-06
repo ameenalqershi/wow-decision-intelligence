@@ -1,0 +1,98 @@
+name: Exact proof tools on Linux and Windows (SoPlex, SCIP exact, VIPR)
+# Builds SoPlex 8.1.0 (Apache-2.0), SCIP 10.1.0 with EXACTSOLVE (Apache-2.0) and the VIPR checker (MIT) from their
+# official sources on both platforms, then runs our proof path (SCIP exact -> VIPR completion -> viprchk -> certificate
+# vs. model cross-check -> exact primal) on our own test models. Research only; nothing is packaged or redistributed.
+# Expensive: runs when this file changes on algorithm-1 (manual dispatch needs the file on the default branch, which we do not touch).
+on:
+  workflow_dispatch:
+  push:
+    branches: [algorithm-1]
+    paths:
+      - .github/workflows/exact-tools.yml
+permissions:
+  contents: read
+jobs:
+  exact-tools:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tool directory (forward slashes, because CMake treats Windows backslashes as escapes)
+        run: |
+          T="$GITHUB_WORKSPACE/../exact-tools"
+          if [ "$RUNNER_OS" = "Windows" ]; then T=$(cygpath -m "$T"); fi
+          echo "TOOLS=$T" >> $GITHUB_ENV
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev libmpfr-dev libboost-dev libboost-program-options-dev zlib1g-dev zstd ninja-build
+      - name: Dependencies (Windows, vcpkg)
+        if: runner.os == 'Windows'
+        run: |
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install gmp mpfr boost-multiprecision boost-program-options boost-serialization boost-format boost-bimap tbb zlib --triplet x64-windows
+          echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> $GITHUB_ENV
+          echo "$VCPKG_INSTALLATION_ROOT/installed/x64-windows/bin" >> $GITHUB_PATH
+      - name: Sources (pinned tags; VIPR commit recorded)
+        run: |
+          mkdir -p "$TOOLS" && cd "$TOOLS"
+          git clone -q --depth 1 --branch v8.1.0 https://github.com/scipopt/soplex.git
+          git clone -q --depth 1 --branch v10.1.0 https://github.com/scipopt/scip.git
+          git clone -q --depth 1 https://github.com/scipopt/vipr.git
+          for d in soplex scip vipr; do echo "$d $(git -C $d rev-parse HEAD)"; done | tee sources.txt
+      - name: Build SoPlex, SCIP (exact), VIPR
+        run: |
+          cd "$TOOLS"; P="$TOOLS/install"
+          cmake -S soplex -B soplex/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off $CMAKE_EXTRA
+          cmake --build soplex/build --config Release -j 4 && cmake --install soplex/build --config Release
+          cmake -S scip -B scip/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" -DSOPLEX_DIR="$P" -DLPS=spx -DEXACTSOLVE=on -DGMP=on -DMPFR=on -DBOOST=on -DPAPILO=off -DZIMPL=off -DIPOPT=off -DTPI=none -DREADLINE=off -DAUTOBUILD=off $CMAKE_EXTRA
+          cmake --build scip/build --config Release -j 4 && cmake --install scip/build --config Release
+          # Windows: viprcomp includes <sys/time.h> only to time itself (gettimeofday). A timing-only shim keeps VIPR's
+          # checking logic untouched; Linux builds use the real header.
+          VARGS=()
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            mkdir -p "$TOOLS/winshim/sys"
+            printf '%s\n' '#pragma once' '#ifndef NOMINMAX' '#define NOMINMAX' '#endif' '#ifndef WIN32_LEAN_AND_MEAN' '#define WIN32_LEAN_AND_MEAN' '#endif' \
+              '#include <winsock2.h>' '#include <chrono>' \
+              'inline int gettimeofday(struct timeval* tv, void*) { auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count(); tv->tv_sec = (long)(us / 1000000); tv->tv_usec = (long)(us % 1000000); return 0; }' \
+              > "$TOOLS/winshim/sys/time.h"
+            VARGS=("-DCMAKE_CXX_FLAGS=-I$TOOLS/winshim -EHsc -DNOMINMAX")   # dash form: Git Bash rewrites /X switches as paths
+            # MSVC has no variable-length arrays: same-semantics rewrite of viprcomp's idxShift (size lpSize, zero-filled,
+            # passed to SoPlex as int*, loop bound sizeof(idxShift)/sizeof(int) == lpSize). Linux builds the original.
+            sed -i 's/int idxShift\[lpSize\];/std::vector<int> idxShift(lpSize, 0);/; s/removeRowsRational( idxShift );/removeRowsRational( idxShift.data() );/; s/i < sizeof(idxShift)\/sizeof(int)/i < lpSize/' vipr/code/viprcomp.cpp
+            grep -n "idxShift(lpSize, 0)\|idxShift.data()\|i < lpSize" vipr/code/viprcomp.cpp
+          fi
+          cmake -S vipr/code -B vipr/build -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$P/lib/cmake/soplex" $CMAKE_EXTRA "${VARGS[@]}"   # viprcomp is only built when SoPlex is found
+          # only the two tools the proof path uses (viprttn/vipr2html/viprchk_parallel use POSIX-only APIs, not needed)
+          cmake --build vipr/build --config Release -j 4 --target viprchk viprcomp
+          # multi-config generators (Visual Studio) put binaries under Release/: normalise to vipr/build/
+          for f in viprcomp viprchk; do src=$(find vipr/build -name "$f" -o -name "$f.exe" | head -1); [ -n "$src" ] && cp "$src" vipr/build/ || true; done
+          "$P/bin/scip" -v | head -3
+      - name: Tool check
+        run: |
+          ls -la "$TOOLS/install/bin" "$TOOLS/vipr/build" | grep -iE "scip|soplex|vipr" || true
+          "$TOOLS/vipr/build/viprchk" 2>&1 | head -3 || true
+          cat "$TOOLS/sources.txt"
+      - name: Prove our test models through the research proof path
+        timeout-minutes: 30
+        env:
+          WOWDI_TOOLS: ${{ env.TOOLS }}
+          WOWDI_VIPR_STREAM: "1"
+        run: |
+          W="$RUNNER_TEMP/proof"; mkdir -p "$W"
+          dotnet run --project research/ScaleStudy/Bench -c Release -- testmodels "$W/models" | tee "$W/expected.txt"
+          for m in knapsack14 lotsizing4x5; do
+            WOWDI_WORK="$W/work" dotnet run --project research/ScaleStudy/Bench -c Release -- vipr "$W/models/$m.mps" x 300 | grep RESULT | tee -a "$W/results.txt"
+          done
+          grep -c "PROVEN OPTIMAL" "$W/results.txt" | grep -qx 2
+          grep knapsack14 "$W/results.txt" | grep -q '"provenObjective":"226"'
+          grep lotsizing4x5 "$W/results.txt" | grep -q '"provenObjective":"1836"'
+          echo "both models proven optimal with the same values as on the research server"

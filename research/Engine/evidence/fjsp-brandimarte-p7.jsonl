@@ -1,0 +1,11 @@
+{"instance":"mk01","jobs":10,"machines":6,"ops":55,"seconds":30,"rule":57,"cpsat":40,"cpsatStatus":"Optimal","cpsatBoundClaim":40,"independentLowerBound":26,"bestKnown":40,"gapToBestKnownPct":0,"verified":true}
+{"instance":"mk02","jobs":10,"machines":6,"ops":58,"seconds":30,"rule":62,"cpsat":27,"cpsatStatus":"Feasible","cpsatBoundClaim":25,"independentLowerBound":24,"bestKnown":26,"gapToBestKnownPct":3.85,"verified":true}
+{"instance":"mk03","jobs":15,"machines":8,"ops":150,"seconds":30,"rule":313,"cpsat":204,"cpsatStatus":"Optimal","cpsatBoundClaim":204,"independentLowerBound":102,"bestKnown":204,"gapToBestKnownPct":0,"verified":true}
+{"instance":"mk04","jobs":15,"machines":8,"ops":90,"seconds":30,"rule":91,"cpsat":60,"cpsatStatus":"Optimal","cpsatBoundClaim":60,"independentLowerBound":41,"bestKnown":60,"gapToBestKnownPct":0,"verified":true}
+{"instance":"mk05","jobs":15,"machines":4,"ops":106,"seconds":30,"rule":233,"cpsat":176,"cpsatStatus":"Feasible","cpsatBoundClaim":60,"independentLowerBound":168,"bestKnown":172,"gapToBestKnownPct":2.33,"verified":true}
+{"instance":"mk06","jobs":10,"machines":10,"ops":150,"seconds":30,"rule":91,"cpsat":63,"cpsatStatus":"Feasible","cpsatBoundClaim":34,"independentLowerBound":33,"bestKnown":57,"gapToBestKnownPct":10.53,"verified":true}
+{"instance":"mk07","jobs":20,"machines":5,"ops":100,"seconds":30,"rule":204,"cpsat":143,"cpsatStatus":"Feasible","cpsatBoundClaim":45,"independentLowerBound":130,"bestKnown":139,"gapToBestKnownPct":2.88,"verified":true}
+{"instance":"mk08","jobs":20,"machines":10,"ops":225,"seconds":30,"rule":648,"cpsat":536,"cpsatStatus":"Feasible","cpsatBoundClaim":255,"independentLowerBound":249,"bestKnown":523,"gapToBestKnownPct":2.49,"verified":true}
+{"instance":"mk09","jobs":20,"machines":10,"ops":240,"seconds":30,"rule":443,"cpsat":307,"cpsatStatus":"Optimal","cpsatBoundClaim":307,"independentLowerBound":221,"bestKnown":307,"gapToBestKnownPct":0,"verified":true}
+{"instance":"mk10","jobs":20,"machines":15,"ops":240,"seconds":30,"rule":386,"cpsat":226,"cpsatStatus":"Feasible","cpsatBoundClaim":114,"independentLowerBound":124,"bestKnown":189,"gapToBestKnownPct":19.58,"verified":true}
+DONE
