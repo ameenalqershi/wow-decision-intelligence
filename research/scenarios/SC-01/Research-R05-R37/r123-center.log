@@ -1,0 +1,5 @@
+{"n": 20, "resources": 10, "queries": 12, "results": {"baseline_witness": 5, "impossible": 6, "new_witness": 1}, "ms": 55.61}
+{"n": 60, "resources": 20, "queries": 12, "results": {"baseline_witness": 10, "unknown": 1, "new_witness": 1}, "ms": 917.89}
+{"n": 120, "resources": 50, "queries": 12, "results": {"baseline_witness": 4, "unknown": 2, "new_witness": 5, "impossible": 1}, "ms": 2835.4}
+{"n": 250, "resources": 100, "queries": 12, "results": {"baseline_witness": 2, "unknown": 9, "impossible": 1}, "ms": 9087.94}
+{"n": 1000, "resources": 200, "queries": 12, "results": {"baseline_witness": 4, "unknown": 8}, "ms": 54425.92}

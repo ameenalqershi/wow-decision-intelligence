@@ -1,0 +1,956 @@
+{
+  "cases": 36,
+  "correct_detected": 18,
+  "false_detected": 0,
+  "by_group": [
+    {
+      "kind": "linear",
+      "noise": 0,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "linear",
+      "noise": 0.1,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "linear",
+      "noise": 0.3,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "linear",
+      "noise": 1.0,
+      "found": 0,
+      "total": 3
+    },
+    {
+      "kind": "interaction",
+      "noise": 0,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.1,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.3,
+      "found": 3,
+      "total": 3
+    },
+    {
+      "kind": "interaction",
+      "noise": 1.0,
+      "found": 0,
+      "total": 3
+    },
+    {
+      "kind": "null",
+      "noise": 0,
+      "found": 0,
+      "total": 3
+    },
+    {
+      "kind": "null",
+      "noise": 0.1,
+      "found": 0,
+      "total": 3
+    },
+    {
+      "kind": "null",
+      "noise": 0.3,
+      "found": 0,
+      "total": 3
+    },
+    {
+      "kind": "null",
+      "noise": 1.0,
+      "found": 0,
+      "total": 3
+    }
+  ],
+  "candidate_tests": 31620,
+  "elapsed_ms": 889.82,
+  "rows": [
+    {
+      "kind": "linear",
+      "noise": 0,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 0.9999999999999992,
+        "coefficients": [
+          2.0000000000000004,
+          -2.9999999999999987,
+          0.7000000000000005
+        ],
+        "intercept": 1.2
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 1.0000000000000002,
+        "coefficients": [
+          2.0000000000000004,
+          -3.0000000000000004,
+          0.7000000000000003
+        ],
+        "intercept": 1.2
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 0.9999999999999999,
+        "coefficients": [
+          1.9999999999999978,
+          -3.000000000000001,
+          0.7000000000000002
+        ],
+        "intercept": 1.2
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.1,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9992558530293473,
+        "train_r2": 0.9992651064310532,
+        "coefficients": [
+          2.0003264103646057,
+          -2.998193462087257,
+          0.6934812156818313
+        ],
+        "intercept": 1.2008949525562072
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.1,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9992763000725315,
+        "train_r2": 0.9992308684373931,
+        "coefficients": [
+          2.0002290576684496,
+          -2.9982256008757444,
+          0.7034802253286191
+        ],
+        "intercept": 1.1984249760223644
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.1,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9992965733185472,
+        "train_r2": 0.9992330835371429,
+        "coefficients": [
+          1.9999300802111706,
+          -2.9964851741051883,
+          0.701936789538968
+        ],
+        "intercept": 1.1976311291534305
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.3,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9933330390793575,
+        "train_r2": 0.9934046788562626,
+        "coefficients": [
+          2.0009792310938193,
+          -2.994580386261769,
+          0.6804436470454923
+        ],
+        "intercept": 1.2026848576686215
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.3,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9935476296082064,
+        "train_r2": 0.993115485357709,
+        "coefficients": [
+          2.000687173005348,
+          -2.9946768026272315,
+          0.7104406759858615
+        ],
+        "intercept": 1.1952749280670927
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 0.3,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "r2": 0.9936983596254426,
+        "train_r2": 0.9931214637086221,
+        "coefficients": [
+          1.9997902406335122,
+          -2.989455522315568,
+          0.7058103686169032
+        ],
+        "intercept": 1.192893387460291
+      },
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 1.0,
+      "seed": 91,
+      "found": false,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 1.0,
+      "seed": 97,
+      "found": false,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "linear",
+      "noise": 1.0,
+      "seed": 103,
+      "found": false,
+      "expected_terms": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "interaction",
+      "noise": 0,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 0.9999999999999993,
+        "coefficients": [
+          -0.6999999999999994,
+          1.9999999999999996
+        ],
+        "intercept": 1.1999999999999997
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 0.9999999999999983,
+        "coefficients": [
+          -0.6999999999999998,
+          1.999999999999998
+        ],
+        "intercept": 1.2
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 1.0,
+        "train_r2": 0.9999999999999992,
+        "coefficients": [
+          -0.6999999999999994,
+          1.999999999999999
+        ],
+        "intercept": 1.2
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.1,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.9979098711780235,
+        "train_r2": 0.9977402540294854,
+        "coefficients": [
+          -0.7065687363733455,
+          1.99941717247596
+        ],
+        "intercept": 1.2009690063537672
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.1,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.9979608095946527,
+        "train_r2": 0.9977404776927018,
+        "coefficients": [
+          -0.6965206943866865,
+          2.001784479960965
+        ],
+        "intercept": 1.1983682493043284
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.1,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.9979604062936486,
+        "train_r2": 0.9978229160192044,
+        "coefficients": [
+          -0.6981088314316528,
+          2.000223450537501
+        ],
+        "intercept": 1.1975476421815523
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.3,
+      "seed": 91,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.981485158737559,
+        "train_r2": 0.9800923008971196,
+        "coefficients": [
+          -0.7197062091200368,
+          1.9982515174278792
+        ],
+        "intercept": 1.202907019061302
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.3,
+      "seed": 97,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.9819519610519452,
+        "train_r2": 0.9800427960062879,
+        "coefficients": [
+          -0.68956208316006,
+          2.0053534398829025
+        ],
+        "intercept": 1.1951047479129846
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 0.3,
+      "seed": 103,
+      "found": true,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": {
+        "terms": [
+          [
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "r2": 0.9820235903293437,
+        "train_r2": 0.9807281288893253,
+        "coefficients": [
+          -0.6943264942949571,
+          2.000670351612508
+        ],
+        "intercept": 1.1926429265446568
+      },
+      "candidates_tested": 666
+    },
+    {
+      "kind": "interaction",
+      "noise": 1.0,
+      "seed": 91,
+      "found": false,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 7806
+    },
+    {
+      "kind": "interaction",
+      "noise": 1.0,
+      "seed": 97,
+      "found": false,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 7806
+    },
+    {
+      "kind": "interaction",
+      "noise": 1.0,
+      "seed": 103,
+      "found": false,
+      "expected_terms": [
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "result": null,
+      "candidates_tested": 7806
+    },
+    {
+      "kind": "null",
+      "noise": 0,
+      "seed": 91,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0,
+      "seed": 97,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0,
+      "seed": 103,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.1,
+      "seed": 91,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.1,
+      "seed": 97,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.1,
+      "seed": 103,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.3,
+      "seed": 91,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.3,
+      "seed": 97,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 0.3,
+      "seed": 103,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 1.0,
+      "seed": 91,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 1.0,
+      "seed": 97,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    },
+    {
+      "kind": "null",
+      "noise": 1.0,
+      "seed": 103,
+      "found": false,
+      "expected_terms": null,
+      "result": null,
+      "candidates_tested": 92
+    }
+  ]
+}

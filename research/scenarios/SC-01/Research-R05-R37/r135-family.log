@@ -1,0 +1,5 @@
+SMALL {'models': 24, 'rectangles': 2634756}
+{'n': 60, 'm': 20, 'profile': 'dense', 'model': '3b28d493f493e76a44d371072a1e5b1e2c865257548c3865dfeccd5403222b95', 'weights': [(3, 4)], 'log10_fraction': -21.437029177012334, 'log10_lower': 193.74741911683188, 'ms': 107.25}
+{'n': 250, 'm': 100, 'profile': 'dense', 'model': '42bd4cf0b2e27ad47c3beaefdd5f69d6d9a74e3720bb8329604c540735f0dc33', 'weights': [(14, 4), (18, 1), (26, 3), (34, 4), (71, 3), (82, 4), (85, 5), (86, 3)], 'log10_fraction': -69.3549682571637, 'log10_lower': 502.50317587939503, 'ms': 546.14}
+{'n': 1000, 'm': 200, 'profile': 'dense', 'model': '756aa05317d76bda443090a3fc6c0e4b79546618c60d99865c72e2f6a3017c5c', 'weights': [(134, 1)], 'log10_fraction': -308.4711919127326, 'log10_lower': 1972.163622208201, 'ms': 1785.08}
+{'n': 10000, 'm': 100, 'profile': 'sparse', 'model': '402af0e1291f34eae5eb7f8a797c21c57188090bf55e5e87de8c95a477a8ff74', 'weights': [(11, 3), (40, 2), (92, 1)], 'log10_fraction': -1990.4209189937974, 'log10_lower': 20365.83819370962, 'ms': 1147.55}

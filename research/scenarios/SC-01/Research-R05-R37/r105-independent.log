@@ -1,0 +1,1 @@
+{"cases": 12, "candidate_tuples": 4979, "supported_tuples": 1527, "oracle_calls": 227, "mismatches": 0, "dense_budget": {"status": "unknown", "reason": "bag_width", "ms": 12.93}, "contradiction_pass": true, "elapsed_ms": 2317.05}

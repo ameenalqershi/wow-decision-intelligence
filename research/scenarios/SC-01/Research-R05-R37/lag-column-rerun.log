@@ -1,0 +1,7 @@
+CG 5000 {'iteration': 0, 'restricted_lp': 3892249.0, 'best_lb': 0, 'dual_num': 0, 'columns': 2500, 'added': 1250}
+CG 5000 {'iteration': 5, 'restricted_lp': 11272.249999999989, 'best_lb': 0, 'dual_num': -9795616, 'columns': 5943, 'added': 348}
+CG 5000 {'iteration': 10, 'restricted_lp': 0.0, 'best_lb': 0, 'dual_num': 0, 'columns': 6738, 'added': 0}
+CGRESULT {"n": 5000, "status": "verified_bound", "iterations": 11, "lb": 0, "ub": 4434141, "gap_pct": 100.0, "elapsed_ms": 6742.36, "peak_rss_kib": 88864}
+CG 10000 {'iteration': 0, 'restricted_lp': 5998800.0, 'best_lb': 0, 'dual_num': 0, 'columns': 5000, 'added': 2500}
+master status 1 iteration 2
+CGRESULT {"n": 10000, "status": "verified_bound", "iterations": 2, "lb": 0, "ub": 6962635, "gap_pct": 100.0, "elapsed_ms": 5352.46, "peak_rss_kib": 95800}

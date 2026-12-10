@@ -1,0 +1,114 @@
+[
+  {
+    "n": 6,
+    "options": 36,
+    "density": 1.0,
+    "compiled_nodes": 71,
+    "compiled_edges": 234,
+    "worlds": "1350",
+    "restrictions": [
+      {
+        "banned": 3,
+        "worlds": "558",
+        "query_ms": 0.06,
+        "exact": true
+      },
+      {
+        "banned": 5,
+        "worlds": "573",
+        "query_ms": 0.06,
+        "exact": true
+      },
+      {
+        "banned": 3,
+        "worlds": "849",
+        "query_ms": 0.07,
+        "exact": true
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "options": 81,
+    "density": 1.0,
+    "compiled_nodes": 580,
+    "compiled_edges": 3186,
+    "worlds": "2822400",
+    "restrictions": [
+      {
+        "banned": 16,
+        "worlds": "312291",
+        "query_ms": 0.74,
+        "exact": true
+      },
+      {
+        "banned": 14,
+        "worlds": "505514",
+        "query_ms": 0.91,
+        "exact": true
+      },
+      {
+        "banned": 14,
+        "worlds": "488588",
+        "query_ms": 0.78,
+        "exact": true
+      }
+    ]
+  },
+  {
+    "n": 12,
+    "options": 144,
+    "density": 1.0,
+    "compiled_nodes": 3752,
+    "compiled_edges": 28776,
+    "worlds": "12806640000",
+    "restrictions": [
+      {
+        "banned": 18,
+        "worlds": "2413063712",
+        "query_ms": 7.73,
+        "exact": true
+      },
+      {
+        "banned": 10,
+        "worlds": "5189120400",
+        "query_ms": 8.04,
+        "exact": true
+      },
+      {
+        "banned": 13,
+        "worlds": "3383244000",
+        "query_ms": 7.97,
+        "exact": true
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "options": 256,
+    "density": 1.0,
+    "compiled_nodes": 38165,
+    "compiled_edges": 410176,
+    "worlds": "3976941969000000",
+    "restrictions": [
+      {
+        "banned": 37,
+        "worlds": "303953741447722",
+        "query_ms": 128.08,
+        "exact": true
+      },
+      {
+        "banned": 37,
+        "worlds": "271803081411762",
+        "query_ms": 128.65,
+        "exact": true
+      },
+      {
+        "banned": 29,
+        "worlds": "511482886363292",
+        "query_ms": 124.43,
+        "exact": true
+      }
+    ]
+  }
+]

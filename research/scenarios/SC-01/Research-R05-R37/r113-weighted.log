@@ -1,0 +1,11 @@
+SMALL 120 Counter({('impossible', True): 89, ('possible', False): 31})
+{"n": 20, "resources": 3, "profile": "tight", "unique_signatures": 20, "options": 80, "certified": true, "single_row_proofs": 0, "proof_resources": 2, "margin": 99999, "cp": "impossible", "ms": 1.73}
+{"n": 20, "resources": 3, "profile": "random", "unique_signatures": 20, "options": 80, "certified": false, "single_row_proofs": 0, "proof_resources": 0, "margin": null, "cp": "possible", "ms": 1.67}
+{"n": 100, "resources": 5, "profile": "tight", "unique_signatures": 100, "options": 400, "certified": true, "single_row_proofs": 0, "proof_resources": 5, "margin": 999995, "cp": "impossible", "ms": 10.92}
+{"n": 100, "resources": 5, "profile": "random", "unique_signatures": 100, "options": 400, "certified": false, "single_row_proofs": 0, "proof_resources": 0, "margin": null, "cp": "possible", "ms": 9.51}
+{"n": 1000, "resources": 8, "profile": "tight", "unique_signatures": 1000, "options": 4000, "certified": true, "single_row_proofs": 0, "proof_resources": 8, "margin": 999963, "cp": "not_run", "ms": 154.49}
+{"n": 1000, "resources": 8, "profile": "random", "unique_signatures": 1000, "options": 4000, "certified": false, "single_row_proofs": 0, "proof_resources": 0, "margin": null, "cp": "not_run", "ms": 130.78}
+{"n": 5000, "resources": 12, "profile": "tight", "unique_signatures": 5000, "options": 20000, "certified": true, "single_row_proofs": 0, "proof_resources": 12, "margin": 999977, "cp": "not_run", "ms": 1677.74}
+{"n": 5000, "resources": 12, "profile": "random", "unique_signatures": 5000, "options": 20000, "certified": false, "single_row_proofs": 0, "proof_resources": 0, "margin": null, "cp": "not_run", "ms": 1017.57}
+{"n": 10000, "resources": 12, "profile": "tight", "unique_signatures": 10000, "options": 40000, "certified": true, "single_row_proofs": 0, "proof_resources": 12, "margin": 999891, "cp": "not_run", "ms": 4930.95}
+{"n": 10000, "resources": 12, "profile": "random", "unique_signatures": 10000, "options": 40000, "certified": false, "single_row_proofs": 0, "proof_resources": 0, "margin": null, "cp": "not_run", "ms": 2226.39}

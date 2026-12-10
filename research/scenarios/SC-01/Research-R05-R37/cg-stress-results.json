@@ -1,0 +1,130 @@
+[
+  {
+    "n": 5000,
+    "status": "verified_bound",
+    "iterations": 11,
+    "lb": 0,
+    "ub": 4434141,
+    "gap_pct": 100.0,
+    "elapsed_ms": 6742.36,
+    "peak_rss_kib": 88864,
+    "history": [
+      {
+        "iteration": 0,
+        "restricted_lp": 3892249.0,
+        "best_lb": 0,
+        "dual_num": 0,
+        "columns": 2500,
+        "added": 1250
+      },
+      {
+        "iteration": 1,
+        "restricted_lp": 388308.68976843165,
+        "best_lb": 0,
+        "dual_num": -82675086,
+        "columns": 3675,
+        "added": 1175
+      },
+      {
+        "iteration": 2,
+        "restricted_lp": 164745.8753265793,
+        "best_lb": 0,
+        "dual_num": -45196189,
+        "columns": 4807,
+        "added": 1132
+      },
+      {
+        "iteration": 3,
+        "restricted_lp": 26463.48529411767,
+        "best_lb": 0,
+        "dual_num": -16689176,
+        "columns": 5212,
+        "added": 405
+      },
+      {
+        "iteration": 4,
+        "restricted_lp": 19461.24999999999,
+        "best_lb": 0,
+        "dual_num": -12941342,
+        "columns": 5595,
+        "added": 383
+      },
+      {
+        "iteration": 5,
+        "restricted_lp": 11272.249999999989,
+        "best_lb": 0,
+        "dual_num": -9795616,
+        "columns": 5943,
+        "added": 348
+      },
+      {
+        "iteration": 6,
+        "restricted_lp": 4052.199999999993,
+        "best_lb": 0,
+        "dual_num": -5744287,
+        "columns": 6255,
+        "added": 312
+      },
+      {
+        "iteration": 7,
+        "restricted_lp": 1008.7499999999982,
+        "best_lb": 0,
+        "dual_num": -1320480,
+        "columns": 6486,
+        "added": 231
+      },
+      {
+        "iteration": 8,
+        "restricted_lp": 19.5000000000005,
+        "best_lb": 0,
+        "dual_num": -24960,
+        "columns": 6529,
+        "added": 43
+      },
+      {
+        "iteration": 9,
+        "restricted_lp": 5.666666666670523,
+        "best_lb": 0,
+        "dual_num": -149325,
+        "columns": 6738,
+        "added": 209
+      },
+      {
+        "iteration": 10,
+        "restricted_lp": 0.0,
+        "best_lb": 0,
+        "dual_num": 0,
+        "columns": 6738,
+        "added": 0
+      }
+    ]
+  },
+  {
+    "n": 10000,
+    "status": "verified_bound",
+    "iterations": 2,
+    "lb": 0,
+    "ub": 6962635,
+    "gap_pct": 100.0,
+    "elapsed_ms": 5352.46,
+    "peak_rss_kib": 95800,
+    "history": [
+      {
+        "iteration": 0,
+        "restricted_lp": 5998800.0,
+        "best_lb": 0,
+        "dual_num": 0,
+        "columns": 5000,
+        "added": 2500
+      },
+      {
+        "iteration": 1,
+        "restricted_lp": 1208875.203321146,
+        "best_lb": 0,
+        "dual_num": -224006840,
+        "columns": 7460,
+        "added": 2460
+      }
+    ]
+  }
+]

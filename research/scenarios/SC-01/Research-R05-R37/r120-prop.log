@@ -1,0 +1,18 @@
+SMALL 72
+DENSE job_shop_setup 0.0 0.0 0 True
+DENSE shift_calendar 100.0 100.0 179 True
+DENSE material_receipts 0.0 0.0 0 True
+DENSE multi_bom 0.0 7.68097643 0 True
+DENSE supplier_contract 99.99999996 99.99999996 150 True
+DENSE labor_skills 0.0 1.43068416 0 True
+DENSE alternative_routing 99.99999999 99.99999999 101 True
+DENSE cross_plant_transfer 14.17121181 16.52037008 97 True
+DENSE energy_peak 100.0 100.0 179 True
+DENSE batch_and_lot 0.0 6.12139918 0 True
+DENSE logical_coupling 0.0 3.1199948 0 True
+DENSE weighted_multi_capacity 0.0 6.10532407 0 True
+RANDOM 20 100.0 False 1
+RANDOM 60 100.0 False 1
+RANDOM 120 100.0 False 1
+RANDOM 250 100.0 False 1
+RANDOM 1000 0.0 False 0

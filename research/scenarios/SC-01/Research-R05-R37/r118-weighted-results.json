@@ -1,0 +1,101 @@
+{
+  "brute": 120,
+  "rows": [
+    {
+      "n": 20,
+      "rank": 5,
+      "active": 5,
+      "unique": 20,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "8672",
+        "5128",
+        "3571"
+      ],
+      "peak_states": 179,
+      "components": 5,
+      "ms": 15.39,
+      "independent_brute": true,
+      "total_ms": 404.56
+    },
+    {
+      "n": 40,
+      "rank": 10,
+      "active": 10,
+      "unique": 40,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "10713461",
+        "2020443",
+        "1801494"
+      ],
+      "peak_states": 283,
+      "components": 10,
+      "ms": 52.17,
+      "total_ms": 52.26
+    },
+    {
+      "n": 80,
+      "rank": 20,
+      "active": 20,
+      "unique": 80,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "560939957498",
+        "473342936065",
+        "270445955820"
+      ],
+      "peak_states": 326,
+      "components": 20,
+      "ms": 100.41,
+      "total_ms": 100.64
+    },
+    {
+      "n": 200,
+      "rank": 50,
+      "active": 50,
+      "unique": 200,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "31715891649825118021583617691",
+        "32418152850025638336788897529",
+        "16348092189084010495347218936"
+      ],
+      "peak_states": 750,
+      "components": 50,
+      "ms": 882.13,
+      "total_ms": 883.12
+    },
+    {
+      "n": 250,
+      "rank": 50,
+      "active": 50,
+      "unique": 250,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "58093066575773163456758170752739846",
+        "43799637821564398721444034234262059",
+        "25605731415117817361100308978465657"
+      ],
+      "peak_states": 1059,
+      "components": 50,
+      "ms": 1676.01,
+      "total_ms": 1677.17
+    },
+    {
+      "n": 500,
+      "rank": 100,
+      "active": 100,
+      "unique": 500,
+      "density": 1.0,
+      "status": "unknown",
+      "reason": "time",
+      "total_ms": 6058.72
+    }
+  ]
+}

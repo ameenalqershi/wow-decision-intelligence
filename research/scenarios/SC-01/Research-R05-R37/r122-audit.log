@@ -1,0 +1,5 @@
+REPLAY {'impossible': 40, 'possible': 264} 3407.12
+CP {"n": 14, "cp_status": "OPTIMAL", "counts": [56, 1, 6, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 0], "full_match": true, "ms": 2157.67}
+CP {"n": 16, "cp_status": "OPTIMAL", "counts": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "full_match": true, "ms": 44.9}
+CP {"n": 18, "cp_status": "OPTIMAL", "counts": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "full_match": true, "ms": 21.64}
+CP {"n": 20, "cp_status": "OPTIMAL", "counts": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "full_match": true, "ms": 29.09}

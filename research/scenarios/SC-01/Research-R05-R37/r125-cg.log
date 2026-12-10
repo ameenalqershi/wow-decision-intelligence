@@ -1,0 +1,11 @@
+SMALL {('True', 'possible'): 19, ('True', 'unknown'): 14, ('False', 'impossible'): 6, ('False', 'unknown'): 1}
+FIXTURE 20 True impossible 3 8 34.63
+FIXTURE 20 False unknown 7 None 37.59
+FIXTURE 60 True impossible 3 8 97.13
+FIXTURE 60 False unknown 6 None 77.24
+FIXTURE 120 True impossible 2 4 327.2
+FIXTURE 120 False unknown 5 None 178.81
+FIXTURE 250 True impossible 2 4 1300.28
+FIXTURE 250 False unknown 5 None 638.42
+FIXTURE 1000 True unknown 0 None 3609.21
+FIXTURE 1000 False unknown 0 None 3558.33

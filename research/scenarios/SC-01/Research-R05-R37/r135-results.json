@@ -1,0 +1,100 @@
+{
+  "small": {
+    "models": 48,
+    "rectangles": 634580,
+    "possible": 105162,
+    "impossible": 529418
+  },
+  "rows": [
+    {
+      "n": 8,
+      "seed": 7111,
+      "m": 5,
+      "model": "5a63df76ba3e359a9bb88436e101ec7cd3c894492328498a62531499efab518a",
+      "status": "complete_relations",
+      "nodes": 22,
+      "assignments": "23",
+      "audit_states": 30,
+      "possible": "58880",
+      "impossible": "323845",
+      "projection_states": 62,
+      "states": 31,
+      "propagation_eliminations": 83,
+      "pruned": 1,
+      "ms": 4.54
+    },
+    {
+      "n": 12,
+      "seed": 7112,
+      "m": 5,
+      "model": "eac304beace92bcfeb676d92d7829c48fe56a419365cefbeac49de6bfc012bea",
+      "status": "complete_relations",
+      "nodes": 67,
+      "assignments": "25",
+      "audit_states": 96,
+      "possible": "50020352",
+      "impossible": "954632773",
+      "projection_states": 598,
+      "states": 121,
+      "propagation_eliminations": 798,
+      "pruned": 25,
+      "ms": 24.59
+    },
+    {
+      "n": 20,
+      "seed": 7113,
+      "m": 15,
+      "model": "7ec2703b505d0bd737b83216d020492c301c806c3e0d81a930b3fa5fcf8097d3",
+      "status": "complete_relations",
+      "nodes": 20,
+      "assignments": "1",
+      "audit_states": 41,
+      "possible": "33554432",
+      "impossible": "53132688943",
+      "projection_states": 15,
+      "states": 90,
+      "propagation_eliminations": 810,
+      "pruned": 49,
+      "ms": 32.31
+    },
+    {
+      "n": 24,
+      "seed": 8113,
+      "m": 6,
+      "model": "1c10f0663448ce2d8681484e6f06d9b4d5f219fbd3db47984bb9c7a99e7de254",
+      "status": "complete_assignments",
+      "nodes": 2825,
+      "assignments": "6337",
+      "audit_states": 16763,
+      "projection_limit": "projection_budget",
+      "states": 23965,
+      "propagation_eliminations": 110262,
+      "pruned": 7202,
+      "ms": 7632.63
+    },
+    {
+      "n": 32,
+      "seed": 8114,
+      "m": 6,
+      "model": "7a6265e5de4b35ddd7be1082cc18f783725e8ed1a5a700049237dc3e3f4cc473",
+      "status": "unknown",
+      "reason": "state_or_time",
+      "states": 89962,
+      "propagation_eliminations": 564986,
+      "pruned": 20204,
+      "ms": 6000.21
+    },
+    {
+      "n": 60,
+      "seed": 7114,
+      "m": 15,
+      "model": "02401570c9b3977cf608fdd70127e6dc472cc084ad0b2495863288decc53e2ec",
+      "status": "unknown",
+      "reason": "state_or_time",
+      "states": 74155,
+      "propagation_eliminations": 414560,
+      "pruned": 23958,
+      "ms": 6000.57
+    }
+  ]
+}

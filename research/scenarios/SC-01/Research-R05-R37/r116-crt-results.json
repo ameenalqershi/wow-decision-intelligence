@@ -1,0 +1,42 @@
+[
+  {
+    "n": 80,
+    "global_rows": 2,
+    "primes": 3,
+    "modulus_bits": 90,
+    "full_exact_match": true,
+    "ms": 218.92
+  },
+  {
+    "n": 120,
+    "global_rows": 2,
+    "primes": 5,
+    "modulus_bits": 150,
+    "full_exact_match": true,
+    "ms": 608.25
+  },
+  {
+    "n": 200,
+    "global_rows": 2,
+    "primes": 7,
+    "modulus_bits": 210,
+    "full_exact_match": true,
+    "ms": 2491.63
+  },
+  {
+    "n": 60,
+    "global_rows": 3,
+    "primes": 3,
+    "modulus_bits": 90,
+    "full_exact_match": true,
+    "ms": 2107.86
+  },
+  {
+    "n": 24,
+    "global_rows": 4,
+    "primes": 1,
+    "modulus_bits": 30,
+    "full_exact_match": true,
+    "ms": 746.55
+  }
+]

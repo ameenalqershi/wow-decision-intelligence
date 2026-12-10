@@ -1,0 +1,7 @@
+BRUTE 80
+{"n": 100, "original": 5, "retained": 3, "rank": 3, "removed": 2, "density": 1.0, "ms": 4.6, "unique_columns": 99}
+{"n": 500, "original": 10, "retained": 3, "rank": 3, "removed": 7, "density": 1.0, "ms": 17.38, "unique_columns": 487}
+{"n": 1000, "original": 20, "retained": 3, "rank": 3, "removed": 17, "density": 1.0, "ms": 65.27, "unique_columns": 972}
+{"n": 5000, "original": 50, "retained": 3, "rank": 3, "removed": 47, "density": 1.0, "ms": 657.68, "unique_columns": 4214}
+{"n": 10000, "original": 50, "retained": 3, "rank": 3, "removed": 47, "density": 1.0, "ms": 1164.66, "unique_columns": 7174}
+RANK_COUNTEREXAMPLE [2]

@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "status": "consistent",
+      "cut": 3,
+      "cut_ids": [
+        15,
+        40,
+        42
+      ],
+      "components": 10,
+      "largest": 6,
+      "world_cut_states": 4,
+      "certain": 45,
+      "ambiguous": 18,
+      "elapsed_ms": 5.57,
+      "variables": 63,
+      "constraints": 211,
+      "independent_cp_checks": 126,
+      "peak_rss_kib": 97024
+    },
+    {
+      "status": "consistent",
+      "cut": 3,
+      "cut_ids": [
+        218,
+        432,
+        577
+      ],
+      "components": 100,
+      "largest": 6,
+      "world_cut_states": 4,
+      "certain": 419,
+      "ambiguous": 184,
+      "elapsed_ms": 37.05,
+      "variables": 603,
+      "constraints": 2101,
+      "independent_cp_checks": 0,
+      "peak_rss_kib": 97664
+    },
+    {
+      "status": "consistent",
+      "cut": 3,
+      "cut_ids": [
+        564,
+        1633,
+        5310
+      ],
+      "components": 1000,
+      "largest": 6,
+      "world_cut_states": 4,
+      "certain": 4173,
+      "ambiguous": 1830,
+      "elapsed_ms": 369.74,
+      "variables": 6003,
+      "constraints": 21001,
+      "independent_cp_checks": 0,
+      "peak_rss_kib": 105472
+    },
+    {
+      "status": "consistent",
+      "cut": 3,
+      "cut_ids": [
+        4190,
+        24382,
+        29957
+      ],
+      "components": 5000,
+      "largest": 6,
+      "world_cut_states": 4,
+      "certain": 20886,
+      "ambiguous": 9117,
+      "elapsed_ms": 1997.91,
+      "variables": 30003,
+      "constraints": 105001,
+      "independent_cp_checks": 0,
+      "peak_rss_kib": 138496
+    }
+  ],
+  "irreducible": {
+    "status": "unknown_component",
+    "largest": 40
+  }
+}

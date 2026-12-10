@@ -1,0 +1,20 @@
+[
+  {
+    "n": 250,
+    "rank": 50,
+    "residue_checks": 6,
+    "ms": 342.2
+  },
+  {
+    "n": 500,
+    "rank": 100,
+    "residue_checks": 6,
+    "ms": 1339.09
+  },
+  {
+    "n": 1000,
+    "rank": 200,
+    "residue_checks": 6,
+    "ms": 6476.62
+  }
+]

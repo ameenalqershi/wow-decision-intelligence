@@ -1,0 +1,5 @@
+{"profile": "dense_joint_capacity", "n": 4, "density": 1.0, "proof": {"0": 500000, "1": 500000}, "margin": 1000000, "verified": true}
+{"profile": "dense_joint_capacity", "n": 20, "density": 1.0, "proof": {"0": 500000, "1": 500000}, "margin": 1000000, "verified": true}
+{"profile": "dense_joint_capacity", "n": 100, "density": 1.0, "proof": {"0": 500000, "1": 500000}, "margin": 1000000, "verified": true}
+{"profile": "dense_joint_capacity", "n": 1000, "density": 1.0, "proof": {"0": 500000, "1": 500000}, "margin": 1000000, "verified": true}
+DONE 16 1501.78

@@ -1,0 +1,44 @@
+{
+  "energy": {
+    "cases": 300,
+    "tp": 168,
+    "fp": 0,
+    "tn": 122,
+    "fn": 10,
+    "missed_example": {
+      "es": [
+        0,
+        4,
+        2
+      ],
+      "lf": [
+        3,
+        6,
+        9
+      ],
+      "p": [
+        3,
+        2,
+        4
+      ]
+    }
+  },
+  "routes": [
+    {
+      "n": 5000,
+      "ambiguous_expected": 60,
+      "ambiguous_detected": 60,
+      "valid_edges": 3570,
+      "false_edges": 0,
+      "ms": 8.34
+    },
+    {
+      "n": 1000000,
+      "ambiguous_expected": 60,
+      "ambiguous_detected": 60,
+      "valid_edges": 749820,
+      "false_edges": 0,
+      "ms": 486.23
+    }
+  ]
+}

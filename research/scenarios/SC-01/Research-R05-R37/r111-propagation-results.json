@@ -1,0 +1,75 @@
+{
+  "brute_cases": 400,
+  "rows": [
+    {
+      "n": 30,
+      "classes": 3,
+      "density": 1.0,
+      "machine_quota": 8,
+      "worker_quota": 9,
+      "throughput": 17,
+      "impossible_early": 10,
+      "feasible_early": 20,
+      "certain_late": 10,
+      "ms": 35.11,
+      "cp_condition_checks": 10,
+      "all_group_classification_analytic": true
+    },
+    {
+      "n": 300,
+      "classes": 3,
+      "density": 1.0,
+      "machine_quota": 84,
+      "worker_quota": 93,
+      "throughput": 177,
+      "impossible_early": 100,
+      "feasible_early": 200,
+      "certain_late": 100,
+      "ms": 24.16,
+      "cp_condition_checks": 10,
+      "all_group_classification_analytic": true
+    },
+    {
+      "n": 3000,
+      "classes": 3,
+      "density": 1.0,
+      "machine_quota": 840,
+      "worker_quota": 930,
+      "throughput": 1770,
+      "impossible_early": 1000,
+      "feasible_early": 2000,
+      "certain_late": 1000,
+      "ms": 5.78,
+      "cp_condition_checks": 0,
+      "all_group_classification_analytic": true
+    },
+    {
+      "n": 10000,
+      "classes": 3,
+      "density": 1.0,
+      "machine_quota": 2800,
+      "worker_quota": 3100,
+      "throughput": 5900,
+      "impossible_early": 3333,
+      "feasible_early": 6667,
+      "certain_late": 3333,
+      "ms": 17.47,
+      "cp_condition_checks": 0,
+      "all_group_classification_analytic": true
+    },
+    {
+      "n": 50000,
+      "classes": 3,
+      "density": 1.0,
+      "machine_quota": 14000,
+      "worker_quota": 15500,
+      "throughput": 29500,
+      "impossible_early": 16666,
+      "feasible_early": 33334,
+      "certain_late": 16666,
+      "ms": 101.66,
+      "cp_condition_checks": 0,
+      "all_group_classification_analytic": true
+    }
+  ]
+}

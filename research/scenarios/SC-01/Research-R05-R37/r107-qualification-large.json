@@ -1,0 +1,128 @@
+[
+  {
+    "profile": "coupled_dense",
+    "n": 100,
+    "seed": 701,
+    "density": 0.5743,
+    "options": 2297,
+    "possible": 2297,
+    "unknown": 0,
+    "plans": 2,
+    "ms": 39.63
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 100,
+    "seed": 709,
+    "density": 0.757,
+    "options": 3028,
+    "possible": 3028,
+    "unknown": 0,
+    "plans": 1,
+    "ms": 26.77
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 100,
+    "seed": 719,
+    "density": 0.9495,
+    "options": 3798,
+    "possible": 3798,
+    "unknown": 0,
+    "plans": 1,
+    "ms": 32.33
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 500,
+    "seed": 701,
+    "density": 0.5542,
+    "options": 26600,
+    "possible": 26600,
+    "unknown": 0,
+    "plans": 2,
+    "ms": 484.41
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 500,
+    "seed": 709,
+    "density": 0.7493,
+    "options": 35968,
+    "possible": 35968,
+    "unknown": 0,
+    "plans": 2,
+    "ms": 658.96
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 500,
+    "seed": 719,
+    "density": 0.9502,
+    "options": 45609,
+    "possible": 45609,
+    "unknown": 0,
+    "plans": 1,
+    "ms": 410.06
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 2000,
+    "seed": 701,
+    "density": 0.5536,
+    "options": 141712,
+    "possible": 141712,
+    "unknown": 0,
+    "plans": 2,
+    "ms": 2809.01
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 2000,
+    "seed": 709,
+    "density": 0.7523,
+    "options": 192583,
+    "possible": 192583,
+    "unknown": 0,
+    "plans": 2,
+    "ms": 3871.16
+  },
+  {
+    "profile": "coupled_dense",
+    "n": 2000,
+    "seed": 719,
+    "density": 0.9507,
+    "options": 243383,
+    "possible": 243383,
+    "unknown": 0,
+    "plans": 1,
+    "ms": 2507.84
+  },
+  {
+    "profile": "multiple_reserved_resources",
+    "n": 200,
+    "options": 7300,
+    "possible": 5200,
+    "impossible": 2100,
+    "unknown": 0,
+    "ms": 4.96
+  },
+  {
+    "profile": "multiple_reserved_resources",
+    "n": 1000,
+    "options": 171500,
+    "possible": 146000,
+    "impossible": 25500,
+    "unknown": 0,
+    "ms": 94.24
+  },
+  {
+    "profile": "multiple_reserved_resources",
+    "n": 2000,
+    "options": 343000,
+    "possible": 292000,
+    "impossible": 51000,
+    "unknown": 0,
+    "ms": 250.8
+  }
+]

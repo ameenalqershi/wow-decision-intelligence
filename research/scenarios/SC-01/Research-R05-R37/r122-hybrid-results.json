@@ -1,0 +1,137 @@
+[
+  {
+    "n": 20,
+    "resources": 10,
+    "slack": 0.0,
+    "queries": 40,
+    "results": {
+      "local_witness": 29,
+      "unknown": 3,
+      "bank_certified": 6,
+      "cp_witness": 2
+    },
+    "fallback_cp": {
+      "impossible": 3,
+      "possible": 2
+    },
+    "ms": 150.51
+  },
+  {
+    "n": 20,
+    "resources": 10,
+    "slack": 0.7,
+    "queries": 40,
+    "results": {
+      "local_witness": 37,
+      "bank_certified": 3
+    },
+    "fallback_cp": {},
+    "ms": 26.6
+  },
+  {
+    "n": 60,
+    "resources": 20,
+    "slack": 0.0,
+    "queries": 40,
+    "results": {
+      "local_witness": 21,
+      "unknown": 5,
+      "bank_certified": 13,
+      "cp_witness": 1
+    },
+    "fallback_cp": {
+      "unknown": 5,
+      "possible": 1
+    },
+    "ms": 3146.28
+  },
+  {
+    "n": 60,
+    "resources": 20,
+    "slack": 0.7,
+    "queries": 40,
+    "results": {
+      "local_witness": 37,
+      "bank_certified": 2,
+      "cp_witness": 1
+    },
+    "fallback_cp": {
+      "possible": 1
+    },
+    "ms": 141.55
+  },
+  {
+    "n": 120,
+    "resources": 50,
+    "slack": 0.0,
+    "queries": 40,
+    "results": {
+      "local_witness": 19,
+      "unknown": 15,
+      "bank_certified": 6
+    },
+    "fallback_cp": {
+      "unknown": 13,
+      "impossible": 2
+    },
+    "ms": 9037.71
+  },
+  {
+    "n": 120,
+    "resources": 50,
+    "slack": 0.7,
+    "queries": 40,
+    "results": {
+      "local_witness": 40
+    },
+    "fallback_cp": {},
+    "ms": 208.62
+  },
+  {
+    "n": 250,
+    "resources": 100,
+    "slack": 0.0,
+    "queries": 40,
+    "results": {
+      "local_witness": 4,
+      "unknown": 26,
+      "bank_certified": 10
+    },
+    "fallback_cp": {},
+    "ms": 10183.66
+  },
+  {
+    "n": 250,
+    "resources": 100,
+    "slack": 0.7,
+    "queries": 40,
+    "results": {
+      "local_witness": 40
+    },
+    "fallback_cp": {},
+    "ms": 608.73
+  },
+  {
+    "n": 1000,
+    "resources": 200,
+    "slack": 0.0,
+    "queries": 20,
+    "results": {
+      "local_witness": 13,
+      "unknown": 7
+    },
+    "fallback_cp": {},
+    "ms": 14334.61
+  },
+  {
+    "n": 1000,
+    "resources": 200,
+    "slack": 0.7,
+    "queries": 20,
+    "results": {
+      "local_witness": 20
+    },
+    "fallback_cp": {},
+    "ms": 1954.69
+  }
+]

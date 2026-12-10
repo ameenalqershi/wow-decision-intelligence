@@ -1,0 +1,5 @@
+{"n": 5, "rank": 5, "unique_workloads": 5, "options": 20, "weights": [2, 3, 5], "lhs": 450, "rhs": 420, "pair_projections_feasible": 3, "verified_deletions": 5, "discover_ms": 0.03, "verify_ms": 0.22}
+{"n": 30, "rank": 30, "unique_workloads": 30, "options": 120, "weights": [2, 3, 5], "lhs": 13950, "rhs": 13920, "pair_projections_feasible": 3, "verified_deletions": 30, "discover_ms": 0.09, "verify_ms": 1.06}
+{"n": 300, "rank": 300, "unique_workloads": 300, "options": 1200, "weights": [2, 3, 5], "lhs": 1354500, "rhs": 1354470, "pair_projections_feasible": 3, "verified_deletions": 300, "discover_ms": 0.75, "verify_ms": 9.48}
+{"n": 3000, "rank": 3000, "unique_workloads": 3000, "options": 12000, "weights": [2, 3, 5], "lhs": 135045000, "rhs": 135044970, "pair_projections_feasible": 3, "verified_deletions": 3000, "discover_ms": 7.35, "verify_ms": 99.15}
+{"n": 10000, "rank": 10000, "unique_workloads": 10000, "options": 40000, "weights": [2, 3, 5], "lhs": 1500150000, "rhs": 1500149970, "pair_projections_feasible": 3, "verified_deletions": 10000, "discover_ms": 32.55, "verify_ms": 379.83}

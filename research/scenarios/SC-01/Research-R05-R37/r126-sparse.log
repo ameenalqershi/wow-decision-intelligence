@@ -1,0 +1,7 @@
+SPARSE 0 witness 96
+SPARSE 1 certificate 0
+SPARSE 2 certificate 0
+SPARSE 3 witness 100
+SPARSE 4 witness 101
+SPARSE 5 certificate 0
+{'n': 10000, 'resources': 100, 'logical': 2000, 'options': 76738, 'min_options': 1, 'max_options': 1024, 'nonzeros': 384397, 'primal_density': 0.8846163416341634, 'prep_ms': 172.36, 'ms': 1298.26, 'results': {'witness': 3, 'certificate': 3}, 'model': '8d5ae779b6b071b48be995ce19718210ccf00b0be40d8f3e94a08001be8d4e48'}

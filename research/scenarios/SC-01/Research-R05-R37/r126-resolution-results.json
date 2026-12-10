@@ -1,0 +1,88 @@
+{
+  "small": {
+    "possible": 133,
+    "impossible": 123
+  },
+  "fixtures": [
+    {
+      "n": 10,
+      "bad": true,
+      "status": "impossible",
+      "nodes": 15,
+      "rules": 15,
+      "resolutions": 7,
+      "hits": 0,
+      "ms": 1.8
+    },
+    {
+      "n": 10,
+      "bad": false,
+      "status": "possible",
+      "nodes": 4,
+      "rules": 0,
+      "resolutions": 0,
+      "hits": 0,
+      "ms": 0.47
+    },
+    {
+      "n": 60,
+      "bad": true,
+      "status": "impossible",
+      "nodes": 15,
+      "rules": 15,
+      "resolutions": 7,
+      "hits": 0,
+      "ms": 6.79
+    },
+    {
+      "n": 60,
+      "bad": false,
+      "status": "possible",
+      "nodes": 4,
+      "rules": 0,
+      "resolutions": 0,
+      "hits": 0,
+      "ms": 1.58
+    },
+    {
+      "n": 250,
+      "bad": true,
+      "status": "impossible",
+      "nodes": 15,
+      "rules": 15,
+      "resolutions": 7,
+      "hits": 0,
+      "ms": 28.01
+    },
+    {
+      "n": 250,
+      "bad": false,
+      "status": "possible",
+      "nodes": 4,
+      "rules": 0,
+      "resolutions": 0,
+      "hits": 0,
+      "ms": 5.9
+    },
+    {
+      "n": 1000,
+      "bad": true,
+      "status": "impossible",
+      "nodes": 15,
+      "rules": 15,
+      "resolutions": 7,
+      "hits": 0,
+      "ms": 122.76
+    },
+    {
+      "n": 1000,
+      "bad": false,
+      "status": "possible",
+      "nodes": 4,
+      "rules": 0,
+      "resolutions": 0,
+      "hits": 0,
+      "ms": 24.48
+    }
+  ]
+}

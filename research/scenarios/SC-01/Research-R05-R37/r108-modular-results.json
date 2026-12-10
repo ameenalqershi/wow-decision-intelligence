@@ -1,0 +1,125 @@
+[
+  {
+    "n": 4,
+    "modulus": 2,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.25
+  },
+  {
+    "n": 4,
+    "modulus": 3,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.19
+  },
+  {
+    "n": 4,
+    "modulus": 5,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.18
+  },
+  {
+    "n": 20,
+    "modulus": 2,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.11
+  },
+  {
+    "n": 20,
+    "modulus": 3,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.1
+  },
+  {
+    "n": 20,
+    "modulus": 5,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.11
+  },
+  {
+    "n": 100,
+    "modulus": 2,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.45
+  },
+  {
+    "n": 100,
+    "modulus": 3,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.45
+  },
+  {
+    "n": 100,
+    "modulus": 5,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 0.45
+  },
+  {
+    "n": 1000,
+    "modulus": 2,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 4.13
+  },
+  {
+    "n": 1000,
+    "modulus": 3,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 4.21
+  },
+  {
+    "n": 1000,
+    "modulus": 5,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 4.32
+  },
+  {
+    "n": 10000,
+    "modulus": 2,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 42.32
+  },
+  {
+    "n": 10000,
+    "modulus": 3,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 43.12
+  },
+  {
+    "n": 10000,
+    "modulus": 5,
+    "proof": true,
+    "feasible_control_rejected_proof": true,
+    "ms": 43.38
+  },
+  {
+    "n": 4,
+    "forced_candidate": true,
+    "modulus": 2,
+    "proof": true
+  },
+  {
+    "n": 100,
+    "forced_candidate": true,
+    "modulus": 2,
+    "proof": true
+  },
+  {
+    "n": 1000,
+    "forced_candidate": true,
+    "modulus": 2,
+    "proof": true
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "replay": {
+    "original": 25,
+    "heldout": 12,
+    "modular": 5
+  },
+  "models": [
+    {
+      "n": 60,
+      "heldout": false,
+      "model": "0ee51bf69385144592c0fda74fe7295c3abf9611f0cc1cc15ebf75ada71b6904"
+    },
+    {
+      "n": 120,
+      "heldout": false,
+      "model": "c8aecda3c9459e0add4f96c773b6f924a6c60088b1f1d247bfecb9979e72c971"
+    },
+    {
+      "n": 250,
+      "heldout": false,
+      "model": "c4c1941a2c53be54af2b6dab5307a94cd2e7b29c4dd0489d300b4604d07bc178"
+    },
+    {
+      "n": 1000,
+      "heldout": false,
+      "model": "f52cfc4185375560e40c1aef2aa6703ef77e2c3f562dfa2abf8c4383529012cb"
+    },
+    {
+      "n": 20,
+      "heldout": true,
+      "model": "128fff14cb84143136973afcaedec3e7a71a2f43a0675d47268c6d4078acab5c"
+    },
+    {
+      "n": 60,
+      "heldout": true,
+      "model": "ba5d9bc3b711b03e7121f7f286c64f41245715f5342a02c662e5e5de8f606dce"
+    },
+    {
+      "n": 120,
+      "heldout": true,
+      "model": "1e99754b502b045b3f3689232452620b6e7edda9964ba1f4f1267f18d020bd34"
+    },
+    {
+      "n": 250,
+      "heldout": true,
+      "model": "b95be87fa39dd2c872d786a44ada785060f4ffd2f367016ed80e5d51cbec8715"
+    },
+    {
+      "n": 1000,
+      "heldout": true,
+      "model": "b2652b4ed4610a4c305581653050ba13ed344241d391b4a2111778c3fb7cc7be"
+    }
+  ]
+}

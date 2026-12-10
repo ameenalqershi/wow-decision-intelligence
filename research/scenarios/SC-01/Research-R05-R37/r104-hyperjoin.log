@@ -1,0 +1,5 @@
+{"relations": 1001, "arity": 10, "incidences": 10001, "input_tuples": 2001, "retained_tuples": 1001, "elapsed_ms": 11.37, "peak_rss_kib": 35456}
+{"relations": 10001, "arity": 20, "incidences": 200001, "input_tuples": 20001, "retained_tuples": 10001, "elapsed_ms": 243.46, "peak_rss_kib": 80884}
+{"relations": 1001, "arity": 100, "incidences": 100001, "input_tuples": 2001, "retained_tuples": 1001, "elapsed_ms": 79.73, "peak_rss_kib": 80884}
+{"relations": 101, "arity": 1000, "incidences": 100001, "input_tuples": 201, "retained_tuples": 101, "elapsed_ms": 53.79, "peak_rss_kib": 80884}
+AUDIT {"brute_cases": 160, "consistent": 158, "cyclic_rejected": true, "fractional_certificates": [{"cover": "3/2", "weights": ["1/2", "1/2", "1/2"], "dual_verified": true}, {"cover": "6/5", "weights": ["1/5", "1/5", "1/5", "1/5", "1/5", "1/5"], "dual_verified": true}]}

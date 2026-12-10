@@ -1,0 +1,206 @@
+[
+  {
+    "profile": "job_shop_setup",
+    "n": 4,
+    "queries": 20,
+    "possible": 18,
+    "impossible": 2,
+    "unknown": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "shift_calendar",
+    "n": 4,
+    "queries": 20,
+    "possible": 17,
+    "impossible": 3,
+    "unknown": 0
+  },
+  {
+    "profile": "shift_calendar",
+    "n": 60,
+    "queries": 6,
+    "possible": 3,
+    "impossible": 3,
+    "unknown": 0,
+    "known_exclusions": 3
+  },
+  {
+    "profile": "material_receipts",
+    "n": 4,
+    "queries": 20,
+    "possible": 17,
+    "impossible": 3,
+    "unknown": 0
+  },
+  {
+    "profile": "material_receipts",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "multi_bom",
+    "n": 4,
+    "queries": 20,
+    "possible": 19,
+    "impossible": 1,
+    "unknown": 0
+  },
+  {
+    "profile": "multi_bom",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "supplier_contract",
+    "n": 4,
+    "queries": 20,
+    "possible": 13,
+    "impossible": 7,
+    "unknown": 0
+  },
+  {
+    "profile": "supplier_contract",
+    "n": 60,
+    "queries": 6,
+    "possible": 3,
+    "impossible": 3,
+    "unknown": 0,
+    "known_exclusions": 3
+  },
+  {
+    "profile": "labor_skills",
+    "n": 4,
+    "queries": 20,
+    "possible": 20,
+    "impossible": 0,
+    "unknown": 0
+  },
+  {
+    "profile": "labor_skills",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "alternative_routing",
+    "n": 4,
+    "queries": 20,
+    "possible": 9,
+    "impossible": 11,
+    "unknown": 0
+  },
+  {
+    "profile": "alternative_routing",
+    "n": 60,
+    "queries": 6,
+    "possible": 3,
+    "impossible": 3,
+    "unknown": 0,
+    "known_exclusions": 3
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "n": 4,
+    "queries": 20,
+    "possible": 14,
+    "impossible": 6,
+    "unknown": 0
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "energy_peak",
+    "n": 4,
+    "queries": 20,
+    "possible": 9,
+    "impossible": 11,
+    "unknown": 0
+  },
+  {
+    "profile": "energy_peak",
+    "n": 60,
+    "queries": 6,
+    "possible": 3,
+    "impossible": 3,
+    "unknown": 0,
+    "known_exclusions": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "n": 4,
+    "queries": 20,
+    "possible": 12,
+    "impossible": 8,
+    "unknown": 0
+  },
+  {
+    "profile": "batch_and_lot",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "n": 4,
+    "queries": 20,
+    "possible": 19,
+    "impossible": 1,
+    "unknown": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "n": 4,
+    "queries": 20,
+    "possible": 18,
+    "impossible": 2,
+    "unknown": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "n": 60,
+    "queries": 3,
+    "possible": 3,
+    "impossible": 0,
+    "unknown": 0,
+    "known_exclusions": 0
+  }
+]

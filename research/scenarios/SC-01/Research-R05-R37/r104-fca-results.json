@@ -1,0 +1,163 @@
+{
+  "brute_cases": 160,
+  "rows": [
+    {
+      "objects": 10000,
+      "attributes": 20,
+      "closed_frequent": 2512,
+      "nodes": 2512,
+      "all_concepts_verified": true,
+      "elapsed_ms": 532.97,
+      "peak_rss_kib": 14976
+    },
+    {
+      "objects": 100000,
+      "attributes": 20,
+      "closed_frequent": 2510,
+      "nodes": 2510,
+      "all_concepts_verified": true,
+      "elapsed_ms": 1308.63,
+      "peak_rss_kib": 19072
+    },
+    {
+      "objects": 1000000,
+      "attributes": 20,
+      "closed_frequent": 2510,
+      "nodes": 2510,
+      "all_concepts_verified": true,
+      "elapsed_ms": 7330.04,
+      "peak_rss_kib": 58900
+    }
+  ],
+  "real": {
+    "objects": 251734,
+    "attributes": 11,
+    "closed_frequent": 15,
+    "min_support": 100,
+    "verified": true,
+    "elapsed_ms": 167.21,
+    "examples": [
+      {
+        "attributes": [
+          [
+            "category",
+            "3-way match, invoice before GR"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 221010
+      },
+      {
+        "attributes": [
+          [
+            "item_type",
+            "Standard"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 220186
+      },
+      {
+        "attributes": [
+          [
+            "category",
+            "3-way match, invoice before GR"
+          ],
+          [
+            "item_type",
+            "Standard"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 211842
+      },
+      {
+        "attributes": [
+          [
+            "category",
+            "3-way match, invoice after GR"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 15182
+      },
+      {
+        "attributes": [
+          [
+            "category",
+            "Consignment"
+          ],
+          [
+            "item_type",
+            "Consignment"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 14498
+      },
+      {
+        "attributes": [
+          [
+            "category",
+            "3-way match, invoice after GR"
+          ],
+          [
+            "item_type",
+            "Standard"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 8344
+      },
+      {
+        "attributes": [
+          [
+            "category",
+            "3-way match, invoice after GR"
+          ],
+          [
+            "item_type",
+            "Service"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 5838
+      },
+      {
+        "attributes": [
+          [
+            "item_type",
+            "Third-party"
+          ],
+          [
+            "source",
+            "sourceSystemID_0000"
+          ]
+        ],
+        "support": 5490
+      }
+    ]
+  },
+  "budget_guard_pass": true
+}

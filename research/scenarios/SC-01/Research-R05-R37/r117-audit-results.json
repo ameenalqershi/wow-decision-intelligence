@@ -1,0 +1,83 @@
+{
+  "audit": [
+    {
+      "n": 80,
+      "active": 5,
+      "count": "25211",
+      "independent_coordinate_dp_ms": 0.68,
+      "match": true,
+      "independent_boundaries": [
+        25211,
+        17220,
+        5331
+      ],
+      "boundary_ms": 428.19
+    },
+    {
+      "n": 80,
+      "active": 10,
+      "count": "162214",
+      "independent_coordinate_dp_ms": 2.31,
+      "match": true
+    },
+    {
+      "n": 80,
+      "active": 20,
+      "count": "1255121",
+      "independent_coordinate_dp_ms": 19.26,
+      "match": true
+    },
+    {
+      "n": 80,
+      "active": 50,
+      "count": "5100815",
+      "independent_coordinate_dp_ms": 500.85,
+      "match": true
+    },
+    {
+      "n": 200,
+      "active": 50,
+      "count": "322581624",
+      "independent_coordinate_dp_ms": 613.76,
+      "match": true
+    }
+  ],
+  "full_rank": [
+    {
+      "n": 30,
+      "constraints": 5,
+      "exact_rank": 5,
+      "active": 5,
+      "removed": 0,
+      "density": 1.0,
+      "ms": 5.12
+    },
+    {
+      "n": 40,
+      "constraints": 10,
+      "exact_rank": 10,
+      "active": 10,
+      "removed": 0,
+      "density": 1.0,
+      "ms": 12.03
+    },
+    {
+      "n": 60,
+      "constraints": 20,
+      "exact_rank": 20,
+      "active": 20,
+      "removed": 0,
+      "density": 1.0,
+      "ms": 46.64
+    },
+    {
+      "n": 120,
+      "constraints": 50,
+      "exact_rank": 50,
+      "active": 50,
+      "removed": 0,
+      "density": 1.0,
+      "ms": 383.67
+    }
+  ]
+}

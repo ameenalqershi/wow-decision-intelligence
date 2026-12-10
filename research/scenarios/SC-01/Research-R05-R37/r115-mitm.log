@@ -1,0 +1,19 @@
+BRUTE 120
+{"n": 16, "profile": "weighted", "resources": 3, "unique": 16, "status": "exact_count", "count": "7630", "cells": 53136, "valid_left": 239, "valid_right": 188, "ms": 0.93, "independent_dp": true, "infeasible": "57906"}
+{"n": 16, "profile": "sparse", "resources": 3, "unique": 16, "status": "exact_count", "count": "13407", "cells": 18722, "valid_left": 248, "valid_right": 213, "ms": 0.28, "independent_dp": true, "infeasible": "52129"}
+{"n": 24, "profile": "weighted", "resources": 3, "unique": 24, "status": "exact_count", "count": "2636735", "cells": 207025, "valid_left": 4066, "valid_right": 3607, "ms": 3.3, "independent_dp": true, "infeasible": "14140481"}
+{"n": 24, "profile": "sparse", "resources": 3, "unique": 24, "status": "exact_count", "count": "1116979", "cells": 37555, "valid_left": 3666, "valid_right": 2769, "ms": 1.14, "independent_dp": true, "infeasible": "15660237"}
+{"n": 32, "profile": "weighted", "resources": 3, "unique": 32, "status": "exact_count", "count": "316648485", "cells": 457380, "valid_left": 60469, "valid_right": 63404, "ms": 14.27, "infeasible": "3978318811"}
+{"n": 32, "profile": "sparse", "resources": 3, "unique": 32, "status": "exact_count", "count": "972534757", "cells": 173972, "valid_left": 64820, "valid_right": 65529, "ms": 8.75, "infeasible": "3322432539"}
+{"n": 48, "profile": "weighted", "resources": 3, "unique": 48, "status": "unknown", "reason": "array_budget"}
+{"n": 48, "profile": "sparse", "resources": 3, "unique": 48, "status": "unknown", "reason": "array_budget"}
+{"n": 64, "profile": "weighted", "resources": 4, "unique": 64, "status": "unknown", "reason": "array_budget"}
+{"n": 64, "profile": "sparse", "resources": 4, "unique": 64, "status": "unknown", "reason": "array_budget"}
+{"n": 100, "profile": "weighted", "resources": 6, "unique": 100, "status": "unknown", "reason": "array_budget"}
+{"n": 100, "profile": "sparse", "resources": 6, "unique": 100, "status": "unknown", "reason": "array_budget"}
+{"n": 200, "profile": "weighted", "resources": 8, "unique": 200, "status": "unknown", "reason": "array_budget"}
+{"n": 200, "profile": "sparse", "resources": 8, "unique": 200, "status": "unknown", "reason": "array_budget"}
+{"n": 36, "profile": "weighted", "resources": 3, "unique": 36, "status": "exact_count", "count": "2045795352", "cells": 380952, "valid_left": 230366, "valid_right": 242616, "ms": 37.17, "infeasible": "66673681384"}
+{"n": 36, "profile": "sparse", "resources": 3, "unique": 36, "status": "exact_count", "count": "6047148316", "cells": 161616, "valid_left": 248508, "valid_right": 259232, "ms": 38.98, "infeasible": "62672328420"}
+{"n": 40, "profile": "weighted", "resources": 3, "unique": 40, "status": "exact_count", "count": "191541470328", "cells": 1089000, "valid_left": 1048493, "valid_right": 1043772, "ms": 163.79, "infeasible": "907970157448"}
+{"n": 40, "profile": "sparse", "resources": 3, "unique": 40, "status": "exact_count", "count": "151519282318", "cells": 370510, "valid_left": 1001946, "valid_right": 1047580, "ms": 138.38, "infeasible": "947992345458"}

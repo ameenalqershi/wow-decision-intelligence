@@ -1,0 +1,5 @@
+{"n": 6, "cases": 12, "bias_max": 48, "target_max": 2, "full": 231, "partial": 375, "calls": 245, "independent_checks": 768, "elapsed_ms": 74.5}
+{"n": 10, "cases": 12, "bias_max": 96, "target_max": 4, "full": 413, "partial": 873, "calls": 454, "independent_checks": 12288, "elapsed_ms": 171.68}
+{"n": 12, "cases": 8, "bias_max": 188, "target_max": 6, "full": 488, "partial": 1064, "calls": 522, "independent_checks": 32768, "elapsed_ms": 198.66}
+{"n": 32, "cases": 3, "bias_max": 660, "target_max": 22, "full": 736, "partial": 2816, "calls": 768, "independent_checks": 131, "elapsed_ms": 554.93}
+{"n": 64, "cases": 2, "bias_max": 1304, "target_max": 45, "full": 969, "partial": 6601, "calls": 1023, "independent_checks": 178, "elapsed_ms": 1206.76}

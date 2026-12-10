@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "id": "interval_overload",
+      "subsets": 32,
+      "mus": [
+        [
+          "release_A",
+          "release_B",
+          "deadline_A",
+          "deadline_B",
+          "exclusive_machine"
+        ]
+      ],
+      "mcs": [
+        [
+          "release_A"
+        ],
+        [
+          "release_B"
+        ],
+        [
+          "deadline_A"
+        ],
+        [
+          "deadline_B"
+        ],
+        [
+          "exclusive_machine"
+        ]
+      ],
+      "shrunk_core": [
+        "release_A",
+        "release_B",
+        "deadline_A",
+        "deadline_B",
+        "exclusive_machine"
+      ],
+      "min_repair_cardinality": 1
+    },
+    {
+      "id": "indirect_material",
+      "subsets": 32,
+      "mus": [
+        [
+          "A_before_C",
+          "B_before_D",
+          "deadline_C",
+          "deadline_D",
+          "material_before_5"
+        ]
+      ],
+      "mcs": [
+        [
+          "A_before_C"
+        ],
+        [
+          "B_before_D"
+        ],
+        [
+          "deadline_C"
+        ],
+        [
+          "deadline_D"
+        ],
+        [
+          "material_before_5"
+        ]
+      ],
+      "shrunk_core": [
+        "A_before_C",
+        "B_before_D",
+        "deadline_C",
+        "deadline_D",
+        "material_before_5"
+      ],
+      "min_repair_cardinality": 1
+    },
+    {
+      "id": "multiple_independent_conflicts",
+      "subsets": 32,
+      "mus": [
+        [
+          "A_before_B",
+          "B_before_A"
+        ],
+        [
+          "release_C",
+          "deadline_C"
+        ]
+      ],
+      "mcs": [
+        [
+          "A_before_B",
+          "release_C"
+        ],
+        [
+          "B_before_A",
+          "release_C"
+        ],
+        [
+          "A_before_B",
+          "deadline_C"
+        ],
+        [
+          "B_before_A",
+          "deadline_C"
+        ]
+      ],
+      "shrunk_core": [
+        "A_before_B",
+        "B_before_A"
+      ],
+      "min_repair_cardinality": 2
+    },
+    {
+      "id": "overlapping_cores",
+      "subsets": 128,
+      "mus": [
+        [
+          "deadline_A",
+          "deadline_B",
+          "machine_AB"
+        ],
+        [
+          "deadline_A",
+          "deadline_C",
+          "machine_AC"
+        ],
+        [
+          "deadline_B",
+          "deadline_C",
+          "machine_BC"
+        ],
+        [
+          "deadline_A",
+          "deadline_B",
+          "early_stock"
+        ],
+        [
+          "deadline_A",
+          "deadline_C",
+          "early_stock"
+        ],
+        [
+          "deadline_B",
+          "deadline_C",
+          "early_stock"
+        ]
+      ],
+      "mcs": [
+        [
+          "deadline_A",
+          "deadline_B"
+        ],
+        [
+          "deadline_A",
+          "deadline_C"
+        ],
+        [
+          "deadline_B",
+          "deadline_C"
+        ],
+        [
+          "deadline_C",
+          "machine_AB",
+          "early_stock"
+        ],
+        [
+          "deadline_B",
+          "machine_AC",
+          "early_stock"
+        ],
+        [
+          "deadline_A",
+          "machine_BC",
+          "early_stock"
+        ],
+        [
+          "machine_AB",
+          "machine_AC",
+          "machine_BC",
+          "early_stock"
+        ]
+      ],
+      "shrunk_core": [
+        "deadline_A",
+        "deadline_B",
+        "early_stock"
+      ],
+      "min_repair_cardinality": 2
+    }
+  ],
+  "total_subsets": 224,
+  "elapsed_ms": 200.27
+}

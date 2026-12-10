@@ -1,0 +1,9 @@
+LARGE 0 unknown 105.68
+LARGE 1 local_empty 5.58
+LARGE 2 local_empty 5.17
+LARGE 3 local_empty 4.85
+LARGE 4 local_empty 16.56
+LARGE 5 local_empty 4.79
+CONTROL 0 unknown 306.75
+CONTROL 1 unknown 341.6
+{'n': 10000, 'options': 47004, 'max_options': 11, 'optional': 1667, 'splittable': 2500, 'nonzeros': 541442, 'capacity_rows': 1778, 'logical': 15276, 'precedence': 6666, 'rank5': 1067, 'primal_density': 1.0, 'results': {'unknown': 3, 'local_empty': 5}, 'model': 'b575a7a8e525ac8bac46debbd9bb33fa1762b692af0435913b0799461e536e7b'}

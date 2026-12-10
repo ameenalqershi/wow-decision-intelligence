@@ -1,0 +1,67 @@
+{
+  "small": {
+    "queries": 192,
+    "feasible_worlds": 505,
+    "possible": 106,
+    "impossible": 86
+  },
+  "rows": [
+    {
+      "n": 60,
+      "options": 268,
+      "max_options": 9,
+      "optional": 10,
+      "splittable": 15,
+      "nonzeros": 2979,
+      "capacity_rows": 648,
+      "logical": 85,
+      "precedence": 40,
+      "rank5": 6,
+      "results": {
+        "witness": 2,
+        "unknown": 1,
+        "local_empty": 3
+      },
+      "ms": 6724.56,
+      "model": "6d4719ec3c6e8b7bc7138a76514d40543114fd99c9c59594d7c60e2956ae23cd"
+    },
+    {
+      "n": 250,
+      "options": 1113,
+      "max_options": 10,
+      "optional": 42,
+      "splittable": 63,
+      "nonzeros": 12882,
+      "capacity_rows": 1391,
+      "logical": 331,
+      "precedence": 166,
+      "rank5": 19,
+      "results": {
+        "witness": 1,
+        "certificate": 2,
+        "local_empty": 3
+      },
+      "ms": 2014.74,
+      "model": "5d740bf7f2e99cd1f4302f6c641429a735598b40da139c7d32ba7d8caae5c3a1"
+    },
+    {
+      "n": 1000,
+      "options": 4739,
+      "max_options": 11,
+      "optional": 167,
+      "splittable": 250,
+      "nonzeros": 54581,
+      "capacity_rows": 1689,
+      "logical": 1475,
+      "precedence": 666,
+      "rank5": 91,
+      "results": {
+        "unknown": 1,
+        "local_empty": 4,
+        "certificate": 1
+      },
+      "ms": 14221.38,
+      "model": "dc25b914cee7730b68fc5a8855f1939b91a76f5f0481bf65645db550493121f0"
+    }
+  ]
+}

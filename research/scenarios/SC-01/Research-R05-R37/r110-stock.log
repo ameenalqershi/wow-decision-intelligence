@@ -1,0 +1,19 @@
+{"n": 3, "rank": 3, "materials": 3, "receipts": 3, "options": 9, "quantity_min": 1, "quantity_max": 7, "ms": 0.09, "verified": true, "sampled_witnesses": 3}
+{"n": 5, "rank": 5, "materials": 3, "receipts": 3, "options": 15, "quantity_min": 1, "quantity_max": 7, "ms": 0.07, "verified": true, "sampled_witnesses": 5}
+{"n": 20, "rank": 20, "materials": 3, "receipts": 3, "options": 60, "quantity_min": 1, "quantity_max": 7, "ms": 0.13, "verified": true, "sampled_witnesses": 20}
+{"n": 100, "rank": 100, "materials": 3, "receipts": 3, "options": 300, "quantity_min": 1, "quantity_max": 7, "ms": 0.66, "verified": true, "sampled_witnesses": 10}
+{"n": 1000, "rank": 1000, "materials": 3, "receipts": 3, "options": 3000, "quantity_min": 1, "quantity_max": 7, "ms": 7.72, "verified": true, "sampled_witnesses": 10}
+{"n": 5000, "rank": 5000, "materials": 3, "receipts": 3, "options": 15000, "quantity_min": 1, "quantity_max": 7, "ms": 32.4, "verified": true, "sampled_witnesses": 10}
+{"n": 10000, "rank": 10000, "materials": 3, "receipts": 3, "options": 30000, "quantity_min": 1, "quantity_max": 7, "ms": 84.23, "verified": true, "sampled_witnesses": 10}
+DENSE {'profile': 'job_shop_setup', 'groups': 14, 'max_rank': 46, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'shift_calendar', 'groups': 14, 'max_rank': 45, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'material_receipts', 'groups': 80, 'max_rank': 11, 'scanned': 80, 'cp_checked': True}
+DENSE {'profile': 'multi_bom', 'groups': 78, 'max_rank': 55, 'scanned': 80, 'cp_checked': True}
+DENSE {'profile': 'supplier_contract', 'groups': 80, 'max_rank': 31, 'scanned': 80, 'cp_checked': True}
+DENSE {'profile': 'labor_skills', 'groups': 80, 'max_rank': 55, 'scanned': 80, 'cp_checked': True}
+DENSE {'profile': 'alternative_routing', 'groups': 14, 'max_rank': 46, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'cross_plant_transfer', 'groups': 14, 'max_rank': 45, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'energy_peak', 'groups': 14, 'max_rank': 46, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'batch_and_lot', 'groups': 80, 'max_rank': 31, 'scanned': 80, 'cp_checked': True}
+DENSE {'profile': 'logical_coupling', 'groups': 14, 'max_rank': 46, 'scanned': 14, 'cp_checked': True}
+DENSE {'profile': 'weighted_multi_capacity', 'groups': 63, 'max_rank': 48, 'scanned': 63, 'cp_checked': True}

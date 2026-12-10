@@ -1,0 +1,24 @@
+PRIME 80 1 0.08
+PRIME 80 2 0.15
+PRIME 80 3 0.22
+{"n": 80, "global_rows": 2, "primes": 3, "modulus_bits": 90, "full_exact_match": true, "ms": 218.92}
+PRIME 120 1 0.12
+PRIME 120 2 0.24
+PRIME 120 3 0.36
+PRIME 120 4 0.49
+PRIME 120 5 0.61
+{"n": 120, "global_rows": 2, "primes": 5, "modulus_bits": 150, "full_exact_match": true, "ms": 608.25}
+PRIME 200 1 0.33
+PRIME 200 2 0.7
+PRIME 200 3 1.07
+PRIME 200 4 1.45
+PRIME 200 5 1.82
+PRIME 200 6 2.17
+PRIME 200 7 2.49
+{"n": 200, "global_rows": 2, "primes": 7, "modulus_bits": 210, "full_exact_match": true, "ms": 2491.63}
+PRIME 60 1 0.68
+PRIME 60 2 1.39
+PRIME 60 3 2.11
+{"n": 60, "global_rows": 3, "primes": 3, "modulus_bits": 90, "full_exact_match": true, "ms": 2107.86}
+PRIME 24 1 0.75
+{"n": 24, "global_rows": 4, "primes": 1, "modulus_bits": 30, "full_exact_match": true, "ms": 746.55}

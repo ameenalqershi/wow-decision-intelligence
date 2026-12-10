@@ -1,0 +1,20 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796852526.193734  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+CG 5000 {'iteration': 0, 'restricted_lp': 0.0, 'best_lb': 0, 'dual_num': 0, 'columns': 2500, 'added': 1250}
+E0000 00:00:1796852526.322930  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852530.878466  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852531.564492  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852532.293580  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852537.095323  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+CG 5000 {'iteration': 5, 'restricted_lp': 0.0, 'best_lb': 0, 'dual_num': -9795616, 'columns': 5943, 'added': 348}
+E0000 00:00:1796852537.860585  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852538.612590  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852539.307369  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+E0000 00:00:1796852539.761366  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+CG 5000 {'iteration': 10, 'restricted_lp': 0.0, 'best_lb': 0, 'dual_num': 0, 'columns': 6738, 'added': 0}
+CGRESULT {"n": 5000, "status": "verified_bound", "iterations": 11, "lb": 0, "ub": 4434141, "gap_pct": 100.0, "elapsed_ms": 14371.99, "peak_rss_kib": 89504}
+E0000 00:00:1796852540.739589  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+CG 10000 {'iteration': 0, 'restricted_lp': 0.0, 'best_lb': 0, 'dual_num': 0, 'columns': 5000, 'added': 2500}
+E0000 00:00:1796852541.022259  225371 linear_solver.cc:1878] The model has been changed since the solution was last computed. MPSolverInterface::sync_status_ = 0
+master status 6 iteration 2
+CGRESULT {"n": 10000, "status": "verified_bound", "iterations": 2, "lb": 0, "ub": 6962635, "gap_pct": 100.0, "elapsed_ms": 5734.1, "peak_rss_kib": 94828}

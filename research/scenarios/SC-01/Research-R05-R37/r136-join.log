@@ -1,0 +1,4 @@
+SMALL {'models': 40, 'rectangles': 5185050, 'assignments': 242}
+{'n': 24, 'model': '1c10f0663448ce2d8681484e6f06d9b4d5f219fbd3db47984bb9c7a99e7de254', 'seed': 8113, 'm': 6, 'cut': 7, 'left': 2188, 'right': 4720, 'pair_tests': 602096, 'cartesian_pairs': 10327360, 'assignments': 6337, 'join_ms': 173.37, 'status': 'verified_complete', 'nodes': 2825, 'audit_states': 16763, 'ms': 4609.84}
+{'n': 32, 'model': '7a6265e5de4b35ddd7be1082cc18f783725e8ed1a5a700049237dc3e3f4cc473', 'seed': 8114, 'm': 6, 'status': 'unknown', 'reason': 'output_budget', 'ms': 490.88}
+{'n': 60, 'model': '02401570c9b3977cf608fdd70127e6dc472cc084ad0b2495863288decc53e2ec', 'seed': 7114, 'm': 15, 'status': 'unknown', 'reason': 'half_state_limit', 'ms': 774.05}

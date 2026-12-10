@@ -1,0 +1,27 @@
+[
+  {
+    "round": "R36",
+    "operations": 24,
+    "exact_assignments": 6337,
+    "comparison": "pass"
+  },
+  {
+    "round": "R36",
+    "operations": 32,
+    "exact_assignments": 1623790,
+    "comparison": "pass"
+  },
+  {
+    "round": "R37",
+    "small_models": 8,
+    "independent_brute_comparisons": 16,
+    "comparison": "pass"
+  },
+  {
+    "round": "R37",
+    "operations": 250,
+    "total_excluded": "10010481619477187123164749378355200000000",
+    "nodes": 33,
+    "comparison": "pass"
+  }
+]

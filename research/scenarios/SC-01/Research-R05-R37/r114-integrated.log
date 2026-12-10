@@ -1,0 +1,13 @@
+SMALL {'impossible': 39, 'possible': 9}
+{"profile": "job_shop_setup", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 981.11}
+{"profile": "shift_calendar", "n": 60, "queries": 4, "counts": {"impossible": 3, "possible": 1}, "routes": {"weighted_certificate": 3, "solver_witness": 1}, "scip_checks": 4, "scip_unknown": 0, "ms": 544.85}
+{"profile": "material_receipts", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 1114.29}
+{"profile": "multi_bom", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 904.17}
+{"profile": "supplier_contract", "n": 60, "queries": 4, "counts": {"impossible": 3, "possible": 1}, "routes": {"weighted_certificate": 3, "solver_witness": 1}, "scip_checks": 4, "scip_unknown": 0, "ms": 576.18}
+{"profile": "labor_skills", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 929.49}
+{"profile": "alternative_routing", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 858.5}
+{"profile": "cross_plant_transfer", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 895.0}
+{"profile": "energy_peak", "n": 60, "queries": 4, "counts": {"impossible": 3, "possible": 1}, "routes": {"weighted_certificate": 3, "solver_witness": 1}, "scip_checks": 4, "scip_unknown": 0, "ms": 517.56}
+{"profile": "batch_and_lot", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 955.96}
+{"profile": "logical_coupling", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 861.41}
+{"profile": "weighted_multi_capacity", "n": 60, "queries": 4, "counts": {"impossible": 2, "possible": 2}, "routes": {"weighted_certificate": 2, "solver_witness": 2}, "scip_checks": 4, "scip_unknown": 0, "ms": 898.05}

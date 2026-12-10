@@ -1,0 +1,5 @@
+SMALL {'models': 40, 'rectangles': 919114, 'possible': 229414, 'impossible': 689700}
+{'n': 8, 'model': '5a63df76ba3e359a9bb88436e101ec7cd3c894492328498a62531499efab518a', 'status': 'complete_count', 'possible': '58880', 'impossible': '323845', 'projected_nodes': 26, 'union_pairs': 24, 'total_nodes': 36, 'ms': 0.2}
+{'n': 12, 'model': 'eac304beace92bcfeb676d92d7829c48fe56a419365cefbeac49de6bfc012bea', 'status': 'complete_count', 'possible': '50020352', 'impossible': '954632773', 'projected_nodes': 315, 'union_pairs': 463, 'total_nodes': 329, 'ms': 2.71}
+{'n': 20, 'model': '7ec2703b505d0bd737b83216d020492c301c806c3e0d81a930b3fa5fcf8097d3', 'status': 'complete_count', 'possible': '33554432', 'impossible': '53132688943', 'projected_nodes': 15, 'union_pairs': 0, 'total_nodes': 37, 'ms': 0.08}
+{'n': 24, 'model': '1c10f0663448ce2d8681484e6f06d9b4d5f219fbd3db47984bb9c7a99e7de254', 'status': 'unknown', 'reason': 'union_budget', 'nodes': 96516}

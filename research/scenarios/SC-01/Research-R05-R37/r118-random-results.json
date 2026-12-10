@@ -1,0 +1,21 @@
+{
+  "n": 120,
+  "rank": 50,
+  "density": 1.0,
+  "queries": 80,
+  "results": {
+    "cp_checks": 16,
+    "possible": 32,
+    "impossible": 48
+  },
+  "minimal_conflict_ranks": {
+    "33": 17,
+    "31": 6,
+    "32": 6,
+    "34": 11,
+    "29": 1,
+    "30": 3,
+    "35": 4
+  },
+  "all_family_count": "unknown"
+}

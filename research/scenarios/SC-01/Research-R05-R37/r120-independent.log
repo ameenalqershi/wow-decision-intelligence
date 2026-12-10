@@ -1,0 +1,13 @@
+AUDIT job_shop_setup Counter({'possible': 3, 'impossible': 3})
+AUDIT shift_calendar Counter({'possible': 3, 'impossible': 3})
+AUDIT material_receipts Counter({'possible': 3, 'impossible': 3})
+AUDIT multi_bom Counter({'possible': 3, 'impossible': 3})
+AUDIT supplier_contract Counter({'possible': 3, 'impossible': 3})
+AUDIT labor_skills Counter({'possible': 3, 'impossible': 3})
+AUDIT alternative_routing Counter({'possible': 3, 'impossible': 3})
+AUDIT cross_plant_transfer Counter({'possible': 3, 'impossible': 3})
+AUDIT energy_peak Counter({'possible': 3, 'impossible': 3})
+AUDIT batch_and_lot Counter({'possible': 3, 'impossible': 3})
+AUDIT logical_coupling Counter({'possible': 3, 'impossible': 3})
+AUDIT weighted_multi_capacity Counter({'possible': 3, 'impossible': 3})
+DONE 12 Counter({('possible', 'possible'): 36, ('impossible', 'impossible'): 36}) 11.53

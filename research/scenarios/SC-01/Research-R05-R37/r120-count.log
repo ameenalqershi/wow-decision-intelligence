@@ -1,0 +1,23 @@
+SMALL 80 80
+DENSE job_shop_setup upper/total 0.5218871765626036 rows 3 34.01
+DENSE shift_calendar upper/total 1.205508480139154e-11 rows 32 23.25
+DENSE material_receipts upper/total 0.20506248690818507 rows 3 25.46
+DENSE multi_bom upper/total 0.5073430915994284 rows 8 22.21
+DENSE supplier_contract upper/total 6.5539589930009505e-12 rows 8 24.46
+DENSE labor_skills upper/total 0.26146081600334947 rows 8 25.15
+DENSE alternative_routing upper/total 7.596402799904151e-15 rows 3 24.97
+DENSE cross_plant_transfer upper/total 0.18064684267037492 rows 8 25.61
+DENSE energy_peak upper/total 2.500729307887263e-14 rows 16 22.48
+DENSE batch_and_lot upper/total 0.5671736835059414 rows 8 24.77
+DENSE logical_coupling upper/total 0.4667162223790813 rows 8 23.41
+DENSE weighted_multi_capacity upper/total 0.5427061653405306 rows 3 20.52
+RANDOM tight 20 upper/total 0.0 rows 16 2.9
+RANDOM feasible_control 20 upper/total 0.29315077381215815 rows 3 3.35
+RANDOM tight 60 upper/total 0.0 rows 16 8.74
+RANDOM feasible_control 60 upper/total 0.0017317178834113571 rows 8 13.68
+RANDOM tight 120 upper/total 0.0 rows 8 20.17
+RANDOM feasible_control 120 upper/total 5.334591004584489e-06 rows 16 62.73
+RANDOM tight 250 upper/total 0.0 rows 16 53.27
+RANDOM feasible_control 250 upper/total 1.465915158224717e-07 rows 32 649.67
+RANDOM tight 1000 upper/total 0.0 rows 16 354.59
+RANDOM feasible_control 1000 upper/total 1.0 rows 0 375.44

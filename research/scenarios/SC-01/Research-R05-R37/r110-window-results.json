@@ -1,0 +1,202 @@
+{
+  "rows": [
+    {
+      "profile": "high_arity_early_window",
+      "n": 20,
+      "rank": 8,
+      "stats": {
+        "nonredundant": 35,
+        "higher_order": 35,
+        "max_rank": 20,
+        "windows": 50
+      },
+      "verified": 20,
+      "ms": 4.11
+    },
+    {
+      "profile": "high_arity_early_window",
+      "n": 1000,
+      "rank": 100,
+      "stats": {
+        "nonredundant": 35,
+        "higher_order": 35,
+        "max_rank": 601,
+        "windows": 50
+      },
+      "verified": 20,
+      "ms": 69.91
+    },
+    {
+      "profile": "high_arity_early_window",
+      "n": 10000,
+      "rank": 10000,
+      "stats": {
+        "nonredundant": 25,
+        "higher_order": 25,
+        "max_rank": 10000,
+        "windows": 50
+      },
+      "verified": 15,
+      "ms": 817.93
+    },
+    {
+      "profile": "job_shop_setup",
+      "n": 60,
+      "stats": {
+        "nonredundant": 398,
+        "higher_order": 398,
+        "max_rank": 16,
+        "windows": 772
+      },
+      "verified": 18,
+      "unique_excluded": 0,
+      "ms": 19.03
+    },
+    {
+      "profile": "shift_calendar",
+      "n": 60,
+      "stats": {
+        "nonredundant": 257,
+        "higher_order": 257,
+        "max_rank": 23,
+        "windows": 965
+      },
+      "verified": 20,
+      "unique_excluded": 0,
+      "ms": 17.03
+    },
+    {
+      "profile": "material_receipts",
+      "n": 60,
+      "stats": {
+        "nonredundant": 393,
+        "higher_order": 393,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 20,
+      "unique_excluded": 0,
+      "ms": 20.42
+    },
+    {
+      "profile": "multi_bom",
+      "n": 60,
+      "stats": {
+        "nonredundant": 385,
+        "higher_order": 385,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 17,
+      "unique_excluded": 0,
+      "ms": 18.96
+    },
+    {
+      "profile": "supplier_contract",
+      "n": 60,
+      "stats": {
+        "nonredundant": 332,
+        "higher_order": 332,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 21,
+      "unique_excluded": 0,
+      "ms": 16.87
+    },
+    {
+      "profile": "labor_skills",
+      "n": 60,
+      "stats": {
+        "nonredundant": 394,
+        "higher_order": 394,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 19,
+      "unique_excluded": 0,
+      "ms": 20.96
+    },
+    {
+      "profile": "alternative_routing",
+      "n": 60,
+      "stats": {
+        "nonredundant": 347,
+        "higher_order": 347,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 18,
+      "unique_excluded": 0,
+      "ms": 17.04
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "n": 60,
+      "stats": {
+        "nonredundant": 404,
+        "higher_order": 404,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 21,
+      "unique_excluded": 0,
+      "ms": 19.3
+    },
+    {
+      "profile": "energy_peak",
+      "n": 60,
+      "stats": {
+        "nonredundant": 83,
+        "higher_order": 72,
+        "max_rank": 23,
+        "windows": 965
+      },
+      "verified": 10,
+      "unique_excluded": 0,
+      "ms": 13.5
+    },
+    {
+      "profile": "batch_and_lot",
+      "n": 60,
+      "stats": {
+        "nonredundant": 375,
+        "higher_order": 375,
+        "max_rank": 16,
+        "windows": 772
+      },
+      "verified": 22,
+      "unique_excluded": 0,
+      "ms": 21.19
+    },
+    {
+      "profile": "logical_coupling",
+      "n": 60,
+      "stats": {
+        "nonredundant": 380,
+        "higher_order": 380,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 23,
+      "unique_excluded": 0,
+      "ms": 18.75
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "n": 60,
+      "stats": {
+        "nonredundant": 369,
+        "higher_order": 369,
+        "max_rank": 12,
+        "windows": 772
+      },
+      "verified": 17,
+      "unique_excluded": 0,
+      "ms": 18.09
+    }
+  ],
+  "brute_cases": 60,
+  "feasible_worlds": 2240,
+  "verified_rules": 296
+}

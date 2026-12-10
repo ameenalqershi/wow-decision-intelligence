@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "profile": "dense_joint_capacity",
+      "n": 4,
+      "density": 1.0,
+      "proof": {
+        "0": 500000,
+        "1": 500000
+      },
+      "margin": 1000000,
+      "verified": true
+    },
+    {
+      "profile": "dense_joint_capacity",
+      "n": 20,
+      "density": 1.0,
+      "proof": {
+        "0": 500000,
+        "1": 500000
+      },
+      "margin": 1000000,
+      "verified": true
+    },
+    {
+      "profile": "dense_joint_capacity",
+      "n": 100,
+      "density": 1.0,
+      "proof": {
+        "0": 500000,
+        "1": 500000
+      },
+      "margin": 1000000,
+      "verified": true
+    },
+    {
+      "profile": "dense_joint_capacity",
+      "n": 1000,
+      "density": 1.0,
+      "proof": {
+        "0": 500000,
+        "1": 500000
+      },
+      "margin": 1000000,
+      "verified": true
+    },
+    {
+      "profile": "job_shop_setup",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "material_receipts",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "multi_bom",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "supplier_contract",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "labor_skills",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "energy_peak",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "batch_and_lot",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "n": 24,
+      "queries": 4,
+      "certified": 0
+    }
+  ],
+  "parity_lp_limit": true,
+  "ms": 1500.46
+}

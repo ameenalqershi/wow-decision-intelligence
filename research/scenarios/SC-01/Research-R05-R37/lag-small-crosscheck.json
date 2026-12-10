@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "n": 4,
+      "seed": 31,
+      "optimum": 469,
+      "upper": 469,
+      "prefix_lb": 469,
+      "lag_lb": 469
+    },
+    {
+      "n": 4,
+      "seed": 47,
+      "optimum": 163,
+      "upper": 163,
+      "prefix_lb": 163,
+      "lag_lb": 163
+    },
+    {
+      "n": 4,
+      "seed": 83,
+      "optimum": 205,
+      "upper": 205,
+      "prefix_lb": 205,
+      "lag_lb": 205
+    },
+    {
+      "n": 8,
+      "seed": 31,
+      "optimum": 649,
+      "upper": 705,
+      "prefix_lb": 574,
+      "lag_lb": 574
+    },
+    {
+      "n": 8,
+      "seed": 47,
+      "optimum": 771,
+      "upper": 884,
+      "prefix_lb": 334,
+      "lag_lb": 524
+    },
+    {
+      "n": 8,
+      "seed": 83,
+      "optimum": 1175,
+      "upper": 1208,
+      "prefix_lb": 1009,
+      "lag_lb": 1010
+    },
+    {
+      "n": 12,
+      "seed": 31,
+      "optimum": 1201,
+      "upper": 1883,
+      "prefix_lb": 531,
+      "lag_lb": 672
+    },
+    {
+      "n": 12,
+      "seed": 47,
+      "optimum": 1330,
+      "upper": 2148,
+      "prefix_lb": 614,
+      "lag_lb": 667
+    },
+    {
+      "n": 12,
+      "seed": 83,
+      "optimum": 998,
+      "upper": 1690,
+      "prefix_lb": 515,
+      "lag_lb": 556
+    }
+  ],
+  "random_price_checks": 270
+}

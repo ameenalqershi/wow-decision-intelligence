@@ -1,0 +1,62 @@
+[
+  {
+    "n": 60,
+    "m": 20,
+    "profile": "dense",
+    "options": 724,
+    "nonzeros": 14480,
+    "rules": 32,
+    "joint_only": 23,
+    "rank_range": [
+      33,
+      54
+    ],
+    "ms": 73.59,
+    "model": "3b28d493f493e76a44d371072a1e5b1e2c865257548c3865dfeccd5403222b95"
+  },
+  {
+    "n": 250,
+    "m": 100,
+    "profile": "dense",
+    "options": 1960,
+    "nonzeros": 196000,
+    "rules": 32,
+    "joint_only": 24,
+    "rank_range": [
+      150,
+      189
+    ],
+    "ms": 477.2,
+    "model": "42bd4cf0b2e27ad47c3beaefdd5f69d6d9a74e3720bb8329604c540735f0dc33"
+  },
+  {
+    "n": 1000,
+    "m": 200,
+    "profile": "dense",
+    "options": 7798,
+    "nonzeros": 1559600,
+    "rules": 32,
+    "joint_only": 24,
+    "rank_range": [
+      642,
+      752
+    ],
+    "ms": 2813.69,
+    "model": "756aa05317d76bda443090a3fc6c0e4b79546618c60d99865c72e2f6a3017c5c"
+  },
+  {
+    "n": 10000,
+    "m": 100,
+    "profile": "sparse",
+    "options": 76600,
+    "nonzeros": 383410,
+    "rules": 12,
+    "joint_only": 9,
+    "rank_range": [
+      434,
+      4933
+    ],
+    "ms": 2122.16,
+    "model": "402af0e1291f34eae5eb7f8a797c21c57188090bf55e5e87de8c95a477a8ff74"
+  }
+]

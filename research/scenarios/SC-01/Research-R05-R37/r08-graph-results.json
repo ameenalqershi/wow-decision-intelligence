@@ -1,0 +1,58 @@
+{
+  "independent_scc_checks": 160,
+  "energy_fixture": [
+    {
+      "resource": 0,
+      "left": 3,
+      "right": 6,
+      "required": 4,
+      "capacity": 3,
+      "excess": 1,
+      "operations": [
+        0,
+        1
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "n": 5000,
+      "edges": 8499,
+      "clean_cycles": 0,
+      "cycle_expected": 60,
+      "cycle_detected": 60,
+      "cycle_components": 20,
+      "blocked_including_cycles": 4373,
+      "deadline_witness_length": 4500,
+      "deadline_witness_finish": 13501,
+      "elapsed_ms": 21.42,
+      "peak_rss_kib": 36820
+    },
+    {
+      "n": 100000,
+      "edges": 169999,
+      "clean_cycles": 0,
+      "cycle_expected": 60,
+      "cycle_detected": 60,
+      "cycle_components": 20,
+      "blocked_including_cycles": 88514,
+      "deadline_witness_length": 90000,
+      "deadline_witness_finish": 269819,
+      "elapsed_ms": 478.98,
+      "peak_rss_kib": 83768
+    },
+    {
+      "n": 1000000,
+      "edges": 1699999,
+      "clean_cycles": 0,
+      "cycle_expected": 60,
+      "cycle_detected": 60,
+      "cycle_components": 20,
+      "blocked_including_cycles": 821672,
+      "deadline_witness_length": 900000,
+      "deadline_witness_finish": 2698940,
+      "elapsed_ms": 5070.43,
+      "peak_rss_kib": 532624
+    }
+  ]
+}

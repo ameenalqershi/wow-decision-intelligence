@@ -1,0 +1,354 @@
+[
+  {
+    "n": 6,
+    "option_density": 0.861,
+    "options": 31,
+    "mdd_nodes": 71,
+    "mdd_edges": 191,
+    "bdd_nonterminal": 204,
+    "ddnnf_or": 60,
+    "ddnnf_and_terms": 159,
+    "bit_variables": 17,
+    "worlds": "393",
+    "independent_checks": 4,
+    "compile_ms": 0.43,
+    "queries": [
+      {
+        "operation": 4,
+        "choice": [
+          0,
+          1
+        ],
+        "worlds": "99",
+        "ms": 0.17
+      },
+      {
+        "operation": 3,
+        "choice": [
+          1,
+          0
+        ],
+        "worlds": "93",
+        "ms": 0.12
+      },
+      {
+        "operation": 0,
+        "choice": [
+          0,
+          0
+        ],
+        "worlds": "93",
+        "ms": 0.08
+      }
+    ],
+    "peak_rss_kib": 87892
+  },
+  {
+    "n": 6,
+    "option_density": 1.0,
+    "options": 36,
+    "mdd_nodes": 71,
+    "mdd_edges": 234,
+    "bdd_nonterminal": 237,
+    "ddnnf_or": 70,
+    "ddnnf_and_terms": 234,
+    "bit_variables": 18,
+    "worlds": "1350",
+    "independent_checks": 4,
+    "compile_ms": 0.49,
+    "queries": [
+      {
+        "operation": 4,
+        "choice": [
+          0,
+          0
+        ],
+        "worlds": "300",
+        "ms": 0.16
+      },
+      {
+        "operation": 3,
+        "choice": [
+          1,
+          0
+        ],
+        "worlds": "300",
+        "ms": 9.58
+      },
+      {
+        "operation": 0,
+        "choice": [
+          0,
+          0
+        ],
+        "worlds": "300",
+        "ms": 0.1
+      }
+    ],
+    "peak_rss_kib": 87892
+  },
+  {
+    "n": 9,
+    "option_density": 0.877,
+    "options": 71,
+    "mdd_nodes": 578,
+    "mdd_edges": 2680,
+    "bdd_nonterminal": 3086,
+    "ddnnf_or": 565,
+    "ddnnf_and_terms": 2604,
+    "bit_variables": 30,
+    "worlds": "798170",
+    "independent_checks": 4,
+    "compile_ms": 5.68,
+    "queries": [
+      {
+        "operation": 7,
+        "choice": [
+          1,
+          2
+        ],
+        "worlds": "88968",
+        "ms": 1.8
+      },
+      {
+        "operation": 4,
+        "choice": [
+          0,
+          2
+        ],
+        "worlds": "136164",
+        "ms": 1.56
+      },
+      {
+        "operation": 2,
+        "choice": [
+          2,
+          2
+        ],
+        "worlds": "108472",
+        "ms": 1.29
+      }
+    ],
+    "peak_rss_kib": 89812
+  },
+  {
+    "n": 9,
+    "option_density": 1.0,
+    "options": 81,
+    "mdd_nodes": 580,
+    "mdd_edges": 3186,
+    "bdd_nonterminal": 4393,
+    "ddnnf_or": 579,
+    "ddnnf_and_terms": 3186,
+    "bit_variables": 36,
+    "worlds": "2822400",
+    "independent_checks": 4,
+    "compile_ms": 7.38,
+    "queries": [
+      {
+        "operation": 7,
+        "choice": [
+          1,
+          2
+        ],
+        "worlds": "313600",
+        "ms": 2.76
+      },
+      {
+        "operation": 4,
+        "choice": [
+          0,
+          2
+        ],
+        "worlds": "313600",
+        "ms": 2.02
+      },
+      {
+        "operation": 2,
+        "choice": [
+          0,
+          0
+        ],
+        "worlds": "313600",
+        "ms": 1.86
+      }
+    ],
+    "peak_rss_kib": 92244
+  },
+  {
+    "n": 12,
+    "option_density": 0.771,
+    "options": 111,
+    "mdd_nodes": 3729,
+    "mdd_edges": 22676,
+    "bdd_nonterminal": 27138,
+    "ddnnf_or": 3605,
+    "ddnnf_and_terms": 21897,
+    "bit_variables": 44,
+    "worlds": "496202884",
+    "independent_checks": 4,
+    "compile_ms": 57.98,
+    "queries": [
+      {
+        "operation": 7,
+        "choice": [
+          2,
+          1
+        ],
+        "worlds": "68694025",
+        "ms": 17.96
+      },
+      {
+        "operation": 10,
+        "choice": [
+          3,
+          0
+        ],
+        "worlds": "45073686",
+        "ms": 18.96
+      },
+      {
+        "operation": 10,
+        "choice": [
+          2,
+          0
+        ],
+        "worlds": "51720708",
+        "ms": 18.84
+      }
+    ],
+    "peak_rss_kib": 116692
+  },
+  {
+    "n": 12,
+    "option_density": 1.0,
+    "options": 144,
+    "mdd_nodes": 3752,
+    "mdd_edges": 28776,
+    "bdd_nonterminal": 32802,
+    "ddnnf_or": 3751,
+    "ddnnf_and_terms": 28776,
+    "bit_variables": 48,
+    "worlds": "12806640000",
+    "independent_checks": 4,
+    "compile_ms": 79.96,
+    "queries": [
+      {
+        "operation": 7,
+        "choice": [
+          1,
+          1
+        ],
+        "worlds": "1067220000",
+        "ms": 17.68
+      },
+      {
+        "operation": 10,
+        "choice": [
+          2,
+          2
+        ],
+        "worlds": "1067220000",
+        "ms": 20.32
+      },
+      {
+        "operation": 10,
+        "choice": [
+          1,
+          2
+        ],
+        "worlds": "1067220000",
+        "ms": 20.06
+      }
+    ],
+    "peak_rss_kib": 122324
+  },
+  {
+    "n": 16,
+    "option_density": 0.77,
+    "options": 197,
+    "mdd_nodes": 38101,
+    "mdd_edges": 297735,
+    "bdd_nonterminal": 342190,
+    "ddnnf_or": 37972,
+    "ddnnf_and_terms": 296577,
+    "bit_variables": 64,
+    "worlds": "51249525853583",
+    "independent_checks": 4,
+    "compile_ms": 931.27,
+    "queries": [
+      {
+        "operation": 11,
+        "choice": [
+          2,
+          2
+        ],
+        "worlds": "5099394235535",
+        "ms": 306.96
+      },
+      {
+        "operation": 15,
+        "choice": [
+          1,
+          1
+        ],
+        "worlds": "3761887598985",
+        "ms": 335.54
+      },
+      {
+        "operation": 13,
+        "choice": [
+          1,
+          0
+        ],
+        "worlds": "5463899769642",
+        "ms": 297.82
+      }
+    ],
+    "peak_rss_kib": 393324
+  },
+  {
+    "n": 16,
+    "option_density": 1.0,
+    "options": 256,
+    "mdd_nodes": 38165,
+    "mdd_edges": 410176,
+    "bdd_nonterminal": 220516,
+    "ddnnf_or": 38164,
+    "ddnnf_and_terms": 410176,
+    "bit_variables": 64,
+    "worlds": "3976941969000000",
+    "independent_checks": 4,
+    "compile_ms": 1051.09,
+    "queries": [
+      {
+        "operation": 11,
+        "choice": [
+          3,
+          3
+        ],
+        "worlds": "248558873062500",
+        "ms": 233.69
+      },
+      {
+        "operation": 15,
+        "choice": [
+          2,
+          1
+        ],
+        "worlds": "248558873062500",
+        "ms": 228.65
+      },
+      {
+        "operation": 13,
+        "choice": [
+          1,
+          3
+        ],
+        "worlds": "248558873062500",
+        "ms": 231.49
+      }
+    ],
+    "peak_rss_kib": 419180
+  }
+]

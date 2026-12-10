@@ -1,0 +1,46 @@
+[
+  {
+    "n": 12,
+    "rank": 9,
+    "free": 3,
+    "worlds": 72,
+    "matrix_density": 0.9722,
+    "exact_match": true,
+    "cp_checks": 60,
+    "ms": 2.43,
+    "certain": 0
+  },
+  {
+    "n": 24,
+    "rank": 20,
+    "free": 4,
+    "worlds": 355,
+    "matrix_density": 1.0,
+    "exact_match": true,
+    "cp_checks": 120,
+    "ms": 16.96,
+    "certain": 0
+  },
+  {
+    "n": 48,
+    "rank": 44,
+    "free": 4,
+    "worlds": 355,
+    "matrix_density": 1.0,
+    "exact_match": true,
+    "cp_checks": 0,
+    "ms": 39.97,
+    "certain": 0
+  },
+  {
+    "n": 96,
+    "rank": 91,
+    "free": 5,
+    "worlds": 1753,
+    "matrix_density": 0.9655,
+    "exact_match": true,
+    "cp_checks": 0,
+    "ms": 281.51,
+    "certain": 0
+  }
+]

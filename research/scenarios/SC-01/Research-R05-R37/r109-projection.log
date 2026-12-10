@@ -1,0 +1,17 @@
+{"n": 6, "options": 12, "possible": 6, "impossible": 6, "density": 1.0, "ms": 0.29, "reference": "analytic_all_options"}
+{"n": 20, "options": 40, "possible": 24, "impossible": 16, "density": 1.0, "ms": 0.41, "reference": "analytic_all_options"}
+{"n": 100, "options": 200, "possible": 123, "impossible": 77, "density": 1.0, "ms": 1.76, "reference": "analytic_all_options"}
+{"n": 1000, "options": 2000, "possible": 1249, "impossible": 751, "density": 1.0, "ms": 16.24, "reference": "analytic_all_options"}
+{"n": 10000, "options": 20000, "possible": 12540, "impossible": 7460, "density": 1.0, "ms": 169.86, "reference": "analytic_all_options"}
+PROFILE {'profile': 'job_shop_setup', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 108.8}
+PROFILE {'profile': 'shift_calendar', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 71.52}
+PROFILE {'profile': 'material_receipts', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 117.03}
+PROFILE {'profile': 'multi_bom', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 115.88}
+PROFILE {'profile': 'supplier_contract', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 78.7}
+PROFILE {'profile': 'labor_skills', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 112.17}
+PROFILE {'profile': 'alternative_routing', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 82.18}
+PROFILE {'profile': 'cross_plant_transfer', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 112.94}
+PROFILE {'profile': 'energy_peak', 'n': 60, 'pairs': 18, 'additional_exclusions': 1, 'ms': 52.75}
+PROFILE {'profile': 'batch_and_lot', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 109.48}
+PROFILE {'profile': 'logical_coupling', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 106.99}
+PROFILE {'profile': 'weighted_multi_capacity', 'n': 60, 'pairs': 18, 'additional_exclusions': 0, 'ms': 125.43}

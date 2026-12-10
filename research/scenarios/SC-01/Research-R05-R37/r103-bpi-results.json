@@ -1,0 +1,14 @@
+{
+  "lines": 251734,
+  "documents": 76349,
+  "events": 1595923,
+  "activity_types": 42,
+  "distinct_scoped_items": 251734,
+  "item_relation_rank": 7,
+  "event_relation_rank": 4,
+  "independent_sql_count_match": true,
+  "event_count_mismatches": 0,
+  "elapsed_ms": 29462.61,
+  "peak_rss_kib": 114100,
+  "sha256": "43edc7abe7b53c75f53f91b6720ba20878de8a3216b5202ae22a0442b92e9c9a"
+}

@@ -1,0 +1,89 @@
+{
+  "total": {
+    "cases": 240,
+    "feasible": 148,
+    "infeasible": 92,
+    "options": 4958,
+    "truth_possible": 2606,
+    "truth_impossible": 2352,
+    "confirmed_possible": 2606,
+    "unknown": 0,
+    "classified_impossible": 2352,
+    "fully_resolved": 240
+  },
+  "profiles": {
+    "0": {
+      "cases": 40,
+      "feasible": 40,
+      "infeasible": 0,
+      "options": 821,
+      "truth_possible": 674,
+      "truth_impossible": 147,
+      "confirmed_possible": 674,
+      "unknown": 0,
+      "classified_impossible": 147,
+      "fully_resolved": 40
+    },
+    "1": {
+      "cases": 40,
+      "feasible": 40,
+      "infeasible": 0,
+      "options": 1019,
+      "truth_possible": 791,
+      "truth_impossible": 228,
+      "confirmed_possible": 791,
+      "unknown": 0,
+      "classified_impossible": 228,
+      "fully_resolved": 40
+    },
+    "2": {
+      "cases": 40,
+      "feasible": 38,
+      "infeasible": 2,
+      "options": 1039,
+      "truth_possible": 776,
+      "truth_impossible": 263,
+      "confirmed_possible": 776,
+      "unknown": 0,
+      "classified_impossible": 263,
+      "fully_resolved": 40
+    },
+    "3": {
+      "cases": 40,
+      "feasible": 5,
+      "infeasible": 35,
+      "options": 374,
+      "truth_possible": 41,
+      "truth_impossible": 333,
+      "confirmed_possible": 41,
+      "unknown": 0,
+      "classified_impossible": 333,
+      "fully_resolved": 40
+    },
+    "4": {
+      "cases": 40,
+      "feasible": 25,
+      "infeasible": 15,
+      "options": 767,
+      "truth_possible": 324,
+      "truth_impossible": 443,
+      "confirmed_possible": 324,
+      "unknown": 0,
+      "classified_impossible": 443,
+      "fully_resolved": 40
+    },
+    "5": {
+      "cases": 40,
+      "feasible": 0,
+      "infeasible": 40,
+      "options": 938,
+      "truth_possible": 0,
+      "truth_impossible": 938,
+      "confirmed_possible": 0,
+      "unknown": 0,
+      "classified_impossible": 938,
+      "fully_resolved": 40
+    }
+  },
+  "ms": 161.04
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "profile": "material_receipts",
+    "n": 60,
+    "options": 720,
+    "target": {
+      "possible": 708,
+      "impossible": 0,
+      "unknown": 12,
+      "plans": 28,
+      "attempts": 400,
+      "proof_checks": 0,
+      "ms": 499.41
+    },
+    "hybrid": {
+      "possible": 597,
+      "impossible": 0,
+      "unknown": 123,
+      "prep_ms": 15.69,
+      "proof_checks": 0,
+      "local_certified": 0,
+      "solver_exclusions": 0,
+      "calls": 7,
+      "witnesses": 243,
+      "ms": 2248.91
+    },
+    "union_unknown": 6,
+    "possible": 720,
+    "impossible": 0,
+    "unknown": 0,
+    "calls": 6,
+    "solver_exclusions": 0,
+    "proof_certified": 0,
+    "timeouts": 0,
+    "ms": 512.44
+  },
+  {
+    "profile": "alternative_routing",
+    "n": 60,
+    "options": 720,
+    "target": {
+      "possible": 223,
+      "impossible": 221,
+      "unknown": 276,
+      "plans": 2,
+      "attempts": 400,
+      "proof_checks": 221,
+      "ms": 396.16
+    },
+    "hybrid": {
+      "possible": 483,
+      "impossible": 221,
+      "unknown": 16,
+      "prep_ms": 14.44,
+      "proof_checks": 221,
+      "local_certified": 221,
+      "solver_exclusions": 0,
+      "calls": 40,
+      "witnesses": 190,
+      "ms": 1455.93
+    },
+    "union_unknown": 16,
+    "possible": 499,
+    "impossible": 221,
+    "unknown": 0,
+    "calls": 15,
+    "solver_exclusions": 0,
+    "proof_certified": 0,
+    "timeouts": 0,
+    "ms": 528.91
+  }
+]

@@ -1,0 +1,964 @@
+{
+  "cases": 90,
+  "consistent": 81,
+  "inconsistent": 9,
+  "unique": 48,
+  "ambiguous": 33,
+  "candidates": 2068,
+  "possible": 1576,
+  "certain": 166,
+  "impossible": 492,
+  "solver_calls": 2158,
+  "classification_mismatches": 0,
+  "elapsed_ms": 3524.69,
+  "parity": {
+    "pairwise_projections": 3,
+    "world_a": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "world_b": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "certain_full_tuples": 0
+  },
+  "rows": [
+    {
+      "n": 3,
+      "index": 0,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 1,
+      "candidates": 6,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 3,
+      "calls": 7
+    },
+    {
+      "n": 3,
+      "index": 2,
+      "candidates": 10,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 7,
+      "calls": 11
+    },
+    {
+      "n": 3,
+      "index": 3,
+      "candidates": 43,
+      "worlds": 24,
+      "possible": 34,
+      "certain": 0,
+      "impossible": 9,
+      "calls": 44
+    },
+    {
+      "n": 3,
+      "index": 4,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 5,
+      "candidates": 6,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 3,
+      "calls": 7
+    },
+    {
+      "n": 3,
+      "index": 6,
+      "candidates": 20,
+      "worlds": 2,
+      "possible": 5,
+      "certain": 1,
+      "impossible": 15,
+      "calls": 21
+    },
+    {
+      "n": 3,
+      "index": 7,
+      "candidates": 66,
+      "worlds": 96,
+      "possible": 66,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 67
+    },
+    {
+      "n": 3,
+      "index": 8,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 9,
+      "candidates": 4,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 4,
+      "calls": 1
+    },
+    {
+      "n": 3,
+      "index": 10,
+      "candidates": 15,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 12,
+      "calls": 16
+    },
+    {
+      "n": 3,
+      "index": 11,
+      "candidates": 49,
+      "worlds": 44,
+      "possible": 49,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 50
+    },
+    {
+      "n": 3,
+      "index": 12,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 13,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 1,
+      "calls": 5
+    },
+    {
+      "n": 3,
+      "index": 14,
+      "candidates": 21,
+      "worlds": 4,
+      "possible": 9,
+      "certain": 1,
+      "impossible": 12,
+      "calls": 22
+    },
+    {
+      "n": 3,
+      "index": 15,
+      "candidates": 66,
+      "worlds": 96,
+      "possible": 66,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 67
+    },
+    {
+      "n": 3,
+      "index": 16,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 17,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 2,
+      "calls": 6
+    },
+    {
+      "n": 3,
+      "index": 18,
+      "candidates": 28,
+      "worlds": 2,
+      "possible": 6,
+      "certain": 0,
+      "impossible": 22,
+      "calls": 29
+    },
+    {
+      "n": 3,
+      "index": 19,
+      "candidates": 31,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 31,
+      "calls": 1
+    },
+    {
+      "n": 3,
+      "index": 20,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 21,
+      "candidates": 13,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 10,
+      "calls": 14
+    },
+    {
+      "n": 3,
+      "index": 22,
+      "candidates": 20,
+      "worlds": 6,
+      "possible": 12,
+      "certain": 0,
+      "impossible": 8,
+      "calls": 21
+    },
+    {
+      "n": 3,
+      "index": 23,
+      "candidates": 37,
+      "worlds": 15,
+      "possible": 24,
+      "certain": 0,
+      "impossible": 13,
+      "calls": 38
+    },
+    {
+      "n": 3,
+      "index": 24,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 25,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 1,
+      "calls": 5
+    },
+    {
+      "n": 3,
+      "index": 26,
+      "candidates": 16,
+      "worlds": 2,
+      "possible": 6,
+      "certain": 0,
+      "impossible": 10,
+      "calls": 17
+    },
+    {
+      "n": 3,
+      "index": 27,
+      "candidates": 45,
+      "worlds": 24,
+      "possible": 32,
+      "certain": 0,
+      "impossible": 13,
+      "calls": 46
+    },
+    {
+      "n": 3,
+      "index": 28,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 29,
+      "candidates": 3,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 3,
+      "calls": 1
+    },
+    {
+      "n": 3,
+      "index": 30,
+      "candidates": 6,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 3,
+      "calls": 7
+    },
+    {
+      "n": 3,
+      "index": 31,
+      "candidates": 51,
+      "worlds": 54,
+      "possible": 51,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 52
+    },
+    {
+      "n": 3,
+      "index": 32,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 33,
+      "candidates": 10,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 7,
+      "calls": 11
+    },
+    {
+      "n": 3,
+      "index": 34,
+      "candidates": 14,
+      "worlds": 2,
+      "possible": 5,
+      "certain": 1,
+      "impossible": 9,
+      "calls": 15
+    },
+    {
+      "n": 3,
+      "index": 35,
+      "candidates": 43,
+      "worlds": 24,
+      "possible": 37,
+      "certain": 0,
+      "impossible": 6,
+      "calls": 44
+    },
+    {
+      "n": 3,
+      "index": 36,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 37,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 1,
+      "calls": 5
+    },
+    {
+      "n": 3,
+      "index": 38,
+      "candidates": 15,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 12,
+      "calls": 16
+    },
+    {
+      "n": 3,
+      "index": 39,
+      "candidates": 25,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 25,
+      "calls": 1
+    },
+    {
+      "n": 3,
+      "index": 40,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 41,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 2,
+      "calls": 6
+    },
+    {
+      "n": 3,
+      "index": 42,
+      "candidates": 14,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 11,
+      "calls": 15
+    },
+    {
+      "n": 3,
+      "index": 43,
+      "candidates": 49,
+      "worlds": 44,
+      "possible": 49,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 50
+    },
+    {
+      "n": 3,
+      "index": 44,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 45,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 1,
+      "calls": 5
+    },
+    {
+      "n": 3,
+      "index": 46,
+      "candidates": 13,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 10,
+      "calls": 14
+    },
+    {
+      "n": 3,
+      "index": 47,
+      "candidates": 54,
+      "worlds": 48,
+      "possible": 42,
+      "certain": 0,
+      "impossible": 12,
+      "calls": 55
+    },
+    {
+      "n": 3,
+      "index": 48,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 49,
+      "candidates": 3,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 3,
+      "calls": 1
+    },
+    {
+      "n": 3,
+      "index": 50,
+      "candidates": 16,
+      "worlds": 4,
+      "possible": 8,
+      "certain": 0,
+      "impossible": 8,
+      "calls": 17
+    },
+    {
+      "n": 3,
+      "index": 51,
+      "candidates": 36,
+      "worlds": 16,
+      "possible": 24,
+      "certain": 0,
+      "impossible": 12,
+      "calls": 37
+    },
+    {
+      "n": 3,
+      "index": 52,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 53,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 2,
+      "calls": 6
+    },
+    {
+      "n": 3,
+      "index": 54,
+      "candidates": 11,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 8,
+      "calls": 12
+    },
+    {
+      "n": 3,
+      "index": 55,
+      "candidates": 63,
+      "worlds": 108,
+      "possible": 63,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 64
+    },
+    {
+      "n": 3,
+      "index": 56,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 57,
+      "candidates": 3,
+      "worlds": 1,
+      "possible": 3,
+      "certain": 3,
+      "impossible": 0,
+      "calls": 4
+    },
+    {
+      "n": 3,
+      "index": 58,
+      "candidates": 26,
+      "worlds": 4,
+      "possible": 8,
+      "certain": 0,
+      "impossible": 18,
+      "calls": 27
+    },
+    {
+      "n": 3,
+      "index": 59,
+      "candidates": 45,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 45,
+      "calls": 1
+    },
+    {
+      "n": 4,
+      "index": 0,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 1,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 1,
+      "calls": 6
+    },
+    {
+      "n": 4,
+      "index": 2,
+      "candidates": 64,
+      "worlds": 20,
+      "possible": 33,
+      "certain": 0,
+      "impossible": 31,
+      "calls": 65
+    },
+    {
+      "n": 4,
+      "index": 3,
+      "candidates": 110,
+      "worlds": 456,
+      "possible": 107,
+      "certain": 0,
+      "impossible": 3,
+      "calls": 111
+    },
+    {
+      "n": 4,
+      "index": 4,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 1,
+      "calls": 6
+    },
+    {
+      "n": 4,
+      "index": 5,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 1,
+      "calls": 6
+    },
+    {
+      "n": 4,
+      "index": 6,
+      "candidates": 24,
+      "worlds": 2,
+      "possible": 6,
+      "certain": 2,
+      "impossible": 18,
+      "calls": 25
+    },
+    {
+      "n": 4,
+      "index": 7,
+      "candidates": 131,
+      "worlds": 519,
+      "possible": 126,
+      "certain": 0,
+      "impossible": 5,
+      "calls": 132
+    },
+    {
+      "n": 4,
+      "index": 8,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 9,
+      "candidates": 3,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 3,
+      "calls": 1
+    },
+    {
+      "n": 4,
+      "index": 10,
+      "candidates": 61,
+      "worlds": 29,
+      "possible": 33,
+      "certain": 0,
+      "impossible": 28,
+      "calls": 62
+    },
+    {
+      "n": 4,
+      "index": 11,
+      "candidates": 139,
+      "worlds": 576,
+      "possible": 139,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 140
+    },
+    {
+      "n": 4,
+      "index": 12,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 13,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 1,
+      "calls": 6
+    },
+    {
+      "n": 4,
+      "index": 14,
+      "candidates": 44,
+      "worlds": 12,
+      "possible": 22,
+      "certain": 0,
+      "impossible": 22,
+      "calls": 45
+    },
+    {
+      "n": 4,
+      "index": 15,
+      "candidates": 118,
+      "worlds": 460,
+      "possible": 90,
+      "certain": 0,
+      "impossible": 28,
+      "calls": 119
+    },
+    {
+      "n": 4,
+      "index": 16,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 17,
+      "candidates": 9,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 5,
+      "calls": 10
+    },
+    {
+      "n": 4,
+      "index": 18,
+      "candidates": 42,
+      "worlds": 4,
+      "possible": 10,
+      "certain": 0,
+      "impossible": 32,
+      "calls": 43
+    },
+    {
+      "n": 4,
+      "index": 19,
+      "candidates": 109,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 109,
+      "calls": 1
+    },
+    {
+      "n": 4,
+      "index": 20,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 21,
+      "candidates": 7,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 3,
+      "calls": 8
+    },
+    {
+      "n": 4,
+      "index": 22,
+      "candidates": 34,
+      "worlds": 6,
+      "possible": 12,
+      "certain": 1,
+      "impossible": 22,
+      "calls": 35
+    },
+    {
+      "n": 4,
+      "index": 23,
+      "candidates": 109,
+      "worlds": 356,
+      "possible": 109,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 110
+    },
+    {
+      "n": 4,
+      "index": 24,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 25,
+      "candidates": 5,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 1,
+      "calls": 6
+    },
+    {
+      "n": 4,
+      "index": 26,
+      "candidates": 33,
+      "worlds": 2,
+      "possible": 6,
+      "certain": 2,
+      "impossible": 27,
+      "calls": 34
+    },
+    {
+      "n": 4,
+      "index": 27,
+      "candidates": 129,
+      "worlds": 860,
+      "possible": 129,
+      "certain": 0,
+      "impossible": 0,
+      "calls": 130
+    },
+    {
+      "n": 4,
+      "index": 28,
+      "candidates": 4,
+      "worlds": 1,
+      "possible": 4,
+      "certain": 4,
+      "impossible": 0,
+      "calls": 5
+    },
+    {
+      "n": 4,
+      "index": 29,
+      "candidates": 7,
+      "worlds": 0,
+      "possible": 0,
+      "certain": 0,
+      "impossible": 7,
+      "calls": 1
+    }
+  ]
+}

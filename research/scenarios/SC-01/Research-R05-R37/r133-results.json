@@ -1,0 +1,173 @@
+{
+  "small": {
+    "models": 24,
+    "rectangles": 49084,
+    "possible": 7610,
+    "impossible": 41474
+  },
+  "rows": [
+    {
+      "n": 8,
+      "q": 2,
+      "seed": 89131,
+      "model": "4d6e9b0f77b4a670cf6c43ee85299a434b844e947da64c705d7279d9cc4e1dac",
+      "components": 4,
+      "max_component": 3,
+      "local_assignments": 19,
+      "options": 20,
+      "build_ms": 0.26,
+      "audit_ms": 0.13,
+      "results": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "cp": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "count_complete": true,
+      "possible": "30784",
+      "impossible": "163697",
+      "count_peak": 130,
+      "query_ms": 14.85
+    },
+    {
+      "n": 12,
+      "q": 3,
+      "seed": 89136,
+      "model": "a99e8dad95b6e932ffc7f43677fdf7a6033d854b9d948e2bd5b8ae7cd50e9bc3",
+      "components": 5,
+      "max_component": 3,
+      "local_assignments": 26,
+      "options": 38,
+      "build_ms": 0.58,
+      "audit_ms": 0.27,
+      "results": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "cp": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "count_complete": true,
+      "possible": "1377566720",
+      "impossible": "52226258905",
+      "count_peak": 1320,
+      "query_ms": 18.25
+    },
+    {
+      "n": 20,
+      "q": 2,
+      "seed": 89143,
+      "model": "2e4f9591c87cbdfe47bef930cd34c1ef14ca6ab72911b5e71d243441b9f94edd",
+      "components": 9,
+      "max_component": 3,
+      "local_assignments": 58,
+      "options": 66,
+      "build_ms": 0.73,
+      "audit_ms": 0.37,
+      "results": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "cp": {
+        "possible": 11,
+        "impossible": 2
+      },
+      "count_complete": false,
+      "possible": null,
+      "impossible": null,
+      "count_peak": 4148,
+      "query_ms": 27.31
+    },
+    {
+      "n": 60,
+      "q": 2,
+      "seed": 89183,
+      "model": "ecef8f601cfde0723ccaa862029cf46536e9676977bcdc304c45c311db993e70",
+      "components": 24,
+      "max_component": 3,
+      "local_assignments": 253,
+      "options": 185,
+      "build_ms": 2.68,
+      "audit_ms": 1.58,
+      "results": {
+        "possible": 13
+      },
+      "cp": {
+        "possible": 13
+      },
+      "count_complete": false,
+      "possible": null,
+      "impossible": null,
+      "count_peak": 15792,
+      "query_ms": 85.06
+    },
+    {
+      "n": 250,
+      "q": 3,
+      "seed": 89374,
+      "model": "d307520d73bfa1ceb96c86d451884123636b23cc572b1d33884b1ff8aa737365",
+      "components": 102,
+      "max_component": 3,
+      "local_assignments": 733,
+      "options": 735,
+      "build_ms": 9.5,
+      "audit_ms": 5.43,
+      "results": {
+        "possible": 13
+      },
+      "cp": {
+        "possible": 13
+      },
+      "count_complete": false,
+      "possible": null,
+      "impossible": null,
+      "count_peak": 0,
+      "query_ms": 421.67
+    },
+    {
+      "n": 1000,
+      "q": 2,
+      "seed": 90123,
+      "model": "15903812fb4b2f14140fa6b43fed08adfbb7d1d8628b39ea3c2c4e94a0c468ac",
+      "components": 401,
+      "max_component": 3,
+      "local_assignments": 2981,
+      "options": 2994,
+      "build_ms": 38.02,
+      "audit_ms": 20.4,
+      "results": {
+        "possible": 13
+      },
+      "cp": {},
+      "count_complete": false,
+      "possible": null,
+      "impossible": null,
+      "count_peak": 0,
+      "query_ms": 40.42
+    },
+    {
+      "n": 10000,
+      "q": 3,
+      "seed": 99124,
+      "model": "bf9d31538d7164a21aece113c6baaa39dda855c8231ba7c6ed110d1ce8bf57c7",
+      "components": 3990,
+      "max_component": 3,
+      "local_assignments": 31951,
+      "options": 30141,
+      "build_ms": 457.78,
+      "audit_ms": 258.96,
+      "results": {
+        "possible": 13
+      },
+      "cp": {},
+      "count_complete": false,
+      "possible": null,
+      "impossible": null,
+      "count_peak": 0,
+      "query_ms": 585.79
+    }
+  ]
+}

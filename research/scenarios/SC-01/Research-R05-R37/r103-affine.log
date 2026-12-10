@@ -1,0 +1,4 @@
+{"variables": 128, "constraints": 230, "rank": 102, "free": 26, "certain": 6, "ambiguous": 122, "elapsed_ms": 0.56, "sat": {"status": "consistent", "ambiguous": 122, "calls": 22, "elapsed_ms": 81.94}, "contradiction_detected": true, "peak_rss_kib": 95876}
+{"variables": 512, "constraints": 921, "rank": 409, "free": 103, "certain": 27, "ambiguous": 485, "elapsed_ms": 4.69, "sat": {"status": "consistent", "ambiguous": 485, "calls": 100, "elapsed_ms": 1763.95}, "contradiction_detected": true, "peak_rss_kib": 98052}
+{"variables": 2048, "constraints": 3686, "rank": 1638, "free": 410, "certain": 104, "ambiguous": 1944, "elapsed_ms": 78.9, "sat": {"status": "not_run"}, "contradiction_detected": true, "peak_rss_kib": 100228}
+{"variables": 10000, "constraints": 18000, "rank": 8000, "free": 2000, "certain": 509, "ambiguous": 9491, "elapsed_ms": 1955.3, "sat": {"status": "not_run"}, "contradiction_detected": true, "peak_rss_kib": 139780}

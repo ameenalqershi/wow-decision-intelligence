@@ -1,0 +1,172 @@
+[
+  {
+    "profile": "job_shop_setup",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 4,
+    "maximal": 3,
+    "ranks": [
+      2
+    ],
+    "calls": 27,
+    "scip_checks": 17,
+    "scip_unknown": 0,
+    "ms": 1186.86
+  },
+  {
+    "profile": "shift_calendar",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 3,
+    "maximal": 4,
+    "ranks": [
+      2,
+      3
+    ],
+    "calls": 25,
+    "scip_checks": 17,
+    "scip_unknown": 0,
+    "ms": 622.9
+  },
+  {
+    "profile": "material_receipts",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 3,
+    "maximal": 4,
+    "ranks": [
+      2
+    ],
+    "calls": 27,
+    "scip_checks": 20,
+    "scip_unknown": 0,
+    "ms": 1555.0
+  },
+  {
+    "profile": "multi_bom",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 7,
+    "maximal": 4,
+    "ranks": [
+      2
+    ],
+    "calls": 43,
+    "scip_checks": 21,
+    "scip_unknown": 0,
+    "ms": 2218.0
+  },
+  {
+    "profile": "supplier_contract",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 5,
+    "maximal": 5,
+    "ranks": [
+      2
+    ],
+    "calls": 39,
+    "scip_checks": 23,
+    "scip_unknown": 0,
+    "ms": 1216.27
+  },
+  {
+    "profile": "labor_skills",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 2,
+    "maximal": 4,
+    "ranks": [
+      2
+    ],
+    "calls": 26,
+    "scip_checks": 14,
+    "scip_unknown": 0,
+    "ms": 1182.82
+  },
+  {
+    "profile": "alternative_routing",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 4,
+    "maximal": 3,
+    "ranks": [
+      2
+    ],
+    "calls": 26,
+    "scip_checks": 17,
+    "scip_unknown": 0,
+    "ms": 817.98
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 4,
+    "maximal": 4,
+    "ranks": [
+      2,
+      3
+    ],
+    "calls": 33,
+    "scip_checks": 19,
+    "scip_unknown": 0,
+    "ms": 1581.75
+  },
+  {
+    "profile": "energy_peak",
+    "seed_rank": 3,
+    "status": "complete",
+    "minimal": 3,
+    "maximal": 3,
+    "ranks": [
+      2
+    ],
+    "calls": 19,
+    "scip_checks": 6,
+    "scip_unknown": 0,
+    "ms": 365.45
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 3,
+    "maximal": 4,
+    "ranks": [
+      2
+    ],
+    "calls": 28,
+    "scip_checks": 20,
+    "scip_unknown": 0,
+    "ms": 1553.37
+  },
+  {
+    "profile": "logical_coupling",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 5,
+    "maximal": 3,
+    "ranks": [
+      2
+    ],
+    "calls": 32,
+    "scip_checks": 19,
+    "scip_unknown": 0,
+    "ms": 1190.71
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed_rank": 5,
+    "status": "complete",
+    "minimal": 4,
+    "maximal": 3,
+    "ranks": [
+      2
+    ],
+    "calls": 28,
+    "scip_checks": 17,
+    "scip_unknown": 0,
+    "ms": 1400.97
+  }
+]

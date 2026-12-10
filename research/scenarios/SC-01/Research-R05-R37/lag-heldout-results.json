@@ -1,0 +1,90 @@
+[
+  {
+    "n": 5000,
+    "seed": 29,
+    "profile": "shortage",
+    "mode": "EDD-bypass",
+    "edd": 13445371,
+    "objective": 7379743,
+    "improvement_pct": 45.113,
+    "baseline_ms": 26.63,
+    "solve_ms": 80.53
+  },
+  {
+    "n": 5000,
+    "seed": 29,
+    "profile": "shortage",
+    "mode": "weighted-bypass",
+    "edd": 13445371,
+    "objective": 8163385,
+    "improvement_pct": 39.285,
+    "baseline_ms": 26.63,
+    "solve_ms": 82.1
+  },
+  {
+    "n": 5000,
+    "seed": 43,
+    "profile": "make-to-order",
+    "mode": "EDD-bypass",
+    "edd": 5188044,
+    "objective": 2231886,
+    "improvement_pct": 56.98,
+    "baseline_ms": 27.32,
+    "solve_ms": 81.65
+  },
+  {
+    "n": 5000,
+    "seed": 43,
+    "profile": "make-to-order",
+    "mode": "weighted-bypass",
+    "edd": 5188044,
+    "objective": 2838546,
+    "improvement_pct": 45.287,
+    "baseline_ms": 27.32,
+    "solve_ms": 78.03
+  },
+  {
+    "n": 100000,
+    "seed": 29,
+    "profile": "shortage",
+    "mode": "EDD-bypass",
+    "edd": 166508710,
+    "objective": 96196214,
+    "improvement_pct": 42.228,
+    "baseline_ms": 762.41,
+    "solve_ms": 1987.42
+  },
+  {
+    "n": 100000,
+    "seed": 29,
+    "profile": "shortage",
+    "mode": "weighted-bypass",
+    "edd": 166508710,
+    "objective": 93615754,
+    "improvement_pct": 43.777,
+    "baseline_ms": 762.41,
+    "solve_ms": 1971.75
+  },
+  {
+    "n": 100000,
+    "seed": 43,
+    "profile": "make-to-order",
+    "mode": "EDD-bypass",
+    "edd": 49037109,
+    "objective": 24115113,
+    "improvement_pct": 50.823,
+    "baseline_ms": 726.4,
+    "solve_ms": 2084.53
+  },
+  {
+    "n": 100000,
+    "seed": 43,
+    "profile": "make-to-order",
+    "mode": "weighted-bypass",
+    "edd": 49037109,
+    "objective": 26366433,
+    "improvement_pct": 46.232,
+    "baseline_ms": 726.4,
+    "solve_ms": 2087.35
+  }
+]

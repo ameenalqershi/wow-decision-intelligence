@@ -1,0 +1,969 @@
+{
+  "fixture": {
+    "()": 5,
+    "(0,)": 5,
+    "(1,)": 5,
+    "(0, 1)": 0
+  },
+  "rows": [
+    {
+      "n": 5000,
+      "seed": 101,
+      "profile": "shortage",
+      "baseline": 12281050,
+      "tied_operations": 0,
+      "candidate_pairs": 0,
+      "tested": 0,
+      "positive_synergy": 0,
+      "hidden_pairs": 0,
+      "best": [],
+      "elapsed_ms": 9.54,
+      "peak_rss_kib": 37576,
+      "results": []
+    },
+    {
+      "n": 100000,
+      "seed": 107,
+      "profile": "shortage",
+      "baseline": 167595958,
+      "tied_operations": 111,
+      "candidate_pairs": 111,
+      "tested": 32,
+      "positive_synergy": 20,
+      "hidden_pairs": 6,
+      "best": [
+        {
+          "pair": [
+            3632,
+            3958
+          ],
+          "individual": [
+            8673,
+            0
+          ],
+          "joint": 22148,
+          "synergy": 13475,
+          "hidden": false
+        },
+        {
+          "pair": [
+            929,
+            966
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 9861,
+          "synergy": 9861,
+          "hidden": true
+        },
+        {
+          "pair": [
+            1606,
+            1973
+          ],
+          "individual": [
+            84,
+            304
+          ],
+          "joint": 9550,
+          "synergy": 9162,
+          "hidden": false
+        }
+      ],
+      "elapsed_ms": 1699.84,
+      "peak_rss_kib": 104936,
+      "results": [
+        {
+          "pair": [
+            1616,
+            1751
+          ],
+          "individual": [
+            0,
+            452
+          ],
+          "joint": 5054,
+          "synergy": 4602,
+          "hidden": false
+        },
+        {
+          "pair": [
+            808,
+            952
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 5333,
+          "synergy": 5333,
+          "hidden": true
+        },
+        {
+          "pair": [
+            3119,
+            3315
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 4244,
+          "synergy": 4244,
+          "hidden": true
+        },
+        {
+          "pair": [
+            2584,
+            2700
+          ],
+          "individual": [
+            0,
+            42
+          ],
+          "joint": 4787,
+          "synergy": 4745,
+          "hidden": false
+        },
+        {
+          "pair": [
+            929,
+            966
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 9861,
+          "synergy": 9861,
+          "hidden": true
+        },
+        {
+          "pair": [
+            3632,
+            3958
+          ],
+          "individual": [
+            8673,
+            0
+          ],
+          "joint": 22148,
+          "synergy": 13475,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1102,
+            1346
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 2278,
+          "synergy": 2278,
+          "hidden": true
+        },
+        {
+          "pair": [
+            3621,
+            3786
+          ],
+          "individual": [
+            8277,
+            0
+          ],
+          "joint": 16806,
+          "synergy": 8529,
+          "hidden": false
+        },
+        {
+          "pair": [
+            163,
+            187
+          ],
+          "individual": [
+            24103,
+            460
+          ],
+          "joint": 25501,
+          "synergy": 938,
+          "hidden": false
+        },
+        {
+          "pair": [
+            3056,
+            3271
+          ],
+          "individual": [
+            807,
+            0
+          ],
+          "joint": 1759,
+          "synergy": 952,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1019,
+            1367
+          ],
+          "individual": [
+            0,
+            17250
+          ],
+          "joint": 18120,
+          "synergy": 870,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1844,
+            1888
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            3143,
+            3375
+          ],
+          "individual": [
+            2444,
+            0
+          ],
+          "joint": 2444,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            4165,
+            4336
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            4219,
+            4249
+          ],
+          "individual": [
+            0,
+            2944
+          ],
+          "joint": 2944,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            314,
+            443
+          ],
+          "individual": [
+            20,
+            12753
+          ],
+          "joint": 15979,
+          "synergy": 3206,
+          "hidden": false
+        },
+        {
+          "pair": [
+            2026,
+            2236
+          ],
+          "individual": [
+            0,
+            2538
+          ],
+          "joint": 6177,
+          "synergy": 3639,
+          "hidden": false
+        },
+        {
+          "pair": [
+            2619,
+            2877
+          ],
+          "individual": [
+            801,
+            171
+          ],
+          "joint": 972,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            4286,
+            4346
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            3232,
+            3383
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 704,
+          "synergy": 704,
+          "hidden": true
+        },
+        {
+          "pair": [
+            504,
+            838
+          ],
+          "individual": [
+            0,
+            9270
+          ],
+          "joint": 9270,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            4345,
+            4444
+          ],
+          "individual": [
+            2155,
+            0
+          ],
+          "joint": 2345,
+          "synergy": 190,
+          "hidden": false
+        },
+        {
+          "pair": [
+            2524,
+            2838
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1606,
+            1973
+          ],
+          "individual": [
+            84,
+            304
+          ],
+          "joint": 9550,
+          "synergy": 9162,
+          "hidden": false
+        },
+        {
+          "pair": [
+            4141,
+            4273
+          ],
+          "individual": [
+            0,
+            15
+          ],
+          "joint": 1318,
+          "synergy": 1303,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1734,
+            1849
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 1008,
+          "synergy": 1008,
+          "hidden": true
+        },
+        {
+          "pair": [
+            2117,
+            2236
+          ],
+          "individual": [
+            0,
+            2538
+          ],
+          "joint": 2538,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            621,
+            781
+          ],
+          "individual": [
+            2049,
+            2359
+          ],
+          "joint": 4441,
+          "synergy": 33,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1265,
+            1370
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            2619,
+            2975
+          ],
+          "individual": [
+            801,
+            0
+          ],
+          "joint": 801,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1102,
+            1463
+          ],
+          "individual": [
+            0,
+            26
+          ],
+          "joint": 827,
+          "synergy": 801,
+          "hidden": false
+        },
+        {
+          "pair": [
+            1690,
+            1849
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "n": 1000000,
+      "seed": 17,
+      "profile": "repetitive",
+      "baseline": 438568966,
+      "tied_operations": 57,
+      "candidate_pairs": 57,
+      "tested": 32,
+      "positive_synergy": 24,
+      "hidden_pairs": 6,
+      "best": [
+        {
+          "pair": [
+            34150,
+            34899
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 20310,
+          "synergy": 20310,
+          "hidden": true
+        },
+        {
+          "pair": [
+            30219,
+            30383
+          ],
+          "individual": [
+            0,
+            30
+          ],
+          "joint": 5895,
+          "synergy": 5865,
+          "hidden": false
+        },
+        {
+          "pair": [
+            43249,
+            43347
+          ],
+          "individual": [
+            0,
+            2874
+          ],
+          "joint": 8544,
+          "synergy": 5670,
+          "hidden": false
+        }
+      ],
+      "elapsed_ms": 9010.84,
+      "peak_rss_kib": 712784,
+      "results": [
+        {
+          "pair": [
+            14010,
+            14484
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 2163,
+          "synergy": 2163,
+          "hidden": true
+        },
+        {
+          "pair": [
+            23197,
+            23609
+          ],
+          "individual": [
+            0,
+            43
+          ],
+          "joint": 5063,
+          "synergy": 5020,
+          "hidden": false
+        },
+        {
+          "pair": [
+            43249,
+            43347
+          ],
+          "individual": [
+            0,
+            2874
+          ],
+          "joint": 8544,
+          "synergy": 5670,
+          "hidden": false
+        },
+        {
+          "pair": [
+            8193,
+            8436
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            30219,
+            30383
+          ],
+          "individual": [
+            0,
+            30
+          ],
+          "joint": 5895,
+          "synergy": 5865,
+          "hidden": false
+        },
+        {
+          "pair": [
+            3325,
+            3662
+          ],
+          "individual": [
+            886,
+            0
+          ],
+          "joint": 886,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            34150,
+            34899
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 20310,
+          "synergy": 20310,
+          "hidden": true
+        },
+        {
+          "pair": [
+            34499,
+            34929
+          ],
+          "individual": [
+            176,
+            159
+          ],
+          "joint": 1623,
+          "synergy": 1288,
+          "hidden": false
+        },
+        {
+          "pair": [
+            49345,
+            49807
+          ],
+          "individual": [
+            0,
+            96
+          ],
+          "joint": 96,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            28257,
+            28568
+          ],
+          "individual": [
+            7903,
+            0
+          ],
+          "joint": 11922,
+          "synergy": 4019,
+          "hidden": false
+        },
+        {
+          "pair": [
+            43680,
+            43788
+          ],
+          "individual": [
+            374,
+            0
+          ],
+          "joint": 386,
+          "synergy": 12,
+          "hidden": false
+        },
+        {
+          "pair": [
+            5355,
+            5360
+          ],
+          "individual": [
+            0,
+            24
+          ],
+          "joint": 24,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            14353,
+            14911
+          ],
+          "individual": [
+            0,
+            452
+          ],
+          "joint": 452,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            30444,
+            30660
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 1214,
+          "synergy": 1214,
+          "hidden": true
+        },
+        {
+          "pair": [
+            2051,
+            2126
+          ],
+          "individual": [
+            30,
+            0
+          ],
+          "joint": 711,
+          "synergy": 681,
+          "hidden": false
+        },
+        {
+          "pair": [
+            33129,
+            33754
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 2060,
+          "synergy": 2060,
+          "hidden": true
+        },
+        {
+          "pair": [
+            18587,
+            18599
+          ],
+          "individual": [
+            0,
+            2024
+          ],
+          "joint": 5734,
+          "synergy": 3710,
+          "hidden": false
+        },
+        {
+          "pair": [
+            41601,
+            41883
+          ],
+          "individual": [
+            0,
+            4230
+          ],
+          "joint": 4238,
+          "synergy": 8,
+          "hidden": false
+        },
+        {
+          "pair": [
+            18063,
+            18122
+          ],
+          "individual": [
+            0,
+            6893
+          ],
+          "joint": 8211,
+          "synergy": 1318,
+          "hidden": false
+        },
+        {
+          "pair": [
+            2964,
+            2998
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 394,
+          "synergy": 394,
+          "hidden": true
+        },
+        {
+          "pair": [
+            28962,
+            28977
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 24,
+          "synergy": 24,
+          "hidden": true
+        },
+        {
+          "pair": [
+            34143,
+            34204
+          ],
+          "individual": [
+            0,
+            128
+          ],
+          "joint": 645,
+          "synergy": 517,
+          "hidden": false
+        },
+        {
+          "pair": [
+            42641,
+            42787
+          ],
+          "individual": [
+            0,
+            196
+          ],
+          "joint": 196,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            37154,
+            37335
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            37545,
+            37567
+          ],
+          "individual": [
+            0,
+            0
+          ],
+          "joint": 0,
+          "synergy": 0,
+          "hidden": false
+        },
+        {
+          "pair": [
+            39059,
+            39143
+          ],
+          "individual": [
+            1678,
+            1073
+          ],
+          "joint": 6422,
+          "synergy": 3671,
+          "hidden": false
+        },
+        {
+          "pair": [
+            24359,
+            24704
+          ],
+          "individual": [
+            0,
+            638
+          ],
+          "joint": 2779,
+          "synergy": 2141,
+          "hidden": false
+        },
+        {
+          "pair": [
+            24716,
+            24855
+          ],
+          "individual": [
+            2124,
+            1071
+          ],
+          "joint": 4115,
+          "synergy": 920,
+          "hidden": false
+        },
+        {
+          "pair": [
+            27110,
+            27611
+          ],
+          "individual": [
+            0,
+            15997
+          ],
+          "joint": 17239,
+          "synergy": 1242,
+          "hidden": false
+        },
+        {
+          "pair": [
+            37429,
+            37495
+          ],
+          "individual": [
+            532,
+            0
+          ],
+          "joint": 660,
+          "synergy": 128,
+          "hidden": false
+        },
+        {
+          "pair": [
+            39423,
+            39529
+          ],
+          "individual": [
+            6116,
+            1053
+          ],
+          "joint": 7314,
+          "synergy": 145,
+          "hidden": false
+        },
+        {
+          "pair": [
+            36547,
+            36662
+          ],
+          "individual": [
+            0,
+            8842
+          ],
+          "joint": 14243,
+          "synergy": 5401,
+          "hidden": false
+        }
+      ]
+    }
+  ]
+}

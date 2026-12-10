@@ -1,0 +1,9 @@
+{"n": 3, "rank": 3, "options": 36, "forced_predicate_count": 3, "cut_rows": 6, "lhs": 3, "rhs": 2, "verified_omissions": 3, "all_proper_subsets_proved_feasible": true, "certificate_ms": 0.13}
+{"n": 4, "rank": 4, "options": 48, "forced_predicate_count": 4, "cut_rows": 6, "lhs": 4, "rhs": 3, "verified_omissions": 4, "all_proper_subsets_proved_feasible": true, "certificate_ms": 0.05}
+{"n": 5, "rank": 5, "options": 60, "forced_predicate_count": 5, "cut_rows": 6, "lhs": 5, "rhs": 4, "verified_omissions": 5, "all_proper_subsets_proved_feasible": true, "certificate_ms": 0.06}
+{"n": 20, "rank": 8, "options": 240, "forced_predicate_count": 8, "cut_rows": 6, "lhs": 8, "rhs": 7, "verified_omissions": 8, "all_proper_subsets_proved_feasible": true, "certificate_ms": 0.33}
+{"n": 100, "rank": 16, "options": 1200, "forced_predicate_count": 16, "cut_rows": 6, "lhs": 16, "rhs": 15, "verified_omissions": 16, "all_proper_subsets_proved_feasible": true, "certificate_ms": 1.68}
+{"n": 500, "rank": 50, "options": 6000, "forced_predicate_count": 50, "cut_rows": 6, "lhs": 50, "rhs": 49, "verified_omissions": 14, "all_proper_subsets_proved_feasible": true, "certificate_ms": 8.94}
+{"n": 1000, "rank": 100, "options": 12000, "forced_predicate_count": 100, "cut_rows": 6, "lhs": 100, "rhs": 99, "verified_omissions": 13, "all_proper_subsets_proved_feasible": true, "certificate_ms": 17.74}
+{"n": 5000, "rank": 1000, "options": 60000, "forced_predicate_count": 1000, "cut_rows": 6, "lhs": 1000, "rhs": 999, "verified_omissions": 15, "all_proper_subsets_proved_feasible": true, "certificate_ms": 112.3}
+{"n": 10000, "rank": 10000, "options": 120000, "forced_predicate_count": 10000, "cut_rows": 6, "lhs": 10000, "rhs": 9999, "verified_omissions": 15, "all_proper_subsets_proved_feasible": true, "certificate_ms": 132.47}

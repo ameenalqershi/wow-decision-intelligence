@@ -1,0 +1,780 @@
+[
+  {
+    "n": 5000,
+    "iterations": 40,
+    "buckets": 41,
+    "lb": 0,
+    "ub": 4434141,
+    "gap_pct": 100.0,
+    "initial_lb": 0,
+    "elapsed_ms": 384.68,
+    "peak_rss_kib": 42012,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 0,
+        "best_lb": 0
+      },
+      {
+        "iteration": 1,
+        "dual_num": -85882127,
+        "best_lb": 0
+      },
+      {
+        "iteration": 2,
+        "dual_num": -76301667,
+        "best_lb": 0
+      },
+      {
+        "iteration": 3,
+        "dual_num": -55528239,
+        "best_lb": 0
+      },
+      {
+        "iteration": 4,
+        "dual_num": -65020924,
+        "best_lb": 0
+      },
+      {
+        "iteration": 5,
+        "dual_num": -74313512,
+        "best_lb": 0
+      },
+      {
+        "iteration": 6,
+        "dual_num": -64974303,
+        "best_lb": 0
+      },
+      {
+        "iteration": 7,
+        "dual_num": -75531228,
+        "best_lb": 0
+      },
+      {
+        "iteration": 8,
+        "dual_num": -51970650,
+        "best_lb": 0
+      },
+      {
+        "iteration": 9,
+        "dual_num": -63309395,
+        "best_lb": 0
+      },
+      {
+        "iteration": 10,
+        "dual_num": -45687862,
+        "best_lb": 0
+      },
+      {
+        "iteration": 11,
+        "dual_num": -37318176,
+        "best_lb": 0
+      },
+      {
+        "iteration": 12,
+        "dual_num": -31842114,
+        "best_lb": 0
+      },
+      {
+        "iteration": 13,
+        "dual_num": -26595222,
+        "best_lb": 0
+      },
+      {
+        "iteration": 14,
+        "dual_num": -22561945,
+        "best_lb": 0
+      },
+      {
+        "iteration": 15,
+        "dual_num": -21342640,
+        "best_lb": 0
+      },
+      {
+        "iteration": 16,
+        "dual_num": -19978631,
+        "best_lb": 0
+      },
+      {
+        "iteration": 17,
+        "dual_num": -18573805,
+        "best_lb": 0
+      },
+      {
+        "iteration": 18,
+        "dual_num": -18209241,
+        "best_lb": 0
+      },
+      {
+        "iteration": 19,
+        "dual_num": -17003983,
+        "best_lb": 0
+      },
+      {
+        "iteration": 20,
+        "dual_num": -16785702,
+        "best_lb": 0
+      },
+      {
+        "iteration": 21,
+        "dual_num": -15933388,
+        "best_lb": 0
+      },
+      {
+        "iteration": 22,
+        "dual_num": -13632145,
+        "best_lb": 0
+      },
+      {
+        "iteration": 23,
+        "dual_num": -12678817,
+        "best_lb": 0
+      },
+      {
+        "iteration": 24,
+        "dual_num": -12102863,
+        "best_lb": 0
+      },
+      {
+        "iteration": 25,
+        "dual_num": -11580840,
+        "best_lb": 0
+      },
+      {
+        "iteration": 26,
+        "dual_num": -10819983,
+        "best_lb": 0
+      },
+      {
+        "iteration": 27,
+        "dual_num": -8813117,
+        "best_lb": 0
+      },
+      {
+        "iteration": 28,
+        "dual_num": -7908035,
+        "best_lb": 0
+      },
+      {
+        "iteration": 29,
+        "dual_num": -7238896,
+        "best_lb": 0
+      },
+      {
+        "iteration": 30,
+        "dual_num": -6908454,
+        "best_lb": 0
+      },
+      {
+        "iteration": 31,
+        "dual_num": -6327779,
+        "best_lb": 0
+      },
+      {
+        "iteration": 32,
+        "dual_num": -6266501,
+        "best_lb": 0
+      },
+      {
+        "iteration": 33,
+        "dual_num": -5925705,
+        "best_lb": 0
+      },
+      {
+        "iteration": 34,
+        "dual_num": -5526108,
+        "best_lb": 0
+      },
+      {
+        "iteration": 35,
+        "dual_num": -5641359,
+        "best_lb": 0
+      },
+      {
+        "iteration": 36,
+        "dual_num": -4796752,
+        "best_lb": 0
+      },
+      {
+        "iteration": 37,
+        "dual_num": -5113816,
+        "best_lb": 0
+      },
+      {
+        "iteration": 38,
+        "dual_num": -4724246,
+        "best_lb": 0
+      },
+      {
+        "iteration": 39,
+        "dual_num": -5273325,
+        "best_lb": 0
+      }
+    ]
+  },
+  {
+    "n": 10000,
+    "iterations": 40,
+    "buckets": 41,
+    "lb": 0,
+    "ub": 6962635,
+    "gap_pct": 100.0,
+    "initial_lb": 0,
+    "elapsed_ms": 694.39,
+    "peak_rss_kib": 45604,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 0,
+        "best_lb": 0
+      },
+      {
+        "iteration": 1,
+        "dual_num": -97892654,
+        "best_lb": 0
+      },
+      {
+        "iteration": 2,
+        "dual_num": -90088327,
+        "best_lb": 0
+      },
+      {
+        "iteration": 3,
+        "dual_num": -79133590,
+        "best_lb": 0
+      },
+      {
+        "iteration": 4,
+        "dual_num": -98185062,
+        "best_lb": 0
+      },
+      {
+        "iteration": 5,
+        "dual_num": -112903995,
+        "best_lb": 0
+      },
+      {
+        "iteration": 6,
+        "dual_num": -109332650,
+        "best_lb": 0
+      },
+      {
+        "iteration": 7,
+        "dual_num": -102919788,
+        "best_lb": 0
+      },
+      {
+        "iteration": 8,
+        "dual_num": -92533916,
+        "best_lb": 0
+      },
+      {
+        "iteration": 9,
+        "dual_num": -88997506,
+        "best_lb": 0
+      },
+      {
+        "iteration": 10,
+        "dual_num": -67003554,
+        "best_lb": 0
+      },
+      {
+        "iteration": 11,
+        "dual_num": -58418097,
+        "best_lb": 0
+      },
+      {
+        "iteration": 12,
+        "dual_num": -48553706,
+        "best_lb": 0
+      },
+      {
+        "iteration": 13,
+        "dual_num": -41994931,
+        "best_lb": 0
+      },
+      {
+        "iteration": 14,
+        "dual_num": -35147739,
+        "best_lb": 0
+      },
+      {
+        "iteration": 15,
+        "dual_num": -34089087,
+        "best_lb": 0
+      },
+      {
+        "iteration": 16,
+        "dual_num": -31059770,
+        "best_lb": 0
+      },
+      {
+        "iteration": 17,
+        "dual_num": -28695658,
+        "best_lb": 0
+      },
+      {
+        "iteration": 18,
+        "dual_num": -25173886,
+        "best_lb": 0
+      },
+      {
+        "iteration": 19,
+        "dual_num": -25006275,
+        "best_lb": 0
+      },
+      {
+        "iteration": 20,
+        "dual_num": -23513568,
+        "best_lb": 0
+      },
+      {
+        "iteration": 21,
+        "dual_num": -22231778,
+        "best_lb": 0
+      },
+      {
+        "iteration": 22,
+        "dual_num": -21700305,
+        "best_lb": 0
+      },
+      {
+        "iteration": 23,
+        "dual_num": -20862592,
+        "best_lb": 0
+      },
+      {
+        "iteration": 24,
+        "dual_num": -19626015,
+        "best_lb": 0
+      },
+      {
+        "iteration": 25,
+        "dual_num": -19228177,
+        "best_lb": 0
+      },
+      {
+        "iteration": 26,
+        "dual_num": -16164750,
+        "best_lb": 0
+      },
+      {
+        "iteration": 27,
+        "dual_num": -14048061,
+        "best_lb": 0
+      },
+      {
+        "iteration": 28,
+        "dual_num": -12546579,
+        "best_lb": 0
+      },
+      {
+        "iteration": 29,
+        "dual_num": -11342362,
+        "best_lb": 0
+      },
+      {
+        "iteration": 30,
+        "dual_num": -10793821,
+        "best_lb": 0
+      },
+      {
+        "iteration": 31,
+        "dual_num": -9686586,
+        "best_lb": 0
+      },
+      {
+        "iteration": 32,
+        "dual_num": -9463449,
+        "best_lb": 0
+      },
+      {
+        "iteration": 33,
+        "dual_num": -9156872,
+        "best_lb": 0
+      },
+      {
+        "iteration": 34,
+        "dual_num": -8775790,
+        "best_lb": 0
+      },
+      {
+        "iteration": 35,
+        "dual_num": -8443005,
+        "best_lb": 0
+      },
+      {
+        "iteration": 36,
+        "dual_num": -7979141,
+        "best_lb": 0
+      },
+      {
+        "iteration": 37,
+        "dual_num": -6974028,
+        "best_lb": 0
+      },
+      {
+        "iteration": 38,
+        "dual_num": -6840172,
+        "best_lb": 0
+      },
+      {
+        "iteration": 39,
+        "dual_num": -6618649,
+        "best_lb": 0
+      }
+    ]
+  },
+  {
+    "n": 50000,
+    "iterations": 24,
+    "buckets": 41,
+    "lb": 1213776,
+    "ub": 153219133,
+    "gap_pct": 99.2078,
+    "initial_lb": 120,
+    "elapsed_ms": 1487.03,
+    "peak_rss_kib": 50300,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 7680,
+        "best_lb": 120
+      },
+      {
+        "iteration": 1,
+        "dual_num": -619659165,
+        "best_lb": 120
+      },
+      {
+        "iteration": 2,
+        "dual_num": -856401707,
+        "best_lb": 120
+      },
+      {
+        "iteration": 3,
+        "dual_num": -1526375996,
+        "best_lb": 120
+      },
+      {
+        "iteration": 4,
+        "dual_num": -1719369759,
+        "best_lb": 120
+      },
+      {
+        "iteration": 5,
+        "dual_num": -1428985032,
+        "best_lb": 120
+      },
+      {
+        "iteration": 6,
+        "dual_num": -1297536173,
+        "best_lb": 120
+      },
+      {
+        "iteration": 7,
+        "dual_num": -1398589245,
+        "best_lb": 120
+      },
+      {
+        "iteration": 8,
+        "dual_num": -1077950776,
+        "best_lb": 120
+      },
+      {
+        "iteration": 9,
+        "dual_num": -734240888,
+        "best_lb": 120
+      },
+      {
+        "iteration": 10,
+        "dual_num": -724639128,
+        "best_lb": 120
+      },
+      {
+        "iteration": 11,
+        "dual_num": -393862758,
+        "best_lb": 120
+      },
+      {
+        "iteration": 12,
+        "dual_num": -185500389,
+        "best_lb": 120
+      },
+      {
+        "iteration": 13,
+        "dual_num": -115068826,
+        "best_lb": 120
+      },
+      {
+        "iteration": 14,
+        "dual_num": -39401212,
+        "best_lb": 120
+      },
+      {
+        "iteration": 15,
+        "dual_num": 77681601,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 16,
+        "dual_num": -1082757121,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 17,
+        "dual_num": -739751114,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 18,
+        "dual_num": -801025941,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 19,
+        "dual_num": -577451052,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 20,
+        "dual_num": -473975710,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 21,
+        "dual_num": -270034665,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 22,
+        "dual_num": -297353363,
+        "best_lb": 1213776
+      },
+      {
+        "iteration": 23,
+        "dual_num": -220496900,
+        "best_lb": 1213776
+      }
+    ]
+  },
+  {
+    "n": 100000,
+    "iterations": 24,
+    "buckets": 41,
+    "lb": 740,
+    "ub": 49744445,
+    "gap_pct": 99.9985,
+    "initial_lb": 740,
+    "elapsed_ms": 3194.6,
+    "peak_rss_kib": 58816,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 47360,
+        "best_lb": 740
+      },
+      {
+        "iteration": 1,
+        "dual_num": -728556874,
+        "best_lb": 740
+      },
+      {
+        "iteration": 2,
+        "dual_num": -615711196,
+        "best_lb": 740
+      },
+      {
+        "iteration": 3,
+        "dual_num": -563911576,
+        "best_lb": 740
+      },
+      {
+        "iteration": 4,
+        "dual_num": -714214807,
+        "best_lb": 740
+      },
+      {
+        "iteration": 5,
+        "dual_num": -881140395,
+        "best_lb": 740
+      },
+      {
+        "iteration": 6,
+        "dual_num": -710601464,
+        "best_lb": 740
+      },
+      {
+        "iteration": 7,
+        "dual_num": -591615480,
+        "best_lb": 740
+      },
+      {
+        "iteration": 8,
+        "dual_num": -482002425,
+        "best_lb": 740
+      },
+      {
+        "iteration": 9,
+        "dual_num": -462590592,
+        "best_lb": 740
+      },
+      {
+        "iteration": 10,
+        "dual_num": -430950255,
+        "best_lb": 740
+      },
+      {
+        "iteration": 11,
+        "dual_num": -383531935,
+        "best_lb": 740
+      },
+      {
+        "iteration": 12,
+        "dual_num": -298066540,
+        "best_lb": 740
+      },
+      {
+        "iteration": 13,
+        "dual_num": -251565798,
+        "best_lb": 740
+      },
+      {
+        "iteration": 14,
+        "dual_num": -221230716,
+        "best_lb": 740
+      },
+      {
+        "iteration": 15,
+        "dual_num": -212201418,
+        "best_lb": 740
+      },
+      {
+        "iteration": 16,
+        "dual_num": -190365791,
+        "best_lb": 740
+      },
+      {
+        "iteration": 17,
+        "dual_num": -186911850,
+        "best_lb": 740
+      },
+      {
+        "iteration": 18,
+        "dual_num": -165900032,
+        "best_lb": 740
+      },
+      {
+        "iteration": 19,
+        "dual_num": -167359324,
+        "best_lb": 740
+      },
+      {
+        "iteration": 20,
+        "dual_num": -150130753,
+        "best_lb": 740
+      },
+      {
+        "iteration": 21,
+        "dual_num": -149344218,
+        "best_lb": 740
+      },
+      {
+        "iteration": 22,
+        "dual_num": -135113516,
+        "best_lb": 740
+      },
+      {
+        "iteration": 23,
+        "dual_num": -136545200,
+        "best_lb": 740
+      }
+    ]
+  },
+  {
+    "n": 500000,
+    "iterations": 6,
+    "buckets": 41,
+    "lb": 6990,
+    "ub": 1979469016,
+    "gap_pct": 99.9996,
+    "initial_lb": 6990,
+    "elapsed_ms": 4302.32,
+    "peak_rss_kib": 128464,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 447360,
+        "best_lb": 6990
+      },
+      {
+        "iteration": 1,
+        "dual_num": -8495566384,
+        "best_lb": 6990
+      },
+      {
+        "iteration": 2,
+        "dual_num": -11831416142,
+        "best_lb": 6990
+      },
+      {
+        "iteration": 3,
+        "dual_num": -19936773849,
+        "best_lb": 6990
+      },
+      {
+        "iteration": 4,
+        "dual_num": -25267367373,
+        "best_lb": 6990
+      },
+      {
+        "iteration": 5,
+        "dual_num": -18871485082,
+        "best_lb": 6990
+      }
+    ]
+  },
+  {
+    "n": 1000000,
+    "iterations": 6,
+    "buckets": 41,
+    "lb": 20428,
+    "ub": 438568966,
+    "gap_pct": 99.9953,
+    "initial_lb": 20428,
+    "elapsed_ms": 10767.0,
+    "peak_rss_kib": 237284,
+    "history": [
+      {
+        "iteration": 0,
+        "dual_num": 1307392,
+        "best_lb": 20428
+      },
+      {
+        "iteration": 1,
+        "dual_num": -8773040747,
+        "best_lb": 20428
+      },
+      {
+        "iteration": 2,
+        "dual_num": -7432516907,
+        "best_lb": 20428
+      },
+      {
+        "iteration": 3,
+        "dual_num": -5533613407,
+        "best_lb": 20428
+      },
+      {
+        "iteration": 4,
+        "dual_num": -7215017339,
+        "best_lb": 20428
+      },
+      {
+        "iteration": 5,
+        "dual_num": -6672289883,
+        "best_lb": 20428
+      }
+    ]
+  }
+]

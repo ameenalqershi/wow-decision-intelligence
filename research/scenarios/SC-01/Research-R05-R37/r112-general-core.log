@@ -1,0 +1,12 @@
+{"profile": "job_shop_setup", "n": 60, "seed_rank": 17, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 338.79}
+{"profile": "shift_calendar", "n": 60, "seed_rank": 16, "families": 3, "initial_core": 1, "final_rank": 1, "minimality_verified": true, "scip_checks": 2, "scip_unknown": 0, "calls": 2, "ms": 159.66}
+{"profile": "material_receipts", "n": 60, "seed_rank": 26, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 434.96}
+{"profile": "multi_bom", "n": 60, "seed_rank": 38, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 349.26}
+{"profile": "supplier_contract", "n": 60, "seed_rank": 38, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 246.34}
+{"profile": "labor_skills", "n": 60, "seed_rank": 25, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 339.17}
+{"profile": "alternative_routing", "n": 60, "seed_rank": 35, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 242.3}
+{"profile": "cross_plant_transfer", "n": 60, "seed_rank": 17, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 311.39}
+{"profile": "energy_peak", "n": 60, "seed_rank": 20, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 232.64}
+{"profile": "batch_and_lot", "n": 60, "seed_rank": 40, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 409.78}
+{"profile": "logical_coupling", "n": 60, "seed_rank": 17, "families": 3, "initial_core": 16, "final_rank": 16, "minimality_verified": true, "scip_checks": 13, "scip_unknown": 0, "calls": 17, "ms": 1247.73}
+{"profile": "weighted_multi_capacity", "n": 60, "seed_rank": 42, "families": 3, "initial_core": 2, "final_rank": 2, "minimality_verified": true, "scip_checks": 3, "scip_unknown": 0, "calls": 3, "ms": 350.19}

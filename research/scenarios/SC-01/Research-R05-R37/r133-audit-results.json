@@ -1,0 +1,808 @@
+{
+  "stats": {
+    "independent_counts": 2,
+    "constructive": 1178,
+    "coordinate_bound": 1174,
+    "pareto_exact": 48
+  },
+  "evidence": [
+    {
+      "kind": "joint",
+      "seed": 99224,
+      "domain": [
+        2,
+        2,
+        4,
+        1,
+        1,
+        1,
+        5,
+        2,
+        2,
+        6
+      ],
+      "model": "aca48fd367d05d55b73e5cb14fcab6178d11a1f10cceca62e1ca75bae4f9ba71",
+      "lower": [
+        56,
+        51
+      ],
+      "bounds": [
+        58,
+        54
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99224,
+      "domain": [
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        6
+      ],
+      "model": "aca48fd367d05d55b73e5cb14fcab6178d11a1f10cceca62e1ca75bae4f9ba71",
+      "lower": [
+        56,
+        51
+      ],
+      "bounds": [
+        58,
+        54
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99227,
+      "domain": [
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2
+      ],
+      "model": "5eb0c1398863892a5fdefcf59cd60bda40cfd938cc88683c294a16b89a1c4e19",
+      "lower": [
+        43,
+        49
+      ],
+      "bounds": [
+        43,
+        49
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99233,
+      "domain": [
+        2,
+        2,
+        3,
+        1,
+        5,
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "model": "026fe652c9be5196701fe742a85cac8dc94038ba80de35fcc09e9742733c7596",
+      "lower": [
+        56,
+        48
+      ],
+      "bounds": [
+        60,
+        49
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99237,
+      "domain": [
+        2,
+        5,
+        6,
+        2,
+        3,
+        3,
+        4,
+        7,
+        1,
+        2
+      ],
+      "model": "2dc67978cce3b24847761b1e5ad2eb81d4540bfdd911ff1e7a27641a2bc70b07",
+      "lower": [
+        45,
+        53
+      ],
+      "bounds": [
+        51,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99237,
+      "domain": [
+        1,
+        4,
+        6,
+        5,
+        3,
+        1,
+        4,
+        5,
+        1,
+        2
+      ],
+      "model": "2dc67978cce3b24847761b1e5ad2eb81d4540bfdd911ff1e7a27641a2bc70b07",
+      "lower": [
+        49,
+        49
+      ],
+      "bounds": [
+        51,
+        53
+      ],
+      "peak": 2
+    },
+    {
+      "kind": "joint",
+      "seed": 99237,
+      "domain": [
+        3,
+        4,
+        3,
+        2,
+        2,
+        1,
+        4,
+        4,
+        2,
+        2
+      ],
+      "model": "2dc67978cce3b24847761b1e5ad2eb81d4540bfdd911ff1e7a27641a2bc70b07",
+      "lower": [
+        48,
+        53
+      ],
+      "bounds": [
+        51,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99239,
+      "domain": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        6,
+        2,
+        1,
+        1
+      ],
+      "model": "20601b7b9cf2777e6370269b92aaaa1a25c2b03a45bd13f7be3e56428c2f022f",
+      "lower": [
+        48,
+        48
+      ],
+      "bounds": [
+        48,
+        51
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99245,
+      "domain": [
+        1,
+        2,
+        6,
+        4,
+        1,
+        1,
+        6,
+        2,
+        2,
+        2
+      ],
+      "model": "a48577e1ad6182dbeee0941122cea72ab58b378bb022a86cb0727da95405bcf8",
+      "lower": [
+        54,
+        52
+      ],
+      "bounds": [
+        54,
+        52
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99246,
+      "domain": [
+        7,
+        3,
+        6,
+        2,
+        1,
+        2,
+        1,
+        5,
+        1,
+        2
+      ],
+      "model": "c945c930f68709b53198e76f177b4f53accbdeeab0316e1176b5b886b08114dd",
+      "lower": [
+        50,
+        40
+      ],
+      "bounds": [
+        53,
+        41
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99246,
+      "domain": [
+        1,
+        2,
+        2,
+        6,
+        1,
+        1,
+        1,
+        3,
+        1,
+        7
+      ],
+      "model": "c945c930f68709b53198e76f177b4f53accbdeeab0316e1176b5b886b08114dd",
+      "lower": [
+        49,
+        41
+      ],
+      "bounds": [
+        53,
+        41
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99248,
+      "domain": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        3
+      ],
+      "model": "e9a9b07c4792f4d365f836875888e272eea6d1eb47f9f2d78d759042741bc3c4",
+      "lower": [
+        54,
+        46
+      ],
+      "bounds": [
+        54,
+        51
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99250,
+      "domain": [
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        5,
+        7,
+        4
+      ],
+      "model": "ab84fd7b024193a180555675d8a82de53bc7b27dddbce3f3b2bfc5b60bbace7b",
+      "lower": [
+        50,
+        35
+      ],
+      "bounds": [
+        51,
+        37
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99251,
+      "domain": [
+        1,
+        2,
+        1,
+        7,
+        3,
+        1,
+        2,
+        4,
+        1,
+        2
+      ],
+      "model": "2bf1d97ec6aa7d6c69fca27d0f6d6e231f348991605378c7755df0b101162833",
+      "lower": [
+        51,
+        53
+      ],
+      "bounds": [
+        55,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99251,
+      "domain": [
+        7,
+        3,
+        1,
+        7,
+        2,
+        1,
+        2,
+        7,
+        1,
+        2
+      ],
+      "model": "2bf1d97ec6aa7d6c69fca27d0f6d6e231f348991605378c7755df0b101162833",
+      "lower": [
+        51,
+        53
+      ],
+      "bounds": [
+        55,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99251,
+      "domain": [
+        7,
+        2,
+        1,
+        5,
+        2,
+        1,
+        2,
+        6,
+        3,
+        7
+      ],
+      "model": "2bf1d97ec6aa7d6c69fca27d0f6d6e231f348991605378c7755df0b101162833",
+      "lower": [
+        51,
+        53
+      ],
+      "bounds": [
+        55,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99253,
+      "domain": [
+        2,
+        3,
+        4,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "model": "1a8406a284c4cccb3f1a8ac15899ca3fdf222d38e7bd1989ae0a047141f0274a",
+      "lower": [
+        53,
+        52
+      ],
+      "bounds": [
+        53,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99253,
+      "domain": [
+        2,
+        1,
+        4,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "model": "1a8406a284c4cccb3f1a8ac15899ca3fdf222d38e7bd1989ae0a047141f0274a",
+      "lower": [
+        48,
+        52
+      ],
+      "bounds": [
+        53,
+        53
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99256,
+      "domain": [
+        6,
+        2,
+        1,
+        3,
+        1,
+        2,
+        1,
+        5,
+        3,
+        5
+      ],
+      "model": "b1b9f0b3e749d12724a7dad099237bbb924122be40882cf583a0640c82723e5f",
+      "lower": [
+        51,
+        47
+      ],
+      "bounds": [
+        63,
+        50
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99257,
+      "domain": [
+        1,
+        3,
+        4,
+        2,
+        7,
+        1,
+        7,
+        2,
+        1,
+        2
+      ],
+      "model": "76b8d174d4483c9dcb49d7c1c214d8cb7e9da098774cee01864ceddd818aad94",
+      "lower": [
+        46,
+        47
+      ],
+      "bounds": [
+        47,
+        47
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99257,
+      "domain": [
+        3,
+        2,
+        4,
+        2,
+        7,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "model": "76b8d174d4483c9dcb49d7c1c214d8cb7e9da098774cee01864ceddd818aad94",
+      "lower": [
+        46,
+        47
+      ],
+      "bounds": [
+        47,
+        47
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99257,
+      "domain": [
+        3,
+        6,
+        7,
+        2,
+        4,
+        3,
+        7,
+        2,
+        1,
+        1
+      ],
+      "model": "76b8d174d4483c9dcb49d7c1c214d8cb7e9da098774cee01864ceddd818aad94",
+      "lower": [
+        47,
+        47
+      ],
+      "bounds": [
+        47,
+        47
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99260,
+      "domain": [
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        3,
+        2,
+        1,
+        7
+      ],
+      "model": "2a99e52b75368dbb71e19067dc57cca949aabd991f409f550150ca5f2a05381e",
+      "lower": [
+        49,
+        47
+      ],
+      "bounds": [
+        58,
+        47
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99260,
+      "domain": [
+        2,
+        2,
+        2,
+        2,
+        7,
+        2,
+        3,
+        3,
+        1,
+        5
+      ],
+      "model": "2a99e52b75368dbb71e19067dc57cca949aabd991f409f550150ca5f2a05381e",
+      "lower": [
+        54,
+        44
+      ],
+      "bounds": [
+        58,
+        47
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99261,
+      "domain": [
+        5,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        2
+      ],
+      "model": "6c64051d76ffcf5b836e20fb92cb8957604c8db10874d6608908262a5dfc5c59",
+      "lower": [
+        53,
+        30
+      ],
+      "bounds": [
+        56,
+        31
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99263,
+      "domain": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "model": "887287348305209c40ea468ff9ace9401ce188928041805dfd06e854dd8fa50a",
+      "lower": [
+        62,
+        50
+      ],
+      "bounds": [
+        67,
+        50
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99263,
+      "domain": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        7,
+        1,
+        2,
+        1,
+        2
+      ],
+      "model": "887287348305209c40ea468ff9ace9401ce188928041805dfd06e854dd8fa50a",
+      "lower": [
+        58,
+        48
+      ],
+      "bounds": [
+        67,
+        50
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99265,
+      "domain": [
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "model": "d48717ec5f22ac60cc9363c21a3b6b051367041d79097279d2f0ef73cbf40c6c",
+      "lower": [
+        44,
+        54
+      ],
+      "bounds": [
+        48,
+        55
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99265,
+      "domain": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        7,
+        1
+      ],
+      "model": "d48717ec5f22ac60cc9363c21a3b6b051367041d79097279d2f0ef73cbf40c6c",
+      "lower": [
+        45,
+        50
+      ],
+      "bounds": [
+        48,
+        55
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "joint",
+      "seed": 99266,
+      "domain": [
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1,
+        1,
+        4,
+        1
+      ],
+      "model": "9f949e860864b70ddb817e2862b66d37e0f62a6098613e5b9a6ba801943f09f6",
+      "lower": [
+        49,
+        55
+      ],
+      "bounds": [
+        49,
+        55
+      ],
+      "peak": 1
+    },
+    {
+      "kind": "large_audit",
+      "n": 250,
+      "positive": 13,
+      "negative": 3
+    },
+    {
+      "kind": "large_audit",
+      "n": 1000,
+      "positive": 13,
+      "negative": 2
+    },
+    {
+      "kind": "large_audit",
+      "n": 10000,
+      "positive": 13,
+      "negative": 3
+    }
+  ]
+}

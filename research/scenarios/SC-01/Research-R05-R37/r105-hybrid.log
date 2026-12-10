@@ -1,0 +1,4 @@
+{"n": 600, "xor": 400, "general_tables": 99, "exact_independent_match": true, "status": "consistent", "free": 200, "groups": 200, "width": 3, "peak_rows": 13, "total_rows": 1607, "ms": 30.32, "peak_rss_kib": 91004}
+{"n": 6000, "xor": 4000, "general_tables": 999, "exact_independent_match": true, "status": "consistent", "free": 2000, "groups": 2000, "width": 3, "peak_rows": 16, "total_rows": 16635, "ms": 373.25, "peak_rss_kib": 116092}
+{"n": 12000, "xor": 8000, "general_tables": 1999, "exact_independent_match": true, "status": "consistent", "free": 4000, "groups": 4000, "width": 3, "peak_rows": 16, "total_rows": 33382, "ms": 853.91, "peak_rss_kib": 152492}
+AUDIT 150 99 {'status': 'unknown', 'reason': 'substitution_scope'}

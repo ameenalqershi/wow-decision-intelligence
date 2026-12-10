@@ -1,0 +1,18 @@
+{
+  "mapping": {
+    "cases": 10000,
+    "relations": 10623,
+    "no_candidate": 2461,
+    "multiple_candidates": 2444
+  },
+  "adapter_comparisons": 30000,
+  "evidence": {
+    "hard_inconsistent": 24,
+    "value_checks": 966,
+    "consistent": 96,
+    "hard_certain": 96,
+    "preferred_only": 337,
+    "optimal_ambiguous": 50
+  },
+  "elapsed_ms": 1810.37
+}

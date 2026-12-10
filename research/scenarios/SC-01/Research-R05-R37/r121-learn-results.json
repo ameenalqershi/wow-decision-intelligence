@@ -1,0 +1,216 @@
+{
+  "small": 72,
+  "rows": [
+    {
+      "profile": "job_shop_setup",
+      "train": 30,
+      "tests": 60,
+      "rules": 0,
+      "learned_total": 0,
+      "hit": 0,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 0,
+      "cp_unknown": 0,
+      "train_ms": 1177.28,
+      "lookup_ms": 0.24,
+      "cp_hit_ms": 0,
+      "ranks": []
+    },
+    {
+      "profile": "shift_calendar",
+      "train": 30,
+      "tests": 60,
+      "rules": 12,
+      "learned_total": 13,
+      "hit": 23,
+      "propagation_conflicts": 0,
+      "pruned_steps": 468,
+      "cp_checked": 23,
+      "cp_unknown": 0,
+      "train_ms": 750.14,
+      "lookup_ms": 2.06,
+      "cp_hit_ms": 272.43,
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "profile": "material_receipts",
+      "train": 30,
+      "tests": 60,
+      "rules": 1,
+      "learned_total": 1,
+      "hit": 2,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 2,
+      "cp_unknown": 0,
+      "train_ms": 1520.38,
+      "lookup_ms": 0.45,
+      "cp_hit_ms": 35.76,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "profile": "multi_bom",
+      "train": 30,
+      "tests": 60,
+      "rules": 1,
+      "learned_total": 1,
+      "hit": 1,
+      "propagation_conflicts": 0,
+      "pruned_steps": 1,
+      "cp_checked": 1,
+      "cp_unknown": 0,
+      "train_ms": 925.31,
+      "lookup_ms": 0.41,
+      "cp_hit_ms": 10.94,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "profile": "supplier_contract",
+      "train": 30,
+      "tests": 60,
+      "rules": 14,
+      "learned_total": 14,
+      "hit": 15,
+      "propagation_conflicts": 0,
+      "pruned_steps": 609,
+      "cp_checked": 15,
+      "cp_unknown": 0,
+      "train_ms": 705.98,
+      "lookup_ms": 1.83,
+      "cp_hit_ms": 176.8,
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "profile": "labor_skills",
+      "train": 30,
+      "tests": 60,
+      "rules": 1,
+      "learned_total": 1,
+      "hit": 1,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 1,
+      "cp_unknown": 0,
+      "train_ms": 992.0,
+      "lookup_ms": 0.32,
+      "cp_hit_ms": 11.02,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "profile": "alternative_routing",
+      "train": 30,
+      "tests": 60,
+      "rules": 11,
+      "learned_total": 11,
+      "hit": 14,
+      "propagation_conflicts": 0,
+      "pruned_steps": 399,
+      "cp_checked": 14,
+      "cp_unknown": 0,
+      "train_ms": 756.49,
+      "lookup_ms": 1.46,
+      "cp_hit_ms": 151.61,
+      "ranks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "train": 30,
+      "tests": 60,
+      "rules": 0,
+      "learned_total": 0,
+      "hit": 0,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 0,
+      "cp_unknown": 0,
+      "train_ms": 988.25,
+      "lookup_ms": 0.25,
+      "cp_hit_ms": 0,
+      "ranks": []
+    },
+    {
+      "profile": "energy_peak",
+      "train": 30,
+      "tests": 60,
+      "rules": 18,
+      "learned_total": 18,
+      "hit": 32,
+      "propagation_conflicts": 0,
+      "pruned_steps": 641,
+      "cp_checked": 32,
+      "cp_unknown": 0,
+      "train_ms": 516.6,
+      "lookup_ms": 2.14,
+      "cp_hit_ms": 359.64,
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "profile": "batch_and_lot",
+      "train": 30,
+      "tests": 60,
+      "rules": 0,
+      "learned_total": 0,
+      "hit": 0,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 0,
+      "cp_unknown": 0,
+      "train_ms": 1060.8,
+      "lookup_ms": 0.27,
+      "cp_hit_ms": 0,
+      "ranks": []
+    },
+    {
+      "profile": "logical_coupling",
+      "train": 30,
+      "tests": 60,
+      "rules": 0,
+      "learned_total": 0,
+      "hit": 0,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 0,
+      "cp_unknown": 0,
+      "train_ms": 896.09,
+      "lookup_ms": 0.24,
+      "cp_hit_ms": 0,
+      "ranks": []
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "train": 30,
+      "tests": 60,
+      "rules": 0,
+      "learned_total": 0,
+      "hit": 0,
+      "propagation_conflicts": 0,
+      "pruned_steps": 0,
+      "cp_checked": 0,
+      "cp_unknown": 0,
+      "train_ms": 931.29,
+      "lookup_ms": 0.26,
+      "cp_hit_ms": 0,
+      "ranks": []
+    }
+  ]
+}

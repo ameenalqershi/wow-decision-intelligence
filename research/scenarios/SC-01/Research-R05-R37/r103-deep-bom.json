@@ -1,0 +1,47 @@
+[
+  {
+    "depth": 4,
+    "assembly_nodes": 16,
+    "bom_lines": 32,
+    "potential_root_leaf_paths": "16",
+    "distinct_leaves": 4,
+    "exact_quantity_match": true,
+    "elapsed_ms": 0.15
+  },
+  {
+    "depth": 10,
+    "assembly_nodes": 80,
+    "bom_lines": 160,
+    "potential_root_leaf_paths": "1024",
+    "distinct_leaves": 8,
+    "exact_quantity_match": true,
+    "elapsed_ms": 1.86
+  },
+  {
+    "depth": 25,
+    "assembly_nodes": 300,
+    "bom_lines": 600,
+    "potential_root_leaf_paths": "33554432",
+    "distinct_leaves": 12,
+    "exact_quantity_match": true,
+    "elapsed_ms": 14.96
+  },
+  {
+    "depth": 50,
+    "assembly_nodes": 800,
+    "bom_lines": 1600,
+    "potential_root_leaf_paths": "1125899906842624",
+    "distinct_leaves": 16,
+    "exact_quantity_match": true,
+    "elapsed_ms": 76.05
+  },
+  {
+    "depth": 100,
+    "assembly_nodes": 2400,
+    "bom_lines": 4800,
+    "potential_root_leaf_paths": "1267650600228229401496703205376",
+    "distinct_leaves": 24,
+    "exact_quantity_match": true,
+    "elapsed_ms": 524.57
+  }
+]

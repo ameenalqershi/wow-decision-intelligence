@@ -1,0 +1,66 @@
+{
+  "brute": 120,
+  "weighted": [
+    {
+      "n": 20,
+      "certificate_rank": 20,
+      "original_rank": 20,
+      "proof_resources": 2,
+      "ms": 1.52
+    },
+    {
+      "n": 100,
+      "certificate_rank": 100,
+      "original_rank": 100,
+      "proof_resources": 5,
+      "ms": 1.17
+    },
+    {
+      "n": 1000,
+      "certificate_rank": 1000,
+      "original_rank": 1000,
+      "proof_resources": 8,
+      "ms": 13.43
+    },
+    {
+      "n": 5000,
+      "certificate_rank": 5000,
+      "original_rank": 5000,
+      "proof_resources": 12,
+      "ms": 83.36
+    },
+    {
+      "n": 10000,
+      "certificate_rank": 10000,
+      "original_rank": 10000,
+      "proof_resources": 12,
+      "ms": 167.75
+    }
+  ],
+  "subsumption": [
+    {
+      "n": 1000,
+      "groups": 4000,
+      "retained": 1000,
+      "removed": 3000,
+      "checks": 22657,
+      "ms": 20.73
+    },
+    {
+      "n": 10000,
+      "groups": 20000,
+      "retained": 5000,
+      "removed": 15000,
+      "checks": 69342,
+      "ms": 162.62
+    },
+    {
+      "n": 50000,
+      "groups": 48000,
+      "retained": 12000,
+      "removed": 36000,
+      "checks": 115116,
+      "ms": 291.33
+    }
+  ]
+}

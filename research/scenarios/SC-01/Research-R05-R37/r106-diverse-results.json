@@ -1,0 +1,98 @@
+[
+  {
+    "n": 60,
+    "total": 2327,
+    "certified": 2327,
+    "unresolved": 0,
+    "trials": [
+      {
+        "trial": 0,
+        "new": 2274,
+        "covered": 2274,
+        "unresolved": 53,
+        "ms": 20.31
+      },
+      {
+        "trial": 1,
+        "new": 53,
+        "covered": 2327,
+        "unresolved": 0,
+        "ms": 20.2
+      }
+    ],
+    "ms": 62.8,
+    "peak_rss_kib": 89196
+  },
+  {
+    "n": 200,
+    "total": 12801,
+    "certified": 12801,
+    "unresolved": 0,
+    "trials": [
+      {
+        "trial": 0,
+        "new": 12684,
+        "covered": 12684,
+        "unresolved": 117,
+        "ms": 114.88
+      },
+      {
+        "trial": 1,
+        "new": 117,
+        "covered": 12801,
+        "unresolved": 0,
+        "ms": 106.95
+      }
+    ],
+    "ms": 235.67,
+    "peak_rss_kib": 94060
+  },
+  {
+    "n": 1000,
+    "total": 192280,
+    "certified": 192280,
+    "unresolved": 0,
+    "trials": [
+      {
+        "trial": 0,
+        "new": 190246,
+        "covered": 190246,
+        "unresolved": 2034,
+        "ms": 1623.43
+      },
+      {
+        "trial": 1,
+        "new": 2034,
+        "covered": 192280,
+        "unresolved": 0,
+        "ms": 1642.57
+      }
+    ],
+    "ms": 3448.63,
+    "peak_rss_kib": 174752
+  },
+  {
+    "n": 5000,
+    "total": 641608,
+    "certified": 641608,
+    "unresolved": 0,
+    "trials": [
+      {
+        "trial": 0,
+        "new": 641111,
+        "covered": 641111,
+        "unresolved": 497,
+        "ms": 5522.77
+      },
+      {
+        "trial": 1,
+        "new": 497,
+        "covered": 641608,
+        "unresolved": 0,
+        "ms": 5484.42
+      }
+    ],
+    "ms": 11814.04,
+    "peak_rss_kib": 420552
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "cases": 58,
+  "feasible": 55,
+  "states_checked": 1263,
+  "plans_verified": 165,
+  "reference": "R02 HiGHS; severe cases SCIP",
+  "zero": {
+    "completed": 36,
+    "optimal": 33,
+    "infeasible": 3,
+    "limited": 22,
+    "median_ms": 54.229
+  },
+  "individual": {
+    "completed": 50,
+    "optimal": 47,
+    "infeasible": 3,
+    "limited": 8,
+    "median_ms": 1.8285
+  },
+  "capacity": {
+    "completed": 58,
+    "optimal": 55,
+    "infeasible": 3,
+    "limited": 0,
+    "median_ms": 6.083
+  },
+  "common_completed": {
+    "cases": 36,
+    "zero_nodes": 283780,
+    "individual_nodes": 15248,
+    "capacity_nodes": 6298,
+    "zero_ms": 1152.377,
+    "individual_ms": 87.25,
+    "capacity_ms": 168.079
+  },
+  "stronger_root": 43
+}

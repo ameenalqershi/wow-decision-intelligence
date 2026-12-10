@@ -1,0 +1,4 @@
+{"blocks": 4, "rules": 22, "operations": 12, "protected": 7, "independent_cost": 21, "independent_subsets": 56, "elapsed_ms": 34.15, "status": "optimal_repair", "iterations": 9, "cost": 21}
+{"blocks": 12, "rules": 66, "operations": 36, "protected": 21, "independent_cost": 70, "independent_subsets": 168, "elapsed_ms": 120.48, "status": "optimal_repair", "iterations": 24, "cost": 70}
+{"blocks": 32, "rules": 176, "operations": 96, "protected": 56, "independent_cost": 165, "independent_subsets": 448, "elapsed_ms": 721.55, "status": "optimal_repair", "iterations": 63, "cost": 165}
+{"blocks": 4, "rules": 22, "operations": 12, "protected": 8, "independent_cost": null, "independent_subsets": 32, "elapsed_ms": 3.39, "status": "protected_infeasible", "iterations": 2}

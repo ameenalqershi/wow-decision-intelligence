@@ -1,0 +1,50 @@
+[
+  {
+    "n": 5000,
+    "seed": 61,
+    "profile": "repetitive",
+    "rank": 7,
+    "expected_valid": 4880,
+    "reconstructed": 4880,
+    "incorrect": 0,
+    "missing_valid": 0,
+    "incidences": 34160,
+    "quarantined": 120,
+    "orphan_rows": 20,
+    "historical_rows": 20,
+    "elapsed_ms": 1.51,
+    "peak_rss_kib": 37088
+  },
+  {
+    "n": 100000,
+    "seed": 67,
+    "profile": "shortage",
+    "rank": 7,
+    "expected_valid": 99880,
+    "reconstructed": 99880,
+    "incorrect": 0,
+    "missing_valid": 0,
+    "incidences": 699160,
+    "quarantined": 120,
+    "orphan_rows": 20,
+    "historical_rows": 20,
+    "elapsed_ms": 28.28,
+    "peak_rss_kib": 94876
+  },
+  {
+    "n": 1000000,
+    "seed": 71,
+    "profile": "make-to-order",
+    "rank": 7,
+    "expected_valid": 999880,
+    "reconstructed": 999880,
+    "incorrect": 0,
+    "missing_valid": 0,
+    "incidences": 6999160,
+    "quarantined": 120,
+    "orphan_rows": 20,
+    "historical_rows": 20,
+    "elapsed_ms": 499.09,
+    "peak_rss_kib": 622536
+  }
+]

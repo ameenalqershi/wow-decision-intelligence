@@ -1,0 +1,98 @@
+[
+  {
+    "profile": "job_shop_setup",
+    "rank": 17,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 46.68
+  },
+  {
+    "profile": "shift_calendar",
+    "rank": 16,
+    "certificate": true,
+    "proof_rows": 2,
+    "cp": "impossible",
+    "ms": 27.53
+  },
+  {
+    "profile": "material_receipts",
+    "rank": 26,
+    "certificate": true,
+    "proof_rows": 2,
+    "cp": "impossible",
+    "ms": 49.22
+  },
+  {
+    "profile": "multi_bom",
+    "rank": 38,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 25.26
+  },
+  {
+    "profile": "supplier_contract",
+    "rank": 38,
+    "certificate": true,
+    "proof_rows": 2,
+    "cp": "impossible",
+    "ms": 20.77
+  },
+  {
+    "profile": "labor_skills",
+    "rank": 25,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 31.71
+  },
+  {
+    "profile": "alternative_routing",
+    "rank": 35,
+    "certificate": true,
+    "proof_rows": 2,
+    "cp": "impossible",
+    "ms": 18.89
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "rank": 17,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 52.46
+  },
+  {
+    "profile": "energy_peak",
+    "rank": 20,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 18.63
+  },
+  {
+    "profile": "batch_and_lot",
+    "rank": 40,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 34.63
+  },
+  {
+    "profile": "logical_coupling",
+    "rank": 17,
+    "certificate": true,
+    "proof_rows": 1,
+    "cp": "impossible",
+    "ms": 33.97
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "rank": 42,
+    "certificate": true,
+    "proof_rows": 2,
+    "cp": "impossible",
+    "ms": 21.55
+  }
+]

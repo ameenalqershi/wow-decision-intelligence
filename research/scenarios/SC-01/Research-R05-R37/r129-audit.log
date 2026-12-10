@@ -1,0 +1,5 @@
+SMALL {'possible': 42, 'unknown_empty_pool': 26, 'impossible': 4}
+PROOF 6 200000 0.33
+PROOF 60 33333 2.3
+PROOF 250 33333 35.92
+PROOF 1000 33333 43.45

@@ -1,0 +1,70 @@
+[
+  {
+    "n": 120,
+    "rows": 50,
+    "rank": 50,
+    "queries": 400,
+    "minimal_unique": 200,
+    "maximal_unique": 200,
+    "minimal_rank_range": [
+      27,
+      36
+    ],
+    "maximal_rank_range": [
+      31,
+      37
+    ],
+    "ms": 173.15
+  },
+  {
+    "n": 200,
+    "rows": 50,
+    "rank": 50,
+    "queries": 400,
+    "minimal_unique": 200,
+    "maximal_unique": 200,
+    "minimal_rank_range": [
+      35,
+      46
+    ],
+    "maximal_rank_range": [
+      39,
+      48
+    ],
+    "ms": 278.89
+  },
+  {
+    "n": 500,
+    "rows": 100,
+    "rank": 100,
+    "queries": 400,
+    "minimal_unique": 200,
+    "maximal_unique": 200,
+    "minimal_rank_range": [
+      95,
+      111
+    ],
+    "maximal_rank_range": [
+      97,
+      116
+    ],
+    "ms": 690.36
+  },
+  {
+    "n": 1000,
+    "rows": 200,
+    "rank": 200,
+    "queries": 400,
+    "minimal_unique": 200,
+    "maximal_unique": 200,
+    "minimal_rank_range": [
+      199,
+      223
+    ],
+    "maximal_rank_range": [
+      203,
+      226
+    ],
+    "ms": 1856.92
+  }
+]

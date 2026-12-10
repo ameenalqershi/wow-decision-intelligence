@@ -1,0 +1,251 @@
+{
+  "cases": 251734,
+  "events": 1595923,
+  "event_types": 42,
+  "fields": 16,
+  "case_id_composite_check": 251734,
+  "duplicate_case_ids": 0,
+  "fd_candidates": [
+    {
+      "determinant": "Document Type",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Document Type",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Spend classification text",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Spend classification text",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Name",
+      "dependent": "Goods Receipt",
+      "verified": 125210,
+      "violations": 0,
+      "unknown": 657
+    },
+    {
+      "determinant": "Name",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125210,
+      "violations": 0,
+      "unknown": 657
+    },
+    {
+      "determinant": "Name",
+      "dependent": "Source",
+      "verified": 125210,
+      "violations": 0,
+      "unknown": 657
+    },
+    {
+      "determinant": "Company",
+      "dependent": "Goods Receipt",
+      "verified": 125865,
+      "violations": 0,
+      "unknown": 2
+    },
+    {
+      "determinant": "Company",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125865,
+      "violations": 0,
+      "unknown": 2
+    },
+    {
+      "determinant": "Company",
+      "dependent": "Source",
+      "verified": 125865,
+      "violations": 0,
+      "unknown": 2
+    },
+    {
+      "determinant": "Goods Receipt",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Goods Receipt",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Vendor",
+      "dependent": "Name",
+      "verified": 125196,
+      "violations": 0,
+      "unknown": 671
+    },
+    {
+      "determinant": "Vendor",
+      "dependent": "Goods Receipt",
+      "verified": 125196,
+      "violations": 0,
+      "unknown": 671
+    },
+    {
+      "determinant": "Vendor",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125196,
+      "violations": 0,
+      "unknown": 671
+    },
+    {
+      "determinant": "Vendor",
+      "dependent": "Source",
+      "verified": 125196,
+      "violations": 0,
+      "unknown": 671
+    },
+    {
+      "determinant": "Item Type",
+      "dependent": "Goods Receipt",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Type",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Type",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Spend area text",
+      "dependent": "Spend classification text",
+      "verified": 125866,
+      "violations": 0,
+      "unknown": 1
+    },
+    {
+      "determinant": "Spend area text",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125866,
+      "violations": 0,
+      "unknown": 1
+    },
+    {
+      "determinant": "Spend area text",
+      "dependent": "Source",
+      "verified": 125866,
+      "violations": 0,
+      "unknown": 1
+    },
+    {
+      "determinant": "Sub spend area text",
+      "dependent": "Spend classification text",
+      "verified": 125858,
+      "violations": 0,
+      "unknown": 9
+    },
+    {
+      "determinant": "Sub spend area text",
+      "dependent": "Spend area text",
+      "verified": 125858,
+      "violations": 0,
+      "unknown": 9
+    },
+    {
+      "determinant": "Sub spend area text",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125858,
+      "violations": 0,
+      "unknown": 9
+    },
+    {
+      "determinant": "Sub spend area text",
+      "dependent": "Source",
+      "verified": 125858,
+      "violations": 0,
+      "unknown": 9
+    },
+    {
+      "determinant": "GR-Based Inv. Verif.",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "GR-Based Inv. Verif.",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Category",
+      "dependent": "Goods Receipt",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Category",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Category",
+      "dependent": "GR-Based Inv. Verif.",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item Category",
+      "dependent": "Source",
+      "verified": 125867,
+      "violations": 0,
+      "unknown": 0
+    },
+    {
+      "determinant": "Item",
+      "dependent": "Purch. Doc. Category name",
+      "verified": 125718,
+      "violations": 0,
+      "unknown": 149
+    },
+    {
+      "determinant": "Item",
+      "dependent": "Source",
+      "verified": 125718,
+      "violations": 0,
+      "unknown": 149
+    }
+  ],
+  "elapsed_ms": 28615.08,
+  "peak_rss_kib": 670244,
+  "sha256": "43edc7abe7b53c75f53f91b6720ba20878de8a3216b5202ae22a0442b92e9c9a"
+}

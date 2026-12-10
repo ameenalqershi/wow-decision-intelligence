@@ -1,0 +1,18 @@
+SMALL 72 partial bounds all verified
+DENSE job_shop_setup [('fixed', 26.38888889, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE shift_calendar [('fixed', 15.97222222, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE material_receipts [('fixed', 20.13888889, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE multi_bom [('fixed', 20.13888889, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE supplier_contract [('fixed', 75.75757576, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE labor_skills [('fixed', 25.69444444, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE alternative_routing [('fixed', 43.05555556, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE cross_plant_transfer [('fixed', 29.86111111, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE energy_peak [('fixed', 68.75, 250, False), ('adaptive', 23.828125, 250, False), ('guided', 22.39583333, 250, True)]
+DENSE batch_and_lot [('fixed', 16.66666667, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE logical_coupling [('fixed', 22.72727273, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+DENSE weighted_multi_capacity [('fixed', 27.77777778, 250, False), ('adaptive', 0.0, 250, False), ('guided', 0.0, 250, True)]
+RANDOM 20 0.0 False 250
+RANDOM 60 0.0 False 250
+RANDOM 120 0.0 False 250
+RANDOM 250 0.0 False 250
+RANDOM 1000 0.0 False 250

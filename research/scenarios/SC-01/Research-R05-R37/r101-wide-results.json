@@ -1,0 +1,69 @@
+{
+  "relations": 98258,
+  "rank_max": 10000,
+  "total_incidence": 910000,
+  "recovered": 98225,
+  "quarantined": 33,
+  "wrong": 0,
+  "orphan": 1,
+  "elapsed_ms": 158.79,
+  "peak_rss_kib": 181804,
+  "by_rank": [
+    {
+      "rank": 3,
+      "generated": 30000,
+      "recovered": 29997
+    },
+    {
+      "rank": 4,
+      "generated": 20000,
+      "recovered": 19997
+    },
+    {
+      "rank": 5,
+      "generated": 20000,
+      "recovered": 19997
+    },
+    {
+      "rank": 6,
+      "generated": 10000,
+      "recovered": 9997
+    },
+    {
+      "rank": 10,
+      "generated": 10000,
+      "recovered": 9997
+    },
+    {
+      "rank": 20,
+      "generated": 5000,
+      "recovered": 4997
+    },
+    {
+      "rank": 50,
+      "generated": 2000,
+      "recovered": 1997
+    },
+    {
+      "rank": 100,
+      "generated": 1000,
+      "recovered": 997
+    },
+    {
+      "rank": 250,
+      "generated": 200,
+      "recovered": 197
+    },
+    {
+      "rank": 1000,
+      "generated": 50,
+      "recovered": 47
+    },
+    {
+      "rank": 10000,
+      "generated": 8,
+      "recovered": 5
+    }
+  ],
+  "role_identity_fixture": "pass"
+}

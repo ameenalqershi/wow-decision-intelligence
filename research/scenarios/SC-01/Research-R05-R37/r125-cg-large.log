@@ -1,0 +1,2 @@
+{'n': 1000, 'm': 200, 'contradiction': True, 'status': 'impossible', 'rounds': 3, 'cuts': 8, 'ms': 11033.73}
+{'n': 1000, 'm': 200, 'contradiction': False, 'status': 'possible', 'rounds': 1, 'cuts': None, 'ms': 3722.45}

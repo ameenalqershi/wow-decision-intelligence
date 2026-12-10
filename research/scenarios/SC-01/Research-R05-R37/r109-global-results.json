@@ -1,0 +1,2070 @@
+{
+  "small": [
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 5
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "impossible",
+      "nodes": 5
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "job_shop_setup",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "material_receipts",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "multi_bom",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 6
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 4
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "labor_skills",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "labor_skills",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "energy_peak",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 8
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 9
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "batch_and_lot",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 6
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "logical_coupling",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 6
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 2
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 5
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 3
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "impossible",
+      "nodes": 1
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 7
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 4
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "status": "possible",
+      "nodes": 7
+    }
+  ],
+  "dense": [
+    {
+      "n": 20,
+      "k": 3,
+      "conditional": false,
+      "nodes": 10,
+      "ms": 0.43,
+      "proof_bytes": 1021,
+      "verified": true
+    },
+    {
+      "n": 20,
+      "k": 3,
+      "conditional": true,
+      "nodes": 3,
+      "ms": 0.14,
+      "proof_bytes": 321,
+      "verified": true
+    },
+    {
+      "n": 20,
+      "k": 4,
+      "conditional": false,
+      "nodes": 41,
+      "ms": 2.76,
+      "proof_bytes": 4545,
+      "verified": true
+    },
+    {
+      "n": 20,
+      "k": 4,
+      "conditional": true,
+      "nodes": 10,
+      "ms": 0.67,
+      "proof_bytes": 1119,
+      "verified": true
+    },
+    {
+      "n": 100,
+      "k": 3,
+      "conditional": false,
+      "nodes": 10,
+      "ms": 1.09,
+      "proof_bytes": 1021,
+      "verified": true
+    },
+    {
+      "n": 100,
+      "k": 3,
+      "conditional": true,
+      "nodes": 3,
+      "ms": 0.48,
+      "proof_bytes": 321,
+      "verified": true
+    },
+    {
+      "n": 100,
+      "k": 4,
+      "conditional": false,
+      "nodes": 41,
+      "ms": 5.38,
+      "proof_bytes": 4545,
+      "verified": true
+    },
+    {
+      "n": 100,
+      "k": 4,
+      "conditional": true,
+      "nodes": 10,
+      "ms": 1.43,
+      "proof_bytes": 1119,
+      "verified": true
+    },
+    {
+      "n": 1000,
+      "k": 3,
+      "conditional": false,
+      "nodes": 10,
+      "ms": 9.3,
+      "proof_bytes": 1021,
+      "verified": true
+    },
+    {
+      "n": 1000,
+      "k": 3,
+      "conditional": true,
+      "nodes": 3,
+      "ms": 2.9,
+      "proof_bytes": 321,
+      "verified": true
+    },
+    {
+      "n": 1000,
+      "k": 4,
+      "conditional": false,
+      "nodes": 41,
+      "ms": 42.26,
+      "proof_bytes": 4545,
+      "verified": true
+    },
+    {
+      "n": 1000,
+      "k": 4,
+      "conditional": true,
+      "nodes": 10,
+      "ms": 22.35,
+      "proof_bytes": 1119,
+      "verified": true
+    },
+    {
+      "n": 5000,
+      "k": 3,
+      "conditional": false,
+      "nodes": 10,
+      "ms": 61.21,
+      "proof_bytes": 1021,
+      "verified": true
+    },
+    {
+      "n": 5000,
+      "k": 3,
+      "conditional": true,
+      "nodes": 3,
+      "ms": 15.65,
+      "proof_bytes": 321,
+      "verified": true
+    },
+    {
+      "n": 5000,
+      "k": 4,
+      "conditional": false,
+      "nodes": 41,
+      "ms": 265.0,
+      "proof_bytes": 4545,
+      "verified": true
+    },
+    {
+      "n": 5000,
+      "k": 4,
+      "conditional": true,
+      "nodes": 10,
+      "ms": 51.7,
+      "proof_bytes": 1119,
+      "verified": true
+    }
+  ]
+}

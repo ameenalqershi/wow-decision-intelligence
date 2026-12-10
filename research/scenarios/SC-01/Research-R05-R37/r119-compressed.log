@@ -1,0 +1,8 @@
+BRUTE 100
+{"n": 24, "rows": 10, "rank": 10, "density": 1.0, "status": "complete", "counts": ["52770", "34421", "21259"], "ms": 89.91, "left": 1536, "right": 1175, "table_bytes": 175425, "full_pairs": 16777216, "compressed_pairs": 1804800, "uncompressed_match": true, "total_ms": 122.8}
+{"n": 28, "rows": 20, "rank": 20, "density": 1.0, "status": "complete", "counts": ["180754", "118965", "70045"], "ms": 291.1, "left": 4889, "right": 2676, "table_bytes": 1097294, "full_pairs": 268435456, "compressed_pairs": 13082964, "uncompressed_match": true, "total_ms": 504.33}
+{"n": 30, "rows": 50, "rank": 30, "density": 1.0, "status": "complete", "counts": ["237529", "248464", "116092"], "ms": 487.84, "left": 4688, "right": 5958, "table_bytes": 6015380, "full_pairs": 1073741824, "compressed_pairs": 27931104, "uncompressed_match": true, "total_ms": 985.44}
+{"n": 32, "rows": 50, "rank": 32, "density": 1.0, "status": "complete", "counts": ["674008", "630568", "336839"], "ms": 961.77, "left": 7887, "right": 11479, "table_bytes": 11678349, "full_pairs": 4294967296, "compressed_pairs": 90534873, "total_ms": 962.93}
+{"n": 34, "rows": 50, "rank": 34, "density": 1.0, "status": "complete", "counts": ["2881105", "2453907", "1445170"], "ms": 3084.62, "left": 25428, "right": 19932, "table_bytes": 21692842, "full_pairs": 17179869184, "compressed_pairs": 506830896, "total_ms": 3087.51}
+{"n": 36, "rows": 50, "rank": 36, "density": 1.0, "status": "unknown", "reason": "compressed_table_memory", "total_ms": 106.59}
+{"n": 40, "rows": 50, "rank": 40, "density": 1.0, "status": "unknown", "reason": "compressed_table_memory", "total_ms": 1053.29}

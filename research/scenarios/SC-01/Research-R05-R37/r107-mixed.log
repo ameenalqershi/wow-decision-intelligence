@@ -1,0 +1,13 @@
+SMALL {"cases": 60, "feasible": 50, "options": 1752, "possible": 1277, "impossible": 475, "pruned": 292}
+DENSE {"n": 12, "seed": 401, "options": 446, "precedence": 5, "logical": 4, "resource_constraints": 157, "possible": 42, "impossible": 23, "unknown": 381, "status": "partial", "pruned": 23, "calls": 25, "ms": 689.27}
+DENSE {"n": 12, "seed": 409, "options": 447, "precedence": 5, "logical": 4, "resource_constraints": 157, "possible": 37, "impossible": 12, "unknown": 398, "status": "partial", "pruned": 12, "calls": 25, "ms": 716.46}
+DENSE {"n": 12, "seed": 419, "options": 446, "precedence": 5, "logical": 4, "resource_constraints": 157, "possible": 40, "impossible": 14, "unknown": 392, "status": "partial", "pruned": 14, "calls": 25, "ms": 682.53}
+DENSE {"n": 24, "seed": 401, "options": 894, "precedence": 11, "logical": 8, "resource_constraints": 223, "possible": 50, "impossible": 27, "unknown": 817, "status": "partial", "pruned": 27, "calls": 25, "ms": 1566.69}
+DENSE {"n": 24, "seed": 409, "options": 893, "precedence": 11, "logical": 8, "resource_constraints": 223, "possible": 50, "impossible": 16, "unknown": 827, "status": "partial", "pruned": 16, "calls": 25, "ms": 2246.28}
+DENSE {"n": 24, "seed": 419, "options": 894, "precedence": 11, "logical": 8, "resource_constraints": 223, "possible": 48, "impossible": 18, "unknown": 828, "status": "partial", "pruned": 18, "calls": 25, "ms": 2147.03}
+DENSE {"n": 60, "seed": 401, "options": 2237, "precedence": 29, "logical": 20, "resource_constraints": 421, "possible": 0, "impossible": 85, "unknown": 2152, "status": "partial", "pruned": 85, "calls": 1, "ms": 352.04}
+DENSE {"n": 60, "seed": 409, "options": 2236, "precedence": 29, "logical": 20, "resource_constraints": 421, "possible": 0, "impossible": 85, "unknown": 2151, "status": "partial", "pruned": 85, "calls": 1, "ms": 350.0}
+DENSE {"n": 60, "seed": 419, "options": 2238, "precedence": 29, "logical": 20, "resource_constraints": 421, "possible": 0, "impossible": 73, "unknown": 2165, "status": "partial", "pruned": 73, "calls": 1, "ms": 351.78}
+DENSE {"n": 120, "seed": 401, "options": 3934, "precedence": 59, "logical": 40, "resource_constraints": 751, "possible": 0, "impossible": 3934, "unknown": 0, "status": "inconsistent", "pruned": 56, "calls": 0, "ms": 6.9}
+DENSE {"n": 120, "seed": 409, "options": 3933, "precedence": 59, "logical": 40, "resource_constraints": 751, "possible": 0, "impossible": 3933, "unknown": 0, "status": "inconsistent", "pruned": 56, "calls": 0, "ms": 6.66}
+DENSE {"n": 120, "seed": 419, "options": 3933, "precedence": 59, "logical": 40, "resource_constraints": 751, "possible": 0, "impossible": 3933, "unknown": 0, "status": "inconsistent", "pruned": 56, "calls": 0, "ms": 6.63}

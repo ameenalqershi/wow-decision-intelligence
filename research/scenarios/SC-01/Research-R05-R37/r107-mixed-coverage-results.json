@@ -1,0 +1,678 @@
+{
+  "small": [
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 503,
+      "possible": 32,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 73,
+      "possible": 21,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 269,
+      "possible": 28,
+      "impossible": 6,
+      "pruned": 6
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 64,
+      "possible": 19,
+      "impossible": 6,
+      "pruned": 6
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 308,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 24,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 222,
+      "possible": 29,
+      "impossible": 5,
+      "pruned": 5
+    },
+    {
+      "n": 3,
+      "options": 23,
+      "worlds": 70,
+      "possible": 20,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 462,
+      "possible": 31,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 112,
+      "possible": 24,
+      "impossible": 1,
+      "pruned": 1
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 199,
+      "possible": 25,
+      "impossible": 8,
+      "pruned": 8
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 32,
+      "worlds": 308,
+      "possible": 27,
+      "impossible": 5,
+      "pruned": 5
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 74,
+      "possible": 21,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 552,
+      "possible": 28,
+      "impossible": 6,
+      "pruned": 5
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 94,
+      "possible": 24,
+      "impossible": 1,
+      "pruned": 1
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 192,
+      "possible": 26,
+      "impossible": 8,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 306,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 103,
+      "possible": 21,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 406,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 131,
+      "possible": 22,
+      "impossible": 3,
+      "pruned": 1
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 106,
+      "possible": 20,
+      "impossible": 13,
+      "pruned": 11
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 255,
+      "possible": 31,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 151,
+      "possible": 24,
+      "impossible": 1,
+      "pruned": 1
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 361,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 126,
+      "possible": 23,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 347,
+      "possible": 31,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 210,
+      "possible": 29,
+      "impossible": 5,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 54,
+      "possible": 19,
+      "impossible": 6,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 382,
+      "possible": 28,
+      "impossible": 6,
+      "pruned": 6
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 121,
+      "possible": 22,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 394,
+      "possible": 28,
+      "impossible": 6,
+      "pruned": 6
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 24,
+      "pruned": 8
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 226,
+      "possible": 26,
+      "impossible": 8,
+      "pruned": 8
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 29,
+      "possible": 20,
+      "impossible": 5,
+      "pruned": 5
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 356,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 104,
+      "possible": 22,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 121,
+      "possible": 27,
+      "impossible": 7,
+      "pruned": 7
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 334,
+      "possible": 29,
+      "impossible": 5,
+      "pruned": 5
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 75,
+      "possible": 21,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 428,
+      "possible": 31,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 132,
+      "possible": 23,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 155,
+      "possible": 23,
+      "impossible": 10,
+      "pruned": 8
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 25,
+      "pruned": 9
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 55,
+      "possible": 20,
+      "impossible": 13,
+      "pruned": 11
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 75,
+      "possible": 22,
+      "impossible": 3,
+      "pruned": 2
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 384,
+      "possible": 30,
+      "impossible": 4,
+      "pruned": 4
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 73,
+      "possible": 19,
+      "impossible": 5,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 447,
+      "possible": 31,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 0,
+      "possible": 0,
+      "impossible": 24,
+      "pruned": 8
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 230,
+      "possible": 29,
+      "impossible": 5,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 25,
+      "worlds": 49,
+      "possible": 22,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 4,
+      "options": 33,
+      "worlds": 198,
+      "possible": 30,
+      "impossible": 3,
+      "pruned": 3
+    },
+    {
+      "n": 3,
+      "options": 24,
+      "worlds": 106,
+      "possible": 22,
+      "impossible": 2,
+      "pruned": 2
+    },
+    {
+      "n": 4,
+      "options": 34,
+      "worlds": 197,
+      "possible": 27,
+      "impossible": 7,
+      "pruned": 5
+    }
+  ],
+  "large": [
+    {
+      "primal_density": 1.0,
+      "n": 12,
+      "seed": 401,
+      "options": 446,
+      "precedence": 5,
+      "logical": 4,
+      "resource_constraints": 179,
+      "possible": 344,
+      "impossible": 23,
+      "unknown": 79,
+      "status": "partial",
+      "pruned": 23,
+      "calls": 30,
+      "ms": 2178.7
+    },
+    {
+      "primal_density": 1.0,
+      "n": 12,
+      "seed": 409,
+      "options": 447,
+      "precedence": 5,
+      "logical": 4,
+      "resource_constraints": 179,
+      "possible": 348,
+      "impossible": 12,
+      "unknown": 87,
+      "status": "partial",
+      "pruned": 12,
+      "calls": 30,
+      "ms": 1495.89
+    },
+    {
+      "primal_density": 1.0,
+      "n": 12,
+      "seed": 419,
+      "options": 446,
+      "precedence": 5,
+      "logical": 4,
+      "resource_constraints": 179,
+      "possible": 340,
+      "impossible": 14,
+      "unknown": 92,
+      "status": "partial",
+      "pruned": 14,
+      "calls": 30,
+      "ms": 1637.58
+    },
+    {
+      "primal_density": 1.0,
+      "n": 24,
+      "seed": 401,
+      "options": 894,
+      "precedence": 11,
+      "logical": 8,
+      "resource_constraints": 267,
+      "possible": 701,
+      "impossible": 27,
+      "unknown": 166,
+      "status": "partial",
+      "pruned": 27,
+      "calls": 30,
+      "ms": 4578.11
+    },
+    {
+      "primal_density": 1.0,
+      "n": 24,
+      "seed": 409,
+      "options": 893,
+      "precedence": 11,
+      "logical": 8,
+      "resource_constraints": 267,
+      "possible": 691,
+      "impossible": 16,
+      "unknown": 186,
+      "status": "partial",
+      "pruned": 16,
+      "calls": 30,
+      "ms": 5083.7
+    },
+    {
+      "primal_density": 1.0,
+      "n": 24,
+      "seed": 419,
+      "options": 894,
+      "precedence": 11,
+      "logical": 8,
+      "resource_constraints": 267,
+      "possible": 686,
+      "impossible": 18,
+      "unknown": 190,
+      "status": "partial",
+      "pruned": 18,
+      "calls": 30,
+      "ms": 5428.22
+    },
+    {
+      "primal_density": 1.0,
+      "n": 60,
+      "seed": 401,
+      "options": 2237,
+      "precedence": 29,
+      "logical": 20,
+      "resource_constraints": 531,
+      "possible": 239,
+      "impossible": 39,
+      "unknown": 1959,
+      "status": "partial",
+      "pruned": 39,
+      "calls": 5,
+      "ms": 1788.81
+    },
+    {
+      "primal_density": 1.0,
+      "n": 60,
+      "seed": 409,
+      "options": 2237,
+      "precedence": 29,
+      "logical": 20,
+      "resource_constraints": 531,
+      "possible": 1401,
+      "impossible": 28,
+      "unknown": 808,
+      "status": "partial",
+      "pruned": 28,
+      "calls": 30,
+      "ms": 10499.39
+    },
+    {
+      "primal_density": 1.0,
+      "n": 60,
+      "seed": 419,
+      "options": 2238,
+      "precedence": 29,
+      "logical": 20,
+      "resource_constraints": 531,
+      "possible": 60,
+      "impossible": 30,
+      "unknown": 2148,
+      "status": "partial",
+      "pruned": 30,
+      "calls": 2,
+      "ms": 723.57
+    },
+    {
+      "primal_density": 1.0,
+      "n": 120,
+      "seed": 401,
+      "options": 4476,
+      "precedence": 59,
+      "logical": 40,
+      "resource_constraints": 971,
+      "possible": 0,
+      "impossible": 59,
+      "unknown": 4417,
+      "status": "partial",
+      "pruned": 59,
+      "calls": 1,
+      "ms": 490.28
+    },
+    {
+      "primal_density": 1.0,
+      "n": 120,
+      "seed": 409,
+      "options": 4474,
+      "precedence": 59,
+      "logical": 40,
+      "resource_constraints": 971,
+      "possible": 0,
+      "impossible": 48,
+      "unknown": 4426,
+      "status": "partial",
+      "pruned": 48,
+      "calls": 1,
+      "ms": 496.46
+    },
+    {
+      "primal_density": 1.0,
+      "n": 120,
+      "seed": 419,
+      "options": 4474,
+      "precedence": 59,
+      "logical": 40,
+      "resource_constraints": 971,
+      "possible": 0,
+      "impossible": 50,
+      "unknown": 4424,
+      "status": "partial",
+      "pruned": 50,
+      "calls": 1,
+      "ms": 487.41
+    }
+  ]
+}

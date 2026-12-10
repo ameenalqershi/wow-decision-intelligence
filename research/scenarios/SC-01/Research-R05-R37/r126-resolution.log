@@ -1,0 +1,22 @@
+SMALL {'possible': 133, 'impossible': 123}
+FIXTURE {'n': 10, 'bad': True, 'status': 'impossible', 'nodes': 15, 'rules': 15, 'resolutions': 7, 'hits': 0, 'ms': 1.8}
+FIXTURE {'n': 10, 'bad': False, 'status': 'possible', 'nodes': 4, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 0.47}
+FIXTURE {'n': 60, 'bad': True, 'status': 'impossible', 'nodes': 15, 'rules': 15, 'resolutions': 7, 'hits': 0, 'ms': 6.79}
+FIXTURE {'n': 60, 'bad': False, 'status': 'possible', 'nodes': 4, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 1.58}
+FIXTURE {'n': 250, 'bad': True, 'status': 'impossible', 'nodes': 15, 'rules': 15, 'resolutions': 7, 'hits': 0, 'ms': 28.01}
+FIXTURE {'n': 250, 'bad': False, 'status': 'possible', 'nodes': 4, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 5.9}
+FIXTURE {'n': 1000, 'bad': True, 'status': 'impossible', 'nodes': 15, 'rules': 15, 'resolutions': 7, 'hits': 0, 'ms': 122.76}
+FIXTURE {'n': 1000, 'bad': False, 'status': 'possible', 'nodes': 4, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 24.48}
+RESIDUAL {'n': 120, 'query': 3, 'status': 'unknown', 'nodes': 101, 'rules': 13, 'resolutions': 6, 'hits': 0, 'ms': 36.85}
+RESIDUAL {'n': 120, 'query': 7, 'status': 'unknown', 'nodes': 101, 'rules': 31, 'resolutions': 15, 'hits': 2, 'ms': 36.77}
+RESIDUAL {'n': 120, 'query': 34, 'status': 'unknown', 'nodes': 101, 'rules': 31, 'resolutions': 15, 'hits': 2, 'ms': 51.33}
+RESIDUAL {'n': 120, 'query': 39, 'status': 'unknown', 'nodes': 101, 'rules': 48, 'resolutions': 22, 'hits': 4, 'ms': 40.76}
+RESIDUAL {'n': 250, 'query': 2, 'status': 'unknown', 'nodes': 101, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 112.72}
+RESIDUAL {'n': 250, 'query': 6, 'status': 'unknown', 'nodes': 101, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 107.9}
+RESIDUAL {'n': 250, 'query': 14, 'status': 'unknown', 'nodes': 101, 'rules': 1, 'resolutions': 0, 'hits': 0, 'ms': 119.41}
+RESIDUAL {'n': 250, 'query': 22, 'status': 'unknown', 'nodes': 101, 'rules': 1, 'resolutions': 0, 'hits': 0, 'ms': 112.25}
+RESIDUAL {'n': 250, 'query': 26, 'status': 'unknown', 'nodes': 101, 'rules': 1, 'resolutions': 0, 'hits': 0, 'ms': 112.29}
+RESIDUAL {'n': 250, 'query': 30, 'status': 'unknown', 'nodes': 101, 'rules': 1, 'resolutions': 0, 'hits': 0, 'ms': 115.51}
+RESIDUAL {'n': 250, 'query': 34, 'status': 'unknown', 'nodes': 101, 'rules': 1, 'resolutions': 0, 'hits': 0, 'ms': 121.02}
+RESIDUAL {'n': 1000, 'query': 15, 'status': 'unknown', 'nodes': 101, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 486.52}
+RESIDUAL {'n': 1000, 'query': 19, 'status': 'unknown', 'nodes': 101, 'rules': 0, 'resolutions': 0, 'hits': 0, 'ms': 441.06}

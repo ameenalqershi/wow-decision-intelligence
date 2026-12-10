@@ -1,0 +1,68 @@
+[
+  {
+    "n": 5000,
+    "lb1": 0,
+    "machine_lb": 0,
+    "material_lb": 0,
+    "combined_lb": 0,
+    "ub": 4434141,
+    "gap_pct": 100.0,
+    "bound_ms": 44.66,
+    "peak_rss_kib": 36072
+  },
+  {
+    "n": 10000,
+    "lb1": 0,
+    "machine_lb": 0,
+    "material_lb": 0,
+    "combined_lb": 0,
+    "ub": 6962635,
+    "gap_pct": 100.0,
+    "bound_ms": 66.82,
+    "peak_rss_kib": 37284
+  },
+  {
+    "n": 50000,
+    "lb1": 120,
+    "machine_lb": 120,
+    "material_lb": 2583,
+    "combined_lb": 2583,
+    "ub": 153219133,
+    "gap_pct": 99.998,
+    "bound_ms": 340.0,
+    "peak_rss_kib": 44772
+  },
+  {
+    "n": 100000,
+    "lb1": 740,
+    "machine_lb": 740,
+    "material_lb": 810,
+    "combined_lb": 810,
+    "ub": 49744445,
+    "gap_pct": 99.998,
+    "bound_ms": 625.02,
+    "peak_rss_kib": 54500
+  },
+  {
+    "n": 500000,
+    "lb1": 6990,
+    "machine_lb": 6990,
+    "material_lb": 412749,
+    "combined_lb": 412749,
+    "ub": 1979469016,
+    "gap_pct": 99.979,
+    "bound_ms": 3320.24,
+    "peak_rss_kib": 123904
+  },
+  {
+    "n": 1000000,
+    "lb1": 20428,
+    "machine_lb": 20428,
+    "material_lb": 20428,
+    "combined_lb": 20428,
+    "ub": 438568966,
+    "gap_pct": 99.995,
+    "bound_ms": 6474.98,
+    "peak_rss_kib": 221544
+  }
+]

@@ -1,0 +1,2402 @@
+[
+  {
+    "profile": "job_shop_setup",
+    "seed": 0,
+    "worlds": 29,
+    "options": 20,
+    "possible": 18,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 1,
+    "worlds": 187,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 2,
+    "worlds": 40,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 6,
+    "worlds": 17,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 7,
+    "worlds": 55,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 8,
+    "worlds": 107,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 9,
+    "worlds": 103,
+    "options": 25,
+    "possible": 23,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 11,
+    "worlds": 0,
+    "options": 24,
+    "possible": 0,
+    "impossible": 24,
+    "certified": 24,
+    "proof_checks": 1
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 13,
+    "worlds": 28,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 14,
+    "worlds": 40,
+    "options": 20,
+    "possible": 18,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 15,
+    "worlds": 82,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 16,
+    "worlds": 80,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "job_shop_setup",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 0,
+    "worlds": 42,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 1,
+    "worlds": 32,
+    "options": 25,
+    "possible": 18,
+    "impossible": 7,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 2,
+    "worlds": 14,
+    "options": 19,
+    "possible": 9,
+    "impossible": 10,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 8
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 6,
+    "proof_checks": 6
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 6,
+    "worlds": 7,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 7,
+    "worlds": 34,
+    "options": 25,
+    "possible": 15,
+    "impossible": 10,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 8,
+    "worlds": 5,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 9,
+    "worlds": 77,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 6,
+    "proof_checks": 6
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 11
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 8
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 13,
+    "worlds": 64,
+    "options": 25,
+    "possible": 21,
+    "impossible": 4,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 14,
+    "worlds": 33,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 15,
+    "worlds": 126,
+    "options": 25,
+    "possible": 18,
+    "impossible": 7,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 16,
+    "worlds": 11,
+    "options": 20,
+    "possible": 12,
+    "impossible": 8,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 11
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 8
+  },
+  {
+    "profile": "shift_calendar",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 0,
+    "worlds": 29,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 1,
+    "worlds": 151,
+    "options": 25,
+    "possible": 23,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 2,
+    "worlds": 53,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 6,
+    "worlds": 19,
+    "options": 20,
+    "possible": 14,
+    "impossible": 6,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 7,
+    "worlds": 190,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 8,
+    "worlds": 26,
+    "options": 20,
+    "possible": 14,
+    "impossible": 6,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 9,
+    "worlds": 190,
+    "options": 25,
+    "possible": 25,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 1
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 13,
+    "worlds": 56,
+    "options": 25,
+    "possible": 18,
+    "impossible": 7,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 14,
+    "worlds": 47,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 15,
+    "worlds": 89,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 16,
+    "worlds": 19,
+    "options": 20,
+    "possible": 11,
+    "impossible": 9,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 17,
+    "worlds": 0,
+    "options": 24,
+    "possible": 0,
+    "impossible": 24,
+    "certified": 24,
+    "proof_checks": 5
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 18,
+    "worlds": 0,
+    "options": 19,
+    "possible": 0,
+    "impossible": 19,
+    "certified": 19,
+    "proof_checks": 1
+  },
+  {
+    "profile": "material_receipts",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 0,
+    "worlds": 80,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 1,
+    "worlds": 103,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 2,
+    "worlds": 73,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 6,
+    "worlds": 90,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 7,
+    "worlds": 199,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 8,
+    "worlds": 65,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 9,
+    "worlds": 221,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 1
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 13,
+    "worlds": 108,
+    "options": 25,
+    "possible": 25,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 14,
+    "worlds": 123,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 15,
+    "worlds": 102,
+    "options": 25,
+    "possible": 19,
+    "impossible": 6,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 16,
+    "worlds": 40,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "multi_bom",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 0,
+    "worlds": 25,
+    "options": 20,
+    "possible": 13,
+    "impossible": 7,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 1,
+    "worlds": 110,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 8,
+    "proof_checks": 8
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 2,
+    "worlds": 95,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 13
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 6
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 13
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 6,
+    "worlds": 13,
+    "options": 20,
+    "possible": 11,
+    "impossible": 9,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 7,
+    "worlds": 53,
+    "options": 25,
+    "possible": 15,
+    "impossible": 10,
+    "certified": 10,
+    "proof_checks": 10
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 8,
+    "worlds": 29,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 9,
+    "worlds": 28,
+    "options": 25,
+    "possible": 13,
+    "impossible": 12,
+    "certified": 12,
+    "proof_checks": 12
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 10
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 13,
+    "worlds": 72,
+    "options": 25,
+    "possible": 19,
+    "impossible": 6,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 14,
+    "worlds": 31,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 15,
+    "worlds": 83,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 16,
+    "worlds": 48,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 9
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 6
+  },
+  {
+    "profile": "supplier_contract",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 13
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 0,
+    "worlds": 65,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 1,
+    "worlds": 145,
+    "options": 24,
+    "possible": 20,
+    "impossible": 4,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 2,
+    "worlds": 51,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 6
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 6,
+    "worlds": 15,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 7,
+    "worlds": 109,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 8,
+    "worlds": 80,
+    "options": 20,
+    "possible": 18,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 9,
+    "worlds": 165,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 2
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 7
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 13,
+    "worlds": 116,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 14,
+    "worlds": 28,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 15,
+    "worlds": 106,
+    "options": 25,
+    "possible": 23,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 16,
+    "worlds": 49,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "labor_skills",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 0,
+    "worlds": 5,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 10,
+    "proof_checks": 10
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 1,
+    "worlds": 62,
+    "options": 25,
+    "possible": 14,
+    "impossible": 11,
+    "certified": 10,
+    "proof_checks": 10
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 2,
+    "worlds": 15,
+    "options": 20,
+    "possible": 12,
+    "impossible": 8,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 11
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 10
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 16
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 6,
+    "worlds": 12,
+    "options": 19,
+    "possible": 9,
+    "impossible": 10,
+    "certified": 10,
+    "proof_checks": 10
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 7,
+    "worlds": 37,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 8,
+    "worlds": 18,
+    "options": 20,
+    "possible": 14,
+    "impossible": 6,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 9,
+    "worlds": 52,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 12
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 11,
+    "worlds": 0,
+    "options": 24,
+    "possible": 0,
+    "impossible": 24,
+    "certified": 24,
+    "proof_checks": 6
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 13,
+    "worlds": 134,
+    "options": 25,
+    "possible": 18,
+    "impossible": 7,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 14,
+    "worlds": 21,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 15,
+    "worlds": 27,
+    "options": 25,
+    "possible": 14,
+    "impossible": 11,
+    "certified": 7,
+    "proof_checks": 7
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 16,
+    "worlds": 19,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 11
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 18,
+    "worlds": 0,
+    "options": 19,
+    "possible": 0,
+    "impossible": 19,
+    "certified": 19,
+    "proof_checks": 2
+  },
+  {
+    "profile": "alternative_routing",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 9,
+    "proof_checks": 9
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 0,
+    "worlds": 19,
+    "options": 20,
+    "possible": 14,
+    "impossible": 6,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 1,
+    "worlds": 21,
+    "options": 25,
+    "possible": 14,
+    "impossible": 11,
+    "certified": 6,
+    "proof_checks": 6
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 2,
+    "worlds": 11,
+    "options": 20,
+    "possible": 12,
+    "impossible": 8,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 11
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 6,
+    "worlds": 8,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 8,
+    "proof_checks": 8
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 7,
+    "worlds": 73,
+    "options": 25,
+    "possible": 23,
+    "impossible": 2,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 8,
+    "worlds": 28,
+    "options": 20,
+    "possible": 14,
+    "impossible": 6,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 9,
+    "worlds": 10,
+    "options": 25,
+    "possible": 11,
+    "impossible": 14,
+    "certified": 13,
+    "proof_checks": 13
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 9
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 3
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 13,
+    "worlds": 91,
+    "options": 25,
+    "possible": 21,
+    "impossible": 4,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 14,
+    "worlds": 10,
+    "options": 20,
+    "possible": 11,
+    "impossible": 9,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 15,
+    "worlds": 88,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 16,
+    "worlds": 42,
+    "options": 20,
+    "possible": 15,
+    "impossible": 5,
+    "certified": 4,
+    "proof_checks": 4
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 8
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 4
+  },
+  {
+    "profile": "cross_plant_transfer",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 0,
+    "worlds": 12,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 11,
+    "proof_checks": 11
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 1,
+    "worlds": 8,
+    "options": 25,
+    "possible": 10,
+    "impossible": 15,
+    "certified": 12,
+    "proof_checks": 12
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 2,
+    "worlds": 3,
+    "options": 20,
+    "possible": 6,
+    "impossible": 14,
+    "certified": 14,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 17
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 8
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 20
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 6,
+    "worlds": 3,
+    "options": 20,
+    "possible": 6,
+    "impossible": 14,
+    "certified": 14,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 7,
+    "worlds": 2,
+    "options": 25,
+    "possible": 7,
+    "impossible": 18,
+    "certified": 18,
+    "proof_checks": 18
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 8,
+    "worlds": 7,
+    "options": 20,
+    "possible": 10,
+    "impossible": 10,
+    "certified": 8,
+    "proof_checks": 8
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 9,
+    "worlds": 2,
+    "options": 25,
+    "possible": 6,
+    "impossible": 19,
+    "certified": 16,
+    "proof_checks": 16
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 18
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 12,
+    "worlds": 0,
+    "options": 19,
+    "possible": 0,
+    "impossible": 19,
+    "certified": 19,
+    "proof_checks": 16
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 13,
+    "worlds": 3,
+    "options": 25,
+    "possible": 8,
+    "impossible": 17,
+    "certified": 15,
+    "proof_checks": 15
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 14,
+    "worlds": 4,
+    "options": 20,
+    "possible": 9,
+    "impossible": 11,
+    "certified": 9,
+    "proof_checks": 9
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 15,
+    "worlds": 12,
+    "options": 25,
+    "possible": 12,
+    "impossible": 13,
+    "certified": 12,
+    "proof_checks": 12
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 16,
+    "worlds": 9,
+    "options": 20,
+    "possible": 8,
+    "impossible": 12,
+    "certified": 10,
+    "proof_checks": 10
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 17,
+    "worlds": 0,
+    "options": 24,
+    "possible": 0,
+    "impossible": 24,
+    "certified": 24,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 14
+  },
+  {
+    "profile": "energy_peak",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 20
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 0,
+    "worlds": 23,
+    "options": 20,
+    "possible": 12,
+    "impossible": 8,
+    "certified": 8,
+    "proof_checks": 8
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 1,
+    "worlds": 102,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 2,
+    "worlds": 21,
+    "options": 20,
+    "possible": 12,
+    "impossible": 8,
+    "certified": 8,
+    "proof_checks": 8
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 6
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 10
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 6,
+    "worlds": 12,
+    "options": 20,
+    "possible": 10,
+    "impossible": 10,
+    "certified": 9,
+    "proof_checks": 9
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 7,
+    "worlds": 178,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 8,
+    "worlds": 51,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 9,
+    "worlds": 36,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 7
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 2
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 13,
+    "worlds": 68,
+    "options": 25,
+    "possible": 20,
+    "impossible": 5,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 14,
+    "worlds": 44,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 1,
+    "proof_checks": 1
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 15,
+    "worlds": 52,
+    "options": 25,
+    "possible": 17,
+    "impossible": 8,
+    "certified": 5,
+    "proof_checks": 5
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 16,
+    "worlds": 50,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 6
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 3
+  },
+  {
+    "profile": "batch_and_lot",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 0,
+    "worlds": 48,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 1,
+    "worlds": 107,
+    "options": 25,
+    "possible": 25,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 2,
+    "worlds": 76,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 4,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 6,
+    "worlds": 104,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 7,
+    "worlds": 125,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 2,
+    "proof_checks": 2
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 8,
+    "worlds": 63,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 9,
+    "worlds": 156,
+    "options": 25,
+    "possible": 24,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 1
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 13,
+    "worlds": 147,
+    "options": 25,
+    "possible": 25,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 14,
+    "worlds": 59,
+    "options": 20,
+    "possible": 19,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 15,
+    "worlds": 329,
+    "options": 25,
+    "possible": 23,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 16,
+    "worlds": 38,
+    "options": 20,
+    "possible": 17,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "logical_coupling",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 0,
+    "worlds": 68,
+    "options": 20,
+    "possible": 18,
+    "impossible": 2,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 1,
+    "worlds": 71,
+    "options": 25,
+    "possible": 15,
+    "impossible": 10,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 2,
+    "worlds": 24,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 3,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 4,
+    "worlds": 0,
+    "options": 19,
+    "possible": 0,
+    "impossible": 19,
+    "certified": 19,
+    "proof_checks": 1
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 5,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 6,
+    "worlds": 152,
+    "options": 20,
+    "possible": 20,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 7,
+    "worlds": 123,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 8,
+    "worlds": 13,
+    "options": 19,
+    "possible": 12,
+    "impossible": 7,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 9,
+    "worlds": 114,
+    "options": 25,
+    "possible": 22,
+    "impossible": 3,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 10,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 5
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 11,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 1
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 12,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 13,
+    "worlds": 139,
+    "options": 25,
+    "possible": 25,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 14,
+    "worlds": 51,
+    "options": 19,
+    "possible": 18,
+    "impossible": 1,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 15,
+    "worlds": 164,
+    "options": 24,
+    "possible": 24,
+    "impossible": 0,
+    "certified": 0,
+    "proof_checks": 0
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 16,
+    "worlds": 37,
+    "options": 20,
+    "possible": 16,
+    "impossible": 4,
+    "certified": 3,
+    "proof_checks": 3
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 17,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 25,
+    "proof_checks": 5
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 18,
+    "worlds": 0,
+    "options": 20,
+    "possible": 0,
+    "impossible": 20,
+    "certified": 20,
+    "proof_checks": 1
+  },
+  {
+    "profile": "weighted_multi_capacity",
+    "seed": 19,
+    "worlds": 0,
+    "options": 25,
+    "possible": 0,
+    "impossible": 25,
+    "certified": 0,
+    "proof_checks": 0
+  }
+]

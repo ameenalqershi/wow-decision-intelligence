@@ -1,0 +1,82 @@
+[
+  {
+    "n": 18,
+    "constraints": 5,
+    "status": "complete",
+    "minimal": "275",
+    "maximal": "179",
+    "groups_min": 122,
+    "groups_max": 36,
+    "ms": 6.39,
+    "brute_match": true
+  },
+  {
+    "n": 20,
+    "constraints": 10,
+    "status": "complete",
+    "minimal": "241",
+    "maximal": "162",
+    "groups_min": 179,
+    "groups_max": 36,
+    "ms": 24.57,
+    "brute_match": true
+  },
+  {
+    "n": 22,
+    "constraints": 20,
+    "status": "complete",
+    "minimal": "593",
+    "maximal": "493",
+    "groups_min": 234,
+    "groups_max": 45,
+    "ms": 52.87,
+    "brute_match": true
+  },
+  {
+    "n": 22,
+    "constraints": 50,
+    "status": "complete",
+    "minimal": "347",
+    "maximal": "300",
+    "groups_min": 251,
+    "groups_max": 42,
+    "ms": 662.98,
+    "brute_match": true
+  },
+  {
+    "n": 80,
+    "constraints": 5,
+    "status": "complete",
+    "minimal": "17220",
+    "maximal": "5331",
+    "groups_min": 423,
+    "groups_max": 138,
+    "ms": 59.79
+  },
+  {
+    "n": 80,
+    "constraints": 10,
+    "status": "complete",
+    "minimal": "33763",
+    "maximal": "16388",
+    "groups_min": 988,
+    "groups_max": 210,
+    "ms": 200.64
+  },
+  {
+    "n": 80,
+    "constraints": 20,
+    "status": "complete",
+    "minimal": "65727",
+    "maximal": "46223",
+    "groups_min": 1847,
+    "groups_max": 243,
+    "ms": 1088.62
+  },
+  {
+    "n": 80,
+    "constraints": 50,
+    "status": "unknown",
+    "reason": "time"
+  }
+]

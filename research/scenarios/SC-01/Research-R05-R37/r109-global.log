@@ -1,0 +1,17 @@
+{"n": 20, "k": 3, "conditional": false, "nodes": 10, "ms": 0.43, "proof_bytes": 1021, "verified": true}
+{"n": 20, "k": 3, "conditional": true, "nodes": 3, "ms": 0.14, "proof_bytes": 321, "verified": true}
+{"n": 20, "k": 4, "conditional": false, "nodes": 41, "ms": 2.76, "proof_bytes": 4545, "verified": true}
+{"n": 20, "k": 4, "conditional": true, "nodes": 10, "ms": 0.67, "proof_bytes": 1119, "verified": true}
+{"n": 100, "k": 3, "conditional": false, "nodes": 10, "ms": 1.09, "proof_bytes": 1021, "verified": true}
+{"n": 100, "k": 3, "conditional": true, "nodes": 3, "ms": 0.48, "proof_bytes": 321, "verified": true}
+{"n": 100, "k": 4, "conditional": false, "nodes": 41, "ms": 5.38, "proof_bytes": 4545, "verified": true}
+{"n": 100, "k": 4, "conditional": true, "nodes": 10, "ms": 1.43, "proof_bytes": 1119, "verified": true}
+{"n": 1000, "k": 3, "conditional": false, "nodes": 10, "ms": 9.3, "proof_bytes": 1021, "verified": true}
+{"n": 1000, "k": 3, "conditional": true, "nodes": 3, "ms": 2.9, "proof_bytes": 321, "verified": true}
+{"n": 1000, "k": 4, "conditional": false, "nodes": 41, "ms": 42.26, "proof_bytes": 4545, "verified": true}
+{"n": 1000, "k": 4, "conditional": true, "nodes": 10, "ms": 22.35, "proof_bytes": 1119, "verified": true}
+{"n": 5000, "k": 3, "conditional": false, "nodes": 10, "ms": 61.21, "proof_bytes": 1021, "verified": true}
+{"n": 5000, "k": 3, "conditional": true, "nodes": 3, "ms": 15.65, "proof_bytes": 321, "verified": true}
+{"n": 5000, "k": 4, "conditional": false, "nodes": 41, "ms": 265.0, "proof_bytes": 4545, "verified": true}
+{"n": 5000, "k": 4, "conditional": true, "nodes": 10, "ms": 51.7, "proof_bytes": 1119, "verified": true}
+SMALL 384 Counter({'possible': 196, 'impossible': 188})

@@ -1,0 +1,834 @@
+{
+  "small": [
+    {
+      "profile": "job_shop_setup",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 1
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 2,
+      "maximal": 2,
+      "calls": 13,
+      "maxrank": 2
+    },
+    {
+      "profile": "job_shop_setup",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 2,
+      "maximal": 2,
+      "calls": 13,
+      "maxrank": 2
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 6,
+      "maxrank": 1
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "shift_calendar",
+      "minimal": 2,
+      "maximal": 3,
+      "calls": 19,
+      "maxrank": 3
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 3,
+      "maximal": 2,
+      "calls": 18,
+      "maxrank": 2
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 3,
+      "maximal": 2,
+      "calls": 15,
+      "maxrank": 2
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "material_receipts",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 5,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 2,
+      "maximal": 4,
+      "calls": 26,
+      "maxrank": 4
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 2,
+      "maximal": 3,
+      "calls": 17,
+      "maxrank": 3
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "multi_bom",
+      "minimal": 3,
+      "maximal": 3,
+      "calls": 21,
+      "maxrank": 2
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 2,
+      "maximal": 3,
+      "calls": 17,
+      "maxrank": 3
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 3,
+      "maximal": 2,
+      "calls": 15,
+      "maxrank": 2
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 2,
+      "maximal": 1,
+      "calls": 7,
+      "maxrank": 1
+    },
+    {
+      "profile": "supplier_contract",
+      "minimal": 3,
+      "maximal": 3,
+      "calls": 22,
+      "maxrank": 3
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 3,
+      "maximal": 3,
+      "calls": 20,
+      "maxrank": 2
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 2,
+      "maximal": 2,
+      "calls": 14,
+      "maxrank": 2
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 1,
+      "maximal": 2,
+      "calls": 10,
+      "maxrank": 2
+    },
+    {
+      "profile": "labor_skills",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 6,
+      "maxrank": 1
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 1,
+      "maximal": 2,
+      "calls": 11,
+      "maxrank": 2
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "alternative_routing",
+      "minimal": 1,
+      "maximal": 4,
+      "calls": 17,
+      "maxrank": 4
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 3,
+      "maximal": 2,
+      "calls": 16,
+      "maxrank": 2
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 2,
+      "maximal": 2,
+      "calls": 13,
+      "maxrank": 2
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 1,
+      "maximal": 2,
+      "calls": 9,
+      "maxrank": 2
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "minimal": 3,
+      "maximal": 5,
+      "calls": 27,
+      "maxrank": 3
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 5,
+      "maxrank": 1
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 2,
+      "maximal": 1,
+      "calls": 7,
+      "maxrank": 1
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 3,
+      "maximal": 1,
+      "calls": 10,
+      "maxrank": 1
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 2,
+      "maximal": 1,
+      "calls": 7,
+      "maxrank": 1
+    },
+    {
+      "profile": "energy_peak",
+      "minimal": 1,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 1
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 1,
+      "maximal": 2,
+      "calls": 8,
+      "maxrank": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 1,
+      "maximal": 3,
+      "calls": 13,
+      "maxrank": 3
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 3,
+      "maximal": 2,
+      "calls": 18,
+      "maxrank": 2
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "batch_and_lot",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "logical_coupling",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 4,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 1,
+      "maximal": 2,
+      "calls": 8,
+      "maxrank": 2
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 1,
+      "maximal": 0,
+      "calls": 1,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 3,
+      "maxrank": 0
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "minimal": 0,
+      "maximal": 1,
+      "calls": 2,
+      "maxrank": 0
+    }
+  ],
+  "dense": [
+    {
+      "profile": "job_shop_setup",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 280.03
+    },
+    {
+      "profile": "shift_calendar",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 7,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 197.16
+    },
+    {
+      "profile": "material_receipts",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 349.97
+    },
+    {
+      "profile": "multi_bom",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 273.97
+    },
+    {
+      "profile": "supplier_contract",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 4,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 141.44
+    },
+    {
+      "profile": "labor_skills",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 280.4
+    },
+    {
+      "profile": "alternative_routing",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 6,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 198.88
+    },
+    {
+      "profile": "cross_plant_transfer",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 247.41
+    },
+    {
+      "profile": "energy_peak",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 1,
+      "maximal": 1,
+      "maxrank": 1,
+      "calls": 7,
+      "checked": 4,
+      "unknown_checks": 0,
+      "ms": 136.9
+    },
+    {
+      "profile": "batch_and_lot",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 6,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 385.99
+    },
+    {
+      "profile": "logical_coupling",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 6,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 247.78
+    },
+    {
+      "profile": "weighted_multi_capacity",
+      "n": 60,
+      "predicates": 9,
+      "status": "complete",
+      "minimal": 0,
+      "maximal": 1,
+      "maxrank": 0,
+      "calls": 5,
+      "checked": 1,
+      "unknown_checks": 0,
+      "ms": 281.84
+    }
+  ]
+}

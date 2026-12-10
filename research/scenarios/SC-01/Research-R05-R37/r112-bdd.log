@@ -1,0 +1,15 @@
+BRUTE 120
+{"n": 16, "resources": 3, "profile": "weighted", "unique": 16, "density": 1.0, "feasible_worlds": "7630", "compile_states": 7780, "feasible_nodes": 868, "forward_count_checked": true, "status": "complete", "minimal": "3119", "maximal": "2391", "minimal_nodes": 1434, "maximal_nodes": 1180, "sample_checks": 1000, "total_nodes": 5961, "ms": 100.59}
+{"n": 16, "resources": 3, "profile": "sparse", "unique": 16, "density": 1.0, "feasible_worlds": "13407", "compile_states": 7466, "feasible_nodes": 921, "forward_count_checked": true, "status": "complete", "minimal": "2289", "maximal": "2307", "minimal_nodes": 1222, "maximal_nodes": 1407, "sample_checks": 1000, "total_nodes": 7076, "ms": 94.55}
+{"n": 24, "resources": 3, "profile": "weighted", "unique": 24, "density": 1.0, "feasible_worlds": "2636735", "compile_states": 189199, "feasible_nodes": 16666, "forward_count_checked": true, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 113695, "ms": 2201.9}
+{"n": 24, "resources": 3, "profile": "sparse", "unique": 24, "density": 1.0, "feasible_worlds": "1116979", "compile_states": 55192, "feasible_nodes": 15224, "forward_count_checked": true, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 144974, "ms": 1371.12}
+{"n": 32, "resources": 3, "profile": "weighted", "unique": 32, "density": 1.0, "status": "unknown_budget", "reason": "compile_states", "total_nodes": 87986, "ms": 2062.34}
+{"n": 32, "resources": 3, "profile": "sparse", "unique": 32, "density": 1.0, "feasible_worlds": "972534757", "compile_states": 361136, "feasible_nodes": 129277, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 245685, "ms": 2971.0}
+{"n": 48, "resources": 3, "profile": "weighted", "unique": 48, "density": 1.0, "status": "unknown_budget", "reason": "compile_states", "total_nodes": 54814, "ms": 2139.36}
+{"n": 48, "resources": 3, "profile": "sparse", "unique": 48, "density": 1.0, "status": "unknown_budget", "reason": "compile_states", "total_nodes": 145111, "ms": 2141.45}
+{"n": 64, "resources": 4, "profile": "weighted", "unique": 64, "density": 1.0, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 24886, "ms": 3000.03}
+{"n": 64, "resources": 4, "profile": "sparse", "unique": 64, "density": 1.0, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 32361, "ms": 3000.04}
+{"n": 100, "resources": 6, "profile": "weighted", "unique": 100, "density": 1.0, "status": "unknown_budget", "reason": "compile_states", "total_nodes": 70776, "ms": 2525.7}
+{"n": 100, "resources": 6, "profile": "sparse", "unique": 100, "density": 1.0, "status": "unknown_budget", "reason": "compile_states", "total_nodes": 173076, "ms": 2627.89}
+{"n": 200, "resources": 8, "profile": "weighted", "unique": 200, "density": 1.0, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 134985, "ms": 3000.12}
+{"n": 200, "resources": 8, "profile": "sparse", "unique": 200, "density": 1.0, "status": "unknown_budget", "reason": "node_state_time_budget", "total_nodes": 250001, "ms": 2788.15}

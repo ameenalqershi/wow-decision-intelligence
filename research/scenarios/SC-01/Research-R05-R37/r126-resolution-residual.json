@@ -1,0 +1,132 @@
+[
+  {
+    "n": 120,
+    "query": 3,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 13,
+    "resolutions": 6,
+    "hits": 0,
+    "ms": 36.85
+  },
+  {
+    "n": 120,
+    "query": 7,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 31,
+    "resolutions": 15,
+    "hits": 2,
+    "ms": 36.77
+  },
+  {
+    "n": 120,
+    "query": 34,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 31,
+    "resolutions": 15,
+    "hits": 2,
+    "ms": 51.33
+  },
+  {
+    "n": 120,
+    "query": 39,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 48,
+    "resolutions": 22,
+    "hits": 4,
+    "ms": 40.76
+  },
+  {
+    "n": 250,
+    "query": 2,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 0,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 112.72
+  },
+  {
+    "n": 250,
+    "query": 6,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 0,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 107.9
+  },
+  {
+    "n": 250,
+    "query": 14,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 1,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 119.41
+  },
+  {
+    "n": 250,
+    "query": 22,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 1,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 112.25
+  },
+  {
+    "n": 250,
+    "query": 26,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 1,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 112.29
+  },
+  {
+    "n": 250,
+    "query": 30,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 1,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 115.51
+  },
+  {
+    "n": 250,
+    "query": 34,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 1,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 121.02
+  },
+  {
+    "n": 1000,
+    "query": 15,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 0,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 486.52
+  },
+  {
+    "n": 1000,
+    "query": 19,
+    "status": "unknown",
+    "nodes": 101,
+    "rules": 0,
+    "resolutions": 0,
+    "hits": 0,
+    "ms": 441.06
+  }
+]

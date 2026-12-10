@@ -1,0 +1,170 @@
+{
+  "replay": {
+    "impossible": 40,
+    "possible": 264
+  },
+  "models": [
+    {
+      "n": 20,
+      "slack": 0.0,
+      "model": "db4aa813225efea7cdf558aac95cd760c83c64822ed868be0b69fdd14466886d",
+      "verified": 37
+    },
+    {
+      "n": 20,
+      "slack": 0.7,
+      "model": "a70a6bda3354cb4fc683acc6a344b4de1004922e7bd423f328ca99e5aba3283c",
+      "verified": 40
+    },
+    {
+      "n": 60,
+      "slack": 0.0,
+      "model": "0ee51bf69385144592c0fda74fe7295c3abf9611f0cc1cc15ebf75ada71b6904",
+      "verified": 35
+    },
+    {
+      "n": 60,
+      "slack": 0.7,
+      "model": "edc6bb58f9f16f28d3f6330a7ef16116a193b9c07713688b8f08fd6a44d9c40e",
+      "verified": 40
+    },
+    {
+      "n": 120,
+      "slack": 0.0,
+      "model": "c8aecda3c9459e0add4f96c773b6f924a6c60088b1f1d247bfecb9979e72c971",
+      "verified": 25
+    },
+    {
+      "n": 120,
+      "slack": 0.7,
+      "model": "e19557911e4c21ce63db6d8fefefdea32fa84a6cddf9711df2547f9f27342584",
+      "verified": 40
+    },
+    {
+      "n": 250,
+      "slack": 0.0,
+      "model": "c4c1941a2c53be54af2b6dab5307a94cd2e7b29c4dd0489d300b4604d07bc178",
+      "verified": 14
+    },
+    {
+      "n": 250,
+      "slack": 0.7,
+      "model": "6e57d21b291a7817daa2670f510c7be8f1f34b9d76cbdd6aa648b4a7a1b43af2",
+      "verified": 40
+    },
+    {
+      "n": 1000,
+      "slack": 0.0,
+      "model": "f52cfc4185375560e40c1aef2aa6703ef77e2c3f562dfa2abf8c4383529012cb",
+      "verified": 13
+    },
+    {
+      "n": 1000,
+      "slack": 0.7,
+      "model": "1234270bf21eb32472c883fe603c1a7ebfbf0f13b4d2a97e1d350c38a51246a2",
+      "verified": 20
+    }
+  ],
+  "count_reference": [
+    {
+      "n": 14,
+      "cp_status": "OPTIMAL",
+      "counts": [
+        56,
+        1,
+        6,
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        0,
+        0
+      ],
+      "full_match": true,
+      "ms": 2157.67
+    },
+    {
+      "n": 16,
+      "cp_status": "OPTIMAL",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "full_match": true,
+      "ms": 44.9
+    },
+    {
+      "n": 18,
+      "cp_status": "OPTIMAL",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "full_match": true,
+      "ms": 21.64
+    },
+    {
+      "n": 20,
+      "cp_status": "OPTIMAL",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "full_match": true,
+      "ms": 29.09
+    }
+  ]
+}

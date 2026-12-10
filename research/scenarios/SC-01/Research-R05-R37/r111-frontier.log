@@ -1,0 +1,13 @@
+SMALL 96 101 98 553
+{"profile": "job_shop_setup", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 280.03}
+{"profile": "shift_calendar", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 7, "checked": 1, "unknown_checks": 0, "ms": 197.16}
+{"profile": "material_receipts", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 349.97}
+{"profile": "multi_bom", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 273.97}
+{"profile": "supplier_contract", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 4, "checked": 1, "unknown_checks": 0, "ms": 141.44}
+{"profile": "labor_skills", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 280.4}
+{"profile": "alternative_routing", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 6, "checked": 1, "unknown_checks": 0, "ms": 198.88}
+{"profile": "cross_plant_transfer", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 247.41}
+{"profile": "energy_peak", "n": 60, "predicates": 9, "status": "complete", "minimal": 1, "maximal": 1, "maxrank": 1, "calls": 7, "checked": 4, "unknown_checks": 0, "ms": 136.9}
+{"profile": "batch_and_lot", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 6, "checked": 1, "unknown_checks": 0, "ms": 385.99}
+{"profile": "logical_coupling", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 6, "checked": 1, "unknown_checks": 0, "ms": 247.78}
+{"profile": "weighted_multi_capacity", "n": 60, "predicates": 9, "status": "complete", "minimal": 0, "maximal": 1, "maxrank": 0, "calls": 5, "checked": 1, "unknown_checks": 0, "ms": 281.84}

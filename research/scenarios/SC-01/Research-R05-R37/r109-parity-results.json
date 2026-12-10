@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "n": 4,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 4,
+      "proof_length": 4,
+      "ms": 0.03,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 4,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 4,
+      "proof_length": 4,
+      "ms": 0.02,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 20,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 20,
+      "proof_length": 20,
+      "ms": 0.04,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 20,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 20,
+      "proof_length": 20,
+      "ms": 0.05,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 100,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 100,
+      "proof_length": 100,
+      "ms": 0.18,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 100,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 100,
+      "proof_length": 100,
+      "ms": 0.16,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 1000,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 1000,
+      "proof_length": 1000,
+      "ms": 2.46,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 1000,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 1000,
+      "proof_length": 1000,
+      "ms": 1.86,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 10000,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 10000,
+      "proof_length": 10000,
+      "ms": 22.7,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 10000,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 10000,
+      "proof_length": 10000,
+      "ms": 22.52,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 50000,
+      "seed": 73,
+      "primal_density": 1.0,
+      "parity_edges": 50000,
+      "proof_length": 50000,
+      "ms": 257.17,
+      "valid_control": true,
+      "mutations_rejected": 2
+    },
+    {
+      "n": 50000,
+      "seed": 89,
+      "primal_density": 1.0,
+      "parity_edges": 50000,
+      "proof_length": 50000,
+      "ms": 127.71,
+      "valid_control": true,
+      "mutations_rejected": 2
+    }
+  ],
+  "brute_cases": 160,
+  "brute_inconsistent": 121
+}

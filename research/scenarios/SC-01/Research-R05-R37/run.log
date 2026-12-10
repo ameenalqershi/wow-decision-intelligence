@@ -1,0 +1,96 @@
+ORTools 9.15.6755
+SCIP SCIP 10.0.0 [LP solver: SoPlex 8.0.0]
+CBC Cbc 2.10.12
+HIGHS PDLP Solver
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-anchor [('cp_sat', 'optimal', 3), ('scip', 'optimal', 3), ('cbc', 'optimal', 3), ('highs', 'optimal', 3)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-anchor [('cp_sat', 'optimal', 3), ('scip', 'optimal', 3), ('cbc', 'optimal', 3), ('highs', 'optimal', 3)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-outage-reference [('cp_sat', 'optimal', 12), ('scip', 'optimal', 12), ('cbc', 'optimal', 12), ('highs', 'optimal', 12)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-stock-short [('cp_sat', 'infeasible', None), ('scip', 'infeasible', None), ('cbc', 'infeasible', None), ('highs', 'infeasible', None)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-late-receipt [('cp_sat', 'infeasible', None), ('scip', 'infeasible', None), ('cbc', 'infeasible', None), ('highs', 'infeasible', None)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-idle-benefit [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-horizon-short [('cp_sat', 'infeasible', None), ('scip', 'infeasible', None), ('cbc', 'infeasible', None), ('highs', 'infeasible', None)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-zero-weights [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-receipt-boundary [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-same-tick-receipts [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n4-s17 [('cp_sat', 'optimal', 4), ('scip', 'optimal', 4), ('cbc', 'optimal', 4), ('highs', 'optimal', 4)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n4-s17 [('cp_sat', 'optimal', 12), ('scip', 'optimal', 12), ('cbc', 'optimal', 12), ('highs', 'optimal', 12)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n4-s29 [('cp_sat', 'optimal', 19), ('scip', 'optimal', 19), ('cbc', 'optimal', 19), ('highs', 'optimal', 19)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n4-s29 [('cp_sat', 'optimal', 19), ('scip', 'optimal', 19), ('cbc', 'optimal', 19), ('highs', 'optimal', 19)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n4-s43 [('cp_sat', 'optimal', 18), ('scip', 'optimal', 18), ('cbc', 'optimal', 18), ('highs', 'optimal', 18)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n4-s43 [('cp_sat', 'optimal', 37), ('scip', 'optimal', 37), ('cbc', 'optimal', 37), ('highs', 'optimal', 37)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n6-s17 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n6-s17 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n6-s29 [('cp_sat', 'optimal', 2), ('scip', 'optimal', 2), ('cbc', 'optimal', 2), ('highs', 'optimal', 2)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n6-s29 [('cp_sat', 'optimal', 2), ('scip', 'optimal', 2), ('cbc', 'optimal', 2), ('highs', 'optimal', 2)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n6-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n6-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n8-s17 [('cp_sat', 'optimal', 78), ('scip', 'optimal', 78), ('cbc', 'optimal', 78), ('highs', 'optimal', 78)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n8-s17 [('cp_sat', 'optimal', 78), ('scip', 'optimal', 78), ('cbc', 'optimal', 78), ('highs', 'optimal', 78)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n8-s29 [('cp_sat', 'optimal', 8), ('scip', 'optimal', 8), ('cbc', 'optimal', 8), ('highs', 'optimal', 8)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n8-s29 [('cp_sat', 'optimal', 8), ('scip', 'optimal', 8), ('cbc', 'optimal', 8), ('highs', 'optimal', 8)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n8-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n8-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n10-s17 [('cp_sat', 'optimal', 109), ('scip', 'optimal', 109), ('cbc', 'optimal', 109), ('highs', 'optimal', 109)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n10-s17 [('cp_sat', 'optimal', 109), ('scip', 'optimal', 109), ('cbc', 'optimal', 109), ('highs', 'optimal', 109)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n10-s29 [('cp_sat', 'optimal', 2), ('scip', 'optimal', 2), ('cbc', 'optimal', 2), ('highs', 'optimal', 2)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n10-s29 [('cp_sat', 'optimal', 2), ('scip', 'optimal', 2), ('cbc', 'optimal', 2), ('highs', 'optimal', 2)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n10-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n10-s43 [('cp_sat', 'optimal', 0), ('scip', 'optimal', 0), ('cbc', 'optimal', 0), ('highs', 'optimal', 0)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n12-s17 [('cp_sat', 'optimal', 32), ('scip', 'optimal', 32), ('cbc', 'optimal', 32), ('highs', 'optimal', 32)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n12-s17 [('cp_sat', 'optimal', 32), ('scip', 'optimal', 32), ('cbc', 'optimal', 32), ('highs', 'optimal', 32)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n12-s29 [('cp_sat', 'optimal', 236), ('scip', 'optimal', 236), ('cbc', 'optimal', 236), ('highs', 'optimal', 236)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n12-s29 [('cp_sat', 'optimal', 236), ('scip', 'optimal', 236), ('cbc', 'optimal', 236), ('highs', 'optimal', 236)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n12-s43 [('cp_sat', 'optimal', 60), ('scip', 'optimal', 60), ('cbc', 'optimal', 60), ('highs', 'optimal', 60)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n12-s43 [('cp_sat', 'optimal', 60), ('scip', 'optimal', 60), ('cbc', 'optimal', 60), ('highs', 'optimal', 60)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n14-s17 [('cp_sat', 'optimal', 337), ('scip', 'optimal', 337), ('cbc', 'optimal', 337), ('highs', 'optimal', 337)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n14-s17 [('cp_sat', 'feasible', 337), ('scip', 'optimal', 337), ('cbc', 'optimal', 337), ('highs', 'optimal', 337)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n14-s29 [('cp_sat', 'optimal', 166), ('scip', 'optimal', 166), ('cbc', 'optimal', 166), ('highs', 'optimal', 166)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n14-s29 [('cp_sat', 'optimal', 166), ('scip', 'optimal', 166), ('cbc', 'optimal', 166), ('highs', 'optimal', 166)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L0-n14-s43 [('cp_sat', 'optimal', 81), ('scip', 'optimal', 81), ('cbc', 'optimal', 81), ('highs', 'optimal', 81)]
+Running HiGHS 1.12.0 (git hash: 755a8e02): Copyright (c) 2025 HiGHS under MIT licence terms
+L1-n14-s43 [('cp_sat', 'optimal', 81), ('scip', 'optimal', 81), ('cbc', 'optimal', 81), ('highs', 'optimal', 81)]

@@ -1,0 +1,7 @@
+DATA 30 695de87106799e13aec99972b246854be365e74b9c71c0fc206d3c5e13b42924
+DATA 32 dbffff68b27845fdac3a5a034606dd204ba178aca8719d70e8dc29f9bafb0606
+DATA 34 cddbe0ad98cd58da55dfe484cf28017e6ae2cdaafe311aed98bcbe612b4b394b
+FRONTIER {"n": 120, "rows": 50, "rank": 50, "queries": 400, "minimal_unique": 200, "maximal_unique": 200, "minimal_rank_range": [27, 36], "maximal_rank_range": [31, 37], "ms": 173.15}
+FRONTIER {"n": 200, "rows": 50, "rank": 50, "queries": 400, "minimal_unique": 200, "maximal_unique": 200, "minimal_rank_range": [35, 46], "maximal_rank_range": [39, 48], "ms": 278.89}
+FRONTIER {"n": 500, "rows": 100, "rank": 100, "queries": 400, "minimal_unique": 200, "maximal_unique": 200, "minimal_rank_range": [95, 111], "maximal_rank_range": [97, 116], "ms": 690.36}
+FRONTIER {"n": 1000, "rows": 200, "rank": 200, "queries": 400, "minimal_unique": 200, "maximal_unique": 200, "minimal_rank_range": [199, 223], "maximal_rank_range": [203, 226], "ms": 1856.92}

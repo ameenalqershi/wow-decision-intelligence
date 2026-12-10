@@ -1,0 +1,152 @@
+[
+  {
+    "n": 5000,
+    "m": 10,
+    "k": 50,
+    "plants": 1,
+    "profile": "repetitive",
+    "seed": 31,
+    "routing_edges": 3750,
+    "routing": {
+      "tp": 3750,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "resource_incidence_edges": 15000,
+    "clean_conflict_alerts": 0,
+    "tests": {
+      "cycle_nodes": {
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "stock_short": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "calendar_bad": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "hard_deadline": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "elapsed_ms": 35.45,
+    "peak_rss_kib": 37768
+  },
+  {
+    "n": 100000,
+    "m": 500,
+    "k": 5000,
+    "plants": 10,
+    "profile": "shortage",
+    "seed": 47,
+    "routing_edges": 75000,
+    "routing": {
+      "tp": 75000,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "resource_incidence_edges": 300000,
+    "clean_conflict_alerts": 0,
+    "tests": {
+      "cycle_nodes": {
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "stock_short": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "calendar_bad": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "hard_deadline": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "elapsed_ms": 632.25,
+    "peak_rss_kib": 72212
+  },
+  {
+    "n": 1000000,
+    "m": 5000,
+    "k": 50000,
+    "plants": 50,
+    "profile": "make-to-order",
+    "seed": 83,
+    "routing_edges": 750000,
+    "routing": {
+      "tp": 750000,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "resource_incidence_edges": 3000000,
+    "clean_conflict_alerts": 0,
+    "tests": {
+      "cycle_nodes": {
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "stock_short": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "calendar_bad": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "hard_deadline": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "elapsed_ms": 7291.47,
+    "peak_rss_kib": 401684
+  }
+]

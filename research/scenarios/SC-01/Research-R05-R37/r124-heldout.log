@@ -1,0 +1,5 @@
+20 12 {}
+60 11 {'unknown': 1}
+120 10 {'unknown': 2}
+250 3 {'possible': 7, 'unknown': 2}
+1000 4 {'possible': 5, 'unknown': 3}

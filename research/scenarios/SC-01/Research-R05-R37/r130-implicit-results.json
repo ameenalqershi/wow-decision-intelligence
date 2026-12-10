@@ -1,0 +1,72 @@
+[
+  {
+    "n": 12,
+    "seed": 881,
+    "model": "b904ddd4691b34efb13d21a22efd47904c182ca28ddcc040bfe606a9c72cf410",
+    "groups": 4,
+    "full_combinations": 44,
+    "pricing_ms": 0.49,
+    "prep_ms": 0.12,
+    "reference_ms": 15.53,
+    "matches": 4,
+    "visited": 32,
+    "leaves": 12,
+    "prunes": 9
+  },
+  {
+    "n": 60,
+    "seed": 1971,
+    "model": "6d4719ec3c6e8b7bc7138a76514d40543114fd99c9c59594d7c60e2956ae23cd",
+    "groups": 20,
+    "full_combinations": 1030,
+    "pricing_ms": 2.75,
+    "prep_ms": 0.47,
+    "reference_ms": 29.31,
+    "matches": 20,
+    "visited": 234,
+    "leaves": 91,
+    "prunes": 100
+  },
+  {
+    "n": 250,
+    "seed": 2161,
+    "model": "5d740bf7f2e99cd1f4302f6c641429a735598b40da139c7d32ba7d8caae5c3a1",
+    "groups": 84,
+    "full_combinations": 4386,
+    "pricing_ms": 9.46,
+    "prep_ms": 1.82,
+    "reference_ms": 125.39,
+    "matches": 84,
+    "visited": 934,
+    "leaves": 408,
+    "prunes": 389
+  },
+  {
+    "n": 1000,
+    "seed": 2911,
+    "model": "dc25b914cee7730b68fc5a8855f1939b91a76f5f0481bf65645db550493121f0",
+    "groups": 334,
+    "full_combinations": 21963,
+    "pricing_ms": 40.05,
+    "prep_ms": 8.55,
+    "reference_ms": 643.65,
+    "matches": 334,
+    "visited": 3916,
+    "leaves": 1714,
+    "prunes": 1748
+  },
+  {
+    "n": 10000,
+    "seed": 11911,
+    "model": "b575a7a8e525ac8bac46debbd9bb33fa1762b692af0435913b0799461e536e7b",
+    "groups": 3334,
+    "full_combinations": 206948,
+    "pricing_ms": 415.67,
+    "prep_ms": 94.99,
+    "reference_ms": 6616.04,
+    "matches": 3334,
+    "visited": 39961,
+    "leaves": 17215,
+    "prunes": 18263
+  }
+]

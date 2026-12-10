@@ -1,0 +1,6 @@
+{"n": 5000, "iterations": 40, "buckets": 41, "lb": 0, "ub": 4434141, "gap_pct": 100.0, "initial_lb": 0, "elapsed_ms": 384.68, "peak_rss_kib": 42012}
+{"n": 10000, "iterations": 40, "buckets": 41, "lb": 0, "ub": 6962635, "gap_pct": 100.0, "initial_lb": 0, "elapsed_ms": 694.39, "peak_rss_kib": 45604}
+{"n": 50000, "iterations": 24, "buckets": 41, "lb": 1213776, "ub": 153219133, "gap_pct": 99.2078, "initial_lb": 120, "elapsed_ms": 1487.03, "peak_rss_kib": 50300}
+{"n": 100000, "iterations": 24, "buckets": 41, "lb": 740, "ub": 49744445, "gap_pct": 99.9985, "initial_lb": 740, "elapsed_ms": 3194.6, "peak_rss_kib": 58816}
+{"n": 500000, "iterations": 6, "buckets": 41, "lb": 6990, "ub": 1979469016, "gap_pct": 99.9996, "initial_lb": 6990, "elapsed_ms": 4302.32, "peak_rss_kib": 128464}
+{"n": 1000000, "iterations": 6, "buckets": 41, "lb": 20428, "ub": 438568966, "gap_pct": 99.9953, "initial_lb": 20428, "elapsed_ms": 10767.0, "peak_rss_kib": 237284}

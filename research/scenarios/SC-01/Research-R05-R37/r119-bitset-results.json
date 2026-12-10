@@ -1,0 +1,117 @@
+{
+  "brute": 100,
+  "rows": [
+    {
+      "n": 20,
+      "rows": 5,
+      "rank": 5,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "5351",
+        "4430",
+        "2287"
+      ],
+      "ms": 4.86,
+      "left_valid": 289,
+      "table_bytes": 40480,
+      "split": [
+        10,
+        10
+      ],
+      "independent_brute": true,
+      "permutation_match": true,
+      "total_ms": 325.1
+    },
+    {
+      "n": 24,
+      "rows": 10,
+      "rank": 10,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "52770",
+        "34421",
+        "21259"
+      ],
+      "ms": 31.68,
+      "left_valid": 1536,
+      "table_bytes": 562632,
+      "split": [
+        12,
+        12
+      ],
+      "permutation_match": true,
+      "total_ms": 59.52
+    },
+    {
+      "n": 28,
+      "rows": 20,
+      "rank": 20,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "180754",
+        "118965",
+        "70045"
+      ],
+      "ms": 212.92,
+      "left_valid": 4889,
+      "table_bytes": 6310478,
+      "split": [
+        14,
+        14
+      ],
+      "permutation_match": true,
+      "total_ms": 401.56
+    },
+    {
+      "n": 30,
+      "rows": 50,
+      "rank": 30,
+      "density": 1.0,
+      "status": "complete",
+      "counts": [
+        "237529",
+        "248464",
+        "116092"
+      ],
+      "ms": 507.91,
+      "left_valid": 4688,
+      "table_bytes": 31464501,
+      "split": [
+        15,
+        15
+      ],
+      "permutation_match": true,
+      "total_ms": 1060.17
+    },
+    {
+      "n": 32,
+      "rows": 50,
+      "rank": 32,
+      "density": 1.0,
+      "status": "unknown",
+      "reason": "bitset_table_memory",
+      "total_ms": 0.01
+    },
+    {
+      "n": 34,
+      "rows": 50,
+      "rank": 34,
+      "density": 1.0,
+      "status": "unknown",
+      "reason": "bitset_table_memory",
+      "total_ms": 0.01
+    },
+    {
+      "n": 40,
+      "rows": 50,
+      "rank": 40,
+      "density": 1.0,
+      "status": "unknown",
+      "reason": "bitset_table_memory",
+      "total_ms": 0.0
+    }
+  ]
+}

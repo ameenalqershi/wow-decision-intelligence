@@ -1,0 +1,2 @@
+{"cases": 300, "feasible": 122, "infeasible": 178, "energy_tp": 168, "pair_energy_tp": 178, "exact_tp": 178, "false_positive": 0, "forced_pairs": 269, "exact_forced_pairs": 280, "not_first": 188, "not_last": 185, "misses_recovered": 10, "elapsed_ms": 82.73}
+{"cases": 1000, "feasible": 283, "infeasible": 717, "energy_tp": 690, "pair_energy_tp": 715, "exact_tp": 717, "false_positive": 0, "forced_pairs": 720, "exact_forced_pairs": 735, "not_first": 469, "not_last": 468, "misses_recovered": 27, "elapsed_ms": 1281.7}

@@ -1,0 +1,30 @@
+[
+  {
+    "test": "horizon",
+    "result": "rejected"
+  },
+  {
+    "test": "release",
+    "result": "rejected"
+  },
+  {
+    "test": "precedence",
+    "result": "rejected"
+  },
+  {
+    "test": "calendar",
+    "result": "rejected"
+  },
+  {
+    "test": "material_short",
+    "result": "rejected"
+  },
+  {
+    "test": "machine_overlap",
+    "result": "rejected"
+  },
+  {
+    "test": "objective_tamper",
+    "result": "rejected"
+  }
+]

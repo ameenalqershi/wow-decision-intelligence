@@ -1,0 +1,1987 @@
+{
+  "small": [
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 4,
+        "adaptive": 2,
+        "single": 2
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 4
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "2": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "3": {
+          "unknown": 1,
+          "single": 1
+        }
+      },
+      "train_ms": 10.41,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.01,
+        "adaptive": 6.74
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 1,
+        "single": 2
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 2,
+        "adaptive": 2,
+        "single": 2,
+        "bank": 2
+      },
+      "reference": {
+        "possible": 2,
+        "impossible": 6,
+        "certified_infeasible": 6
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "adaptive": 2
+        },
+        "2": {
+          "single": 1,
+          "bank": 1
+        },
+        "3": {
+          "single": 1,
+          "bank": 1
+        }
+      },
+      "train_ms": 8.0,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.04,
+        "adaptive": 3.25
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 6,
+        "single": 2
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "single": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 19.5,
+      "query_ms": {
+        "single": 0.15,
+        "cached": 0.01,
+        "adaptive": 10.63
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 7,
+        "single": 1
+      },
+      "reference": {
+        "possible": 7,
+        "impossible": 1,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 10.89,
+      "query_ms": {
+        "single": 0.15,
+        "cached": 0.01,
+        "adaptive": 10.55
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 6,
+        "adaptive": 1,
+        "single": 1
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "adaptive": 1,
+          "unknown": 1
+        },
+        "2": {
+          "single": 1,
+          "unknown": 1
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 10.92,
+      "query_ms": {
+        "single": 0.15,
+        "cached": 0.01,
+        "adaptive": 9.6
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 8
+      },
+      "reference": {
+        "possible": 8
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 10.93,
+      "query_ms": {
+        "single": 0.11,
+        "cached": 0.05,
+        "adaptive": 12.02
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 4
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 4,
+        "single": 4
+      },
+      "reference": {
+        "impossible": 6,
+        "certified_infeasible": 4,
+        "possible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "single": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 6.36,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.0,
+        "adaptive": 5.98
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 8
+      },
+      "reference": {
+        "possible": 7,
+        "impossible": 1,
+        "certified_infeasible": 0
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 11.47,
+      "query_ms": {
+        "single": 0.15,
+        "cached": 0.01,
+        "adaptive": 14.52
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 5,
+        "single": 2
+      },
+      "bank_size": 5,
+      "results": {
+        "unknown": 2,
+        "bank": 3,
+        "adaptive": 1,
+        "single": 2
+      },
+      "reference": {
+        "impossible": 7,
+        "certified_infeasible": 6,
+        "possible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "bank": 2
+        },
+        "2": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "3": {
+          "single": 1,
+          "bank": 1
+        }
+      },
+      "train_ms": 3.92,
+      "query_ms": {
+        "single": 0.18,
+        "cached": 0.13,
+        "adaptive": 3.28
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 3,
+        "single": 2
+      },
+      "bank_size": 3,
+      "results": {
+        "unknown": 3,
+        "single": 1,
+        "bank": 4
+      },
+      "reference": {
+        "possible": 3,
+        "impossible": 5,
+        "certified_infeasible": 5
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 1,
+          "bank": 1
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "single": 1,
+          "bank": 1
+        },
+        "3": {
+          "bank": 2
+        }
+      },
+      "train_ms": 5.86,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.09,
+        "adaptive": 4.62
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 3
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 4,
+        "single": 3,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 4
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "single": 1,
+          "unknown": 1
+        },
+        "2": {
+          "adaptive": 1,
+          "unknown": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 7.77,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.0,
+        "adaptive": 6.22
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 8
+      },
+      "reference": {
+        "possible": 8
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 12.16,
+      "query_ms": {
+        "single": 0.11,
+        "cached": 0.01,
+        "adaptive": 11.85
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 1,
+        "single": 2
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 3,
+        "adaptive": 2,
+        "single": 3
+      },
+      "reference": {
+        "possible": 3,
+        "impossible": 5,
+        "certified_infeasible": 5
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "2": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "3": {
+          "unknown": 1,
+          "single": 1
+        }
+      },
+      "train_ms": 7.94,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.03,
+        "adaptive": 4.91
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 7,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 7,
+        "impossible": 1,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 1,
+          "adaptive": 1
+        }
+      },
+      "train_ms": 12.35,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.01,
+        "adaptive": 10.51
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 4
+      },
+      "bank_size": 4,
+      "results": {
+        "unknown": 5,
+        "adaptive": 2,
+        "single": 1
+      },
+      "reference": {
+        "impossible": 6,
+        "certified_infeasible": 3,
+        "possible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "2": {
+          "adaptive": 1,
+          "unknown": 1
+        },
+        "3": {
+          "unknown": 1,
+          "single": 1
+        }
+      },
+      "train_ms": 6.84,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.12,
+        "adaptive": 7.51
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 2,
+        "single": 1
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 4,
+        "single": 4
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 4
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "single": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 8.25,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.06,
+        "adaptive": 5.96
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 7,
+        "single": 1
+      },
+      "reference": {
+        "possible": 7,
+        "impossible": 1,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 12.28,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.01,
+        "adaptive": 10.26
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 7,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "adaptive": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 10.85,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.01,
+        "adaptive": 10.88
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2,
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 6,
+        "single": 1,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 8.46,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.05,
+        "adaptive": 9.71
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 6,
+        "adaptive": 1,
+        "single": 1
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "3": {
+          "unknown": 2
+        }
+      },
+      "train_ms": 9.16,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.01,
+        "adaptive": 9.01
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 2,
+        "single": 1
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 5,
+        "single": 3
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "single": 1,
+          "unknown": 1
+        },
+        "2": {
+          "unknown": 1,
+          "single": 1
+        },
+        "3": {
+          "single": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 8.59,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.05,
+        "adaptive": 7.52
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2,
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 5,
+        "single": 3
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 1,
+          "single": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 8.55,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.03,
+        "adaptive": 7.67
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 1,
+        "single": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 6,
+        "single": 2
+      },
+      "reference": {
+        "possible": 6,
+        "impossible": 2,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 9.66,
+      "query_ms": {
+        "single": 0.1,
+        "cached": 0.04,
+        "adaptive": 8.93
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 4
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 5,
+        "single": 3
+      },
+      "reference": {
+        "possible": 5,
+        "impossible": 3,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 1,
+          "single": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 6.37,
+      "query_ms": {
+        "single": 0.16,
+        "cached": 0.0,
+        "adaptive": 7.76
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1,
+        "combined": 3
+      },
+      "bank_size": 3,
+      "results": {
+        "unknown": 5,
+        "adaptive": 1,
+        "bank": 2
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 1,
+          "bank": 1
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "adaptive": 1,
+          "unknown": 1
+        },
+        "3": {
+          "bank": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 6.89,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.1,
+        "adaptive": 7.65
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 5
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 3,
+        "single": 4,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 2,
+        "impossible": 6,
+        "certified_infeasible": 5
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "2": {
+          "single": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 4.87,
+      "query_ms": {
+        "single": 0.2,
+        "cached": 0.0,
+        "adaptive": 4.78
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 1,
+        "single": 2
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 6,
+        "single": 1,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 3,
+        "impossible": 5,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 1,
+          "adaptive": 1
+        }
+      },
+      "train_ms": 8.37,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.05,
+        "adaptive": 10.58
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1,
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 7,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 7,
+        "impossible": 1,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "adaptive": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 11.15,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.05,
+        "adaptive": 11.63
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 2,
+        "single": 1
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 5,
+        "adaptive": 1,
+        "single": 2
+      },
+      "reference": {
+        "possible": 3,
+        "impossible": 5,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 1,
+          "single": 1
+        },
+        "3": {
+          "adaptive": 1,
+          "single": 1
+        }
+      },
+      "train_ms": 9.64,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.07,
+        "adaptive": 7.93
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 4,
+        "single": 3,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 4
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "single": 1,
+          "adaptive": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 9.57,
+      "query_ms": {
+        "single": 0.16,
+        "cached": 0.0,
+        "adaptive": 6.28
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 2,
+        "single": 5
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 3,
+        "single": 3,
+        "bank": 2
+      },
+      "reference": {
+        "possible": 2,
+        "impossible": 6,
+        "certified_infeasible": 5
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 1,
+          "bank": 1
+        },
+        "2": {
+          "single": 2
+        },
+        "3": {
+          "single": 1,
+          "bank": 1
+        }
+      },
+      "train_ms": 2.47,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.05,
+        "adaptive": 4.49
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 7,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 6,
+        "impossible": 2,
+        "certified_infeasible": 1
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "unknown": 1,
+          "adaptive": 1
+        }
+      },
+      "train_ms": 12.4,
+      "query_ms": {
+        "single": 0.11,
+        "cached": 0.01,
+        "adaptive": 10.93
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 3
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 6,
+        "adaptive": 1,
+        "single": 1
+      },
+      "reference": {
+        "possible": 6,
+        "impossible": 2,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 1,
+          "single": 1
+        },
+        "3": {
+          "adaptive": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 7.77,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.01,
+        "adaptive": 9.8
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 4
+      },
+      "bank_size": 0,
+      "results": {
+        "single": 5,
+        "unknown": 3
+      },
+      "reference": {
+        "impossible": 6,
+        "certified_infeasible": 5,
+        "possible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "single": 2
+        },
+        "1": {
+          "unknown": 1,
+          "single": 1
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 6.36,
+      "query_ms": {
+        "single": 0.16,
+        "cached": 0.0,
+        "adaptive": 4.58
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 4,
+        "single": 2
+      },
+      "bank_size": 3,
+      "results": {
+        "unknown": 2,
+        "adaptive": 2,
+        "bank": 3,
+        "single": 1
+      },
+      "reference": {
+        "possible": 2,
+        "impossible": 6,
+        "certified_infeasible": 6
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "1": {
+          "adaptive": 1,
+          "bank": 1
+        },
+        "2": {
+          "bank": 1,
+          "single": 1
+        },
+        "3": {
+          "bank": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 3.97,
+      "query_ms": {
+        "single": 0.13,
+        "cached": 0.08,
+        "adaptive": 3.39
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 2
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 5,
+        "single": 2,
+        "adaptive": 1
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 1,
+          "adaptive": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 9.66,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.0,
+        "adaptive": 7.91
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1
+      },
+      "bank_size": 0,
+      "results": {
+        "unknown": 6,
+        "single": 2
+      },
+      "reference": {
+        "possible": 6,
+        "impossible": 2,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "single": 1,
+          "unknown": 1
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "single": 1,
+          "unknown": 1
+        }
+      },
+      "train_ms": 10.89,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.0,
+        "adaptive": 8.88
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 1,
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 6,
+        "adaptive": 1,
+        "single": 1
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "unknown": 2
+        },
+        "3": {
+          "adaptive": 1,
+          "single": 1
+        }
+      },
+      "train_ms": 9.42,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.04,
+        "adaptive": 9.05
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "single": 3,
+        "combined": 1
+      },
+      "bank_size": 1,
+      "results": {
+        "unknown": 3,
+        "single": 5
+      },
+      "reference": {
+        "possible": 3,
+        "impossible": 5,
+        "certified_infeasible": 5
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "single": 1,
+          "unknown": 1
+        },
+        "2": {
+          "single": 2
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 6.46,
+      "query_ms": {
+        "single": 0.12,
+        "cached": 0.02,
+        "adaptive": 4.45
+      }
+    },
+    {
+      "train": 8,
+      "test": 8,
+      "trained": {
+        "combined": 2,
+        "single": 1
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 4,
+        "adaptive": 1,
+        "single": 3
+      },
+      "reference": {
+        "possible": 4,
+        "impossible": 4,
+        "certified_infeasible": 4
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 2
+        },
+        "1": {
+          "unknown": 2
+        },
+        "2": {
+          "adaptive": 1,
+          "single": 1
+        },
+        "3": {
+          "single": 2
+        }
+      },
+      "train_ms": 8.27,
+      "query_ms": {
+        "single": 0.14,
+        "cached": 0.06,
+        "adaptive": 6.32
+      }
+    }
+  ],
+  "rows": [
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {
+        "combined": 2
+      },
+      "bank_size": 2,
+      "results": {
+        "unknown": 34,
+        "bank": 1,
+        "single": 1,
+        "adaptive": 4
+      },
+      "reference": {
+        "possible": 31,
+        "impossible": 9,
+        "certified_infeasible": 6
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 9,
+          "adaptive": 1
+        },
+        "3": {
+          "bank": 1,
+          "single": 1,
+          "unknown": 5,
+          "adaptive": 3
+        }
+      },
+      "train_ms": 49.86,
+      "query_ms": {
+        "single": 1.14,
+        "cached": 0.57,
+        "adaptive": 83.37
+      },
+      "n": 20,
+      "resources": 10,
+      "slack": 0.0,
+      "density": 1.0,
+      "options": 80,
+      "logical": 4
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 37,
+        "adaptive": 3
+      },
+      "reference": {
+        "possible": 37,
+        "impossible": 3,
+        "certified_infeasible": 3
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "adaptive": 3,
+          "unknown": 7
+        }
+      },
+      "train_ms": 54.96,
+      "query_ms": {
+        "single": 1.09,
+        "cached": 0.03,
+        "adaptive": 83.56
+      },
+      "n": 20,
+      "resources": 10,
+      "slack": 0.7,
+      "density": 1.0,
+      "options": 80,
+      "logical": 4
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {
+        "combined": 5
+      },
+      "bank_size": 5,
+      "results": {
+        "unknown": 27,
+        "bank": 6,
+        "adaptive": 7
+      },
+      "reference": {
+        "possible": 18,
+        "unknown": 9,
+        "impossible": 13,
+        "certified_infeasible": 13
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 7,
+          "adaptive": 3
+        },
+        "3": {
+          "bank": 6,
+          "adaptive": 4
+        }
+      },
+      "train_ms": 67.78,
+      "query_ms": {
+        "single": 1.95,
+        "cached": 1.39,
+        "adaptive": 89.18
+      },
+      "n": 60,
+      "resources": 20,
+      "slack": 0.0,
+      "density": 1.0,
+      "options": 240,
+      "logical": 14
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 38,
+        "adaptive": 2
+      },
+      "reference": {
+        "possible": 38,
+        "impossible": 2,
+        "certified_infeasible": 2
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "unknown": 8,
+          "adaptive": 2
+        }
+      },
+      "train_ms": 92.18,
+      "query_ms": {
+        "single": 1.89,
+        "cached": 0.05,
+        "adaptive": 131.04
+      },
+      "n": 60,
+      "resources": 20,
+      "slack": 0.7,
+      "density": 1.0,
+      "options": 240,
+      "logical": 14
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {
+        "combined": 5
+      },
+      "bank_size": 5,
+      "results": {
+        "unknown": 34,
+        "adaptive": 6
+      },
+      "reference": {
+        "unknown": 32,
+        "impossible": 8,
+        "certified_infeasible": 6
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "unknown": 4,
+          "adaptive": 6
+        }
+      },
+      "train_ms": 126.02,
+      "query_ms": {
+        "single": 4.4,
+        "cached": 1.89,
+        "adaptive": 208.11
+      },
+      "n": 120,
+      "resources": 50,
+      "slack": 0.0,
+      "density": 1.0,
+      "options": 480,
+      "logical": 29
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 40
+      },
+      "reference": {
+        "unknown": 15,
+        "possible": 25
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "unknown": 10
+        }
+      },
+      "train_ms": 141.87,
+      "query_ms": {
+        "single": 4.37,
+        "cached": 0.07,
+        "adaptive": 235.86
+      },
+      "n": 120,
+      "resources": 50,
+      "slack": 0.7,
+      "density": 1.0,
+      "options": 480,
+      "logical": 29
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {
+        "combined": 6
+      },
+      "bank_size": 6,
+      "results": {
+        "unknown": 30,
+        "adaptive": 10
+      },
+      "reference": {
+        "not_run": 40
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "adaptive": 10
+        }
+      },
+      "train_ms": 364.82,
+      "query_ms": {
+        "single": 7.71,
+        "cached": 2.8,
+        "adaptive": 498.99
+      },
+      "n": 250,
+      "resources": 100,
+      "slack": 0.0,
+      "density": 1.0,
+      "options": 1000,
+      "logical": 62
+    },
+    {
+      "train": 24,
+      "test": 40,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 40
+      },
+      "reference": {
+        "not_run": 40
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 10
+        },
+        "1": {
+          "unknown": 10
+        },
+        "2": {
+          "unknown": 10
+        },
+        "3": {
+          "unknown": 10
+        }
+      },
+      "train_ms": 368.8,
+      "query_ms": {
+        "single": 7.81,
+        "cached": 0.04,
+        "adaptive": 584.91
+      },
+      "n": 250,
+      "resources": 100,
+      "slack": 0.7,
+      "density": 1.0,
+      "options": 1000,
+      "logical": 62
+    },
+    {
+      "train": 12,
+      "test": 20,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 20
+      },
+      "reference": {
+        "not_run": 20
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 5
+        },
+        "1": {
+          "unknown": 5
+        },
+        "2": {
+          "unknown": 5
+        },
+        "3": {
+          "unknown": 5
+        }
+      },
+      "train_ms": 989.07,
+      "query_ms": {
+        "single": 46.08,
+        "cached": 0.05,
+        "adaptive": 1559.38
+      },
+      "n": 1000,
+      "resources": 200,
+      "slack": 0.0,
+      "density": 1.0,
+      "options": 4000,
+      "logical": 249
+    },
+    {
+      "train": 12,
+      "test": 20,
+      "trained": {},
+      "bank_size": 0,
+      "results": {
+        "unknown": 20
+      },
+      "reference": {
+        "not_run": 20
+      },
+      "by_fraction": {
+        "0": {
+          "unknown": 5
+        },
+        "1": {
+          "unknown": 5
+        },
+        "2": {
+          "unknown": 5
+        },
+        "3": {
+          "unknown": 5
+        }
+      },
+      "train_ms": 957.08,
+      "query_ms": {
+        "single": 45.25,
+        "cached": 0.05,
+        "adaptive": 1491.68
+      },
+      "n": 1000,
+      "resources": 200,
+      "slack": 0.7,
+      "density": 1.0,
+      "options": 4000,
+      "logical": 249
+    }
+  ]
+}

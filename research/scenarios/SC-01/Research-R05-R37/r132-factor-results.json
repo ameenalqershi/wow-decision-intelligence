@@ -1,0 +1,82 @@
+{
+  "small": {
+    "models": 24,
+    "rectangles": 322992,
+    "possible": 78696,
+    "impossible": 244296
+  },
+  "rows": [
+    {
+      "n": 60,
+      "model": "d812852a0b93f4292dc9a702a9581c40d2ee09ab9f38d4701f42b8cd595634b9",
+      "components": 25,
+      "max_component": 3,
+      "options": 176,
+      "local_rectangles": 5529,
+      "global_nonredundant": true,
+      "build_ms": 11.09,
+      "audit_ms": 148.34,
+      "count_complete": true,
+      "possible_digits": 42,
+      "impossible_digits": 49,
+      "total_bits": 161,
+      "peak": 146,
+      "query_ms": 0.12,
+      "query_positive": 0
+    },
+    {
+      "n": 250,
+      "model": "3742c3403b00fea992da1b1e80945a060fa3e1101c062ec33b5aad95c342413a",
+      "components": 98,
+      "max_component": 3,
+      "options": 747,
+      "local_rectangles": 35690,
+      "global_nonredundant": true,
+      "build_ms": 118.79,
+      "audit_ms": 1231.83,
+      "count_complete": true,
+      "possible_digits": 190,
+      "impossible_digits": 208,
+      "total_bits": 688,
+      "peak": 506,
+      "query_ms": 0.24,
+      "query_positive": 0
+    },
+    {
+      "n": 1000,
+      "model": "a413673577a25e641cb91ac650d9910b9373efa8230bf0feaba64d17306603fc",
+      "components": 407,
+      "max_component": 3,
+      "options": 3010,
+      "local_rectangles": 127187,
+      "global_nonredundant": true,
+      "build_ms": 436.75,
+      "audit_ms": 4092.08,
+      "count_complete": true,
+      "possible_digits": 754,
+      "impossible_digits": 837,
+      "total_bits": 2779,
+      "peak": 2064,
+      "query_ms": 0.23,
+      "query_positive": 0
+    },
+    {
+      "n": 10000,
+      "model": "39ffb5ea1c77a3e110661d9d60e14280d222d5502cb99e1e0fd9155c3b751e15",
+      "components": 4005,
+      "max_component": 3,
+      "options": 29929,
+      "local_rectangles": 1280221,
+      "global_nonredundant": true,
+      "build_ms": 4444.3,
+      "audit_ms": 43185.4,
+      "count_complete": false,
+      "possible_digits": null,
+      "impossible_digits": null,
+      "total_bits": 27576,
+      "peak": 7041,
+      "query_ms": 0.25,
+      "query_positive": 0
+    }
+  ]
+}
