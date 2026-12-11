@@ -1,0 +1,111 @@
+{
+ "brute_differential": {
+  "instances": 60,
+  "disagreements": 0,
+  "examples": []
+ },
+ "r119_rows": [
+  {
+   "n": 20,
+   "m": 5,
+   "provenance_matches_ref_file": "no ref file",
+   "independent": [
+    5351,
+    4430,
+    2287
+   ],
+   "archived": [
+    5351,
+    4430,
+    2287
+   ],
+   "match": true,
+   "ms": 10
+  },
+  {
+   "n": 24,
+   "m": 10,
+   "provenance_matches_ref_file": "no ref file",
+   "independent": [
+    52770,
+    34421,
+    21259
+   ],
+   "archived": [
+    52770,
+    34421,
+    21259
+   ],
+   "match": true,
+   "ms": 104
+  },
+  {
+   "n": 28,
+   "m": 20,
+   "provenance_matches_ref_file": "no ref file",
+   "independent": [
+    180754,
+    118965,
+    70045
+   ],
+   "archived": [
+    180754,
+    118965,
+    70045
+   ],
+   "match": true,
+   "ms": 255
+  },
+  {
+   "n": 30,
+   "m": 50,
+   "provenance_matches_ref_file": true,
+   "independent": [
+    237529,
+    248464,
+    116092
+   ],
+   "archived": [
+    237529,
+    248464,
+    116092
+   ],
+   "match": true,
+   "ms": 425
+  },
+  {
+   "n": 32,
+   "m": 50,
+   "provenance_matches_ref_file": true,
+   "independent": [
+    674008,
+    630568,
+    336839
+   ],
+   "archived": [
+    674008,
+    630568,
+    336839
+   ],
+   "match": true,
+   "ms": 1052
+  },
+  {
+   "n": 34,
+   "m": 50,
+   "provenance_matches_ref_file": true,
+   "independent": [
+    2881105,
+    2453907,
+    1445170
+   ],
+   "archived": [
+    2881105,
+    2453907,
+    1445170
+   ],
+   "match": true,
+   "ms": 4033
+  }
+ ]
+}
