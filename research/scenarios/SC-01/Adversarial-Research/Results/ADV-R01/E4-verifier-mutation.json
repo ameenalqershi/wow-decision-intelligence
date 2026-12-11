@@ -1,0 +1,89 @@
+{
+ "T1_verify_differential": {
+  "models": 240,
+  "plans": 179169,
+  "disagreements": 0
+ },
+ "T2_propagation_certificate": {
+  "mutated": 1158,
+  "rejected": 562,
+  "accepted": 596,
+  "accepted_but_false": 0,
+  "examples": []
+ },
+ "T3_weighted_certificate": {
+  "certificates_found": 167,
+  "checked": 1628,
+  "rejected": 908,
+  "accepted": 720,
+  "accepted_but_false": 0
+ },
+ "T4_r137_audit": {
+  "mutations": 140,
+  "rejected": 89,
+  "accepted_still_true": 46,
+  "accepted_but_false": 5,
+  "examples": [
+   {
+    "seed": 0,
+    "mutation": "total_and_upper_minus",
+    "claimed": [
+     1,
+     0
+    ],
+    "true": 1,
+    "domain_total": 12,
+    "mutated_total": 11
+   },
+   {
+    "seed": 3,
+    "mutation": "total_and_upper_minus",
+    "claimed": [
+     2,
+     1
+    ],
+    "true": 2,
+    "domain_total": 16,
+    "mutated_total": 15
+   },
+   {
+    "seed": 9,
+    "mutation": "total_and_upper_minus",
+    "claimed": [
+     1,
+     0
+    ],
+    "true": 1,
+    "domain_total": 2,
+    "mutated_total": 1
+   },
+   {
+    "seed": 17,
+    "mutation": "total_and_upper_minus",
+    "claimed": [
+     1,
+     0
+    ],
+    "true": 1,
+    "domain_total": 24,
+    "mutated_total": 23
+   },
+   {
+    "seed": 22,
+    "mutation": "total_and_upper_minus",
+    "claimed": [
+     1,
+     0
+    ],
+    "true": 1,
+    "domain_total": 8,
+    "mutated_total": 7
+   }
+  ]
+ },
+ "T5_hcount_differential": {
+  "models": 120,
+  "disagreements": 0,
+  "examples": []
+ }
+}
