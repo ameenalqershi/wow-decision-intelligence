@@ -205,17 +205,37 @@ def pairwise(c, oracle):
     return found
 
 
-def levelwise(c, oracle, kmax, budget_s):
+def levelwise(c, oracle, kmax, budget_s, reuse=False):
     """New: level-wise exact MIPA enumeration (Apriori over partial assignments).
     Level k candidates are sets of k elements on distinct operations whose every
     (k-1)-subset is extendable; each candidate is tested exactly. A non-extendable candidate
     is minimal by construction. Every reported relation carries an explanation and one
     deletion witness per element (a feasible plan extending S minus that element).
-    Complete for all ranks <= kmax when it finishes; reports the last complete rank."""
+    Complete for all ranks <= kmax when it finishes; reports the last complete rank.
+    reuse=True (witness reuse): every feasible plan found is indexed by element; a candidate
+    contained in a known feasible plan is extendable without calling the oracle. This does
+    not change the result, only the number of exact searches."""
     t0 = time.perf_counter()
     n = len(c[0])
     ext = {(): oracle.extend({})[1]}
     relations, complete_rank, unknown = [], 0, 0
+    pool, index, calls = [], {}, [0]
+
+    def remember(plan):
+        pid = len(pool)
+        pool.append(plan)
+        for e in enumerate(plan):
+            index.setdefault(e, set()).add(pid)
+
+    def known(z):
+        ids = None
+        for e in z:
+            ids = index.get(e, set()) if ids is None else ids & index.get(e, set())
+            if not ids:
+                return None
+        return pool[next(iter(ids))]
+    if reuse and ext[()] is not None:
+        remember(ext[()])
     level = [()]
     for k in range(1, kmax + 1):
         cand = set()
@@ -229,8 +249,15 @@ def levelwise(c, oracle, kmax, budget_s):
         nxt = []
         for z in sorted(cand):
             if time.perf_counter() - t0 > budget_s:
-                return relations, complete_rank, unknown + 1, round(time.perf_counter() - t0, 3)
-            ok, plan = oracle.extend(dict(z))
+                return relations, complete_rank, unknown + 1, round(time.perf_counter() - t0, 3), calls[0]
+            plan = known(z) if reuse else None
+            if plan is not None:
+                ok = True
+            else:
+                calls[0] += 1
+                ok, plan = oracle.extend(dict(z))
+                if ok and reuse:
+                    remember(plan)
             if ok:
                 ext[z] = plan
                 nxt.append(z)
@@ -245,7 +272,7 @@ def levelwise(c, oracle, kmax, budget_s):
         if not level:
             complete_rank = kmax if not unknown else complete_rank
             break
-    return relations, complete_rank, unknown, round(time.perf_counter() - t0, 3)
+    return relations, complete_rank, unknown, round(time.perf_counter() - t0, 3), calls[0]
 
 
 def check_relation(c, rel):
@@ -286,7 +313,7 @@ def main():
         T = set(truth_mipa(c, plans))
         O = Oracle(c)
         pw = set(pairwise(c, O))
-        rels, crank, unk, sec = levelwise(c, O, n, 60)
+        rels, crank, unk, sec, _ = levelwise(c, O, n, 60)
         lw = {r["elements"] for r in rels}
         for r in rels:
             agg["checks"]["relations"] += 1
@@ -325,6 +352,7 @@ def main():
                                     mfr_true=len(M), cegar_status=stat["status"], levelwise_complete_rank=crank))
     report["small_summary"] = agg
     print(json.dumps(agg, indent=1), flush=True)
+    OUT.write_text(json.dumps(report, indent=1, default=str))
 
     # --- medium: no exhaustive truth; levelwise is complete up to its reported rank,
     #     planted relations are known; compare with CEGAR under equal wall-clock budget.
@@ -333,8 +361,10 @@ def main():
         O = Oracle(c)
         if not O.extend({})[0]:
             continue
-        rels, crank, unk, sec = levelwise(c, O, 4, 120)
+        rels2, crank2, unk2, sec2, calls2 = levelwise(c, O, 4, 60, reuse=True)
+        rels, crank, unk, sec, calls1 = levelwise(c, O, 4, 60)
         lw = {r["elements"] for r in rels}
+        lw2 = {r["elements"] for r in rels2}
         bad = sum(not check_relation(c, r) for r in rels)
         t = time.perf_counter()
         rules, stat, _ = CEG.discover(c, 100000, sec)
@@ -348,6 +378,13 @@ def main():
                                   failed_checks=bad,
                                   planted_found=sum(p["elements"] in lw for p in planted_cap),
                                   parity_relations=sum({i for i, _ in s} == set(par) for s in lw)),
+                   levelwise_reuse=dict(seconds=sec2, complete_rank=crank2, unknown=unk2, relations=len(rels2),
+                                        oracle_calls=calls2, oracle_calls_without_reuse=calls1,
+                                        by_rank={k: sum(r["rank"] == k for r in rels2) for k in range(1, 5)},
+                                        failed_checks=sum(not check_relation(c, r) for r in rels2),
+                                        agrees_with_plain_up_to_common_rank=({s for s in lw2 if len(s) <= min(crank, crank2)}
+                                                                             == {s for s in lw if len(s) <= min(crank, crank2)}),
+                                        planted_found=sum(p["elements"] in lw2 for p in planted_cap)),
                    cegar=dict(seconds=round(time.perf_counter() - t, 3), status=stat["status"], rectangles=len(rules),
                               by_rank={k: sum(sum(d[i] != full[i] for i in range(n)) == k for d in rules) for k in range(1, n + 1)
                                        if any(sum(d[i] != full[i] for i in range(n)) == k for d in rules)},
@@ -357,6 +394,7 @@ def main():
                    planted_capacity=len(planted_cap))
         report["medium"].append(row)
         print(json.dumps(row), flush=True)
+        OUT.write_text(json.dumps(report, indent=1, default=str))
     OUT.write_text(json.dumps(report, indent=1, default=str))
 
 

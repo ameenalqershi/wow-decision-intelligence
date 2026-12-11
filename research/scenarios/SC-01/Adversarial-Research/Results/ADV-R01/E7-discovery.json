@@ -1,0 +1,715 @@
+{
+ "small": [
+  {
+   "seed": 1000,
+   "n": 5,
+   "feasible_plans": 26,
+   "mipa_true": 35,
+   "mfr_true": 38,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1001,
+   "n": 6,
+   "feasible_plans": 35,
+   "mipa_true": 32,
+   "mfr_true": 25,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1002,
+   "n": 5,
+   "feasible_plans": 10,
+   "mipa_true": 27,
+   "mfr_true": 25,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1003,
+   "n": 6,
+   "feasible_plans": 165,
+   "mipa_true": 56,
+   "mfr_true": 61,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1004,
+   "n": 5,
+   "feasible_plans": 11,
+   "mipa_true": 16,
+   "mfr_true": 14,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1005,
+   "n": 6,
+   "feasible_plans": 113,
+   "mipa_true": 72,
+   "mfr_true": 84,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1006,
+   "n": 5,
+   "feasible_plans": 17,
+   "mipa_true": 19,
+   "mfr_true": 21,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1007,
+   "n": 6,
+   "feasible_plans": 20,
+   "mipa_true": 19,
+   "mfr_true": 15,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1008,
+   "n": 5,
+   "feasible_plans": 16,
+   "mipa_true": 12,
+   "mfr_true": 11,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1009,
+   "n": 6,
+   "feasible_plans": 28,
+   "mipa_true": 37,
+   "mfr_true": 42,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1010,
+   "n": 5,
+   "feasible_plans": 21,
+   "mipa_true": 24,
+   "mfr_true": 20,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1011,
+   "n": 6,
+   "feasible_plans": 91,
+   "mipa_true": 40,
+   "mfr_true": 43,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1012,
+   "n": 5,
+   "feasible_plans": 9,
+   "mipa_true": 19,
+   "mfr_true": 20,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1013,
+   "n": 6,
+   "feasible_plans": 56,
+   "mipa_true": 47,
+   "mfr_true": 52,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1014,
+   "n": 5,
+   "feasible_plans": 15,
+   "mipa_true": 14,
+   "mfr_true": 15,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1015,
+   "n": 6,
+   "feasible_plans": 139,
+   "mipa_true": 68,
+   "mfr_true": 89,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1016,
+   "n": 5,
+   "feasible_plans": 15,
+   "mipa_true": 26,
+   "mfr_true": 19,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1017,
+   "n": 6,
+   "feasible_plans": 94,
+   "mipa_true": 42,
+   "mfr_true": 39,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1018,
+   "n": 5,
+   "feasible_plans": 27,
+   "mipa_true": 27,
+   "mfr_true": 22,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1019,
+   "n": 6,
+   "feasible_plans": 30,
+   "mipa_true": 23,
+   "mfr_true": 21,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1020,
+   "n": 5,
+   "feasible_plans": 18,
+   "mipa_true": 19,
+   "mfr_true": 17,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1021,
+   "n": 6,
+   "feasible_plans": 81,
+   "mipa_true": 58,
+   "mfr_true": 39,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1022,
+   "n": 5,
+   "feasible_plans": 20,
+   "mipa_true": 29,
+   "mfr_true": 27,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1023,
+   "n": 6,
+   "feasible_plans": 149,
+   "mipa_true": 76,
+   "mfr_true": 96,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1024,
+   "n": 5,
+   "feasible_plans": 32,
+   "mipa_true": 17,
+   "mfr_true": 16,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1025,
+   "n": 6,
+   "feasible_plans": 13,
+   "mipa_true": 27,
+   "mfr_true": 28,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1026,
+   "n": 5,
+   "feasible_plans": 31,
+   "mipa_true": 40,
+   "mfr_true": 43,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1027,
+   "n": 6,
+   "feasible_plans": 15,
+   "mipa_true": 6,
+   "mfr_true": 6,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1028,
+   "n": 5,
+   "feasible_plans": 56,
+   "mipa_true": 32,
+   "mfr_true": 24,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1029,
+   "n": 6,
+   "feasible_plans": 186,
+   "mipa_true": 45,
+   "mfr_true": 56,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1030,
+   "n": 5,
+   "feasible_plans": 11,
+   "mipa_true": 12,
+   "mfr_true": 11,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1031,
+   "n": 6,
+   "feasible_plans": 52,
+   "mipa_true": 44,
+   "mfr_true": 52,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1032,
+   "n": 5,
+   "feasible_plans": 29,
+   "mipa_true": 22,
+   "mfr_true": 18,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1033,
+   "n": 6,
+   "feasible_plans": 35,
+   "mipa_true": 37,
+   "mfr_true": 32,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1034,
+   "n": 5,
+   "feasible_plans": 11,
+   "mipa_true": 11,
+   "mfr_true": 11,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1035,
+   "n": 6,
+   "feasible_plans": 40,
+   "mipa_true": 36,
+   "mfr_true": 33,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1036,
+   "n": 5,
+   "feasible_plans": 7,
+   "mipa_true": 16,
+   "mfr_true": 15,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1037,
+   "n": 6,
+   "feasible_plans": 23,
+   "mipa_true": 27,
+   "mfr_true": 27,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  },
+  {
+   "seed": 1038,
+   "n": 5,
+   "feasible_plans": 8,
+   "mipa_true": 20,
+   "mfr_true": 23,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 5
+  },
+  {
+   "seed": 1039,
+   "n": 6,
+   "feasible_plans": 14,
+   "mipa_true": 24,
+   "mfr_true": 24,
+   "cegar_status": "complete_master",
+   "levelwise_complete_rank": 6
+  }
+ ],
+ "medium": [
+  {
+   "n": 12,
+   "seed": 2012,
+   "options": 36,
+   "levelwise": {
+    "seconds": 3.067,
+    "complete_rank": 4,
+    "unknown": 0,
+    "relations": 12,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 7,
+     "4": 4
+    },
+    "why": {
+     "resource": 3,
+     "nogood": 6,
+     "search": 3
+    },
+    "failed_checks": 0,
+    "planted_found": 3,
+    "parity_relations": 6
+   },
+   "levelwise_reuse": {
+    "seconds": 0.928,
+    "complete_rank": 4,
+    "unknown": 0,
+    "relations": 12,
+    "oracle_calls": 4085,
+    "oracle_calls_without_reuse": 44754,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 7,
+     "4": 4
+    },
+    "failed_checks": 0,
+    "agrees_with_plain_up_to_common_rank": true,
+    "planted_found": 3
+   },
+   "cegar": {
+    "seconds": 3.07,
+    "status": "budget",
+    "rectangles": 2,
+    "by_rank": {
+     "8": 2
+    },
+    "planted_implied": 0
+   },
+   "planted_capacity": 3
+  },
+  {
+   "n": 16,
+   "seed": 2016,
+   "options": 46,
+   "levelwise": {
+    "seconds": 11.955,
+    "complete_rank": 4,
+    "unknown": 0,
+    "relations": 27,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 25,
+     "4": 1
+    },
+    "why": {
+     "resource": 3,
+     "nogood": 24,
+     "search": 0
+    },
+    "failed_checks": 0,
+    "planted_found": 3,
+    "parity_relations": 24
+   },
+   "levelwise_reuse": {
+    "seconds": 7.544,
+    "complete_rank": 4,
+    "unknown": 0,
+    "relations": 27,
+    "oracle_calls": 17220,
+    "oracle_calls_without_reuse": 133203,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 25,
+     "4": 1
+    },
+    "failed_checks": 0,
+    "agrees_with_plain_up_to_common_rank": true,
+    "planted_found": 3
+   },
+   "cegar": {
+    "seconds": 11.966,
+    "status": "budget",
+    "rectangles": 1,
+    "by_rank": {
+     "3": 1
+    },
+    "planted_implied": 1
+   },
+   "planted_capacity": 3
+  },
+  {
+   "n": 20,
+   "seed": 2020,
+   "options": 61,
+   "levelwise": {
+    "seconds": 61.262,
+    "complete_rank": 2,
+    "unknown": 13,
+    "relations": 2,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 0
+    },
+    "why": {
+     "resource": 2,
+     "nogood": 0,
+     "search": 0
+    },
+    "failed_checks": 0,
+    "planted_found": 2,
+    "parity_relations": 0
+   },
+   "levelwise_reuse": {
+    "seconds": 60.001,
+    "complete_rank": 2,
+    "unknown": 13,
+    "relations": 2,
+    "oracle_calls": 40525,
+    "oracle_calls_without_reuse": 22348,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 0
+    },
+    "failed_checks": 0,
+    "agrees_with_plain_up_to_common_rank": true,
+    "planted_found": 2
+   },
+   "cegar": {
+    "seconds": 61.291,
+    "status": "budget",
+    "rectangles": 0,
+    "by_rank": {},
+    "planted_implied": 0
+   },
+   "planted_capacity": 3
+  },
+  {
+   "n": 30,
+   "seed": 2030,
+   "options": 93,
+   "levelwise": {
+    "seconds": 61.702,
+    "complete_rank": 1,
+    "unknown": 15,
+    "relations": 1,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "why": {
+     "resource": 1,
+     "nogood": 0,
+     "search": 0
+    },
+    "failed_checks": 0,
+    "planted_found": 1,
+    "parity_relations": 0
+   },
+   "levelwise_reuse": {
+    "seconds": 60.301,
+    "complete_rank": 1,
+    "unknown": 18,
+    "relations": 1,
+    "oracle_calls": 13640,
+    "oracle_calls_without_reuse": 48816,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "failed_checks": 0,
+    "agrees_with_plain_up_to_common_rank": true,
+    "planted_found": 1
+   },
+   "cegar": {
+    "seconds": 61.718,
+    "status": "budget",
+    "rectangles": 0,
+    "by_rank": {},
+    "planted_implied": 0
+   },
+   "planted_capacity": 3
+  },
+  {
+   "n": 40,
+   "seed": 2040,
+   "options": 114,
+   "levelwise": {
+    "seconds": 76.871,
+    "complete_rank": 0,
+    "unknown": 5,
+    "relations": 2,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 0
+    },
+    "why": {
+     "resource": 2,
+     "nogood": 0,
+     "search": 0
+    },
+    "failed_checks": 0,
+    "planted_found": 2,
+    "parity_relations": 0
+   },
+   "levelwise_reuse": {
+    "seconds": 60.005,
+    "complete_rank": 2,
+    "unknown": 6,
+    "relations": 2,
+    "oracle_calls": 57146,
+    "oracle_calls_without_reuse": 227254,
+    "by_rank": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 0
+    },
+    "failed_checks": 0,
+    "agrees_with_plain_up_to_common_rank": true,
+    "planted_found": 2
+   },
+   "cegar": {
+    "seconds": 76.911,
+    "status": "budget",
+    "rectangles": 2,
+    "by_rank": {
+     "2": 1,
+     "3": 1
+    },
+    "planted_implied": 1
+   },
+   "planted_capacity": 3
+  }
+ ],
+ "small_summary": {
+  "pairwise": {
+   "2": {
+    "true": 198,
+    "found": 198,
+    "correct": 198,
+    "false": 0
+   },
+   "3": {
+    "true": 646,
+    "found": 0,
+    "correct": 0,
+    "false": 0
+   },
+   "4": {
+    "true": 327,
+    "found": 0,
+    "correct": 0,
+    "false": 0
+   },
+   "5": {
+    "true": 79,
+    "found": 0,
+    "correct": 0,
+    "false": 0
+   },
+   "1": {
+    "true": 3,
+    "found": 3,
+    "correct": 3,
+    "false": 0
+   }
+  },
+  "levelwise": {
+   "2": {
+    "true": 198,
+    "found": 198,
+    "correct": 198,
+    "false": 0
+   },
+   "3": {
+    "true": 646,
+    "found": 646,
+    "correct": 646,
+    "false": 0
+   },
+   "4": {
+    "true": 327,
+    "found": 327,
+    "correct": 327,
+    "false": 0
+   },
+   "5": {
+    "true": 79,
+    "found": 79,
+    "correct": 79,
+    "false": 0
+   },
+   "1": {
+    "true": 3,
+    "found": 3,
+    "correct": 3,
+    "false": 0
+   }
+  },
+  "cegar_mfr": {
+   "true": 1274,
+   "found": 1274,
+   "correct": 1274,
+   "false": 0,
+   "complete": 40,
+   "runs": 40
+  },
+  "cegar_mipa_implied": {
+   "true": 1253,
+   "implied": 1253
+  },
+  "planted": {
+   "total": 120,
+   "found_levelwise": 69,
+   "found_pairwise": 39
+  },
+  "checks": {
+   "relations": 1253,
+   "failed": 0
+  },
+  "why": {
+   "resource": 208,
+   "search": 813,
+   "nogood": 232
+  }
+ }
+}

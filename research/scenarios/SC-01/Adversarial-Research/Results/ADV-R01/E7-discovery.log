@@ -1,0 +1,97 @@
+{
+ "pairwise": {
+  "2": {
+   "true": 198,
+   "found": 198,
+   "correct": 198,
+   "false": 0
+  },
+  "3": {
+   "true": 646,
+   "found": 0,
+   "correct": 0,
+   "false": 0
+  },
+  "4": {
+   "true": 327,
+   "found": 0,
+   "correct": 0,
+   "false": 0
+  },
+  "5": {
+   "true": 79,
+   "found": 0,
+   "correct": 0,
+   "false": 0
+  },
+  "1": {
+   "true": 3,
+   "found": 3,
+   "correct": 3,
+   "false": 0
+  }
+ },
+ "levelwise": {
+  "2": {
+   "true": 198,
+   "found": 198,
+   "correct": 198,
+   "false": 0
+  },
+  "3": {
+   "true": 646,
+   "found": 646,
+   "correct": 646,
+   "false": 0
+  },
+  "4": {
+   "true": 327,
+   "found": 327,
+   "correct": 327,
+   "false": 0
+  },
+  "5": {
+   "true": 79,
+   "found": 79,
+   "correct": 79,
+   "false": 0
+  },
+  "1": {
+   "true": 3,
+   "found": 3,
+   "correct": 3,
+   "false": 0
+  }
+ },
+ "cegar_mfr": {
+  "true": 1274,
+  "found": 1274,
+  "correct": 1274,
+  "false": 0,
+  "complete": 40,
+  "runs": 40
+ },
+ "cegar_mipa_implied": {
+  "true": 1253,
+  "implied": 1253
+ },
+ "planted": {
+  "total": 120,
+  "found_levelwise": 69,
+  "found_pairwise": 39
+ },
+ "checks": {
+  "relations": 1253,
+  "failed": 0
+ },
+ "why": {
+  "resource": 208,
+  "search": 813,
+  "nogood": 232
+ }
+}
+{"n": 12, "seed": 2012, "options": 36, "levelwise": {"seconds": 3.067, "complete_rank": 4, "unknown": 0, "relations": 12, "by_rank": {"1": 0, "2": 1, "3": 7, "4": 4}, "why": {"resource": 3, "nogood": 6, "search": 3}, "failed_checks": 0, "planted_found": 3, "parity_relations": 6}, "levelwise_reuse": {"seconds": 0.928, "complete_rank": 4, "unknown": 0, "relations": 12, "oracle_calls": 4085, "oracle_calls_without_reuse": 44754, "by_rank": {"1": 0, "2": 1, "3": 7, "4": 4}, "failed_checks": 0, "agrees_with_plain_up_to_common_rank": true, "planted_found": 3}, "cegar": {"seconds": 3.07, "status": "budget", "rectangles": 2, "by_rank": {"8": 2}, "planted_implied": 0}, "planted_capacity": 3}
+{"n": 16, "seed": 2016, "options": 46, "levelwise": {"seconds": 11.955, "complete_rank": 4, "unknown": 0, "relations": 27, "by_rank": {"1": 0, "2": 1, "3": 25, "4": 1}, "why": {"resource": 3, "nogood": 24, "search": 0}, "failed_checks": 0, "planted_found": 3, "parity_relations": 24}, "levelwise_reuse": {"seconds": 7.544, "complete_rank": 4, "unknown": 0, "relations": 27, "oracle_calls": 17220, "oracle_calls_without_reuse": 133203, "by_rank": {"1": 0, "2": 1, "3": 25, "4": 1}, "failed_checks": 0, "agrees_with_plain_up_to_common_rank": true, "planted_found": 3}, "cegar": {"seconds": 11.966, "status": "budget", "rectangles": 1, "by_rank": {"3": 1}, "planted_implied": 1}, "planted_capacity": 3}
+{"n": 20, "seed": 2020, "options": 61, "levelwise": {"seconds": 61.262, "complete_rank": 2, "unknown": 13, "relations": 2, "by_rank": {"1": 0, "2": 1, "3": 1, "4": 0}, "why": {"resource": 2, "nogood": 0, "search": 0}, "failed_checks": 0, "planted_found": 2, "parity_relations": 0}, "levelwise_reuse": {"seconds": 60.001, "complete_rank": 2, "unknown": 13, "relations": 2, "oracle_calls": 40525, "oracle_calls_without_reuse": 22348, "by_rank": {"1": 0, "2": 1, "3": 1, "4": 0}, "failed_checks": 0, "agrees_with_plain_up_to_common_rank": true, "planted_found": 2}, "cegar": {"seconds": 61.291, "status": "budget", "rectangles": 0, "by_rank": {}, "planted_implied": 0}, "planted_capacity": 3}
+{"n": 30, "seed": 2030, "options": 93, "levelwise": {"seconds": 61.702, "complete_rank": 1, "unknown": 15, "relations": 1, "by_rank": {"1": 0, "2": 1, "3": 0, "4": 0}, "why": {"resource": 1, "nogood": 0, "search": 0}, "failed_checks": 0, "planted_found": 1, "parity_relations": 0}, "levelwise_reuse": {"seconds": 60.301, "complete_rank": 1, "unknown": 18, "relations": 1, "oracle_calls": 13640, "oracle_calls_without_reuse": 48816, "by_rank": {"1": 0, "2": 1, "3": 0, "4": 0}, "failed_checks": 0, "agrees_with_plain_up_to_common_rank": true, "planted_found": 1}, "cegar": {"seconds": 61.718, "status": "budget", "rectangles": 0, "by_rank": {}, "planted_implied": 0}, "planted_capacity": 3}
+{"n": 40, "seed": 2040, "options": 114, "levelwise": {"seconds": 76.871, "complete_rank": 0, "unknown": 5, "relations": 2, "by_rank": {"1": 0, "2": 1, "3": 1, "4": 0}, "why": {"resource": 2, "nogood": 0, "search": 0}, "failed_checks": 0, "planted_found": 2, "parity_relations": 0}, "levelwise_reuse": {"seconds": 60.005, "complete_rank": 2, "unknown": 6, "relations": 2, "oracle_calls": 57146, "oracle_calls_without_reuse": 227254, "by_rank": {"1": 0, "2": 1, "3": 1, "4": 0}, "failed_checks": 0, "agrees_with_plain_up_to_common_rank": true, "planted_found": 2}, "cegar": {"seconds": 76.911, "status": "budget", "rectangles": 2, "by_rank": {"2": 1, "3": 1}, "planted_implied": 1}, "planted_capacity": 3}
