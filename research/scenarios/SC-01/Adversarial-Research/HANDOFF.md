@@ -1,4 +1,4 @@
-# تسليم العمل (آخر تحديث: 2026-12-11، نهاية الجولة ADV-R01)
+# تسليم العمل (آخر تحديث: 2026-12-11، نهاية الجولة ADV-R02)
 
 - **الفرع:** `research/sc01-r01-mathematical-scheduling`.
 - **القضية:** #294، محجوزة.
@@ -26,11 +26,21 @@ python -I -B -u Experimental-Algorithms/adv_r01_discovery.py ../Research-R05-R37
 | البند | الحالة |
 |---|---|
 | E1–E8 | منجزة، والتفاصيل في [RESEARCH-LOG.md](RESEARCH-LOG.md) |
-| ADV-CERT-001 وADV-CERT-002 | مفتوحان. إصلاح مقترح في [DEFECT-REGISTER.md](DEFECT-REGISTER.md) |
-| اكتشاف العلاقات عند n ≥ 20 | مفتوح، وعنق الزجاجة هو الـ oracle المكتوب بـ Python |
+| E9–E12 (ADV-R02) | منجزة، والتفاصيل في [RESEARCH-LOG.md](RESEARCH-LOG.md) |
+| ADV-CERT-001 وADV-CERT-002 | مغلقان في مسار التحقق المستقل (R37Check) |
+| اكتشاف العلاقات | مكتمل حتى 4 حتى n30، وحتى 3 حتى n60. انظر [DISCOVERY-COVERAGE.md](DISCOVERY-COVERAGE.md) §7 |
 
-## الجولة التالية المقترحة (ADV-R02)
-1. Oracle امتداد بلغة C# لـ Level-wise، مع إعادة استخدام الشواهد.
-2. تعلّم مستطيلات أو شهادات موزونة من كل برهان استحالة، لحذف مرشحين آخرين دون بحث.
-3. مدقق R37 مستقل مصحَّح، مع اختبار يمنع عودة العيبين.
-4. القياس على نماذج R37 الكثيفة، وعلى مولّد بلا خطة مزروعة.
+## إعادة تشغيل ADV-R02
+```
+# بناء خارج المستودع ثم حذف bin/obj
+dotnet build Experimental-Algorithms/Discover -c Release -o <tmp>/discover-bin
+dotnet build Independent-Verifiers/R37Check -c Release -o <tmp>/r37check-bin
+python -I -B -u Tests/adv_r02_discover_check.py ../Research-R05-R37 <discover.exe> <hcount.exe> out.json small|medium
+python -I -B -u Tests/adv_r02_r37check.py ../Research-R05-R37 <r37check.exe> out.json
+```
+
+## الجولة التالية المقترحة (ADV-R03)
+1. تلخيص العلاقات كقواعد عامة (في النماذج الكثيفة آلاف العلاقات من رتبة 4).
+2. بحث أقوى للخطة الأولى (R37 n60 seed173711).
+3. برهان استحالة ثانٍ للعلاقات الـ12 غير المؤكَّدة، مع تصدير شهادة.
+4. مولّد بلا خطة مزروعة.

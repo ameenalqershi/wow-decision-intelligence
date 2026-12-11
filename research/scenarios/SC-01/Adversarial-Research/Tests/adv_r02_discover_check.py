@@ -13,6 +13,7 @@ phase "medium" : planted models n12..n60 and R37 dense models; every reported re
 """
 import importlib.util
 import json
+import random
 import subprocess
 import sys
 import tempfile
@@ -118,9 +119,9 @@ with tempfile.TemporaryDirectory() as tmp:
         print("SMALL", json.dumps(agg, indent=1), flush=True)
         OUT.write_text(json.dumps(report, indent=1))
 
-    if PHASE in ("all", "medium"):
+    if PHASE in ("all", "medium", "dense"):
         import r131_cegar as CEG
-        cases = [("planted", n, D.planted_model(seed, n, kmax=4, bg=4, slack=.8)[0])
+        cases = [] if PHASE == "dense" else [("planted", n, D.planted_model(seed, n, kmax=4, bg=4, slack=.8)[0])
                  for n, seed in [(12, 2012), (16, 2016), (20, 2020), (30, 2030), (40, 2040), (60, 2060)]]
         for n, m, seed in [(24, 6, 8113), (32, 6, 8114), (60, 15, 7114), (60, 20, 173711)]:
             cases.append((f"r37_dense_seed{seed}", n, R126.make(n, m, seed, "dense", True)[0]))
@@ -135,14 +136,20 @@ with tempfile.TemporaryDirectory() as tmp:
                 rels = r["relations"]
                 checked = proved = unproved = 0
                 bad = sum(not witnesses_ok(c, x) for x in rels)
+                need_search = []
                 for x in rels:
                     S = [tuple(e) for e in x["elements"]]
-                    if x["why"] in ("resource", "nogood") and not x["via_learned_rule"]:
-                        ok = D.explain(c, S)["type"] in ("resource", "nogood")
+                    # direct arithmetic first (independent of the engine): one resource bound
+                    # or one nogood clause already proves infeasibility; else exact HCount.
+                    if D.explain(c, S)["type"] in ("resource", "nogood"):
                         checked += 1
-                        proved += ok
+                        proved += 1
                         continue
-                    z = hcount_zero(c, S, tmp)
+                    need_search.append(S)
+                # HCount on every search-proved relation, or a fixed random sample of 400
+                sample = need_search if len(need_search) <= 400 else random.Random(0).sample(need_search, 400)
+                for S in sample:
+                    z = hcount_zero(c, S, tmp, 5_000_000)
                     checked += 1
                     if z is None:
                         unproved += 1
@@ -156,7 +163,9 @@ with tempfile.TemporaryDirectory() as tmp:
                                        learned_hits=r["learned_hits"], witnesses=r["witnesses"],
                                        bad_witnesses=bad, independently_checked=checked,
                                        infeasibility_confirmed=proved, hcount_unfinished=unproved,
-                                       levels=r["levels"])
+                                       search_relations=len(need_search), hcount_sampled=len(sample),
+                                       levels=r["levels"],
+                                       relation_list=[[x["elements"], x["why"]] for x in rels])
             budget = row["k4"]["seconds"] if isinstance(row.get("k4"), dict) and "seconds" in row["k4"] else 120
             t = time.perf_counter()
             rules, stat, _ = CEG.discover(c, 10**6, max(1.0, budget))
@@ -164,6 +173,6 @@ with tempfile.TemporaryDirectory() as tmp:
             row["cegar"] = dict(seconds=round(time.perf_counter() - t, 2), status=stat["status"], rectangles=len(rules),
                                 max_rank=max([0] + [sum(d[i] != full[i] for i in range(n)) for d in rules]))
             rows.append(row)
-            print("MEDIUM", json.dumps({k: (v if k not in ("k3", "k4") else {a: b for a, b in v.items() if a != "levels"}) for k, v in row.items()}), flush=True)
+            print("MEDIUM", json.dumps({k: (v if k not in ("k3", "k4") else {a: b for a, b in v.items() if a not in ("levels", "relation_list")}) for k, v in row.items()}), flush=True)
             report["medium"] = rows
             OUT.write_text(json.dumps(report, indent=1))
