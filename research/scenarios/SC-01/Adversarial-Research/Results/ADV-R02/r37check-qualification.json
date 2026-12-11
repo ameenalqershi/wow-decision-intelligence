@@ -1,0 +1,96 @@
+{
+ "archived": {
+  "proofs": 30,
+  "accepted": 30,
+  "matching": 30,
+  "failures": []
+ },
+ "mutation": {
+  "mutations": 318,
+  "rejected": 268,
+  "accepted_true": 50,
+  "accepted_false": 0,
+  "by_kind": {
+   "ADV-CERT-001 total-1 & upper-1": {
+    "tried": 5,
+    "rejected": 5,
+    "accepted_false": 0
+   },
+   "total+1 & upper+1": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "lower+1": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "upper-1": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "flip I->F": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "flip F->I": {
+    "tried": 5,
+    "rejected": 5,
+    "accepted_false": 0
+   },
+   "drop last step": {
+    "tried": 10,
+    "rejected": 10,
+    "accepted_false": 0
+   },
+   "duplicate a step": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "change leaf option": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "duplicate a leaf": {
+    "tried": 23,
+    "rejected": 23,
+    "accepted_false": 0
+   },
+   "inner node count +1": {
+    "tried": 23,
+    "rejected": 23,
+    "accepted_false": 0
+   },
+   "capacity -1 in model": {
+    "tried": 24,
+    "rejected": 1,
+    "accepted_false": 0
+   },
+   "load +5 in model": {
+    "tried": 24,
+    "rejected": 1,
+    "accepted_false": 0
+   },
+   "fingerprint changed": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "drop group member": {
+    "tried": 24,
+    "rejected": 24,
+    "accepted_false": 0
+   },
+   "domain bit added": {
+    "tried": 12,
+    "rejected": 8,
+    "accepted_false": 0
+   }
+  }
+ }
+}

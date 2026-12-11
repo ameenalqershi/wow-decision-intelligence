@@ -1,0 +1,64 @@
+{
+ "small": {
+  "planted|learn=0": {
+   "models": 80,
+   "true": 3174,
+   "found": 3174,
+   "missed": 0,
+   "false": 0,
+   "complete": 80,
+   "bad_witness": 0,
+   "rule_hits": 617
+  },
+  "planted|learn=1": {
+   "models": 80,
+   "true": 3174,
+   "found": 3174,
+   "missed": 0,
+   "false": 0,
+   "complete": 80,
+   "bad_witness": 0,
+   "rule_hits": 1197
+  },
+  "r126|learn=0": {
+   "models": 20,
+   "true": 450,
+   "found": 450,
+   "missed": 0,
+   "false": 0,
+   "complete": 20,
+   "bad_witness": 0,
+   "rule_hits": 36
+  },
+  "r126|learn=1": {
+   "models": 20,
+   "true": 450,
+   "found": 450,
+   "missed": 0,
+   "false": 0,
+   "complete": 20,
+   "bad_witness": 0,
+   "rule_hits": 125
+  },
+  "r108|learn=0": {
+   "models": 11,
+   "true": 547,
+   "found": 547,
+   "missed": 0,
+   "false": 0,
+   "complete": 11,
+   "bad_witness": 0,
+   "rule_hits": 93
+  },
+  "r108|learn=1": {
+   "models": 11,
+   "true": 547,
+   "found": 547,
+   "missed": 0,
+   "false": 0,
+   "complete": 11,
+   "bad_witness": 0,
+   "rule_hits": 201
+  }
+ }
+}
