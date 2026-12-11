@@ -1,0 +1,31 @@
+BRACKET r137-32-8114-0                                   claimed [1167, 32614877597]  independent = 1623790  OK
+EXACT   r137-32-8114-1                                   claimed [0, 0]  independent = 0  OK
+EXACT   r137-32-8114-2                                   claimed [0, 0]  independent = 0  OK
+EXACT   r137-32-8114-3                                   claimed [0, 0]  independent = 0  OK
+OPEN    r137-60-7114-0                                   claimed [43, 7.573e+20]  independent >= 26114521  consistent
+EXACT   r137-60-7114-1                                   claimed [0, 0]  independent = 0  OK
+EXACT   r137-60-7114-2                                   claimed [0, 0]  independent = 0  OK
+EXACT   r137-60-7114-3                                   claimed [0, 0]  independent = 0  OK
+OPEN    r137-60-173711-0                                 claimed [0, 2.454e+23]  independent >= 0  consistent
+EXACT   r137-60-173711-1                                 claimed [0, 0]  independent = 0  OK
+EXACT   r137-60-173711-2                                 claimed [0, 0]  independent = 0  OK
+EXACT   r137-60-173711-3                                 claimed [0, 0]  independent = 0  OK
+EXACT   r137-250-173901-2                                claimed [0, 0]  independent = 0  OK
+EXACT   r137-250-173901-3                                claimed [0, 0]  independent = 0  OK
+OPEN    r137-1000-174651-2                               claimed [0, 0.000e+00]  independent >= 0  consistent
+EXACT   r137-1000-174651-3                               claimed [0, 0]  independent = 0  OK
+BRACKET r137-weighted-32-8114-paired-0                   claimed [2124, 32614895201]  independent = 1623790  OK
+EXACT   r137-weighted-32-8114-positive_control-0         claimed [1, 1]  independent = 1  OK
+EXACT   r137-weighted-32-8114-positive_control-1         claimed [1, 1]  independent = 1  OK
+OPEN    r137-weighted-60-7114-paired-0                   claimed [1248, 7.573e+20]  independent >= 26114521  consistent
+EXACT   r137-weighted-60-7114-positive_control-0         claimed [1, 1]  independent = 1  OK
+BRACKET r137-weighted-60-7114-positive_control-1         claimed [3, 53112]  independent = 4  OK
+OPEN    r137-weighted-60-173711-paired-0                 claimed [48, 2.454e+23]  independent >= 0  consistent
+EXACT   r137-weighted-60-173711-positive_control-0       claimed [1, 1]  independent = 1  OK
+EXACT   r137-weighted-60-173711-positive_control-1       claimed [1, 1]  independent = 1  OK
+EXACT   r137-weighted-250-173901-paired-2                claimed [0, 0]  independent = 0  OK
+OPEN    r137-weighted-250-173901-positive_control-0      claimed [0, 1.096e+29]  independent >= 0  consistent
+OPEN    r137-weighted-250-173901-positive_control-1      claimed [0, 1.044e+37]  independent >= 0  consistent
+OPEN    r137-weighted-1000-174651-positive_control-0     claimed [0, 1.891e+144]  not finished in 200 s
+OPEN    r137-weighted-1000-174651-positive_control-1     claimed [0, 9.536e+159]  not finished in 200 s
+rows 30 confirmed 21 open 9 contradictions 0

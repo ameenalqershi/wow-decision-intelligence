@@ -1,0 +1,212 @@
+[
+ {
+  "name": "r137-32-8114-0",
+  "lower": 1167,
+  "upper": 32614877597,
+  "total": 32614907904,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-32-8114-1",
+  "lower": 0,
+  "upper": 0,
+  "total": 24576,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-32-8114-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 18,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-32-8114-3",
+  "lower": 0,
+  "upper": 0,
+  "total": 32,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-7114-0",
+  "lower": 43,
+  "upper": 757285924434068952523,
+  "total": 757285924434069159936,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-7114-1",
+  "lower": 0,
+  "upper": 0,
+  "total": 1289945088,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-7114-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 1728,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-7114-3",
+  "lower": 0,
+  "upper": 0,
+  "total": 144,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-173711-0",
+  "lower": 0,
+  "upper": 245360639516638358369024,
+  "total": 245360639516638407819264,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-173711-1",
+  "lower": 0,
+  "upper": 0,
+  "total": 10319560704,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-173711-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 64,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-60-173711-3",
+  "lower": 0,
+  "upper": 0,
+  "total": 108,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-250-173901-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 10010481619477187123164749378355200000000,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-250-173901-3",
+  "lower": 0,
+  "upper": 0,
+  "total": 305817482880,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-1000-174651-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 794545981821073816910463792370146501575591858106538873555312614616545844207962562756608000000000000000000000,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-1000-174651-3",
+  "lower": 0,
+  "upper": 0,
+  "total": 74737918239716538612449280000,
+  "row": "multiway/paired"
+ },
+ {
+  "name": "r137-weighted-32-8114-paired-0",
+  "lower": 2124,
+  "upper": 32614895201,
+  "total": 32614907904,
+  "row": "weighted/paired"
+ },
+ {
+  "name": "r137-weighted-32-8114-positive_control-0",
+  "lower": 1,
+  "upper": 1,
+  "total": 32,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-32-8114-positive_control-1",
+  "lower": 1,
+  "upper": 1,
+  "total": 144,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-60-7114-paired-0",
+  "lower": 1248,
+  "upper": 757285924434069129648,
+  "total": 757285924434069159936,
+  "row": "weighted/paired"
+ },
+ {
+  "name": "r137-weighted-60-7114-positive_control-0",
+  "lower": 1,
+  "upper": 1,
+  "total": 13824,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-60-7114-positive_control-1",
+  "lower": 3,
+  "upper": 53112,
+  "total": 248832,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-60-173711-paired-0",
+  "lower": 48,
+  "upper": 245360639516638406764080,
+  "total": 245360639516638407819264,
+  "row": "weighted/paired"
+ },
+ {
+  "name": "r137-weighted-60-173711-positive_control-0",
+  "lower": 1,
+  "upper": 1,
+  "total": 1152,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-60-173711-positive_control-1",
+  "lower": 1,
+  "upper": 1,
+  "total": 165888,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-250-173901-paired-2",
+  "lower": 0,
+  "upper": 0,
+  "total": 10010481619477187123164749378355200000000,
+  "row": "weighted/paired"
+ },
+ {
+  "name": "r137-weighted-250-173901-positive_control-0",
+  "lower": 0,
+  "upper": 109612339085571970704351363072,
+  "total": 109612339085571971484745728000,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-250-173901-positive_control-1",
+  "lower": 0,
+  "upper": 10436742123326899833254887682294556672,
+  "total": 10436742123326899833270504960000000000,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-1000-174651-positive_control-0",
+  "lower": 0,
+  "upper": 1891365156924074066337347073686019621432166669892419763237039142974869125088629575667595212129852869006064360074772479999472275545539317147369472,
+  "total": 1891365156924074066337347073686019621432166669892419763237039142974869125088629575667595212129852869006064360074772480000000000000000000000000000,
+  "row": "weighted/positive_control"
+ },
+ {
+  "name": "r137-weighted-1000-174651-positive_control-1",
+  "lower": 0,
+  "upper": 9535916437628584479091497817731857497868690073447650711638362179563374891914590037348720831704840020906523230367637880477329589495682417040849895802832221634560,
+  "total": 9535916437628584479091497817731857497868690073447650711638362179563374891914590037349244756062391342379185929781135325559521280000000000000000000000000000000000,
+  "row": "weighted/positive_control"
+ }
+]

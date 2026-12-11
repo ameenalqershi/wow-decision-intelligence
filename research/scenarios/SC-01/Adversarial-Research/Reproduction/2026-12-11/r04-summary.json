@@ -1,0 +1,43 @@
+{
+  "cases": 64,
+  "states": 1263,
+  "plans": 250,
+  "known": 60,
+  "lb3_stronger": 40,
+  "cert_stronger": 43,
+  "fractional": {
+    "optimal": 55,
+    "infeasible": 3,
+    "limited": 6,
+    "median_ms": 4.2059999999999995
+  },
+  "integer": {
+    "optimal": 52,
+    "infeasible": 3,
+    "limited": 9,
+    "median_ms": 9.1175
+  },
+  "dom": {
+    "optimal": 55,
+    "infeasible": 3,
+    "limited": 6,
+    "median_ms": 2.642
+  },
+  "adaptive": {
+    "optimal": 55,
+    "infeasible": 3,
+    "limited": 6,
+    "median_ms": 4.227
+  },
+  "common": {
+    "n": 55,
+    "fractional_nodes": 76583,
+    "integer_nodes": 24533,
+    "dom_nodes": 21893,
+    "adaptive_nodes": 20583,
+    "fractional_ms": 3122.412,
+    "integer_ms": 3896.954,
+    "dom_ms": 1317.991,
+    "adaptive_ms": 1574.097
+  }
+}
