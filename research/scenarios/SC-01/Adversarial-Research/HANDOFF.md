@@ -39,8 +39,17 @@ python -I -B -u Tests/adv_r02_discover_check.py ../Research-R05-R37 <discover.ex
 python -I -B -u Tests/adv_r02_r37check.py ../Research-R05-R37 <r37check.exe> out.json
 ```
 
-## الجولة التالية المقترحة (ADV-R03)
+## الجولة ADV-R03 (جارية، ADV-R02 مغلقة)
 1. تلخيص العلاقات كقواعد عامة (في النماذج الكثيفة آلاف العلاقات من رتبة 4).
 2. بحث أقوى للخطة الأولى (R37 n60 seed173711).
 3. برهان استحالة ثانٍ للعلاقات الـ12 غير المؤكَّدة، مع تصدير شهادة.
-4. مولّد بلا خطة مزروعة.
+4. ~~مولّد بلا خطة مزروعة~~: منجز (E1).
+5. إكمال الرتبة 4 عند n ≥ 40 (منقول من ADV-R02).
+
+## إعادة تشغيل ADV-R03
+```
+# Discover الجديد (المتغيرات v0..v3) وHCount، يُبنيان خارج المستودع ثم تُحذف bin/obj
+python -I -B -u Tests/adv_r03_unplanted_check.py ../Research-R05-R37 <discover.exe> <hcount.exe> e1.json threshold|small|medium
+python -I -B -u Tests/adv_r03_firstplan_check.py ../Research-R05-R37 <discover-adv-r02.exe> <discover.exe> <hcount.exe> e1.json e2.json regression|root|discover
+```
+- E1 تحتاج numpy فقط. وE2 تحتاج numpy، ومرحلة root تستورد `r126_ragged` لحالة seed173711.

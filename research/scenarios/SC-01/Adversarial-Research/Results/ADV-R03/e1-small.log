@@ -1,0 +1,90 @@
+SMALL {
+ "t=0.4|learn=0": {
+  "models": 30,
+  "infeasible": 21,
+  "root_agree": 30,
+  "true": 139,
+  "found": 139,
+  "missed": 0,
+  "false": 0,
+  "complete": 9,
+  "bad_witness": 0
+ },
+ "t=0.4|learn=1": {
+  "models": 30,
+  "infeasible": 21,
+  "root_agree": 30,
+  "true": 139,
+  "found": 139,
+  "missed": 0,
+  "false": 0,
+  "complete": 9,
+  "bad_witness": 0
+ },
+ "t=0.45|learn=0": {
+  "models": 30,
+  "infeasible": 20,
+  "root_agree": 30,
+  "true": 127,
+  "found": 127,
+  "missed": 0,
+  "false": 0,
+  "complete": 10,
+  "bad_witness": 0
+ },
+ "t=0.45|learn=1": {
+  "models": 30,
+  "infeasible": 20,
+  "root_agree": 30,
+  "true": 127,
+  "found": 127,
+  "missed": 0,
+  "false": 0,
+  "complete": 10,
+  "bad_witness": 0
+ },
+ "t=0.5|learn=0": {
+  "models": 30,
+  "infeasible": 7,
+  "root_agree": 30,
+  "true": 852,
+  "found": 852,
+  "missed": 0,
+  "false": 0,
+  "complete": 23,
+  "bad_witness": 0
+ },
+ "t=0.5|learn=1": {
+  "models": 30,
+  "infeasible": 7,
+  "root_agree": 30,
+  "true": 852,
+  "found": 852,
+  "missed": 0,
+  "false": 0,
+  "complete": 23,
+  "bad_witness": 0
+ },
+ "t=0.6|learn=0": {
+  "models": 30,
+  "infeasible": 6,
+  "root_agree": 30,
+  "true": 987,
+  "found": 987,
+  "missed": 0,
+  "false": 0,
+  "complete": 24,
+  "bad_witness": 0
+ },
+ "t=0.6|learn=1": {
+  "models": 30,
+  "infeasible": 6,
+  "root_agree": 30,
+  "true": 987,
+  "found": 987,
+  "missed": 0,
+  "false": 0,
+  "complete": 24,
+  "bad_witness": 0
+ }
+}
