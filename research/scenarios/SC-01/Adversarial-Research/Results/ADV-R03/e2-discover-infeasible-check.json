@@ -1,0 +1,26 @@
+[
+ {
+  "seed": 70000,
+  "status": "model_infeasible",
+  "root_nodes": 1,
+  "certificate": true,
+  "hcount_exact": false,
+  "hcount_feasible": null
+ },
+ {
+  "seed": 70009,
+  "status": "model_infeasible",
+  "root_nodes": 1,
+  "certificate": true,
+  "hcount_exact": false,
+  "hcount_feasible": null
+ },
+ {
+  "seed": 70010,
+  "status": "model_infeasible",
+  "root_nodes": 1,
+  "certificate": true,
+  "hcount_exact": false,
+  "hcount_feasible": null
+ }
+]
